@@ -1938,3 +1938,11 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Nei pavimenti degli interni z -10 e -9 (tappeti): prima i segnali a terra finivano sotto il pavimento.
 - qa_mosse.gd entra da solo negli interni. Le mosse si scrivono a riga unica in balance.json.
 - Comandi: build_griglia.py --only custode_senza_nome | gigante_sul_trono, --mosse <nomi>; build_interni.py marche_cripta.
+
+## 2026-12-23 — US-1514: il Burattinaio, e i boss sul sito
+- Burattinaio = Evaristo Quinta, il suggeritore. Il boss e' passato dal crocevia al teatro (layout frontiera_porte, zona del varco
+  in regions.json); la sala e' 26x18.
+- Zone: `sfasa` (gradi in piu' per tutte le copie), `colore` (riempimento suo: il buio), 'attorno' resta dentro l'arena.
+- Sito: `BOSS` si ricava da animations.json (boss_<id>); scheda per mossa con la scena (mossaInScena in pagina.html, stessa logica
+  di boss_mosse.gd: se si cambia l'una si cambia l'altra), pagina Storia, `build/.gdignore`.
+- `tools/accenti.py`: accenti veri nei testi del giocatore (252 corretti). Lanciarlo dopo aver scritto testi nuovi.

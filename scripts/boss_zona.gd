@@ -77,9 +77,11 @@ func dentro(punto: Vector2) -> bool:
 func _draw() -> void:
 	var k: float = clampf(_t / maxf(attesa, 0.01), 0.0, 1.0)
 	var piena := Color(colore, 0.16 + 0.26 * k)
+	if z.has("colore"):                    # il buio dell'occhio di bue: il riempimento e' suo, e resta anche nel colpo
+		piena = Color(Color(str(z["colore"])), 0.25 + 0.5 * k)
 	var bordo := Color(colore, 0.95)
 	var ink := Color(0.094, 0.078, 0.145, 0.85)
-	if _scattata:
+	if _scattata and not z.has("colore"):
 		piena = Color(1, 1, 1, 0.3)
 	match str(z.get("forma", "")):
 		"cerchio":

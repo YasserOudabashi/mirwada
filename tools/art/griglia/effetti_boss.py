@@ -667,6 +667,106 @@ def tramonto(n=6, W=400, H=290):
     return fotogrammi(n, W, H, d)
 
 
+# --- Burattinaio ---------------------------------------------------------------------------------------------------------
+LUCE_P = Rampa("orange", "yellow", "white")
+VELLUTO = Rampa("brown_dd", "red_d", "red")
+
+
+def fili(n=8, W=760, H=56):
+    """Un fascio di fili che cala teso da una parte all'altra della sala: scattano, vibrano, brillano, si allentano."""
+    cy = H / 2
+
+    def d(t, k, u):
+        amp = (0, 5, 3.4, 2.2, 1.2, 0.6, 4, 9)[k]
+        lungo = (0.55, 1, 1, 1, 1, 1, 1, 1)[k] * (W - 20)
+        for j, dy in enumerate((-14, -5, 5, 14)):
+            if k == 7 and j % 2:
+                continue
+            pti = [(10 + lungo * q / 24, cy + dy + math.sin(q * 1.3 + k * 2.1 + j) * amp) for q in range(25)]
+            for a, b in zip(pti, pti[1:]):
+                segmento(t, a, b, 1.1, 1.1, Rampa("grey", "grey_l", "white"), f"filo{j}", uniti=(f"filo{j}",))
+        if 0 < k < 6:
+            for q in range(7):                             # le crocette di legno e le scintille dove tagliano
+                x = 60 + q * 105 + (k % 2) * 14
+                segmento(t, (x - 8, cy), (x + 8, cy), 2.0, 2.0, LEGNO, f"croce{q}")
+                segmento(t, (x, cy - 17), (x, cy + 17), 1.8, 1.8, LEGNO, f"croce{q}", uniti=(f"croce{q}",))
+                if k < 3:
+                    for e in range(4):
+                        a = e * 1.57 + 0.6
+                        segmento(t, (x + 24 + math.cos(a) * 4, cy + math.sin(a) * 4), (x + 24 + math.cos(a) * 12, cy + math.sin(a) * 12), 1.6, 0.4, LUCE_P, f"scint{q}{e}")
+    return fotogrammi(n, W, H, d)
+
+
+def botola(n=9, W=110, H=150):
+    """Una botola si spalanca, una molla scatta su con un Arlecchino a braccia larghe e i coriandoli, poi rientra."""
+    from .figure.burattinaio import pupazzo
+    cx, cy = W / 2, H - 28
+
+    def d(t, k, u):
+        apre = (0.4, 1, 1, 1, 1, 1, 1, 0.7, 0.3)[k]
+        segmento(t, (cx - 24, cy), (cx + 24, cy), 15 * apre + 2, 15 * apre + 2, None, "buca", tappi=False, colore_fisso=colore("ink"))
+        for s in (-1, 1):                                  # le due ante di legno ribaltate
+            segmento(t, (cx + s * 26, cy), (cx + s * (26 + 13 * apre), cy - 3), 16, 15, LEGNO, f"anta{s}", tappi=False)
+            linea(t, (cx + s * 28, cy - 12), (cx + s * 28, cy + 12), 0.9, colore("brown_dd"), f"anta{s}")
+        su = (0, 26, 74, 88, 80, 84, 66, 30, 0)[k]
+        if su:
+            for i in range(9):                             # la molla
+                y = cy + 4 - su * i / 9 * 0.72
+                segmento(t, (cx + (-6 if i % 2 else 6), y), (cx + (6 if i % 2 else -6), y - su * 0.08), 1.5, 1.5, FERRO, "molla", uniti=("molla",))
+            pupazzo(t, cx, cy - su * 0.72 - 14, "arlecchino", 0.25 * k, "pup", 1.7)
+        if 2 <= k <= 7:
+            rng = np.random.RandomState(5)
+            for i in range(20):
+                a, v0 = rng.rand() * 6.28, rng.rand()
+                e = (k - 1) / 6
+                x, y = cx + math.cos(a) * (12 + 46 * e * (0.4 + v0)), cy - 74 - math.sin(a) * 24 * e - 26 * math.sin(e * 3.1) + 62 * e * e
+                if 3 < x < W - 3 and y < H - 5:
+                    punto(t, x, y, 1.7, None, f"c{i}", colore(("red", "yellow", "green", "blue", "pink")[i % 5]))
+        segmento(t, (cx - 23, cy + 15 * apre + 2), (cx + 23, cy + 15 * apre + 2), 2.4, 2.4, Rampa("orange_d", "amber", "yellow"), "bordo")
+    return fotogrammi(n, W, H, d)
+
+
+def occhio_di_bue(n=8, S=130):
+    """Il cerchio del riflettore: chi c'e' dentro e' salvo, e dal pubblico gli arrivano le rose."""
+    c = S / 2
+
+    def d(t, k, u):
+        r = 54 * (0.7, 1, 1, 1, 1, 1, 0.9, 0.5)[k]
+        for q, col in ((1.0, "amber"), (0.9, "yellow"), (0.68, "cream")):      # piatto: e' luce per terra
+            punto(t, c, c, r * q, None, "luce", colore(col), separa=q == 1.0)
+        for i in range(12):                                # il bordo che trema
+            a = i * 2 * math.pi / 12 + k * 0.2
+            linea(t, (c + math.cos(a) * r * 0.8, c + math.sin(a) * r * 0.8), (c + math.cos(a) * r * 0.95, c + math.sin(a) * r * 0.95), 1.0, colore("white"), "luce")
+        for i in range(5):                                 # le rose che cadono
+            a = i * 1.26 + 0.4
+            x, y0 = c + math.cos(a) * 32, c + math.sin(a) * 30
+            y = y0 - max(0, (3 - k + (i % 3)) * 15)
+            if y < 6:
+                continue
+            segmento(t, (x, y), (x + 5, y + 9), 1.0, 0.8, Rampa("green_d", "green_m", "green"), f"gambo{i}")
+            punto(t, x, y, 3.6, VELLUTO, f"rosa{i}")
+            punto(t, x - 0.6, y - 0.6, 1.2, None, f"rosa{i}", colore("pink"), separa=False)
+    return fotogrammi(n, S, S, d)
+
+
+def giostra(n=7, W=280, H=92):
+    """Una marionetta lanciata in cerchio in fondo ai suoi fili: il braccio della giostra che spazza la sala."""
+    from .figure.burattinaio import pupazzo
+
+    def d(t, k, u):
+        lungo = (0.45, 0.85, 1, 1, 0.95, 0.75, 0.4)[k] * (W - 44)
+        cy = H / 2
+        for dy in (-9, 0, 9):
+            pti = [(6 + lungo * q / 8, cy + dy * q / 8 + math.sin(q * 0.8) * (6 if k % 2 else -4)) for q in range(9)]
+            for a, b in zip(pti, pti[1:]):
+                linea(t, a, b, 0.7, colore("grey_l"), f"filo{dy}")
+        pupazzo(t, lungo + 14, cy - 12, "arlecchino" if k % 2 else "enel", k * 0.3, "pup", 1.9)
+        for i in range(3):                                 # l'aria mossa
+            a = 0.3 + i * 0.16
+            segmento(t, (lungo - 10 - i * 22, cy + 30 - i * 3), (lungo + 14 - i * 22, cy + 36 - i * 4), 0.5, 1.8, None, f"aria{i}", colore_fisso=colore("cream"))
+    return fotogrammi(n, W, H, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
@@ -675,4 +775,5 @@ EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8
            "rintocco": (rintocco, 8), "rintocco_eco": (rintocco_eco, 8), "lapidi": (lapidi, 8), "fossa": (fossa, 9), "la_porta": (la_porta, 8),
            "sepoltura": (sepoltura, 9), "chiusura": (chiusura, 7),
            "trono_vuoto": (trono_vuoto, 1), "spade_dei_ladri": (spade_dei_ladri, 8), "manata": (manata, 9), "passo_del_gigante": (passo_del_gigante, 8),
-           "scudo_va": (scudo_va, 8), "scudo_torna": (scudo_torna, 8), "tramonto": (tramonto, 6)}
+           "scudo_va": (scudo_va, 8), "scudo_torna": (scudo_torna, 8), "tramonto": (tramonto, 6),
+           "fili": (fili, 8), "botola": (botola, 9), "occhio_di_bue": (occhio_di_bue, 8), "giostra": (giostra, 7)}

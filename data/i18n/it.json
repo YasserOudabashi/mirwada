@@ -2260,5 +2260,13 @@
   "boss.gigante_sul_trono.mossa.scudo_lanciato": "Lo scudo che non era suo",
   "boss.gigante_sul_trono.mossa.scudo_lanciato.descrizione": "Lancia lo scudo del Gigante come un disco. Va, sbatte sul bordo dell'arena e torna per la stessa strada: finché torna, lui ha il fianco scoperto.",
   "boss.gigante_sul_trono.mossa.tramonto": "Tramonto",
-  "boss.gigante_sul_trono.mossa.tramonto.descrizione": "Alza lo scudo davanti al sole basso e la luce gira attorno a lui come l'ombra su una meridiana, uno spicchio alla volta. Gira con lei, un passo dietro."
+  "boss.gigante_sul_trono.mossa.tramonto.descrizione": "Alza lo scudo davanti al sole basso e la luce gira attorno a lui come l'ombra su una meridiana, uno spicchio alla volta. Gira con lei, un passo dietro.",
+  "boss.burattinaio.mossa.fili": "Fili",
+  "boss.burattinaio.mossa.fili.descrizione": "Tira tutti i fili della sala: calano dritti da un muro all'altro, prima per il lungo e poi per il largo. Fra un filo e l'altro si passa: scegli il quadretto giusto.",
+  "boss.burattinaio.mossa.cambio_di_scena": "Cambio di scena",
+  "boss.burattinaio.mossa.cambio_di_scena.descrizione": "Un inchino, il sipario si chiude su di lui, e quando si riapre è alle tue spalle. Intanto attorno a te si aprono tre botole a molla: resta nel mezzo, poi girati.",
+  "boss.burattinaio.mossa.giostra": "Giostra",
+  "boss.burattinaio.mossa.giostra.descrizione": "Apre le braccia e gira: le marionette gli volano attorno a croce, e la croce ruota. Gira anche tu dalla stessa parte, oppure esci dal cerchio.",
+  "boss.burattinaio.mossa.occhio_di_bue": "Occhio di bue",
+  "boss.burattinaio.mossa.occhio_di_bue.descrizione": "Schiocca le dita e in sala si spegne tutto, tranne un cerchio di luce. Il buio morde: corri nella luce. Schiocca altre due volte, e la luce si sposta."
 }

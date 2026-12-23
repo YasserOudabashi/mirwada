@@ -8,7 +8,7 @@
     "anello": {"obbligatori": ["raggio", "spesso"], "descrizione": "un'onda circolare: da 'raggio_da' (0) a 'raggio' in dura_ms; se raggio_da e' piu' grande si stringe. Si passa con la schivata"}
   },
   "dove": {
-    "boss": "sul boss, verso il giocatore",
+    "boss": "sul boss, verso il giocatore; con piu' copie a ventaglio di 'giro' gradi l'una ('sfasa': gradi in piu' per tutte)",
     "giocatore": "dove sta il giocatore quando si accende il segnale",
     "davanti": "a 'distanza' unita' davanti al boss, verso il giocatore",
     "fila": "'n' punti dal boss verso il giocatore, uno ogni 'passo' unita'",
@@ -16,7 +16,7 @@
     "a_caso": "'n' punti a caso dentro l'arena",
     "arena": "dal centro dell'arena: 'n' strisce parallele ogni 'passo' unita', o un anello sul bordo"
   },
-  "campi_zona": ["forma", "dove", "raggio", "raggio_da", "spesso", "lunga", "larga", "gradi", "n", "passo", "passo_ms", "distanza", "giro", "ritardo_ms", "avviso_ms", "dura_ms", "danno_x", "effetto", "resta_s"],
+  "campi_zona": ["forma", "dove", "raggio", "raggio_da", "spesso", "lunga", "larga", "gradi", "n", "passo", "passo_ms", "distanza", "giro", "sfasa", "ritardo_ms", "avviso_ms", "dura_ms", "danno_x", "effetto", "colore"],
   "campi_mossa": ["_comment", "id", "name_i18n", "descrizione_i18n", "anim", "dalla_fase", "fino_fase", "peso", "distanza", "ricarica_s", "recupero_s", "danno", "stagger", "tag_danno", "tell", "zone", "salto", "carica", "tira", "status", "cura", "evoca"],
   "salti": ["giocatore", "dietro", "centro", "gregario"]
 }

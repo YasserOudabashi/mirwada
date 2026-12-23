@@ -2473,8 +2473,8 @@
       ],
       "priority": 1,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Storia in data/lore/storia.json, regole in 006_PRD/storia.md, pagina Storia sul sito."
     },
     {
       "id": "US-1508",
@@ -2585,8 +2585,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Figura nuova (burattinaio.py): la buca del suggeritore sulla schiena, due marionette (una e' Enel), il sipario. Fili a griglia, cambio di scena con le botole, giostra, occhio di bue (salvo solo nella luce). Sta nel teatro della Frontiera, ingrandito. Guardato nel gioco."
     },
     {
       "id": "US-1515",

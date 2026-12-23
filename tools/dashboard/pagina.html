@@ -905,7 +905,7 @@ function mossaInScena(b, m) {
     if (z.dove === "a_caso") return {...P(C, rnd(i + 3) * 2 * Math.PI, Math.sqrt(rnd(i * 7 + 11)) * raggio * .8), v: a};
     if (z.dove === "arena") { if (z.forma !== "linea") return {...C, v: a}; const o = (z.passo || 40) * (i - (n - 1) / 2), l = z.lunga / 2;
       return {x: C.x - Math.sin(giro) * o - Math.cos(giro) * l, y: C.y + Math.cos(giro) * o - Math.sin(giro) * l, v: giro}; }
-    return {...B0, v: n > 1 ? u + giro * (i - (n - 1) / 2) : a}; };
+    return {...B0, v: (n > 1 ? u + giro * (i - (n - 1) / 2) : a) + (z.sfasa || 0) * Math.PI / 180}; };
   const riparti = () => { T = 0; B = {...B0}; E = {...E0}; preso = -1; tirato = null; fx = []; zone = [];
     for (const z of m.zone || []) { const n = Math.max(1, z.n || 1); for (let i = 0; i < n; i++) { const al = colpo + (z.ritardo_ms || 0) + i * (z.passo_ms || 0), av = Math.min(z.avviso_ms ?? 1e9, al);
       zone.push({z, ...dove(z, i, n), da: al - av, al, fine: al + (z.dura_ms || 120), av}); } } };
@@ -919,7 +919,7 @@ function mossaInScena(b, m) {
     return Math.abs(d - onda(q, t)) <= z.spesso / 2; };
   const col = b.colore_zone || "#e43b44", alfa = a => col + Math.round(a * 255).toString(16).padStart(2, "0"), INKC = "#181425";
   const tratto = (g, f, l = 1) => { for (const [s, w] of [[INKC, 6], [col, 3]]) { g.strokeStyle = s; g.lineWidth = w * l; g.beginPath(); f(); g.stroke(); } };
-  const disegnaZona = (g, q, t) => { const z = q.z, att = t >= q.al, k = Math.min(1, (t - q.da) / Math.max(1, q.av)), piena = att ? "#ffffff55" : alfa(.16 + .26 * k), X = q.x * U, Y = q.y * U;
+  const disegnaZona = (g, q, t) => { const z = q.z, att = t >= q.al, k = Math.min(1, (t - q.da) / Math.max(1, q.av)), piena = z.colore ? z.colore + Math.round((.25 + .5 * k) * 255).toString(16).padStart(2, "0") : att ? "#ffffff55" : alfa(.16 + .26 * k), X = q.x * U, Y = q.y * U;
     g.fillStyle = piena;
     if (z.forma === "cerchio") { g.beginPath(); g.arc(X, Y, z.raggio * U * (att ? 1 : k), 0, 7); g.fill(); tratto(g, () => g.arc(X, Y, z.raggio * U, 0, 7)); }
     else if (z.forma === "cono") { const m2 = z.gradi * Math.PI / 360, R = z.raggio * U; g.beginPath(); g.moveTo(X, Y); g.arc(X, Y, R * (att ? 1 : Math.max(k, .05)), q.v - m2, q.v + m2); g.fill(); tratto(g, () => { g.moveTo(X, Y); g.arc(X, Y, R, q.v - m2, q.v + m2); g.closePath(); }); }
@@ -1244,7 +1244,7 @@ VISTE.bestiario = () => {
     media: () => [storiaBoss(b), ...b.mosse.flatMap(m => [h("h4", {text: m.nome}), h("p", {text: m.descrizione}), mossaInScena(b, m)]), h("h3", {text: "Combattilo: il boss usa le sue fasi dei dati"}), arena({boss: b}), h("h3", {text: "La figura e le animazioni"}), ...studioFigura(b.figura, 5)],
     dati: () => [["Vita", "×" + b.vita_x], ["Arena", b.arena.raggio + " unità"], ["Posato", b.posato.regione ? bello(b.posato.regione) + ", Sequenza " + b.posato.sequenza : "no"], ["Figura", b.mosse.length ? "sua" : "provvisoria: quella del " + bello(b.posato.tipo)], ["Mosse sue", b.mosse.map(m => m.nome).join(", ") || "nessuna"]],
     extra: () => h("div", {class: "blocco"}, h("h4", {text: "Cosa fa, fase per fase"}), h("ul", {}, fasiAParole(b).map(t => h("li", {text: t}))))},
-    h("div", {class: "vetrina"}, lettore(b.figura, {scala: 3})), h("div", {class: "nome", text: b.nome}), h("div", {class: "chips"}, chip(b.fasi.length + " fasi"), chip("vita ×" + b.vita_x), b.mosse.length ? chip(b.mosse.length + " mosse sue") : chip("figura provvisoria", "att")),
+    h("div", {class: "vetrina"}, lettore(b.figura, b.mosse.length ? {scala: 1.5, anim: D.figure[b.figura].anims.some(a => a.nome === "siede") ? "siede" : "idle"} : {scala: 3})), h("div", {class: "nome", text: b.nome}), h("div", {class: "chips"}, chip(b.fasi.length + " fasi"), chip("vita ×" + b.vita_x), b.mosse.length ? chip(b.mosse.length + " mosse sue") : chip("figura provvisoria", "att")),
     h("ul", {class: "sotto", style: "margin:0;padding-left:16px"}, fasiAParole(b).map(t => h("li", {text: t})))));
   const quanti = ELENCO.length;
   const pop = () => { ELENCO = ELENCO.slice(0, quanti);

@@ -174,6 +174,7 @@ func dove(z: Dictionary, i: int, n: int, mira: Vector2) -> Dictionary:
 		"attorno":
 			var b: float = TAU * i / n + giro
 			var p: Vector2 = mira + Vector2.from_angle(b) * float(z.get("distanza", 40.0))
+			p = centro + (p - centro).limit_length(raggio - 14.0)          # sempre dentro l'arena
 			return {"p": p, "verso": (mira - p).angle()}
 		"a_caso":
 			return {"p": centro + Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * raggio * 0.9, "verso": a}
@@ -184,7 +185,7 @@ func dove(z: Dictionary, i: int, n: int, mira: Vector2) -> Dictionary:
 			var lato: Vector2 = asse.orthogonal() * float(z.get("passo", 40.0)) * (i - (n - 1) / 2.0)
 			return {"p": centro + lato - asse * float(z.get("lunga", raggio * 2.0)) * 0.5, "verso": giro}
 	# "boss": con piu' copie si aprono a ventaglio di "giro" gradi l'una
-	return {"p": qui, "verso": u.angle() + deg_to_rad(float(z.get("giro", 0.0))) * (i - (n - 1) / 2.0) if n > 1 else a}
+	return {"p": qui, "verso": (u.angle() + giro * (i - (n - 1) / 2.0) if n > 1 else a) + deg_to_rad(float(z.get("sfasa", 0.0)))}
 
 
 func _su_zona_colpita(q: Node2D) -> void:

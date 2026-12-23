@@ -691,6 +691,7 @@ def main():
     ap.add_argument("--foto", action="store_true", help="rifa le foto dal gioco (Godot + Xvfb)")
     a = ap.parse_args()
     os.makedirs(IMG, exist_ok=True)
+    open(os.path.join(ROOT, "build", ".gdignore"), "w").close()       # Godot non importa le immagini del sito
     if a.foto:
         os.makedirs(os.path.join(OUT, "foto"), exist_ok=True)
         subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", os.environ.get("GODOT", "godot"),
