@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -26,22 +26,52 @@ S = dict(P.S, falde=10.0, sciarpa=False, fiale=False, busto="saio", braccio="sai
 
 
 def _turibolo(tela, v, g, posa):
-    """La sfera di ottone traforata in fondo alla catena, con il fumo che esce."""
+    """La sfera di ottone traforata in fondo alla catena: il fumo sale a sbuffi (`fumo`), o le resta dietro in cerchio
+    quando rotea (`ruota`)."""
     d = g["arma_d"]
-    tip = g["arma_pomo"] + d * 10.5
+    pomo = g["arma_pomo"]
+    tip = pomo + d * 10.5
 
     def f():
         x, y = v.xy(tip)
+        if posa.get("ruota"):
+            a0 = np.arctan2(d[1], d[0])
+            for k in range(1, 7):
+                a = a0 + k * 0.42                    # la direzione gira verso destra: la scia sta dall'altra parte
+                q = v.xy(pomo + np.array([np.cos(a), np.sin(a), 0.02]) * 10.5)
+                segmento(tela, q, q, 1.9 - k * 0.2, 1.9 - k * 0.2, R["fumo"] if k > 2 else R["ottone"], "scia", separa=False)
+        elif not posa.get("arma_a_terra"):
+            fase = posa.get("fumo") or 0
+            for k in range(3):
+                alto = (k * 2 + fase) % 6
+                q = (x + np.sin(alto * 1.3) * 1.2, y - 3.5 - alto * 1.3)
+                segmento(tela, q, q, 1.3 - alto * 0.12, 1.3 - alto * 0.12, R["fumo"], "fumo", separa=False)
         segmento(tela, (x, y), (x, y), 2.8, 2.8, R["ottone"], "turibolo")
-        for k in range(3):
-            segmento(tela, (x - 1 + k, y - 3 - k * 2), (x - 1 + k, y - 3 - k * 2), 1.0, 1.0, R["fumo"], "fumo",
-                     separa=False)
+        segmento(tela, (x - 1.6, y + 0.4), (x + 1.6, y + 0.4), 0.5, 0.5, R["cordone"], "turibolo", separa=False)
     return (v.prof(tip) + 0.2, 2.6, f)
 
 
-EXTRA = (_turibolo,)
+def _braci(tela, v, g, posa):
+    """Le braci accese che il turibolo sputa in avanti (`braci`: a che punto del volo sono)."""
+    t = posa.get("braci") or 0
+    c = np.array([0.0, 17.0 + t * 5.0, 17.0 - t * 3.0])
 
-ANIM = _umano_nemico.anim_nemico()
+    def f():
+        for i, (dx, dy, dz) in enumerate(((0, 6, 1), (-3, 4, 4), (3.5, 4, -2), (-5, 1, -1), (5, 0, 3), (0, 1, 6)) if t else ()):
+            p = c + np.array([dx, dy * 0.8, dz]) * (0.45 + t * 0.6)
+            if p[1] > 28 or (t > 1.2 and i % 2):
+                continue
+            p[2] = max(p[2], 1.0)
+            x, y = v.xy(p)
+            r = 1.7 - t * 0.6
+            segmento(tela, (x, y), (x, y), r, r, None, f"brace{i}", separa=False,
+                     colore_fisso=colore("yellow" if i % 3 == 0 else "orange" if i % 3 == 1 else "red"))
+    return (v.prof(c) + 1.0, 5, f)
+
+
+EXTRA = (_turibolo, _braci)
+
+ANIM = _mosse.DEVOTO
 
 
 def disegna(tela, v, g, posa):

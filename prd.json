@@ -2420,8 +2420,8 @@
       ],
       "priority": 2,
       "fase": "8c",
-      "passes": false,
-      "notes": "Cominciata il 2026-12-23: fatto solo il motore (personaggio.py: presa_sx, testa_via, sangue del colore della figura; corpo.py). Mai chinarsi all'indietro, tell = lampo negli occhi, `avanti` massimo 5-7 px a cella 64."
+      "passes": true,
+      "notes": "Fatta il 2026-12-23. _mosse.py: 38 pose scritte a mano per ognuna delle 14 figure (11 nemici umani e 3 boss), una per fotogramma; _umano_nemico.py tolto. Pezzi animati nuovi: moneta della guardia, stendardo che sventola, scia e braci del turibolo, arco e dardo della balestra, crepe e sassi, libro e glifo, mucchio d'ossa col teschio che rotola, ratti che scappano, radici che escono da terra, foglie, libri che girano e volano. Le sei figure approvate rigenerate: identiche byte per byte. 1105 test, validator 0 errori, nessun pixel sul bordo della cella."
     },
     {
       "id": "US-8C21",

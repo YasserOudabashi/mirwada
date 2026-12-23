@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, griglia, segmento
 
@@ -17,7 +17,8 @@ CORPO = Umano(anca=22.0, busto=26.0, spalle=13.0, fianchi=6.0, braccio=13.0, ava
               coscia=11.0, stinco=11.0, piede=4.0, collo=2.0)
 R = {"pelle": Rampa("brown_dd", "brown_d", "brown"), "corteccia": Rampa("brown_dd", "brown_d", "brown"),
      "radici": Rampa("ink", "brown_dd", "brown_d"), "foglie": Rampa("teal_d", "green_d", "green_m"),
-     "foglie_l": Rampa("green_d", "green_m", "green"), "fiori": Rampa("grey_l", "white", "white"),
+     "foglie_l": Rampa("green_d", "green_m", "green"), "fiori": Rampa("grey_l", "white", "white"), "terra": Rampa("brown_dd", "brown_d", "brown"),
+     "vive": Rampa("brown_d", "brown", "tan"),
      "maschera": Rampa("brown", "tan", "cream"), "cuoio": Rampa("brown_dd", "brown_d", "brown"),
      "sangue": Rampa("teal_d", "green_m", "green"), "luce": Rampa("green_d", "green", "white")}
 M = {"K": colore("ink"), "E": colore("green"), "w": colore("white")}
@@ -43,7 +44,7 @@ def _chioma(tela, v, g, posa):
             px, py = x + rng.randint(-16, 17), y + rng.randint(-20, 8)
             segmento(tela, (px, py), (px, py), 1.4, 1.4, R["foglie_l"] if k % 3 else R["fiori"], f"foglia{k}",
                      separa=False)
-        if v.dir != "up":
+        if v.dir != "up" and posa.get("cade", 0) > -45:
             mx = x + lato * 4
             segmento(tela, (mx, y + 4), (mx, y + 8), 6.0, 5.0, R["maschera"], "maschera")
             mo = M if not posa.get("lampo") else {**M, "E": colore("white")}
@@ -57,15 +58,63 @@ def _chioma(tela, v, g, posa):
 def _radici(tela, v, g, posa):
     """Radici che si aprono a terra dai piedi, a raggiera."""
     def f():
-        for lato in "lr":
+        for lato in "lr" if abs(posa.get("cade", 0)) < 45 else "":
             x, y = v.xy(g[f"caviglia_{lato}"] * np.array([1, 1, 0]))
             for k, (dx, dy) in enumerate(((-7, 2), (-3, 4), (3, 4), (7, 2))):
                 segmento(tela, (x, y), (x + dx, y + dy), 1.6, 0.5, R["radici"], f"radice{lato}{k}")
     return (-50, -5, f)
 
 
-EXTRA = (_chioma, _radici)
-ANIM = _umano_nemico.anim_nemico(due_mani=True)
+PUNTE = ((0, 38, 44, 4), (-17, 32, 30, -6), (17, 33, 34, 6), (-9, 50, 34, -4), (11, 53, 27, 5))
+
+
+def _suolo(tela, v, g, posa):
+    """Dove usciranno le radici la terra si gonfia e si spacca (`suolo` 0..1): si vede prima del colpo."""
+    k = posa.get("suolo") or 0
+
+    def f():
+        for i, (x, y, _, _) in enumerate(PUNTE if k else ()):
+            q = v.xy(np.array([x, y, 0.0]))
+            segmento(tela, (q[0] - 4.6 * k, q[1]), (q[0] + 4.6 * k, q[1]), 2.8 * k, 2.8 * k, R["terra"], f"terra{i}")
+            segmento(tela, (q[0] - 2.0 * k, q[1]), (q[0] + 2.0 * k, q[1] + 0.5), 0.8, 0.8, None, f"terra{i}", separa=False,
+                     colore_fisso=colore("ink"))
+    return (-55, -7, f)
+
+
+def _spine(tela, v, g, posa):
+    """Le radici che bucano il terreno davanti a lei (`radici` 0..1): grosse, storte, a punta."""
+    k = posa.get("radici") or 0
+
+    def f():
+        for i, (x, y, alta, curva) in sorted(enumerate(PUNTE if k else ()), key=lambda e: v.prof(np.array(e[1][:2] + (0,), float))):
+            a = np.array([x, y, 0.0])
+            m = a + np.array([curva * 0.8, 1.0, alta * 0.55 * k])
+            z = a + np.array([-curva * 0.2, 4.0, alta * k])
+            segmento(tela, v.xy(a), v.xy(m), 4.6, 3.4, R["vive"], f"spina{i}")
+            segmento(tela, v.xy(m), v.xy(z), 3.4, 0.5, R["vive"], f"spina{i}", uniti=(f"spina{i}",))
+            if k > 0.5:                               # un rametto verde a meta'
+                q = v.xy(m)
+                segmento(tela, q, (q[0] + (3.5 if curva > 0 else -3.5), q[1] - 2.5), 1.3, 0.7, R["foglie_l"], f"spina{i}",
+                         uniti=(f"spina{i}",))
+    return (v.prof(np.array([0, 34.0, 0])) if v.dir != "up" else -40, 4, f)
+
+
+def _foglie(tela, v, g, posa):
+    """Le foglie che cadono piano dalla chioma (`foglie`: a che punto della caduta, in ciclo ogni 1; -1: nessuna)."""
+    fase = posa.get("foglie") or 0
+
+    def f():
+        for i in range(5 if fase >= 0 else 0):       # -1: sono tutte a terra
+            t = (fase + i * 0.2) % 1.0
+            x = (-26, 24, -18, 30, 8)[i] + np.sin(t * 9 + i) * 3
+            q = (v.cx + x, v.piedi - 66 * (1 - t) - 1)
+            segmento(tela, q, (q[0] + 1.6 * np.cos(t * 12), q[1] + 1.0 * np.sin(t * 12)), 1.2, 0.8,
+                     R["foglie_l"] if i % 3 else R["fiori"], f"cade{i}", separa=False)
+    return (90, 5, f)
+
+
+EXTRA = (_chioma, _radici, _suolo, _spine, _foglie)
+ANIM = _mosse.MADRE
 
 
 def disegna(tela, v, g, posa):

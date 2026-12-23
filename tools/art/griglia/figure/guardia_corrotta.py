@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -42,9 +42,23 @@ def _scure(tela, v, g, posa):
     return (v.prof(tip) + 0.2, 2.6, f)
 
 
-EXTRA = (_scure,)
+def _moneta(tela, v, g, posa):
+    """La moneta d'oro che tira in aria con la sinistra mentre aspetta (`moneta`: quanto e' in alto)."""
+    alta = posa.get("moneta", 0) or 0
+    c = g["mano_l"] + np.array([0, 0.6, 1.6 + alta])
 
-ANIM = _umano_nemico.anim_nemico(asta=True)
+    def f():
+        if not alta:
+            return
+        x, y = v.xy(c)
+        di_taglio = 6 < alta < 8                     # girando in aria si vede anche di taglio
+        segmento(tela, (x, y), (x, y), 0.8 if di_taglio else 1.4, 0.8 if di_taglio else 1.4, R["oro"], "moneta")
+    return (v.prof(c) + 1.0, 4, f)
+
+
+EXTRA = (_scure, _moneta)
+
+ANIM = _mosse.GUARDIA
 
 
 def disegna(tela, v, g, posa):

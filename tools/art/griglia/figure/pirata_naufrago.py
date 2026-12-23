@@ -1,9 +1,9 @@
 """Il pirata naufrago (nemico_base, aspetto pirata_naufrago), a griglia: tricorno blu notte col bordo d'oro, fazzoletto
 rosso, benda sull'occhio, barba nera, maglia a righe bianche e blu, calzoni strappati, piedi scalzi, sciabola larga.
-Scheletro e pose di Enel (i nemici umani: _umano_nemico.py), pezzi suoi."""
+Scheletro e pose di Enel di _mosse.py, pezzi suoi."""
 import sys
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -44,7 +44,7 @@ def _righe(tela, v, g, posa):
 
 
 EXTRA = (_righe,)
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _mosse.PIRATA
 
 
 def disegna(tela, v, g, posa):

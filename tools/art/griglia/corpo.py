@@ -15,8 +15,9 @@ Posa (tutti gli angoli in gradi, tutto facoltativo):
                          direzione 0 = davanti, 90 = a destra, 180 = dietro
   cade                   tutto il corpo ruota intorno ai piedi: positivo = all'indietro
   perno                  altezza del punto intorno a cui ruota `cade` (la capriola gira sul bacino)
-  scivola                dopo la caduta sposta tutto in avanti (y), per restare nella cella
+  scivola, alza          dopo la caduta sposta tutto in avanti (y) e in su (z): resta nella cella, sopra il terreno
   a_terra                True (default): il piede piu' basso tocca terra
+  volo                   stacco da terra in pixel (il salto, il passo pesante)
 """
 import math
 
@@ -96,7 +97,7 @@ class Umano:
         g["arma_dir"] = np.array([math.sin(dr) * math.cos(el), math.cos(dr) * math.cos(el), math.sin(el)])
         g["su"], g["destra"] = su, destra
         if p.get("a_terra", True):
-            basso = min(g[f"caviglia_{s}"][2] for s in "lr") - 0.6
+            basso = min(g[f"caviglia_{s}"][2] for s in "lr") - 0.6 - p.get("volo", 0.0)
             for k, v in g.items():
                 if isinstance(v, np.ndarray) and k not in ("arma_dir", "su", "destra"):
                     g[k] = v - np.array([0, 0, basso])
@@ -106,10 +107,10 @@ class Umano:
             for k, v in list(g.items()):
                 if isinstance(v, np.ndarray):
                     g[k] = _rx(v - perno, cade) + perno if k not in ("arma_dir", "su", "destra") else _rx(v, cade)
-        if p.get("scivola"):                     # dopo la caduta: il corpo resta nella cella
+        if p.get("scivola") or p.get("alza"):    # dopo la caduta: il corpo resta nella cella e sopra il terreno
             for k, v in list(g.items()):
                 if isinstance(v, np.ndarray) and k not in ("arma_dir", "su", "destra"):
-                    g[k] = v + np.array([0, p["scivola"], 0])
+                    g[k] = v + np.array([0, p.get("scivola", 0.0), p.get("alza", 0.0)])
         return g
 
 

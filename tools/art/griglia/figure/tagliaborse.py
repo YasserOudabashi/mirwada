@@ -5,7 +5,7 @@ import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -25,7 +25,7 @@ S = dict(P.S, falde=0, sciarpa=False, fiale=False, busto="giubba", braccio="giub
          arma=dict(manico=2.4, guardia=1.0, lama=7.5, spessa=(1.2, 0.8), punta=1.6, rampa="lama", elsa="cuoio", metallo="lama"))
 EXTRA = ()
 
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _mosse.TAGLIABORSE
 
 
 def disegna(tela, v, g, posa):

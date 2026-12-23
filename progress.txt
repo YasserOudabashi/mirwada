@@ -1853,11 +1853,21 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Aperto: test_sigillato (2), test_vertical_slice e test_synergy_engine contano sull'ordine della suite; la piuma dei
   venti (approvata) sembra una scaletta; domande d4, d5, d6 sul sito; PR #11 da unire quando lo dice l'utente.
 
-## 2026-12-23 — US-8C20..22 (in corso): le animazioni che fanno pena
-- Richiesta dell'utente. Guardate tutte: il disegno va bene, il movimento e' copiato. Nemici umani e boss fanno tutti il
-  fendente di Enel (anche la balestra e il libro), gli animali hanno una sola posa da fermi e un solo galoppo, Aldo da'
-  sciabolate con lo stocco. Il piano mossa per mossa e' nei criteri delle tre story.
-- Fatto solo il motore (nessun foglio rigenerato): corpo.py `volo`, `bruca`, `bruca_z`; _bestia.py testa ruotata quando
-  bruca; personaggio.py `presa_sx` (dove sta la mano sinistra lungo l'arma), `testa_via` (testa staccata), gocce di
-  sangue del colore della figura. Verificato: le sei figure approvate escono identiche byte per byte.
-- Resta: _mosse.py e le pose, rigenerare, guardare, sito, test.
+## 2026-12-23 — US-8C20: ogni nemico umano e ogni boss combatte a modo suo
+- Prima facevano tutti il fendente di Enel (pose copiate da _umano_nemico.py, tolto). Ora figure/_mosse.py ha una posa
+  scritta per ogni fotogramma, ai tempi esatti: niente si interpola. Chi cambia i fotogrammi nei dati deve riscriverle.
+- Tagliaborse: pugnale che rotea, affondo basso. Scaricatore: barcolla, bottigliata larga che lo porta via. Guardia: tira
+  in aria una moneta, alabarda in spalla, affondo a due mani. Alfiere: stendardo che sventola, spazzata. Devoto: turibolo
+  che pende, rotea sopra la testa, sputa braci. Contrabbandiere: mira in ginocchio, dardo, rinculo. Custode: appoggiato
+  alla mazza, la trascina, la schianta (crepe e sassi). Lettore: legge, il libro si alza e brilla, parte il glifo.
+  Soldato: scudo avanti poi fendente. Pirata: sciabola battuta sulla spalla, fendente orizzontale. Scheletro: scatti, crolla
+  in un mucchio d'ossa col teschio che rotola. Re dei Ratti: respiro, mannaia che spacca il terreno, morto lui i ratti
+  scappano. Madre: braccia al cielo, terra che si gonfia, radici. Archivista: i libri girano, si radunano, volano avanti.
+- Motore: corpo.py `volo` anche per gli umani, `alza` (chi e' steso sta sopra il terreno); personaggio.py `testa_off`,
+  `testa_quarti`, arma `terra_x`.
+- Imparato: l'angolo vero del braccio e' avanti - 0.6 * piega; `piega` >= 48 vista da davanti mostra i capelli; di profilo
+  la mano lontana si vede piu' in alto (l'arma che tocca terra va al centro, `fuori` negativo); chi cade a faccia avanti
+  visto da davanti sembra un coniglio (due gambe dietro la nuca): da quella vista cade all'indietro.
+- Comandi (nessun seed): build_griglia.py --only <id> per le 14 figure, generate_all.py --only nemico_base.
+- Verifiche: ogni foglio guardato ingrandito nelle 4 direzioni, nessun pixel sul bordo, Enel, lupo, cervo, mercante,
+  granchio e ratto identici byte per byte, 1105 test, validator 0 errori.

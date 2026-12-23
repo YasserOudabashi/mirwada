@@ -209,6 +209,8 @@ def disegna(tela, v, g, posa, st=None):
 
     if posa.get("testa_via"):                    # la testa staccata dal corpo (lo scheletro che crolla): (destra, avanti, su)
         g["testa"] = np.array(posa["testa_via"], float) - g["su"] * S.get("testa_su", 4.5)
+    if posa.get("testa_off"):                    # la testa che ciondola, si china o si alza: (destra, avanti, su)
+        g["testa"] = g["testa"] + np.array(posa["testa_off"], float)
 
     def testa():
         x, y = v.xy(g["testa"] + g["su"] * S.get("testa_su", 4.5))
@@ -227,6 +229,7 @@ def disegna(tela, v, g, posa, st=None):
             righe, gira = TESTA["up"], (2 if q == 2 else 0)
         elif v.dir == "down" and posa.get("piega", 0) >= 48:
             righe, gira = TESTA["up"], 0
+        gira = posa["testa_quarti"] if posa.get("testa_quarti") is not None else gira      # quarti di giro decisi a mano
         w, h = len(righe[0]), len(righe)
         if gira:
             w, h = h, w
@@ -248,7 +251,7 @@ def disegna(tela, v, g, posa, st=None):
         pomo = g["spalle_c"] + g["destra"] * 8.5 + g["su"] * 6.0 - avanti * 1.6
     elif posa.get("arma_a_terra"):               # caduta di mano (morte dei nemici): stesa a terra accanto al corpo
         d = np.array([0.25, -1.0, 0.0]) / np.hypot(0.25, 1.0)
-        pomo = np.array([8.0, S["arma"]["lama"] / 2, 0.6])
+        pomo = np.array([S["arma"].get("terra_x", 8.0), S["arma"]["lama"] / 2, 0.6])
     else:
         d = g["arma_dir"]
         pomo = g["mano_r"] - d * posa.get("presa", S["arma"].get("presa", 2.6))      # quanto manico sporge sotto la mano

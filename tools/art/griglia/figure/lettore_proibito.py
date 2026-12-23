@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -28,21 +28,57 @@ S = dict(P.S, falde=9.0, sciarpa=False, fiale=False, busto="veste", braccio="ves
 
 
 def _libro(tela, v, g, posa):
-    """Il libro aperto nella mano sinistra, che brilla di viola."""
-    c = g["mano_l"] + np.cross(g["su"], g["destra"]) * 1.2 + g["su"] * 1.0
+    """Il libro aperto: nella sinistra mentre legge, sospeso davanti al petto quando lo evoca (`libro`: destra, avanti,
+    su dalle spalle; "terra": caduto). `pagina`: la pagina che si volta; `brilla`: la luce viola che ne esce."""
+    dove = posa.get("libro")
+    avanti = np.cross(g["su"], g["destra"])
+    if isinstance(dove, tuple):
+        c = g["spalle_c"] + np.array(dove, float)
+    elif dove == "terra":
+        c = np.array([-10.0, 3.0, 1.6])
+    else:
+        c = g["mano_l"] + avanti * 1.2 + g["su"] * 1.0
+    brilla, pagina = posa.get("brilla") or 0, int(posa.get("pagina") or 0)
 
     def f():
         x, y = v.xy(c)
-        segmento(tela, (x - 3.2, y), (x + 3.2, y), 1.8, 1.8, R["libro"], "libro", tappi=False)
-        segmento(tela, (x - 2.8, y - 0.8), (x - 0.4, y - 0.8), 1.0, 1.0, R["pagine"], "libro_p", separa=False)
-        segmento(tela, (x + 0.4, y - 0.8), (x + 2.8, y - 0.8), 1.0, 1.0, R["pagine"], "libro_p", separa=False)
-        segmento(tela, (x, y - 4), (x, y - 4), 1.2, 1.2, R["luce_v"], "libro_luce", separa=False)
+        if brilla >= 1:                              # l'alone dietro il libro sospeso
+            segmento(tela, (x, y - 1), (x, y - 1), 2.6 + brilla * 1.6, 2.6 + brilla * 1.6, None, "alone", separa=False,
+                     colore_fisso=R["luce_v"].toni[0])
+        segmento(tela, (x - 3.8, y), (x + 3.8, y), 2.1, 2.1, R["libro"], "libro", tappi=False)
+        segmento(tela, (x - 3.4, y - 0.8), (x - 0.5, y - 0.8), 1.3, 1.3, R["pagine"], "libro_p", separa=False)
+        segmento(tela, (x + 0.5, y - 0.8), (x + 3.4, y - 0.8), 1.3, 1.3, R["pagine"], "libro_p", separa=False)
+        if pagina:                                   # la pagina che si volta: da destra, dritta, a sinistra
+            px, py = {1: (2.4, -3.0), 2: (0.0, -4.4), 3: (-2.4, -3.0)}[pagina]
+            segmento(tela, (x, y - 0.8), (x + px, y + py), 0.8, 0.8, None, "libro_v", separa=False, colore_fisso=colore("white"))
+        for k in range(int(round(brilla * 2))):      # scintille che salgono dalle pagine
+            q = (x + (-2.4, 2.2, 0.0, 3.6)[k % 4], y - 4.2 - k * 1.7 - (pagina % 2))
+            segmento(tela, q, q, 0.8, 0.8, R["luce_v"], "libro_luce", separa=False)
     return (v.prof(c) + 0.6, 4.0, f)
 
 
-EXTRA = (_libro,)
+def _glifo(tela, v, g, posa):
+    """Il glifo viola che si forma davanti al libro e parte (`glifo`: quanto e' lontano, quanto e' grande)."""
+    lontano, k = posa.get("glifo") or (0, 0)
+    c = np.array([0.0, lontano, 20.0])
 
-ANIM = _umano_nemico.anim_nemico()
+    def f():
+        if not k:
+            return
+        x, y = v.xy(c)
+        r = 5.0 * k
+        segmento(tela, (x, y), (x, y), r, r, None, "glifo", colore_fisso=colore("pink"))
+        segmento(tela, (x, y), (x, y), r - 1.2, r - 1.2, None, "glifo", separa=False, colore_fisso=colore("purple_d"))
+        for a in (90, 210, 330):                     # il segno: tre punte che si incontrano e un occhio in mezzo
+            e = (x + np.cos(np.radians(a)) * (r - 1.6), y + np.sin(np.radians(a)) * (r - 1.6))
+            segmento(tela, (x, y), e, 0.55, 0.55, None, "glifo", separa=False, colore_fisso=colore("pink"))
+        segmento(tela, (x, y), (x, y), 1.1 * k, 1.1 * k, None, "glifo", separa=False, colore_fisso=colore("white"))
+    return (v.prof(c) + 1.0, 5, f)
+
+
+EXTRA = (_libro, _glifo)
+
+ANIM = _mosse.LETTORE
 
 
 def disegna(tela, v, g, posa):
