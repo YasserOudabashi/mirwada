@@ -1160,6 +1160,9 @@ def applica_spostati(luoghi, villaggi, sotto):
                 dove[nome] = (int(pos[0]), int(pos[1]))
 
 
+STANZA_BOSS = 7              # raggio in caselle della stanza attorno a un boss del sottosuolo
+
+
 def genera_sottosuolo(seed, R, land, acqua, centro, rovine_boss, porto, rnd, rng, g_sopra):
     """Una sola rete sotto il continente. Stessa griglia della superficie: un ingresso ha le
     stesse coordinate sopra e sotto. -1 = roccia (diventa 'roccia_viva')."""
@@ -1271,6 +1274,13 @@ def genera_sottosuolo(seed, R, land, acqua, centro, rovine_boss, porto, rnd, rng
             dmin = np.min([np.hypot(xs_b - q[0], ys_b - q[1]) for q in presi], axis=0)
             i = int(np.argmax(dmin))
             boss[f"boss_{z_nome}"] = (int(xs_b[i]), int(ys_b[i]))
+    # una stanza rotonda per ogni boss di zona (US-1508): in un vicolo cieco non si combatte
+    for z_nome, (x, y) in ((k[5:], q) for k, q in boss.items()):
+        stanza = disco(x, y, STANZA_BOSS) & interno
+        nuova = stanza & (s < 0)
+        s[nuova] = L[{"fogne": "ciottoli_scuri", "catacombe": "lastre_rovine", "grotte": "pietrisco", "miniere": "dirt"}[z_nome]]
+        s[stanza & (s == L["water"])] = L["pietrisco" if z_nome == "grotte" else "ciottoli_scuri"]
+        zona[nuova] = z_nome
     # acqua del sottosuolo (revisione 3.10), dopo gli ingressi (restano quelli approvati): nelle fogne un canale
     # continuo al centro di una galleria nord-sud su tre, con i camminamenti ai lati e una grata a ogni incrocio;
     # nelle grotte l'acqua scura
@@ -1282,6 +1292,8 @@ def genera_sottosuolo(seed, R, land, acqua, centro, rovine_boss, porto, rnd, rng
                 | sposta(roccia, 0, -1))                 # a nord due caselle: la faccia della roccia e un pezzo di pavimento
     for x, y in list(ingressi.values()) + list(boss.values()):
         canale &= ~disco(x, y, 2)                        # niente acqua sotto un ingresso o un boss
+    for x, y in boss.values():
+        canale &= ~disco(x, y, STANZA_BOSS + 1)
     croce = yy % 9 < 3                                   # incroci con le gallerie est-ovest: qui la grata
     base = yy - yy % 9
     while True:                                          # finche' non cambia: tratti d'acqua di almeno 3 caselle

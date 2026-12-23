@@ -485,7 +485,7 @@ func test_nemici_e_oggetti_dei_layout_stanno_nella_loro_regione() -> void:
 		m.call("cambia_livello", "superficie")
 		assert_false(posti.has(cella), "%s non sta sopra un altro" % c.name)
 		posti[cella] = true
-		if c is CharacterBody2D and (c as Node2D).scale.x > 1.0:    # fuori scena: il gruppo arriva in _ready
+		if c.has_node("Boss") or (c is CharacterBody2D and (c as Node2D).scale.x > 1.0):    # fuori scena: il gruppo arriva in _ready
 			boss[rid] = true
 	assert_eq(trovati, attesi, "tutti i nemici e gli oggetti dei layout sono nel mondo")
 	for reg in gd.call("get_regions"):

@@ -1089,7 +1089,7 @@ def main():
     # --- animazioni ---
     anim_doc = load_json(os.path.join(DATA, "animations.json"))
     if anim_doc:
-        for cat in ("personaggio", "nemico_base", "pet"):
+        for cat in ["personaggio", "nemico_base", "pet"] + [c for c in anim_doc if c.startswith("boss_")]:
             for name, an in anim_doc.get(cat, {}).items():
                 if name.startswith("_"):
                     continue
@@ -1957,6 +1957,50 @@ def main():
         if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", _foglio_t)):
             err(f"{_ctx}: aspetto '{_asp_t}' senza foglio assets/placeholder/{_foglio_t} (tools/art/build_nemici.py)")
 
+    # US-1508: le mosse dei boss (balance.json boss.<id>.mosse; vocabolario chiuso in data/schema/boss_moves.json)
+    _voc = load_json(os.path.join(DATA, "schema", "boss_moves.json")) or {}
+    _anim_boss = load_json(os.path.join(DATA, "animations.json")) or {}
+    _status_noti = (load_json(os.path.join(DATA, "status_effects.json")) or {}).get("statuses", {})
+    _status_noti = set(_status_noti) if isinstance(_status_noti, dict) else {s.get("id") for s in _status_noti}
+    _tell_noti = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("telegraph", {}))
+
+    def _valida_mosse(ctx, bid, bd):
+        anims = _anim_boss.get(f"boss_{bid}", {})
+        if bd.get("mosse") and not anims:
+            err(f"{ctx}: ha mosse ma non la sua figura (data/animations.json, categoria boss_{bid})")
+        ids = [m.get("id") for m in bd.get("mosse", [])]
+        if len(ids) != len(set(ids)):
+            err(f"{ctx}: due mosse con lo stesso id")
+        for m in bd.get("mosse", []):
+            c = f"{ctx} mossa [{m.get('id')}]"
+            if set(m) - set(_voc.get("campi_mossa", [])):
+                err(f"{c}: campi fuori vocabolario {sorted(set(m) - set(_voc.get('campi_mossa', [])))}")
+            an = anims.get(m.get("anim"), {})
+            if not an or not any(e.get("evento") == "colpo" for e in an.get("eventi", [])):
+                err(f"{c}: l'animazione '{m.get('anim')}' non c'e' in boss_{bid} o non ha l'evento 'colpo'")
+            if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"boss_{bid}_{m.get('anim')}.png")):
+                err(f"{c}: manca il foglio assets/placeholder/boss_{bid}_{m.get('anim')}.png (tools/art/build_griglia.py)")
+            if m.get("tell") not in _tell_noti:
+                err(f"{c}: tell '{m.get('tell')}' fuori da audio.json telegraph")
+            if m.get("salto") not in (None, *_voc.get("salti", [])):
+                err(f"{c}: salto '{m.get('salto')}' fuori vocabolario")
+            if m.get("status") and m["status"].get("id") not in _status_noti:
+                err(f"{c}: status '{m['status'].get('id')}' fuori da status_effects.json")
+            if m.get("evoca") and m["evoca"].get("tipo") not in nemici_tipi:
+                err(f"{c}: evoca '{m['evoca'].get('tipo')}' fuori da nemici_tipi")
+            if not m.get("zone") and not any(m.get(k) for k in ("cura", "evoca", "salto")):
+                err(f"{c}: non fa niente (nessuna zona, cura, evocazione o salto)")
+            for z in m.get("zone", []):
+                forma = _voc.get("forme", {}).get(z.get("forma"))
+                if forma is None or z.get("dove") not in _voc.get("dove", {}):
+                    err(f"{c}: zona con forma '{z.get('forma')}' o posto '{z.get('dove')}' fuori vocabolario")
+                    continue
+                if set(z) - set(_voc.get("campi_zona", [])) or any(k not in z for k in forma["obbligatori"]):
+                    err(f"{c}: zona {z.get('forma')} con campi sconosciuti o senza {forma['obbligatori']}")
+                ef = z.get("effetto")
+                if ef and not os.path.isfile(os.path.join(ROOT, "assets", "vfx", f"{ef.get('sprite')}.png")):
+                    err(f"{c}: manca il foglio assets/vfx/{ef.get('sprite')}.png (build_griglia.py --mosse)")
+
     # US-1505: i boss (balance.json boss; il nome lo controlla R-12): fasi a soglie che scendono da 1.0, cfg con chiavi di nemico_base
     # (piu' comportamento, mai volo), gregari di un tipo vero, arena con raggio e colore
     boss_dati = {k: v for k, v in (_bal_nemici.get("boss", {}) or {}).items() if not k.startswith("_")}
@@ -1977,6 +2021,8 @@ def main():
         _ar = _bd.get("arena", {})
         if float(_ar.get("raggio", 0)) <= 0 or not re.fullmatch(r"#[0-9a-fA-F]{6}", str(_ar.get("colore", ""))):
             err(f"{_ctx}: arena senza raggio o colore #rrggbb")
+
+        _valida_mosse(_ctx, _bid, _bd)
 
     def _controlla_tipo(rel, nm):
         if nm.get("boss") is not None and nm["boss"] not in boss_dati:

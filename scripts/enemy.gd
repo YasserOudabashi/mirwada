@@ -10,8 +10,10 @@ extends CharacterBody2D
 
 signal morto(chi: Node)
 signal stato_cambiato(nuovo: String)
+signal mossa_evento(nome: String)          # US-1508: gli eventi dell'animazione di una mossa di boss
+signal mossa_finita
 
-enum Stato { IDLE, INSEGUIMENTO, ANTICIPO, ATTACCO, RECUPERO, STAGGER, MORTO }
+enum Stato { IDLE, INSEGUIMENTO, ANTICIPO, ATTACCO, RECUPERO, STAGGER, MORTO, MOSSA }
 
 const CATEGORIA_ANIM := "nemico_base"
 
@@ -44,6 +46,8 @@ var sequenza: int = 9
 ## gia' legge con _cfg.get(...) diventa sovrascrivibile per-istanza senza
 ## altre righe. {} = comportamento di sempre (il nemico da banco di prova).
 var override: Dictionary = {}
+## US-1508: la categoria di animazioni di un boss con la sua figura (animations.json boss_<id>). "" = nemico_base.
+var figura: String = ""
 ## US-1501: il tipo di nemico (balance.json nemici_tipi): sta fra nemico_base e l'override dell'istanza. "" = nemico_base.
 var tipo: String = ""
 
@@ -84,7 +88,10 @@ func _ready() -> void:
 
 	# US-1504: l'aspetto del tipo sceglie i fogli nemico_base_<aspetto>_<anim> (build_nemici.py); senza, il foglio base
 	var aspetto: String = str(_cfg.get("aspetto", CATEGORIA_ANIM))
-	_anim.call("configura", CATEGORIA_ANIM, "" if aspetto == CATEGORIA_ANIM else aspetto)
+	if figura.is_empty():
+		_anim.call("configura", CATEGORIA_ANIM, "" if aspetto == CATEGORIA_ANIM else aspetto)
+	else:
+		_anim.call("configura", figura)
 	_anim.evento_frame.connect(_su_evento_anim)
 	_anim.animazione_finita.connect(_su_anim_finita)
 	_hitbox.ha_colpito.connect(_su_colpo_inflitto)
@@ -146,6 +153,8 @@ func _physics_process(delta: float) -> void:
 				velocity = Vector2.ZERO
 		Stato.STAGGER:
 			velocity = Vector2.ZERO
+		Stato.MOSSA:
+			velocity = mossa_velocita
 		Stato.RECUPERO:
 			velocity = Vector2.ZERO
 			_recupero_left -= delta
@@ -202,6 +211,9 @@ func _vai(nuovo: int) -> void:
 
 
 func _su_evento_anim(nome: String) -> void:
+	if _stato == Stato.MOSSA:
+		mossa_evento.emit(nome)
+		return
 	if _a_distanza() or _carica():
 		return                                      # chi tira non colpisce con l'arco di mischia
 	match nome:
@@ -212,6 +224,47 @@ func _su_evento_anim(nome: String) -> void:
 				str(_cfg.get("tag_danno_attacco", "fisico")))
 		"hitbox_off":
 			_hitbox.call("disattiva")
+
+
+# --- US-1508: le mosse dei boss (scripts/boss_mosse.gd le sceglie; qui solo lo stato e l'animazione) ---
+
+var mossa_velocita: Vector2 = Vector2.ZERO
+var _mossa_anim: String = ""
+
+
+func puo_fare_una_mossa() -> bool:
+	return _stato == Stato.INSEGUIMENTO or (_stato == Stato.IDLE and is_instance_valid(_bersaglio))
+
+
+## Fa partire l'animazione della mossa; restituisce i secondi fino al suo evento "colpo".
+func comincia_mossa(nome_anim: String) -> float:
+	_mossa_anim = nome_anim
+	mossa_velocita = Vector2.ZERO
+	_hitbox.call("disattiva")
+	_vai(Stato.MOSSA)
+	_anim.call("riproduci", nome_anim, _dir_sguardo)
+	var spec: RefCounted = _anim.call("spec_corrente")
+	if spec == null:
+		return 0.6
+	var t: float = 0.0
+	var durate: Array = spec.call("frame_durations_ms")
+	for f in durate.size():
+		if (spec.call("events_at", f) as Array).has("colpo"):
+			return t / 1000.0
+		t += float(durate[f])
+	return t / 1000.0
+
+
+func durata_mossa() -> float:
+	var spec: RefCounted = _anim.call("spec_corrente")
+	return float(spec.call("duration_sec")) if spec != null else 1.0
+
+
+func chiudi_mossa(recupero_s: float) -> void:
+	mossa_velocita = Vector2.ZERO
+	if _stato == Stato.MOSSA:
+		_vai(Stato.RECUPERO)
+		_recupero_left = recupero_s
 
 
 # --- US-1503: il comportamento "carica" (dati: blocco "carica" di nemico_base) ---
@@ -287,6 +340,9 @@ func _su_anim_finita(stato_anim: String) -> void:
 	# L'anticipo NON e' piu' guidato dall'animazione: la sua durata la fissa
 	# anticipo_ms del tell (US-020). L'anim 'anticipo' e' solo cosmetica e puo'
 	# finire prima o dopo la fase reale.
+	if _stato == Stato.MOSSA and stato_anim == _mossa_anim:
+		mossa_finita.emit()
+		return
 	if stato_anim == "attack" and not _carica():     # la carica finisce quando si ferma, non con l'animazione
 		_vai(Stato.RECUPERO)
 

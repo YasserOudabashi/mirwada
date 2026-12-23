@@ -219,20 +219,46 @@
   },
   "boss": {
     "_comment": "US-1505: un boss e' un dato. Nel layout un nemico con 'boss': <id> prende questo (scripts/boss.gd): vita_x moltiplica la sua vita; 'fasi' a soglie di vita ('da' = frazione da cui comincia, la prima 1.0): entrando in una fase la sua 'cfg' (chiavi di nemico_base, piu' 'comportamento' tranne volo) si somma al nemico e arrivano i 'gregari' (un tipo di nemici_tipi, quanti) in cerchio a gregari_distanza unita'. 'arena': quando il boss ti affronta si chiude un cerchio di 'raggio' unita' (colore Endesga 32) che non si lascia; si riapre alla sua morte, alla tua, o se finisci piu' lontano di raggio x fuga_x (una porta, un teletrasporto). Tre fasi i primi boss, quattro i finali (bestiario dell'utente). La figura propria e' US-1506: per ora quella del tipo del layout. Numeri plausibili, non bilanciati.",
-    "re_dei_ratti": {"name_i18n": "boss.re_dei_ratti", "vita_x": 5, "gregari_distanza": 40,
+    "re_dei_ratti": {
+      "name_i18n": "boss.re_dei_ratti",
+      "vita_x": 5,
+      "gregari_distanza": 40,
       "arena": {"raggio": 150, "colore": "#b86f50"},
       "fasi": [
         {"da": 1.0},
         {"da": 0.66, "cfg": {"recupero_s": 0.45}, "gregari": {"tipo": "ratto_delle_fogne", "quanti": 3}},
         {"da": 0.33, "cfg": {"danno_attacco": 18, "telegraph": "wind_up_light", "recupero_s": 0.3}, "gregari": {"tipo": "ratto_delle_fogne", "quanti": 4}}
-      ]},
-    "madre_delle_radici": {"name_i18n": "boss.madre_delle_radici", "vita_x": 6, "gregari_distanza": 48,
+      ],
+      "corpo": 2.3,
+      "ogni_s": [1.6, 3.0],
+      "colore_zone": "#e43b44",
+      "mosse": [
+        {"id": "imbastitura", "name_i18n": "boss.re_dei_ratti.mossa.imbastitura", "descrizione_i18n": "boss.re_dei_ratti.mossa.imbastitura.descrizione", "anim": "imbastitura", "dalla_fase": 0, "peso": 3, "distanza": [0, 130], "ricarica_s": 3, "recupero_s": 0.9, "danno": 14, "stagger": 10, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 17, "dove": "fila", "n": 3, "passo": 34, "passo_ms": 220, "dura_ms": 120, "effetto": {"sprite": "mossa_imbastitura", "frames": 7, "fps": 14}}]},
+        {"id": "punto_e_tiro", "name_i18n": "boss.re_dei_ratti.mossa.punto_e_tiro", "descrizione_i18n": "boss.re_dei_ratti.mossa.punto_e_tiro.descrizione", "anim": "punto_e_tiro", "dalla_fase": 0, "peso": 2, "distanza": [60, 230], "ricarica_s": 6, "recupero_s": 1.1, "danno": 8, "stagger": 4, "tag_danno": "fisico", "tell": "wind_up_ranged", "tira": 130, "zone": [{"forma": "linea", "lunga": 160, "larga": 13, "dove": "boss", "dura_ms": 160, "effetto": {"sprite": "mossa_punto_e_tiro", "frames": 7, "fps": 14, "gira": true}}]},
+        {"id": "marea_di_ratti", "name_i18n": "boss.re_dei_ratti.mossa.marea_di_ratti", "descrizione_i18n": "boss.re_dei_ratti.mossa.marea_di_ratti.descrizione", "anim": "marea_di_ratti", "dalla_fase": 1, "peso": 2, "distanza": [0, 260], "ricarica_s": 8, "recupero_s": 1.0, "danno": 16, "stagger": 14, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 190, "larga": 42, "dove": "boss", "dura_ms": 480, "effetto": {"sprite": "mossa_marea_di_ratti", "frames": 8, "fps": 12, "gira": true}}]},
+        {"id": "scucitura", "name_i18n": "boss.re_dei_ratti.mossa.scucitura", "descrizione_i18n": "boss.re_dei_ratti.mossa.scucitura.descrizione", "anim": "scucitura", "dalla_fase": 2, "peso": 3, "distanza": [30, 400], "ricarica_s": 7, "recupero_s": 1.3, "danno": 20, "stagger": 18, "tag_danno": "fisico", "tell": "wind_up_unblockable", "salto": "giocatore", "zone": [{"forma": "cerchio", "raggio": 36, "dove": "giocatore", "avviso_ms": 620, "dura_ms": 120, "effetto": {"sprite": "mossa_scucitura", "frames": 8, "fps": 13}}]}
+      ]
+    },
+    "madre_delle_radici": {
+      "name_i18n": "boss.madre_delle_radici",
+      "vita_x": 6,
+      "gregari_distanza": 48,
       "arena": {"raggio": 170, "colore": "#fee761"},
       "fasi": [
         {"da": 1.0},
         {"da": 0.66, "cfg": {"danno_attacco": 11}, "gregari": {"tipo": "germoglio_spinoso", "quanti": 2}},
         {"da": 0.33, "cfg": {"comportamento": "mischia", "danno_attacco": 16, "recupero_s": 0.4}, "gregari": {"tipo": "germoglio_spinoso", "quanti": 3}}
-      ]},
+      ],
+      "corpo": 2.4,
+      "ogni_s": [1.8, 3.2],
+      "colore_zone": "#feae34",
+      "mosse": [
+        {"id": "radici_in_cerca", "name_i18n": "boss.madre_delle_radici.mossa.radici_in_cerca", "descrizione_i18n": "boss.madre_delle_radici.mossa.radici_in_cerca.descrizione", "anim": "radici_in_cerca", "dalla_fase": 0, "peso": 3, "distanza": [0, 400], "ricarica_s": 4, "recupero_s": 0.9, "danno": 13, "stagger": 10, "tag_danno": "natura", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 19, "dove": "giocatore", "n": 4, "passo_ms": 380, "avviso_ms": 560, "dura_ms": 140, "effetto": {"sprite": "mossa_radici_in_cerca", "frames": 7, "fps": 13}}]},
+        {"id": "ninna_nanna", "name_i18n": "boss.madre_delle_radici.mossa.ninna_nanna", "descrizione_i18n": "boss.madre_delle_radici.mossa.ninna_nanna.descrizione", "anim": "ninna_nanna", "dalla_fase": 0, "peso": 2, "distanza": [0, 150], "ricarica_s": 9, "recupero_s": 0.8, "danno": 6, "stagger": 4, "tag_danno": "mente", "tell": "wind_up_ranged", "status": {"id": "affascinato", "durata_s": 5}, "zone": [{"forma": "anello", "raggio": 116, "raggio_da": 6, "spesso": 10, "dove": "boss", "n": 3, "passo_ms": 440, "dura_ms": 880, "effetto": {"sprite": "mossa_ninna_nanna", "frames": 8, "fps": 9, "a_terra": true}}]},
+        {"id": "culla", "name_i18n": "boss.madre_delle_radici.mossa.culla", "descrizione_i18n": "boss.madre_delle_radici.mossa.culla.descrizione", "anim": "culla", "dalla_fase": 1, "peso": 2, "distanza": [0, 400], "ricarica_s": 8, "recupero_s": 1.1, "danno": 18, "stagger": 16, "tag_danno": "natura", "tell": "wind_up_unblockable", "zone": [{"forma": "anello", "raggio_da": 72, "raggio": 4, "spesso": 12, "dove": "giocatore", "dura_ms": 950, "effetto": {"sprite": "mossa_culla", "frames": 9, "fps": 9.5, "a_terra": true}}]},
+        {"id": "annaffiare", "name_i18n": "boss.madre_delle_radici.mossa.annaffiare", "descrizione_i18n": "boss.madre_delle_radici.mossa.annaffiare.descrizione", "anim": "annaffiare", "dalla_fase": 2, "peso": 2, "distanza": [70, 400], "ricarica_s": 16, "recupero_s": 0.5, "tell": "wind_up_light", "cura": 0.14}
+      ]
+    },
     "archivista_capo": {"name_i18n": "boss.archivista_capo", "vita_x": 6, "gregari_distanza": 44,
       "arena": {"raggio": 160, "colore": "#b55088"},
       "fasi": [

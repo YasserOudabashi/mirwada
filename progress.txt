@@ -1905,3 +1905,18 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Aperto: i giudizi dell'utente sul sito; le figure dei boss restano in arte/prova finche' non arriva US-1506.
 - Consumi sul sito: il file locale di una sessione lunga puo' avere solo gli ultimi giorni (il container si rinnova). Mai
   riscrivere tutto `consumo/<id>`: si somma al documento del sito solo quello che viene dopo la sua `fine`.
+
+## 2026-12-23 — US-1508, US-1509, US-1510: le mosse dei boss, il Re dei Ratti e la Madre delle Radici
+- Motore: una mossa = un'animazione di `boss_<id>` con l'evento 'colpo' + zone a terra (cerchio, linea, cono, anello) che si
+  riempiono e colpiscono all'evento; salto, carica, tira, status, cura, evoca nei dati. Mai la stessa due volte di fila.
+- Re dei Ratti = Baldo Refe, il sarto della statua (data/lore/storia.json): forbici giganti, ago che cuce il terreno (3 punti),
+  uncino col filo che tira, branco legato col filo rosso, si scuce e ricompare sotto il giocatore.
+- Madre delle Radici = Ilda, la levatrice: grembiule, culla vuota che dondola; radici che cercano 4 volte, ninna nanna di petali
+  (3 onde), culla di rami che si stringe, annaffia la terra e si cura (si ferma rompendole la postura).
+- Comandi: build_griglia.py --only re_dei_ratti | madre_delle_radici, --mosse; esporta_mondo.py --sottosuolo (seed 6): una stanza
+  rotonda (raggio 7) attorno ai 4 boss di zona, cambiate 268 caselle, tutte nelle stanze; ingressi e mappa uguali.
+- All'aperto l'arena e' una radura (`_radura_del_boss`, usa `_spiazzi`): gli alberi coprivano i segnali.
+- build_griglia.py disegna in parallelo. tools/run_tests.sh divide la suite in 4 parti (blocchi contigui, un salvataggio per
+  parte): 1111 test in meno di un minuto; con dei nomi di file lancia solo quelli.
+- Trovato: test_synergy_engine passava solo se un altro file lasciava un nemico nella scena; ora ha il suo bersaglio.
+- Prova a schermo: xvfb-run ... tests/manual/qa_mosse.gd -- <cartella> <boss>: tre foto per mossa.

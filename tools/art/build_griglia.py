@@ -4,6 +4,7 @@
     python tools/art/build_griglia.py                       # tutte le figure a griglia
     python tools/art/build_griglia.py --only personaggio
     python tools/art/build_griglia.py --effetti             # effetti unici -> assets/vfx/
+    python tools/art/build_griglia.py --mosse               # effetti delle mosse dei boss -> assets/vfx/mossa_*.png
     python tools/art/build_griglia.py --edifici             # edifici a griglia -> arte/prova/ (da giudicare)
     python tools/art/build_griglia.py --oggetti             # icone degli oggetti a griglia -> arte/prova/
     python tools/art/generate_all.py --only personaggio     # poi in assets/ (con il tell del nemico)
@@ -15,6 +16,7 @@ le pose dalle chiavi della figura. Niente caso: stessi file, stessi PNG.
 import argparse
 import importlib
 import json
+import multiprocessing
 import os
 import sys
 
@@ -48,7 +50,7 @@ FIGURE = {
     "soldato_caduto": ("soldato_caduto", "nemico_base", "soldato_caduto"),
     "ratto_delle_fogne": ("ratto_delle_fogne", "nemico_base", "ratto_delle_fogne"),
     "granchio_corazzato": ("granchio_corazzato", "nemico_base", "granchio_corazzato"),
-    "re_dei_ratti": ("re_dei_ratti", "nemico_base", "re_dei_ratti"),
+    "re_dei_ratti": ("re_dei_ratti", "boss_re_dei_ratti", ""),
     "doran": ("doran", "personaggio", "investigatore"),
     "vesna": ("vesna", "personaggio", "guaritrice"),
     "tagliaborse": ("tagliaborse", "nemico_base", "tagliaborse"),
@@ -71,8 +73,8 @@ FIGURE = {
     "riccio": ("riccio", "fauna", "riccio"),
     "scoiattolo": ("scoiattolo", "fauna", "scoiattolo"),
     "lontra": ("lontra", "fauna", "lontra"),
-    "madre_delle_radici": ("madre_delle_radici", "nemico_base", "madre_delle_radici"),
-    "archivista_capo": ("archivista_capo", "nemico_base", "archivista_capo"),
+    "madre_delle_radici": ("madre_delle_radici", "boss_madre_delle_radici", ""),
+    "archivista_capo": ("archivista_capo", "boss_archivista_capo", ""),
 }
 
 
@@ -97,6 +99,23 @@ def rendi(mod, posa, direzione, lato):
     return im
 
 
+def _riga(lavoro):
+    """Una riga di un foglio (un'animazione in una direzione), in un processo a parte."""
+    nome_mod, pose, d, lato = lavoro
+    mod = importlib.import_module(f"griglia.figure.{nome_mod}")
+    return [rendi(mod, p, d, lato) for p in pose]
+
+
+def righe_di(nome_mod, pose, direzioni, lato):
+    global _POOL
+    if _POOL is None:
+        _POOL = multiprocessing.Pool()
+    return _POOL.map(_riga, [(nome_mod, pose[i:i + 3], d, lato) for d in direzioni for i in range(0, len(pose), 3)], chunksize=1)
+
+
+_POOL = None
+
+
 def costruisci(fid, spec):
     nome_mod, cat, asp = FIGURE[fid]
     mod = importlib.import_module(f"griglia.figure.{nome_mod}")
@@ -115,7 +134,8 @@ def costruisci(fid, spec):
         n = int(a["frames"])
         pose = frame(an["chiavi"], n, bool(a.get("loop")), base)
         righe = DIREZIONI if a.get("direzionale") else (an.get("vista", "down"),)
-        im = foglio([[rendi(mod, p, d, lato) for p in pose] for d in righe], n)
+        pezzi = [im for r in righe_di(nome_mod, pose, righe, lato) for im in r]
+        im = foglio([pezzi[i * n:(i + 1) * n] for i in range(len(righe))], n)
         dove = PROVA if getattr(mod, "PROVA", False) else OUT      # i boss (celle grandi) restano in prova
         os.makedirs(dove, exist_ok=True)
         im.save(os.path.join(dove, f"{pre}{nome}.png"))
@@ -129,7 +149,8 @@ def costruisci(fid, spec):
         for vid, an in vv.items():
             pose = frame(an["chiavi"], n, bool(a.get("loop")), {})
             righe = DIREZIONI if a.get("direzionale") else (an.get("vista", "down"),)
-            im = foglio([[rendi(mod, p, d, lato) for p in pose] for d in righe], n)
+            pezzi = [im for r in righe_di(nome_mod, pose, righe, lato) for im in r]
+            im = foglio([pezzi[i * n:(i + 1) * n] for i in range(len(righe))], n)
             os.makedirs(PROVA, exist_ok=True)
             im.save(os.path.join(PROVA, f"{pre}{anim}_{vid}.png"))
             fogli.append((f"{anim} ({vid})", im))
@@ -165,6 +186,19 @@ def effetti():
         im = foglio([fr], n)
         im.save(os.path.join(dest, f"{nome}.png"))
         print(f"  {nome}.png  {n} frame {fr[0].width}x{fr[0].height}")
+
+
+def mosse(solo=None):
+    """Gli effetti delle mosse dei boss -> assets/vfx/mossa_<nome>.png (colori veri, frame in colonne)."""
+    from griglia.effetti_boss import EFFETTI
+    dest = os.path.join(ROOT, "assets", "vfx")
+    for nome, (f, n) in EFFETTI.items():
+        if solo and nome not in solo:
+            continue
+        fr = f(n)
+        im = foglio([fr], n)
+        im.save(os.path.join(dest, f"mossa_{nome}.png"))
+        print(f"  mossa_{nome}.png  {n} frame {fr[0].width}x{fr[0].height}")
 
 
 def edifici():
@@ -207,11 +241,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--only", choices=sorted(FIGURE))
     ap.add_argument("--effetti", action="store_true", help="solo gli effetti (griglia/effetti.py)")
+    ap.add_argument("--mosse", nargs="*", help="gli effetti delle mosse dei boss (griglia/effetti_boss.py), tutti o i nomi dati")
     ap.add_argument("--edifici", action="store_true", help="solo gli edifici (griglia/edifici.py) -> arte/prova/")
     ap.add_argument("--oggetti", action="store_true", help="solo le icone (griglia/oggetti.py) -> arte/prova/")
     a = ap.parse_args()
     if a.effetti:
         effetti()
+        return
+    if a.mosse is not None:
+        mosse(a.mosse)
         return
     if a.edifici:
         edifici()

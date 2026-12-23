@@ -2216,5 +2216,21 @@
   "boss.figura_nera": "L'Ombra di Nessuno",
   "boss.ammiraglia_vuota": "La Santa Quiete",
   "boss.belva_dei_moli": "La Belva dei Moli",
-  "boss.coccodrillo_rapper": "Il Coccodrillo che rima"
+  "boss.coccodrillo_rapper": "Il Coccodrillo che rima",
+  "boss.re_dei_ratti.mossa.imbastitura": "Imbastitura",
+  "boss.re_dei_ratti.mossa.imbastitura.descrizione": "Tira fuori un ago grande come un braccio e cuce il terreno: tre punti in fila verso di te, uno dopo l'altro. Spostati di lato, non indietro.",
+  "boss.re_dei_ratti.mossa.punto_e_tiro": "Punto e tiro",
+  "boss.re_dei_ratti.mossa.punto_e_tiro.descrizione": "Fa girare l'uncino sopra la testa e lo lancia col filo: se ti prende ti tira fino alle forbici. La lenza e' sottile: basta un passo.",
+  "boss.re_dei_ratti.mossa.marea_di_ratti": "Marea di ratti",
+  "boss.re_dei_ratti.mossa.marea_di_ratti.descrizione": "Due dita in bocca, un fischio, e il branco attraversa l'arena legato a un solo filo rosso. Esci dalla striscia o schiva attraverso.",
+  "boss.re_dei_ratti.mossa.scucitura": "Scucitura",
+  "boss.re_dei_ratti.mossa.scucitura.descrizione": "I punti saltano: si disfa in un mucchio di ratti, sparisce sotto terra e si ricuce sotto i tuoi piedi. Quando il mucchio sprofonda, muoviti. Dopo resta scoperto a lungo.",
+  "boss.madre_delle_radici.mossa.radici_in_cerca": "Radici in cerca",
+  "boss.madre_delle_radici.mossa.radici_in_cerca.descrizione": "Si inginocchia, infila le mani nella terra e le radici ti cercano: quattro volte, sempre dove sei. Non fermarti finche' non si rialza.",
+  "boss.madre_delle_radici.mossa.ninna_nanna": "Ninna nanna",
+  "boss.madre_delle_radici.mossa.ninna_nanna.descrizione": "Culla le braccia vuote e canta. A ogni strofa parte un cerchio di petali: chi ne e' toccato resta incantato. Attraversali con la schivata, uno per uno.",
+  "boss.madre_delle_radici.mossa.culla": "Culla",
+  "boss.madre_delle_radici.mossa.culla.descrizione": "Un cerchio di rami cresce attorno a te e si stringe. Restare nel mezzo non salva: buttati fuori attraverso i rami prima che si chiuda.",
+  "boss.madre_delle_radici.mossa.annaffiare": "Annaffiare",
+  "boss.madre_delle_radici.mossa.annaffiare.descrizione": "In ginocchio, annaffia la terra dove ha sepolto suo figlio, e la terra le ridà vita. Corri da lei e spezzale la postura: l'annaffiatoio si ferma."
 }

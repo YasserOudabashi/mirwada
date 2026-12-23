@@ -126,7 +126,9 @@ func configura(categoria: String, aspetto: String = "") -> void:
 
 	sprite_frames = sf
 	var k: float = float(cella) / float(dim)          # piedi e ombra crescono con la cella
-	offset = Vector2(0, cella / 2.0 - float(piedi) * k) if piedi != null else Vector2.ZERO
+	# US-1508: una categoria con la sua cella (i boss: "_cella": {"piedi": riga dei piedi nella cella}) la dice lei
+	var sua: float = float(_dict(gd.call("get_animation", categoria, "_cella")).get("piedi", float(piedi) * k if piedi != null else 0.0))
+	offset = Vector2(0, cella / 2.0 - sua) if piedi != null else Vector2.ZERO
 	alto_in_piu = float(piedi) * (k - 1.0) * scale.y if piedi != null else 0.0
 	_ombra_raggi *= k
 	if _ombra != null:

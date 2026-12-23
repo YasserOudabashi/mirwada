@@ -6,6 +6,7 @@ extends Node2D
 ## - l'arena: quando il boss ti affronta si chiude un cerchio (raggio nei dati) che non si puo' lasciare; si riapre
 ##   quando il boss muore, quando muori tu o se finisci lontano (una porta, un teletrasporto);
 ## - la barra del boss nell'HUD col suo nome (gruppo "hud": mostra_boss / nascondi_boss).
+## - le mosse sue (US-1508, scripts/boss_mosse.gd) e la sua figura (animations.json, categoria boss_<id>).
 ## Nessun boss ha codice suo: tutto quello che cambia sta nei dati.
 ##
 ## NIENTE class_name: coerente col progetto.
@@ -18,6 +19,7 @@ var dati: Dictionary = {}
 var fase: int = -1                  # -1: l'arena non si e' ancora chiusa
 var arena_chiusa: bool = false
 var centro: Vector2 = Vector2.ZERO
+var mosse: Node2D = null            # US-1508, solo se il boss ha mosse e figura
 
 var _nemico: Node2D = null
 var _stats: Node = null
@@ -32,7 +34,25 @@ static func monta(e: Node, spec: Dictionary) -> void:
 	var b: Node2D = load("res://scripts/boss.gd").new()
 	b.name = "Boss"
 	b.set("boss_id", str(spec["boss"]))
+	_vesti(e, str(spec["boss"]))
 	e.add_child(b)
+
+
+## US-1508: la figura del boss, se ha i suoi fogli. Sono gia' grandi: la scala del layout non serve piu', crescono il corpo
+## e la zona che si colpisce (dati: "corpo", quante volte quelli di un nemico comune).
+static func _vesti(e: Node, id: String) -> void:
+	var gd: Node = Engine.get_main_loop().root.get_node_or_null("GameData")
+	var categoria: String = "boss_" + id
+	if gd == null or (gd.call("animation_names", categoria) as Array).is_empty():
+		return
+	e.set("figura", categoria)
+	(e as Node2D).scale = Vector2.ONE
+	var k: float = float(((gd.call("get_balance", "boss") as Dictionary).get(id, {}) as Dictionary).get("corpo", 2.2))
+	for n in ["CollisionShape2D", "Hurtbox/CollisionShape2D"]:
+		(e.get_node(n) as Node2D).scale = Vector2.ONE * k
+		(e.get_node(n) as Node2D).position *= k
+	if e.is_node_ready():                                 # il mondo lo mette nell'albero prima di sapere che e' un boss
+		e.get_node("AnimationMachine").call("configura", categoria)
 
 
 ## Un boss battuto non torna (bestiario dell'utente): WorldState lo ricorda, anche nel salvataggio.
@@ -57,6 +77,12 @@ func _ready() -> void:
 	_stats.call("set_base", "hp_max", _stats.call("get_base", "hp_max") * float(dati.get("vita_x", 1.0)))
 	_stats.set("hp", _stats.get_stat("hp_max"))
 	_stats.hp_changed.connect(_su_vita)
+	if not (dati.get("mosse", []) as Array).is_empty() and not str(_nemico.get("figura")).is_empty():
+		mosse = preload("res://scripts/boss_mosse.gd").new()
+		mosse.name = "Mosse"
+		mosse.set("boss", self)
+		mosse.set("nemico", _nemico)
+		add_child(mosse)
 	_stats.died.connect(_apri)
 	_stats.died.connect(func() -> void:
 		var ws: Node = get_node_or_null("/root/WorldState")
@@ -115,6 +141,8 @@ func _gregario(tipo: String, k: int, n: int) -> void:
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(_player):                   # il mondo si popola prima che arrivi il giocatore
 		_player = get_tree().get_first_node_in_group("player") as Node2D
+	if mosse != null:
+		mosse.set("bersaglio", _player)
 	if dati.is_empty() or not is_instance_valid(_player):
 		return
 	var a: Dictionary = dati.get("arena", {})

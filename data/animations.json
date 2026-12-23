@@ -449,5 +449,374 @@
     "nemico_completo": 98,
     "pet_completo": 56,
     "nota": "Ridurre a 4 direzioni invece di 8 dimezza questi numeri. E' gia' fatto nelle convenzioni."
+  },
+  "boss_re_dei_ratti": {
+    "_comment": "US-1509: il Re dei Ratti, il sarto della statua (tools/art/griglia/figure/re_dei_ratti.py). Oltre alle sei animazioni di ogni nemico, una per mossa (balance.json boss.re_dei_ratti.mosse) con l'evento 'colpo'.",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "imbastitura": {
+      "frames": 11,
+      "durate_ms": [
+        130,
+        150,
+        170,
+        200,
+        90,
+        130,
+        90,
+        130,
+        90,
+        220,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "marea_di_ratti": {
+      "frames": 9,
+      "durate_ms": [
+        140,
+        140,
+        180,
+        220,
+        140,
+        110,
+        200,
+        240,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "punto_e_tiro": {
+      "frames": 10,
+      "durate_ms": [
+        130,
+        110,
+        110,
+        110,
+        170,
+        70,
+        140,
+        130,
+        220,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "scucitura": {
+      "frames": 12,
+      "durate_ms": [
+        160,
+        160,
+        110,
+        110,
+        140,
+        150,
+        150,
+        90,
+        90,
+        90,
+        240,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 7,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_madre_delle_radici": {
+    "_comment": "US-1510: la Madre delle Radici, la levatrice della Valle (tools/art/griglia/figure/madre_delle_radici.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "radici_in_cerca": {
+      "frames": 11,
+      "durate_ms": [
+        150,
+        170,
+        150,
+        180,
+        190,
+        190,
+        190,
+        190,
+        190,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "culla": {
+      "frames": 10,
+      "durate_ms": [
+        150,
+        170,
+        260,
+        110,
+        110,
+        110,
+        120,
+        240,
+        160,
+        130
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "ninna_nanna": {
+      "frames": 11,
+      "durate_ms": [
+        180,
+        200,
+        180,
+        200,
+        220,
+        200,
+        220,
+        200,
+        220,
+        200,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "annaffiare": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        200,
+        220,
+        260,
+        260,
+        260,
+        260,
+        260,
+        240,
+        180,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "colpo"
+        }
+      ]
+    }
   }
 }

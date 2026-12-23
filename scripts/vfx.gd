@@ -28,6 +28,28 @@ func _ready() -> void:
 		eng.ability_executed.connect(_su_abilita)
 
 
+## US-1508: l'effetto di una mossa di boss dove cade la sua zona. e: {sprite, frames, fps, gira, a_terra} dalla zona dei
+## dati. I fogli mossa_* (tools/art/griglia/effetti_boss.py) hanno gia' i loro colori: niente rampa del Pathway.
+func effetto_mossa(e: Dictionary, dove: Vector2, verso: float, madre: Node) -> void:
+	var tex: Texture2D = _foglio(str(e.get("sprite", "")))
+	if tex == null or madre == null:
+		return
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.hframes = maxi(1, int(e.get("frames", 1)))
+	s.scale = Vector2(0.5, 0.5)
+	s.rotation = verso
+	s.flip_v = absf(angle_difference(0.0, verso)) > PI / 2.0 + 0.01      # verso sinistra non sta a testa in giu'
+	var h: float = float(tex.get_height())
+	if bool(e.get("gira", false)):                        # una striscia: comincia dal punto e va nel suo verso
+		s.offset = Vector2(float(tex.get_width()) / s.hframes / 2.0, 0)
+	elif not bool(e.get("a_terra", false)):               # in piedi: la base del disegno sta sul punto
+		s.offset = Vector2(0, -h / 2.0 + 12.0)
+	madre.add_child(s)
+	s.global_position = dove + Vector2(0, -0.5 if bool(e.get("a_terra", false)) else 0.5)
+	_anima(s, false, 1.0 / maxf(1.0, float(e.get("fps", 12.0))))
+
+
 func _su_abilita(ability_id: String, caster: Node, result: Dictionary) -> void:
 	var gd: Node = get_node_or_null("/root/GameData")
 	if gd == null or caster == null:
@@ -238,7 +260,7 @@ func _anima(e: Sprite2D, ciclo: bool, passo: float = VITA_FRAME) -> void:
 	for k in range(1, e.hframes):
 		t.tween_interval(passo)
 		t.tween_callback(e.set.bind("frame", k))
-		if k == 1 and not ciclo:
+		if k == 1 and not ciclo and e.material != null:
 			t.tween_callback((e.material as ShaderMaterial).set_shader_parameter.bind("lampo", 0.0))
 	t.tween_interval(passo)
 	t.tween_callback(e.set.bind("frame", 0) if ciclo else e.queue_free)

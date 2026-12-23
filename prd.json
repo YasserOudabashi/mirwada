@@ -2489,8 +2489,8 @@
       ],
       "priority": 1,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "scripts/boss_mosse.gd e boss_zona.gd, vocabolario in data/schema/boss_moves.json, mosse in balance.json, categoria boss_<id> in animations.json; validator e tests/test_boss_mosse.gd; prova a schermo tests/manual/qa_mosse.gd. I boss del sottosuolo hanno una stanza rotonda, quelli all'aperto una radura."
     },
     {
       "id": "US-1509",
@@ -2505,8 +2505,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Forbici da sarto, ago, uncino, marea di ratti, scucitura; guardato nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
     },
     {
       "id": "US-1510",
@@ -2521,8 +2521,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Levatrice col grembiule e la culla vuota; radici in cerca, ninna nanna, culla, annaffiare; guardata nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
     },
     {
       "id": "US-1511",

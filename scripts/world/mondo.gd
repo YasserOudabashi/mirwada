@@ -414,6 +414,9 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 		var c: Vector2i = posto["cella"]
 		if spec.has("boss") and posto["livello"] == "superficie":   # US-1505: il boss si vede, mai sotto le chiome
 			c = _radura(c)
+			_radura_del_boss(c, str(spec["boss"]))
+		elif spec.has("boss"):                           # sotto terra: al centro della sua stanza (US-1508)
+			c = _stanza_del_boss(c)
 		occupate[c] = true
 		vietate[c] = true
 		var sequenza: int = int(spec.get("sequenza", 9))
@@ -767,7 +770,7 @@ func stato_barca() -> Dictionary:
 # (roccia, acqua) se c'e', altrimenti sta in piedi da solo, con la sua collisione.
 
 const RAGGIO_PARETE := 12
-var _spiazzi: Array = []                    # Rect2i attorno ai varchi: niente alberi o rocce davanti
+var _spiazzi: Array = []                    # Rect2i attorno ai varchi e nelle arene dei boss: niente alberi o rocce davanti
 
 func crea_varchi() -> void:
 	var gd: Node = Engine.get_main_loop().root.get_node_or_null("GameData")
@@ -923,6 +926,27 @@ func _in_una_casa(x: int, y: int) -> bool:
 		if x >= int(e[0]) and y >= int(e[1]) and x < int(e[0]) + int(e[2]) and y < int(e[1]) + int(e[3]):
 			return true
 	return false
+
+
+## L'arena di un boss all'aperto e' una radura: niente alberi dentro, ne' subito sotto (le chiome coprirebbero i segnali
+## a terra). Due rettangoli a croce, cosi' il bordo non e' un quadrato.
+func _radura_del_boss(c: Vector2i, boss_id: String) -> void:
+	var gd: Node = Engine.get_main_loop().root.get_node_or_null("GameData")
+	var d: Dictionary = (gd.call("get_balance", "boss") as Dictionary).get(boss_id, {}) if gd != null else {}
+	var r: int = ceili(float((d.get("arena", {}) as Dictionary).get("raggio", 0.0)) / tile)
+	if r > 0:
+		_spiazzi.append(Rect2i(c.x - r - 1, c.y - r / 2 - 1, 2 * r + 3, r + 5))
+		_spiazzi.append(Rect2i(c.x - r / 2 - 2, c.y - r, r + 5, 2 * r + 4))
+
+
+## Il punto di mondo.json sottosuolo.boss piu' vicino a c (il centro della stanza scavata attorno), o c.
+func _stanza_del_boss(c: Vector2i) -> Vector2i:
+	var out: Vector2i = c
+	for p in ((dati.get("sottosuolo", {}) as Dictionary).get("boss", {}) as Dictionary).values():
+		var q := Vector2i(int(p[0]), int(p[1]))
+		if c.distance_to(q) < 60.0 and (out == c or c.distance_to(q) < c.distance_to(out)):
+			out = q
+	return out
 
 
 ## Un luogo della mappa (mondo.json luoghi) o un punto del sottosuolo (sottosuolo.boss).
