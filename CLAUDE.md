@@ -483,7 +483,7 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
 - Fase 17 — Rilascio: **PIANIFICATA** (US-1701..1704): nessuno ha ancora giocato a mano una partita intera.
   PRD delle fasi 15-17: `prd-fasi-15-17-gioco-completo.md`.
 
-**Lavoro corrente** (aggiornato il 2026-12-23): tutto il lavoro che manca e' in `prd.json` (55 story aperte, con la
+**Lavoro corrente** (aggiornato il 2026-12-23): tutto il lavoro che manca e' in `prd.json` (58 story aperte, con la
 fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`: prima la fase 8c (note dell'utente e approvati nel gioco),
 poi il resto di nemici e boss, audio, Mondo vivo, fusioni, rilascio (qui il gioco e' finito in italiano), poi rifiniture
 d'arte e inglese.

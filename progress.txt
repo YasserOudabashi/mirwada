@@ -1852,3 +1852,12 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Verifiche: 1105 test verdi, validator 0 errori, sito controllato con Playwright (340 schede).
 - Aperto: test_sigillato (2), test_vertical_slice e test_synergy_engine contano sull'ordine della suite; la piuma dei
   venti (approvata) sembra una scaletta; domande d4, d5, d6 sul sito; PR #11 da unire quando lo dice l'utente.
+
+## 2026-12-23 — US-8C20..22 (in corso): le animazioni che fanno pena
+- Richiesta dell'utente. Guardate tutte: il disegno va bene, il movimento e' copiato. Nemici umani e boss fanno tutti il
+  fendente di Enel (anche la balestra e il libro), gli animali hanno una sola posa da fermi e un solo galoppo, Aldo da'
+  sciabolate con lo stocco. Il piano mossa per mossa e' nei criteri delle tre story.
+- Fatto solo il motore (nessun foglio rigenerato): corpo.py `volo`, `bruca`, `bruca_z`; _bestia.py testa ruotata quando
+  bruca; personaggio.py `presa_sx` (dove sta la mano sinistra lungo l'arma), `testa_via` (testa staccata), gocce di
+  sangue del colore della figura. Verificato: le sei figure approvate escono identiche byte per byte.
+- Resta: _mosse.py e le pose, rigenerare, guardare, sito, test.

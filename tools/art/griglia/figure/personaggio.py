@@ -115,11 +115,12 @@ S = {
 }
 
 
-def _due_mani(g, corpo=None):
-    """La mano sinistra sull'elsa, sotto la destra (spadone a due mani): il gomito si trova dalle due lunghezze del
+def _due_mani(g, corpo=None, presa=-2.0):
+    """La mano sinistra sull'arma, a `presa` pixel dalla destra lungo l'arma (-2: sotto, lo spadone; positivo: piu'
+    avanti, la balestra o un'asta): il gomito si trova dalle due lunghezze del
     braccio (due ossa), piegato verso il basso e in fuori."""
     d = g["arma_dir"]
-    meta = g["mano_r"] - d * 2.0
+    meta = g["mano_r"] + d * presa
     s = g["spalla_l"]
     a, b = (corpo or CORPO).m["braccio"], (corpo or CORPO).m["avambraccio"]
     v = meta - s
@@ -140,7 +141,7 @@ def disegna(tela, v, g, posa, st=None):
     st = st or sys.modules[__name__]
     R, M, TESTA, DOLORE, S = st.R, st.M, st.TESTA, getattr(st, "DOLORE", st.TESTA), st.S
     if posa.get("due_mani") and posa.get("arma_su", "mano") != "schiena":
-        _due_mani(g, st.CORPO)
+        _due_mani(g, st.CORPO, posa.get("presa_sx", -2.0))
     parti = []
     vis = v.lato_visibile()
     dietro = v.prof(g["bacino"] - np.array([0, 1.5, 0]))
@@ -205,6 +206,9 @@ def disegna(tela, v, g, posa, st=None):
             z = c - g["su"] * 5.5 - np.array([0, 1.5 + posa.get("vento", 0.0), 0])
             segmento(tela, v.xy(c), v.xy(z), 1.4, 1.2, R["sciarpa"], "sciarpa_coda", uniti=("sciarpa",))
         parti.append((v.prof(g["bacino"]) + 0.3, 1.5, coda))
+
+    if posa.get("testa_via"):                    # la testa staccata dal corpo (lo scheletro che crolla): (destra, avanti, su)
+        g["testa"] = np.array(posa["testa_via"], float) - g["su"] * S.get("testa_su", 4.5)
 
     def testa():
         x, y = v.xy(g["testa"] + g["su"] * S.get("testa_su", 4.5))
@@ -331,6 +335,9 @@ def disegna(tela, v, g, posa, st=None):
 
     sangue = posa.get("sangue", 0)               # gocce che schizzano dal petto (hurt, death)
     if sangue:
+        rs = R["sangue"].toni                    # il colore del suo sangue (rosso, o l'azzurro delle anime)
+        SANGUE = {"r": rs[2], "R": rs[0], "p": colore("pink") if (rs[2] == colore("red")).all() else rs[2]}
+
         def gocce():
             c = g["spalle_c"] - g["su"] * 2.5
             for i, (dx, dz) in enumerate(((1.0, 0.6), (1.6, -0.2), (0.6, 1.2), (2.0, 0.4), (1.3, -0.8))):

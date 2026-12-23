@@ -2398,6 +2398,67 @@
       "fase": "8c",
       "passes": false,
       "notes": ""
+    },
+    {
+      "id": "US-8C20",
+      "title": "Ogni nemico umano e boss combatte a modo suo",
+      "description": "Richiesta dell'utente del 2026-12-23: sistemare le animazioni che fanno pena. Oggi tutti i nemici umani e i boss usano le pose di Enel (il fendente dall'alto) e da fermi sono statue. File nuovo tools/art/griglia/figure/_mosse.py con una posa scritta per ogni fotogramma (idle 6, walk 8, anticipo 4, attack 6 col colpo al fotogramma 3, stagger 4, death 10), una mossa per arma.",
+      "acceptanceCriteria": [
+        "tagliaborse: accucciato, fa roteare il pugnale, affondo basso",
+        "scaricatore_ubriaco (carica): barcolla, carica e tira un pugno largo con la bottiglia",
+        "guardia_corrotta: affondo d'alabarda a due mani; alfiere_spettrale: spazzata larga con lo stendardo che sventola",
+        "devoto_fuori_controllo (tira): turibolo che pende, rotea sopra la testa e lancia braci",
+        "contrabbandiere_balestra (tira): balestra imbracciata a due mani, mira in ginocchio, dardo e rinculo",
+        "custode_della_cripta: appoggiato alla mazza, la trascina, la schianta a terra con le crepe",
+        "lettore_proibito (tira): legge, il libro si alza e brilla, parte un glifo",
+        "soldato_caduto: scudo avanti poi fendente; pirata_naufrago: sciabola in spalla e fendente orizzontale; scheletro_catacombe: scatti, morte che crolla in un mucchio d'ossa con la testa che rotola",
+        "re_dei_ratti: respiro pesante, mannaia che spacca il terreno; madre_delle_radici: braccia al cielo, le radici escono da terra; archivista_capo: i libri girano davvero, poi volano in avanti",
+        "le figure approvate restano identiche byte per byte (Enel, lupo_della_luna, cervo, mercante, granchio_corazzato, ratto_delle_fogne)",
+        "ogni foglio guardato ingrandito nelle 4 direzioni, niente fuori dalla cella",
+        "fotogrammi e tempi restano quelli di data/animations.json",
+        "suite verde, validator 0 errori, schede aggiornate sul sito"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": false,
+      "notes": "Cominciata il 2026-12-23: fatto solo il motore (personaggio.py: presa_sx, testa_via, sangue del colore della figura; corpo.py). Mai chinarsi all'indietro, tell = lampo negli occhi, `avanti` massimo 5-7 px a cella 64."
+    },
+    {
+      "id": "US-8C21",
+      "title": "Ogni animale si muove da animale",
+      "description": "Oggi tutti gli animali da fermi fanno la stessa posa (la testa si sposta di 2-3 pixel) e scappano con lo stesso galoppo. Andature calcolate in _bestia.py (galoppo, balzi, trotto: appoggio e volo di ogni zampa sfasati) e un gesto proprio da fermi. Il cervo approvato non si tocca. Nel gioco a riposo si vedono solo di profilo.",
+      "acceptanceCriteria": [
+        "cane seduto che scodinzola, gatto seduto che si lecca la zampa, lepre, lontra e orso che si drizzano, scoiattolo seduto con la ghianda",
+        "cavallo, mucca, pecora e capra brucano col muso a terra; maiale grufola, cinghiale raspa, tasso scava, volpe annusa e si ferma con la zampa alzata, riccio annusa",
+        "galoppo: cavallo, cane, volpe, gatto, capra; balzi: lepre, scoiattolo, lontra; trotto: mucca, pecora, maiale, cinghiale, orso, tasso, riccio",
+        "cervo_corna_rosse carica a testa bassa con le corna, belva_dei_moli ringhia: non piu' le pose del lupo",
+        "le figure approvate restano identiche byte per byte (Enel, lupo_della_luna, cervo, mercante, granchio_corazzato, ratto_delle_fogne)",
+        "ogni foglio guardato ingrandito nelle 4 direzioni, niente fuori dalla cella",
+        "fotogrammi e tempi restano quelli di data/animations.json",
+        "suite verde, validator 0 errori, schede aggiornate sul sito"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": false,
+      "notes": "Motore pronto dal 2026-12-23: posa `volo` (stacco da terra) e `bruca` / `bruca_z` (muso a terra, testa ruotata)."
+    },
+    {
+      "id": "US-8C22",
+      "title": "Aldo, Doran e Vesna colpiscono con la loro arma",
+      "description": "Oggi hanno le mosse di Enel con un'altra arma in mano.",
+      "acceptanceCriteria": [
+        "Aldo: stocco, attacchi di punta in affondo (leggero e pesante caricato, fotogramma 6 tenuto), guardia da schermidore",
+        "Doran: colpi corti col bastone; Vesna: bastone a due mani",
+        "idle con un carattere proprio",
+        "le figure approvate restano identiche byte per byte (Enel, lupo_della_luna, cervo, mercante, granchio_corazzato, ratto_delle_fogne)",
+        "ogni foglio guardato ingrandito nelle 4 direzioni, niente fuori dalla cella",
+        "fotogrammi e tempi restano quelli di data/animations.json",
+        "suite verde, validator 0 errori, schede aggiornate sul sito"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
     }
   ]
 }

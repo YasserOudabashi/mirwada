@@ -17,12 +17,11 @@ Si sta rifacendo tutta l'arte nel nuovo stile a griglia, a giri giudicati dall'u
 
 ## 1. Stato del repo (2026-12-23)
 
-- `main` e' fermo alla PR #10 (2026-11-11). Tutto il lavoro da allora e' nella **PR #11** (bozza, CI verde): va unita
-  quando lo dice l'utente.
+- `main` contiene tutto fino al 2026-12-23 (PR #11 unita). In corso le animazioni: US-8C20, US-8C21, US-8C22.
 - CI GitHub Actions accesa su push a `main` e sulle pull request (validator + `tools/run_tests.sh`).
 - Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1105 test, ~2 minuti).
 - **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29).
-- 169 story in `prd.json`: 114 fatte, 55 aperte.
+- 172 story in `prd.json`: 114 fatte, 58 aperte.
 
 ---
 
@@ -32,7 +31,7 @@ Tutto in `prd.json` (`passes: false`), la priorita' e' il numero tra parentesi.
 
 | # | Blocco | Story | Perche' |
 |---|---|---|---|
-| 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..19 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
+| 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..22 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
 | 2 | **Nemici e boss** (70-72), fase 15 | US-1506, US-1507, US-8B60a | figure dei boss nel gioco, nemici giusti per regione, evocazioni che si vedono |
 | 3 | **Audio** (75-79), fase 16 | US-1601..1605 | manca tutta la musica (la sceglie l'utente) e 10 ambienti di regione |
 | 4 | Mondo vivo (80-96), fase 12 | US-1200..1216 | punti d'interesse, villaggi, dungeon tra le regioni; prima US-1200 riscrive il PRD sul mondo generato |
@@ -46,7 +45,7 @@ Il **gioco e' finito e giocabile al 100% in italiano** alla fine del blocco 6.
 
 **Decisioni che aspettano l'utente** (domande sul sito): l'equipaggiamento si vede su Enel (d6)? la proposta delle
 schivate per Pathway (d4)? il Disinnesco fa danno (d5)? In piu': quale musica fra i candidati CC0 di
-`data/audio_fonti.json`, e quando unire la PR #11.
+`data/audio_fonti.json`.
 
 **Controlli che spettano all'utente** (non si fanno in headless): giocare per provare i tempi d'attacco, la durata dei
 tragitti, la base, il caricamento del mondo su Windows; ascoltare i 27 suoni, scelti dal nome del file.

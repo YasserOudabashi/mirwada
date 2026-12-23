@@ -76,7 +76,8 @@ def disegna(tela, v, g, posa, st):
             righe, spec = fonte.get("left", st.TESTA["left"]), v.dir == "right"
         else:
             righe, spec = fonte.get(v.dir, st.TESTA[v.dir]), False
-        gira = (1 if v.dir != "right" else 3) if abs(posa.get("cade", 0)) > 50 and v.dir in ("left", "right") else 0
+        gira = (1 if v.dir != "right" else 3) if (abs(posa.get("cade", 0)) > 50 or posa.get("bruca", 0) > 0.6) \
+            and v.dir in ("left", "right") else 0
         x, y = v.xy(g["testa"])
         w, h = len(righe[0]), len(righe)
         if gira:

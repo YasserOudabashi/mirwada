@@ -142,7 +142,8 @@ class Vista:
 class Quadrupede:
     """Quattro zampe. Misure: lungo (spalle-anche), anca e spalla (altezze), larghezza, zampa (due pezzi),
     collo. Posa: bob, avanti, piega (in avanti = il davanti scende), testa (giu', girata), ant_l/ant_r/post_l/post_r
-    (avanti, fuori, piega), coda (alzata, di lato), cade (sul fianco, gradi), a_terra."""
+    (avanti, fuori, piega), coda (alzata, di lato), cade (sul fianco, gradi), a_terra, volo (stacco da terra),
+    bruca (0..1, il muso a terra)."""
 
     def __init__(self, lungo=18.0, anca=13.0, spalla=14.0, largo=3.2, zampa=(6.8, 6.6), collo=4.0, piedi_pari=False):
         # piedi_pari: anche e spalle all'altezza giusta perche' da fermo tutte e quattro le zampe tocchino terra (la
@@ -188,7 +189,11 @@ class Quadrupede:
         if p.get("a_terra", True):
             basso = min(g[f"{n}_{s}_2"][2] for n in ("ant", "post") for s in "lr") - 0.8
             for k in punti:
-                g[k] = g[k] - np.array([0, 0, basso])
+                g[k] = g[k] - np.array([0, 0, basso - p.get("volo", 0.0)])
+        bruca = p.get("bruca", 0.0)              # il muso scende verso terra (0..1): il collo si allunga fin li'
+        if bruca:
+            giu = np.array([0.0, g["collo"][1] + m["collo"] * 0.75 + 1.0, p.get("bruca_z", 3.0)])
+            g["testa"] = g["testa"] * (1 - bruca) + giu * bruca
         cade = math.radians(p.get("cade", 0.0))
         if cade:
             for k in punti:
