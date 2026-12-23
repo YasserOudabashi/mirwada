@@ -1903,3 +1903,5 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Verifiche: tutti i 15 fogli direzionali guardati nelle 4 direzioni, nessun pixel sul bordo, Enel e mercante identici, 1105
   test, validator 0 errori.
 - Aperto: i giudizi dell'utente sul sito; le figure dei boss restano in arte/prova finche' non arriva US-1506.
+- Consumi sul sito: il file locale di una sessione lunga puo' avere solo gli ultimi giorni (il container si rinnova). Mai
+  riscrivere tutto `consumo/<id>`: si somma al documento del sito solo quello che viene dopo la sua `fine`.
