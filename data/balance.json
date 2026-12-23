@@ -259,13 +259,26 @@
         {"id": "annaffiare", "name_i18n": "boss.madre_delle_radici.mossa.annaffiare", "descrizione_i18n": "boss.madre_delle_radici.mossa.annaffiare.descrizione", "anim": "annaffiare", "dalla_fase": 2, "peso": 2, "distanza": [70, 400], "ricarica_s": 16, "recupero_s": 0.5, "tell": "wind_up_light", "cura": 0.14}
       ]
     },
-    "archivista_capo": {"name_i18n": "boss.archivista_capo", "vita_x": 6, "gregari_distanza": 44,
+    "archivista_capo": {
+      "name_i18n": "boss.archivista_capo",
+      "vita_x": 6,
+      "gregari_distanza": 44,
       "arena": {"raggio": 160, "colore": "#b55088"},
       "fasi": [
         {"da": 1.0},
         {"da": 0.66, "cfg": {"comportamento": "distanza"}, "gregari": {"tipo": "scrivano_di_carta", "quanti": 2}},
         {"da": 0.33, "cfg": {"comportamento": "mischia", "danno_attacco": 20, "recupero_s": 0.35}, "gregari": {"tipo": "glifo_vivente", "quanti": 2}}
-      ]},
+      ],
+      "corpo": 2.0,
+      "ogni_s": [1.6, 3.0],
+      "colore_zone": "#f6757a",
+      "mosse": [
+        {"id": "pioggia_di_libri", "name_i18n": "boss.archivista_capo.mossa.pioggia_di_libri", "descrizione_i18n": "boss.archivista_capo.mossa.pioggia_di_libri.descrizione", "anim": "pioggia_di_libri", "dalla_fase": 0, "peso": 3, "distanza": [0, 400], "ricarica_s": 5, "recupero_s": 0.9, "danno": 15, "stagger": 12, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 21, "dove": "a_caso", "n": 8, "passo_ms": 90, "dura_ms": 120, "effetto": {"sprite": "mossa_pioggia_di_libri", "frames": 8, "fps": 13}}, {"forma": "cerchio", "raggio": 21, "dove": "giocatore", "n": 2, "passo_ms": 380, "avviso_ms": 620, "dura_ms": 120, "effetto": {"sprite": "mossa_pioggia_di_libri", "frames": 8, "fps": 13}}]},
+        {"id": "cancellatura", "name_i18n": "boss.archivista_capo.mossa.cancellatura", "descrizione_i18n": "boss.archivista_capo.mossa.cancellatura.descrizione", "anim": "cancellatura", "dalla_fase": 0, "peso": 2, "distanza": [0, 190], "ricarica_s": 7, "recupero_s": 1.1, "danno": 18, "stagger": 12, "tag_danno": "arcano", "tell": "wind_up_heavy", "status": {"id": "decadimento", "durata_s": 6}, "zone": [{"forma": "linea", "lunga": 185, "larga": 36, "dove": "boss", "dura_ms": 2300, "effetto": {"sprite": "mossa_cancellatura", "frames": 12, "fps": 5, "gira": true}}]},
+        {"id": "silenzio", "name_i18n": "boss.archivista_capo.mossa.silenzio", "descrizione_i18n": "boss.archivista_capo.mossa.silenzio.descrizione", "anim": "silenzio", "dalla_fase": 1, "peso": 2, "distanza": [0, 140], "ricarica_s": 9, "recupero_s": 1.0, "danno": 16, "stagger": 18, "tag_danno": "mente", "tell": "wind_up_unblockable", "status": {"id": "varco_sigillato", "durata_s": 4}, "zone": [{"forma": "anello", "raggio_da": 79, "raggio": 79, "spesso": 82, "dove": "boss", "dura_ms": 260, "effetto": {"sprite": "mossa_silenzio", "frames": 8, "fps": 11, "a_terra": true}}]},
+        {"id": "chiudi_il_libro", "name_i18n": "boss.archivista_capo.mossa.chiudi_il_libro", "descrizione_i18n": "boss.archivista_capo.mossa.chiudi_il_libro.descrizione", "anim": "chiudi_il_libro", "dalla_fase": 2, "peso": 3, "distanza": [0, 400], "ricarica_s": 12, "recupero_s": 1.5, "danno": 30, "stagger": 30, "tag_danno": "arcano", "tell": "wind_up_unblockable", "zone": [{"forma": "linea", "lunga": 330, "larga": 146, "dove": "arena", "n": 2, "passo": 176, "giro": 90, "dura_ms": 160, "effetto": {"sprite": "mossa_chiudi_il_libro", "frames": 8, "fps": 10, "gira": true}}]}
+      ]
+    },
     "custode_senza_nome": {"name_i18n": "boss.custode_senza_nome", "vita_x": 7, "gregari_distanza": 44,
       "arena": {"raggio": 150, "colore": "#8b9bb4"},
       "fasi": [

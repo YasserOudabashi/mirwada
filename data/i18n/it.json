@@ -2232,5 +2232,13 @@
   "boss.madre_delle_radici.mossa.culla": "Culla",
   "boss.madre_delle_radici.mossa.culla.descrizione": "Un cerchio di rami cresce attorno a te e si stringe. Restare nel mezzo non salva: buttati fuori attraverso i rami prima che si chiuda.",
   "boss.madre_delle_radici.mossa.annaffiare": "Annaffiare",
-  "boss.madre_delle_radici.mossa.annaffiare.descrizione": "In ginocchio, annaffia la terra dove ha sepolto suo figlio, e la terra le ridà vita. Corri da lei e spezzale la postura: l'annaffiatoio si ferma."
+  "boss.madre_delle_radici.mossa.annaffiare.descrizione": "In ginocchio, annaffia la terra dove ha sepolto suo figlio, e la terra le ridà vita. Corri da lei e spezzale la postura: l'annaffiatoio si ferma.",
+  "boss.archivista_capo.mossa.pioggia_di_libri": "Pioggia di libri",
+  "boss.archivista_capo.mossa.pioggia_di_libri.descrizione": "Alza le braccia e i suoi libri spariscono in alto; quando le cala, gli scaffali di tutta la sala gli rispondono. Guarda i cerchi a terra, non lui.",
+  "boss.archivista_capo.mossa.cancellatura": "Cancellatura",
+  "boss.archivista_capo.mossa.cancellatura.descrizione": "Intinge la penna, la porta dietro la spalla e cancella una riga di mondo. L'inchiostro resta bagnato qualche secondo e divide la sala: non attraversarlo.",
+  "boss.archivista_capo.mossa.silenzio": "Silenzio",
+  "boss.archivista_capo.mossa.silenzio.descrizione": "Un dito sulla maschera. Attorno a lui le parole muoiono in aria e cadono cancellate; solo chi gli sta addosso puo' ancora parlare. Corri verso di lui, non via.",
+  "boss.archivista_capo.mossa.chiudi_il_libro": "Chiudi il libro",
+  "boss.archivista_capo.mossa.chiudi_il_libro.descrizione": "Apre le braccia, e la sala e' un libro aperto. Quando le batte, le due pagine si chiudono su tutto. L'unico posto salvo e' la piega, la striscia sottile nel mezzo."
 }

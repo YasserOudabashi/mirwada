@@ -218,7 +218,155 @@ def ninna_nanna(n=8, S=480):
     return fotogrammi(n, S, S, d)
 
 
+# --- Archivista Capo ------------------------------------------------------------------------------------------------------
+COPERTE = (Rampa("brown_dd", "red_d", "red"), Rampa("ink", "navy", "blue_d"), Rampa("brown_dd", "brown_d", "brown"))
+PAGINE = Rampa("tan", "cream", "white")
+INCHIOSTRO = Rampa("ink", "ink", "navy")
+ORO = Rampa("orange_d", "amber", "yellow")
+
+
+def _pagina(t, x, y, a, nome, s=1.0):
+    """Un foglio che vola: un rombo bianco con una riga di scritte."""
+    dx, dy = math.cos(a) * 5 * s, math.sin(a) * 3 * s
+    segmento(t, (x - dx, y - dy), (x + dx, y + dy), 3.4 * s, 3.0 * s, PAGINE, nome)
+    linea(t, (x - dx * 0.6, y - dy * 0.6), (x + dx * 0.5, y + dy * 0.5), 0.5, colore("slate_d"), nome)
+
+
+def pioggia_di_libri(n=8, W=84, H=150):
+    """Un volume grosso precipita di costa, si schianta aperto e sparge le pagine."""
+    cx, cy = W / 2, H - 22
+
+    def d(t, k, u):
+        rng = np.random.RandomState(9)
+        if k < 2:                                          # cade: le strisce dell'aria e il libro chiuso di spigolo
+            y = (18, cy - 34)[k]
+            for dx in (-9, 0, 9):
+                linea(t, (cx + dx, max(2, y - 34)), (cx + dx, y - 16), 0.9, colore("grey_l"), f"aria{dx}")
+            segmento(t, (cx - 10, y - 8), (cx + 10, y + 8), 12.0, 12.0, COPERTE[0], "libro", tappi=False)
+            segmento(t, (cx - 9, y + 3), (cx + 4, y + 13), 3.0, 3.0, PAGINE, "libro", tappi=False, separa=False)
+            return
+        q = (k - 2) / (n - 3)
+        for s in (-1, 1):                                  # aperto a terra, a faccia in su
+            segmento(t, (cx + s * 2, cy + 3), (cx + s * 25, cy - 2 + 3 * q), 9.5, 9.0, COPERTE[0], "libro", uniti=("libro",), tappi=False)
+            segmento(t, (cx + s * 2, cy), (cx + s * 22, cy - 5 + 3 * q), 7.6, 7.0, PAGINE, f"pag{s}", tappi=False)
+            for r in range(4):
+                linea(t, (cx + s * 6, cy - 4 + r * 2.4), (cx + s * 18, cy - 7 + r * 2.4 + 3 * q), 0.5, colore("slate_d"), f"pag{s}")
+        segmento(t, (cx, cy - 7), (cx, cy + 9), 1.0, 1.0, None, "piega", separa=False, colore_fisso=colore("tan"))
+        for i in range(9):                                 # le pagine strappate salgono e ricadono
+            a = rng.rand() * 6.28
+            vx, vy = (rng.rand() - 0.5) * 66, 46 + rng.rand() * 46
+            x, y = cx + vx * min(q * 1.4, 1), cy - 6 - vy * 4 * (q * 0.9 + 0.1) * (1 - q * 0.9)
+            if 4 < x < W - 4 and k < n - 1:
+                _pagina(t, x, y, a + q * 4, f"foglio{i}", 0.8)
+        if k == 2:
+            for i in range(8):
+                a = i * 0.785
+                punto(t, cx + math.cos(a) * 34, cy + 2 + math.sin(a) * 12, 3.0, PAGINE, f"polvere{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def cancellatura(n=12, W=380, H=84):
+    """Una pennellata d'inchiostro larga come una strada, coi bordi di setole e gli schizzi; resta, gocciola, si asciuga."""
+    rng = np.random.RandomState(4)
+    bordi = [(rng.rand(), rng.rand()) for _ in range(40)]
+    schizzi = [(rng.randint(10, W - 10), rng.choice([-1, 1]) * rng.randint(30, 39), 1.2 + rng.rand() * 2.4) for _ in range(26)]
+
+    def d(t, k, u):
+        lungo = (0.42, 0.85, 1.0)[min(k, 2)] * (W - 14)
+        asciutto = max(0, k - 7) / 4
+        cy = H / 2
+        for i in range(11):                                # setole: strisce affiancate, ognuna finisce dove vuole
+            y = cy - 25 + i * 5.0
+            f = 1 - bordi[i][0] * 0.14
+            a = 6 + bordi[i][1] * 12 + asciutto * bordi[i + 11][0] * 150
+            b = lungo * f - asciutto * bordi[i + 22][0] * 150
+            if b > a + 6:
+                r = 3.4 * (1 - asciutto * 0.6)
+                segmento(t, (a, y + math.sin(i) * 1.5), (b, y + math.sin(i * 2.1) * 2), r, r * 0.8, INCHIOSTRO, "riga", uniti=("riga",), separa=False)
+        if asciutto < 0.6:
+            for i in range(5):                             # il lucido dell'inchiostro bagnato
+                x = 26 + i * 70
+                if x + 40 < lungo:
+                    linea(t, (x, cy - 13 + (i % 3) * 9), (x + 30, cy - 14 + (i % 3) * 9), 0.9, colore("blue"), "riga")
+        for x, y, r in schizzi:
+            if x < lungo and asciutto < 0.9:
+                punto(t, x, cy + y * (1 if k else 0.8), r * (1 - asciutto * 0.7), INCHIOSTRO, f"schizzo{x}{y}")
+        if k < 2:                                          # il pennino che corre in testa
+            segmento(t, (lungo - 4, cy + 4), (lungo + 10 if lungo < W - 30 else W - 6, cy - 14), 4.0, 0.8, FERRO, "pennino")
+    return fotogrammi(n, W, H, d)
+
+
+LETTERE = ("X.X XXX X.X", "XXX X.X XXX", "XXX X.. XXX", "XX. X.X XX.", "X.. X.. XXX", "XXX .X. XXX", "X.X .X. X.X", "XXX X.. X..")
+
+
+def silenzio(n=8, S=480):
+    """Un anello di parole che scoppiano in aria: compaiono, una riga rossa le cancella, cadono in cenere. Il centro resta vuoto."""
+    c = S / 2
+    rng = np.random.RandomState(12)
+    parole = []
+    for giro, r in enumerate((104, 156, 208)):
+        q = 7 + giro * 4
+        for i in range(q):
+            a = (i + rng.rand() * 0.35 + giro * 0.3) * 2 * math.pi / q
+            parole.append((c + math.cos(a) * r, c + math.sin(a) * r, [int(rng.randint(8)) for _ in range(rng.randint(2, 5))], rng.rand()))
+
+    def d(t, k, u):
+        if k < 4:                                          # l'onda che le spegne
+            r = 80 + k * 50
+            q = 22 + k * 8
+            for i in range(q):
+                a = i * 2 * math.pi / q
+                punto(t, c + math.cos(a) * r, c + math.sin(a) * r, 2.6, ORO, f"onda{i}")
+        for i, (x, y, lettere, z) in enumerate(parole):
+            if k == 0 and z > 0.6 or k >= 5 and z < (k - 4) * 0.33:
+                continue
+            giu = max(0, k - 4) * 5 * z
+            largo = len(lettere) * 11
+            x0, y0 = min(max(x - largo / 2, 6), S - largo - 6), min(max(y - 5, 6), S - 22) + giu
+            for j, l in enumerate(lettere):
+                for ry, riga in enumerate(LETTERE[l].split()):
+                    for rx, ch in enumerate(riga):
+                        if ch == "X":
+                            q = (x0 + j * 11 + rx * 3 + 1, y0 + ry * 3.6 + 1)
+                            segmento(t, q, (q[0] + 1.5, q[1] + 2), 1.2, 1.2, None, f"p{i}", separa=False,
+                                     colore_fisso=colore("white" if ry < 2 else "tan"))
+            if k >= 2:                                     # cancellata di rosso
+                linea(t, (x0 - 5, y0 + 8), (x0 - 5 + min(1, (k - 1) / 2) * (largo + 7), y0 + 3), 1.8, colore("red"), f"riga{i}", separa=True)
+    return fotogrammi(n, S, S, d)
+
+
+def chiudi_il_libro(n=8, W=660, H=300):
+    """Una pagina grande come mezza sala si abbatte: foglio pieno di righe scritte, la cornice d'oro, poi si stacca e svanisce."""
+    rng = np.random.RandomState(21)
+    righe = [(rng.randint(30, 80), rng.randint(W - 170, W - 34), rng.rand()) for _ in range(16)]
+
+    def d(t, k, u):
+        largo = (0.35, 1.0, 1.0, 1.0, 1.0, 0.8, 0.5, 0.22)[k]    # si apre di scatto, si richiude
+        cy, h = H / 2, (H / 2 - 5) * largo
+        segmento(t, (8, cy), (W - 8, cy), h, h, PAGINE, "foglio", tappi=False, piatto=0.9)
+        for s in (-1, 1):                                  # cornice
+            linea(t, (16, cy + s * h * 0.88), (W - 16, cy + s * h * 0.88), 1.2, colore("amber"), "foglio")
+        for x in (16, W - 16):
+            linea(t, (x, cy - h * 0.88), (x, cy + h * 0.88), 1.2, colore("amber"), "foglio")
+        for i, (a, b, z) in enumerate(righe):
+            y = cy + (i - 7.5) * h * 0.108
+            x = a
+            while x < b:                                   # parole lunghe e corte
+                l = 10 + ((i * 7 + int(x)) % 5) * 7
+                linea(t, (x, y), (min(x + l, b), y), 1.2 if largo > 0.7 else 0.7, colore("ink"), "foglio")
+                x += l + 9
+            if z > 0.75 and k > 1:                         # qualche riga cancellata in rosso
+                linea(t, (a - 6, y + 2), (b, y - 2), 1.4, colore("red"), "foglio")
+        if k in (1, 2):                                    # lo schianto: polvere ai bordi
+            for i in range(22):
+                x = 14 + i * (W - 28) / 21
+                for s in (-1, 1):
+                    punto(t, x, cy + s * (H / 2 - 5), 2.0 + (i % 3), PAGINE, f"polvere{i}{s}")
+    return fotogrammi(n, W, H, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
-           "radici_in_cerca": (radici_in_cerca, 7), "culla": (culla, 9), "ninna_nanna": (ninna_nanna, 8)}
+           "radici_in_cerca": (radici_in_cerca, 7), "culla": (culla, 9), "ninna_nanna": (ninna_nanna, 8),
+           "pioggia_di_libri": (pioggia_di_libri, 8), "cancellatura": (cancellatura, 12), "silenzio": (silenzio, 8), "chiudi_il_libro": (chiudi_il_libro, 8)}

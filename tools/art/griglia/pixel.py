@@ -48,19 +48,23 @@ class Tela:
     def gid(self, nome):
         return self._gruppi.setdefault(nome, len(self._gruppi))
 
-    def metti(self, mask, col, gruppo, separa=True, uniti=()):
+    def metti(self, mask, col, gruppo, separa=True, uniti=(), finestra=None):
         """Posa una parte: `mask` (h,w) bool, `col` (h,w,3). Con `separa` traccia 1 px di contorno appena fuori dalla
-        parte, sopra le parti gia' posate di un altro gruppo (non sopra quelle di `uniti`)."""
+        parte, sopra le parti gia' posate di un altro gruppo (non sopra quelle di `uniti`). `finestra` (y0, y1, x0, x1):
+        `mask` e `col` coprono solo quel riquadro della tela (con almeno 1 px di margine attorno alla parte)."""
         g = self.gid(gruppo)
+        y0, y1, x0, x1 = finestra or (0, self.h, 0, self.w)
+        qui = (slice(y0, y1), slice(x0, x1))
+        s_col, s_a, s_grp = self.col[qui], self.a[qui], self.grp[qui]
         if separa:
-            fuori = _dilata(mask) & ~mask & self.a & (self.grp != g)
+            fuori = _dilata(mask) & ~mask & s_a & (s_grp != g)
             for u in uniti:
-                fuori &= self.grp != self.gid(u)
-            self.col[fuori] = INK
-            self.grp[fuori] = -2
-        self.col[mask] = col[mask]
-        self.a |= mask
-        self.grp[mask] = g
+                fuori &= s_grp != self.gid(u)
+            s_col[fuori] = INK
+            s_grp[fuori] = -2
+        s_col[mask] = col[mask]
+        s_a |= mask
+        s_grp[mask] = g
 
     def contorno(self):
         fuori = _dilata(self.a) & ~self.a
@@ -86,9 +90,12 @@ def _dilata(m):
 def segmento(tela, a, b, ra, rb, rampa, gruppo, tappi=True, separa=True, uniti=(), piatto=0.0, colore_fisso=None):
     """Un pezzo tondo da a a b (punti dello schermo in pixel, continui) con raggio da ra a rb, ombreggiato come un
     cilindro dalla luce. `tappi` False: estremi piatti (busto, falde). `piatto` 0..1 schiaccia l'ombreggiatura (stoffa
-    larga). Restituisce la maschera."""
-    h, w = tela.h, tela.w
-    ys, xs = np.mgrid[0:h, 0:w]
+    larga). Si calcola solo nel riquadro del pezzo."""
+    g = max(ra, rb, 0) + 3
+    x0, x1 = (min(max(int(q), 0), tela.w) for q in (np.floor(min(a[0], b[0]) - g), np.ceil(max(a[0], b[0]) + g)))
+    y0, y1 = (min(max(int(q), 0), tela.h) for q in (np.floor(min(a[1], b[1]) - g), np.ceil(max(a[1], b[1]) + g)))
+    h, w = y1 - y0, x1 - x0
+    ys, xs = np.mgrid[y0:y1, x0:x1]
     px, py = xs + 0.5, ys + 0.5
     ax, ay = a
     bx, by = b
@@ -120,8 +127,7 @@ def segmento(tela, a, b, ra, rb, rampa, gruppo, tappi=True, separa=True, uniti=(
             col[sel] = rampa.toni[i]
         if rampa.riflesso is not None:
             col[d > 0.86] = rampa.riflesso
-    tela.metti(mask, col, gruppo, separa=separa, uniti=uniti)
-    return mask
+    tela.metti(mask, col, gruppo, separa=separa, uniti=uniti, finestra=(y0, y1, x0, x1))
 
 
 def griglia(tela, righe, mappa, x0, y0, gruppo, specchia=False, ruota=0, separa=True, uniti=()):
@@ -132,17 +138,18 @@ def griglia(tela, righe, mappa, x0, y0, gruppo, specchia=False, ruota=0, separa=
         g = g[:, ::-1]
     if ruota:
         g = np.rot90(g, ruota)
-    mask = np.zeros((tela.h, tela.w), bool)
-    col = np.zeros((tela.h, tela.w, 3), np.uint8)
+    ya, yb = min(max(y0 - 1, 0), tela.h), min(max(y0 + g.shape[0] + 1, 0), tela.h)
+    xa, xb = min(max(x0 - 1, 0), tela.w), min(max(x0 + g.shape[1] + 1, 0), tela.w)
+    mask = np.zeros((yb - ya, xb - xa), bool)
+    col = np.zeros((yb - ya, xb - xa, 3), np.uint8)
     for (j, i), ch in np.ndenumerate(g):
         if ch == ".":
             continue
         x, y = x0 + i, y0 + j
         if 0 <= x < tela.w and 0 <= y < tela.h:
-            mask[y, x] = True
-            col[y, x] = mappa[ch]
-    tela.metti(mask, col, gruppo, separa=separa, uniti=uniti)
-    return mask
+            mask[y - ya, x - xa] = True
+            col[y - ya, x - xa] = mappa[ch]
+    tela.metti(mask, col, gruppo, separa=separa, uniti=uniti, finestra=(ya, yb, xa, xb))
 
 
 def foglio(frame, colonne):

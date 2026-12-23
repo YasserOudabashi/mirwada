@@ -818,5 +818,185 @@
         }
       ]
     }
+  },
+  "boss_archivista_capo": {
+    "_comment": "US-1511: l'Archivista Capo, l'allievo che leggeva ad alta voce (tools/art/griglia/figure/archivista_capo.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "pioggia_di_libri": {
+      "frames": 10,
+      "durate_ms": [
+        130,
+        150,
+        150,
+        170,
+        200,
+        70,
+        200,
+        220,
+        170,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "cancellatura": {
+      "frames": 9,
+      "durate_ms": [
+        140,
+        150,
+        170,
+        220,
+        60,
+        170,
+        220,
+        150,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "silenzio": {
+      "frames": 9,
+      "durate_ms": [
+        130,
+        170,
+        190,
+        210,
+        240,
+        220,
+        240,
+        190,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "chiudi_il_libro": {
+      "frames": 10,
+      "durate_ms": [
+        140,
+        170,
+        200,
+        230,
+        260,
+        70,
+        230,
+        220,
+        160,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    }
   }
 }

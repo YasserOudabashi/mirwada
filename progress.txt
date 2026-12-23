@@ -1920,3 +1920,10 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   parte): 1111 test in meno di un minuto; con dei nomi di file lancia solo quelli.
 - Trovato: test_synergy_engine passava solo se un altro file lasciava un nemico nella scena; ora ha il suo bersaglio.
 - Prova a schermo: xvfb-run ... tests/manual/qa_mosse.gd -- <cartella> <boss>: tre foto per mossa.
+
+## 2026-12-23 — US-1511: l'Archivista Capo, l'allievo che leggeva ad alta voce
+- Sulla schiena il libro in cui e' sparito il maestro (chiuso con la catena, il segnalibro rosso; si apre nelle mosse forti).
+- Zone nuove usate: anello fermo (ciambella col centro salvo), striscia che resta a terra 2,3 s, due strisce ferme sull'arena.
+- `pixel.py`: ogni pezzo si calcola solo nel suo riquadro. Tutte le figure, effetti e icone rigenerati identici, 39 s invece di minuti.
+- Notato: arte/prova/edificio_bottega_armaiolo.png e' piu' vecchio del suo script (la spada dell'insegna): lasciato com'e', si rifa' con le case.
+- Comandi: build_griglia.py --only archivista_capo, --mosse pioggia_di_libri cancellatura silenzio chiudi_il_libro.
