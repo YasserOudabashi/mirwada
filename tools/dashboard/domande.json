@@ -141,5 +141,93 @@
   "tipo": "spiegazione",
   "quando": "2026-11-22",
   "testo": "Il Re dei Ratti è il primo boss grande (cella 160 pixel, più del doppio di Enel). Per ora è solo da guardare qui: nel gioco i boss avranno il loro posto quando li fai tutti (fase dei nemici e boss)."
+ },
+ {
+  "id": "s14-turbine",
+  "k": "prova:turbine",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Rifatto: ora gira rasoterra attorno ai piedi, si allarga di più mentre gira e alza un po' di polvere. Nell'anteprima Enel è vicino al lupo e il colpo lo prende."
+ },
+ {
+  "id": "s15-carica",
+  "k": "prova:carica_spalla",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Sistemato: nell'anteprima Enel corre fino al lupo, lo colpisce e il lupo barcolla all'indietro. Vale anche per le altre abilità che fanno danno da vicino: ora arrivano davvero sul lupo."
+ },
+ {
+  "id": "s16-disinnesco",
+  "k": "prova:disinnesco",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Hai ragione, non si capiva, e il vecchio disegno (una trappola) ingannava. Oggi nel gioco questa abilità NON fa danno: toglie da te fino a 2 effetti negativi (veleno, maledizioni, debolezze). Le trappole nel gioco non esistono. Ho rifatto il disegno per dirlo: una ruota dentata attorno a te, i due mali legati col filo, il filo si taglia e cadono a pezzi. Sotto ti chiedo se vuoi che faccia anche danno."
+ },
+ {
+  "id": "d5-disinnesco-danno",
+  "k": "prova:disinnesco",
+  "tipo": "domanda",
+  "quando": "2026-12-23",
+  "testo": "Vuoi che il Disinnesco faccia anche qualcosa contro i nemici?",
+  "opzioni": [
+   "No, va bene che pulisca solo me",
+   "Sì: i mali tolti esplodono addosso ai nemici vicini (danno ad area piccolo)",
+   "Sì: rompe la guardia del nemico davanti (tanto sbilanciamento, poco danno)",
+   "Sì, e metti anche le trappole vere nel mondo da disinnescare"
+  ]
+ },
+ {
+  "id": "s17-dettagli",
+  "k": "prova:oggetto_pergamena_alba",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Fatto, su tutte le schede: oggetti (cosa migliora e peggiora coi numeri, come si usa, quanto costa, dove si trova, a cosa serve), abilità (danno, costo, ricarica, di chi è), nemici e boss (danno, vista, segnale, fasi), personaggi (chi è, dove sta e quando), animali (dove, quando, come scappano) e animazioni (tempi e fotogrammi). Scrivendola ho scoperto che questa pergamena non si trovava da nessuna parte nel gioco: ora la vende Greta."
+ },
+ {
+  "id": "s18-granchio",
+  "k": "prova:granchio_corazzato",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Non si vedeva per un errore della pagina, non del disegno: sistemato, riguardalo."
+ },
+ {
+  "id": "s19-pugnalata",
+  "k": "prova:pugnalata_furtiva",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Fatto per tutte le abilità: ora vedi Enel che la lancia e il lupo che la subisce, più l'effetto da solo sotto."
+ },
+ {
+  "id": "s20-botteghe",
+  "k": "prova:edificio_bottega",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ogni bottega ora è diversa (fornaio, pescivendolo, speziale, armaiolo, sarta): muro, tetto, tenda, merce e insegna propri. Doppioni al massimo due, mai tre."
+ },
+ {
+  "id": "s21-alfiere",
+  "k": "prova:alfiere_spettrale",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Corretto prima che lo guardassi: portava lo stendardo a testa in giù e lo trascinava. Ora lo tiene dritto. Stessa cosa per l'alabarda della Guardia corrotta. E tutti i nemici umani tengono l'arma in mano quando li colpisci e la lasciano cadere quando muoiono (prima spariva)."
+ },
+ {
+  "id": "s22-cervo-rosso",
+  "k": "prova:cervo_corna_rosse",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Corretto: le corna erano due bastoncini, ora sono ramificate e di profilo si vedono tutte e due."
+ },
+ {
+  "id": "d6-arma-visibile",
+  "k": "prova:enel",
+  "tipo": "domanda",
+  "quando": "2026-12-23",
+  "testo": "Mi hai dato due risposte diverse: qui sul sito «lo spadone resta sempre», in chat «sì, vorrei vedere» l'equipaggiamento addosso. Quale vale?",
+  "opzioni": [
+   "Si deve vedere: arma, armatura e oggetti cambiano la figura",
+   "Solo l'arma cambia, il resto no",
+   "Lo spadone resta sempre"
+  ]
  }
 ]

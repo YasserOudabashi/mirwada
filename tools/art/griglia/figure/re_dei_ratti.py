@@ -101,8 +101,8 @@ def _pancia_mannaia(tela, v, g, posa):
     """La pancia nuda cucita che sporge dal manto, e la lama larga e piatta della mannaia (non una clava)."""
     avanti = np.cross(g["su"], g["destra"])
     pc = g["bacino"] + g["su"] * 6.5 + avanti * 2.5
-    d = g["arma_dir"]
-    pomo = g["mano_r"] - d * 2.6
+    d = g["arma_d"]
+    pomo = g["arma_pomo"]
     perp = np.cross(d, np.array([0, 0, 1.0]))
     if np.linalg.norm(perp) < 0.2:
         perp = np.cross(d, np.array([0, 1.0, 0]))

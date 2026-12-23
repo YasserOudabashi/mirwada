@@ -50,17 +50,18 @@ Il principio architetturale e' uno: il codice implementa primitive parametriche 
 - CI: GitHub Actions su push a main e sulle pull request (validator + suite con il controllo degli errori nascosti). Dal 29.10 tutto il lavoro e' su main; i controlli della CI si guardano solo quando li chiede l'utente.
 - Rigenerare l'arte: tools/art/build_*.py; il mondo con tools/art/esporta_mondo.py (circa 1 ora per tutto; --edifici, --barca, --varchi, --sottosuolo, --solo-blocchi per le parti).
 - Repo: https://github.com/YasserOudabashi/mirwada. Nota IP nel CLAUDE.md: non distribuibile ne' monetizzabile coi nomi attuali.""",
-    "Cosa migliorare": """Dopo i giri di disegni test (22-23.11.2026):
+    "Cosa migliorare": """Dopo il controllo generale (23.12.2026):
 
 - Una parte dell'arte del gioco e' ancora nello stile vecchio (forge3d 3D): NPC generici, interni, mondo, icone in uso.
 - I boss nuovi, gli edifici, gli effetti unici e le icone non sono ancora collegati nel gioco: si collegano dopo l'approvazione.
-- L'equipaggiamento cambia solo i numeri: Enel ha sempre lo spadone (decisione del 21.11: deve vedersi, US-8C08; sul sito una risposta diversa, da confermare).
-- Difetti noti: i libri dell'Archivista Capo passano davanti alla faccia di profilo, le corna del cervo rosso di profilo sono da un lato solo, la piuma dei venti sembra una scaletta.
-- Non c'e' nessun file audio; 7 percorsi di fusione su 8 sono stub; l'inglese manca per gran parte dei testi.""",
-    "Prossimi punti": """In ordine (prd.json, 47 story aperte):
+- L'equipaggiamento cambia solo i numeri: Enel ha sempre lo spadone (US-8C08; due risposte diverse dell'utente, domanda d6 sul sito).
+- Difetti noti: la piuma dei venti sembra una scaletta; quattro test contano sull'ordine della suite.
+- Audio: 27 suoni veri (CC0), nessuna musica; 7 percorsi di fusione su 8 sono stub; l'inglese manca per gran parte dei testi.""",
+    "Prossimi punti": """In ordine (prd.json, 55 story aperte):
 
-- Leggere i giudizi dell'utente sul giro doppio (US-8C10) e sistemare le note; poi il prossimo giro di disegni test quando lo chiede.
-- Collegare nel gioco l'arte approvata: edifici nel mondo, effetti per abilita' (vfx.json), icone (data/ui/icone.json), boss.
+- Leggere i giudizi dell'utente sulle schede rifatte (US-8C11) e le risposte alle domande d4, d5, d6; poi il prossimo giro di disegni test quando lo chiede.
+- Collegare nel gioco l'arte approvata: edifici nel mondo, effetti per abilita' (vfx.json), icone (data/ui/icone.json), boss (US-8C12, US-8C17, US-1506).
+- Note del 18.11 su mercato, cantiere, campo di battaglia, case degli NPC e libro (US-8C13..16).
 - Equipaggiamento visibile su Enel (US-8C08) e schivata diversa per Pathway (risposta dell'utente in sospeso).
 - Fasi 15-17: nemici e boss col bestiario deciso, audio, rilascio (US-1501..US-1704).
 - Fase 12 Mondo vivo (US-1200 poi US-1201..), fusioni (US-7B01..07), inglese (US-EN01..05).""",

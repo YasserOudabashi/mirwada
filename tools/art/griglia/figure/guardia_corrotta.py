@@ -23,14 +23,13 @@ TESTA = {
     "left": [".......ii.....", ".....iIIIIi...", "...kIIIIIIIIk.", "..kIIIIIIIIIIk", "kkkkkkkkkkkkk.", "..KKSSSSIIIk..", "..SESSSSIIIk..", ".SSSSSSdIIk...", "bbbbSSSSdk....", "..KSSSSSd.....", "...dddddd....."],
 }
 S = dict(P.S, falde=5.0, sciarpa=False, fiale=False, busto="tabarda", braccio="maglia", avambraccio="stivali", gamba="maglia", piede="stivali", camicia="maglia", larghezza=(5.8, 6.8),
-         arma=dict(manico=10.0, guardia=0, lama=24.0, spessa=(0.8, 0.8), punta=3.0, rampa="asta", elsa="asta", metallo="ferro"))
+         arma=dict(presa=11.0, manico=10.0, guardia=0, lama=28.0, spessa=(0.8, 0.8), punta=3.0, rampa="asta", elsa="asta", metallo="ferro"))
 
 
 def _scure(tela, v, g, posa):
     """La scure e la punta di ferro in cima all'asta dell'alabarda."""
-    d = g["arma_dir"]
-    pomo = g["mano_r"] - d * 2.6
-    tip = pomo + d * 24.0
+    d = g["arma_d"]
+    tip = g["arma_pomo"] + d * 28.0
     perp = np.cross(d, np.array([0, 0, 1.0]))
     if np.linalg.norm(perp) < 0.2:
         perp = np.cross(d, np.array([0, 1.0, 0]))
@@ -45,7 +44,7 @@ def _scure(tela, v, g, posa):
 
 EXTRA = (_scure,)
 
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _umano_nemico.anim_nemico(asta=True)
 
 
 def disegna(tela, v, g, posa):

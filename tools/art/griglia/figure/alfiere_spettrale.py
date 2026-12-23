@@ -24,13 +24,12 @@ TESTA = {
     "left": ["....WWWWWW....", "...WWWWWWWWW..", "..SSWWWWWWWWW.", "..SKSWWWWWWWW.", "..KESSWWWWWWW.", ".SSSSSSWWWWWW.", "..SKKSSWWWWW..", "...SSSSWWWW...", "....ssWWWW....", "......WWW....."],
 }
 S = dict(P.S, falde=6.0, sciarpa=False, fiale=False, busto="armatura", braccio="armatura", avambraccio="veste", gamba="veste", piede="armatura", camicia="veste", larghezza=(5.0, 6.2),
-         arma=dict(manico=6.0, guardia=0, lama=26.0, spessa=(0.7, 0.7), punta=2.0, rampa="asta", elsa="asta", metallo="ferro"))
+         arma=dict(presa=11.0, manico=6.0, guardia=0, lama=30.0, spessa=(0.7, 0.7), punta=2.0, rampa="asta", elsa="asta", metallo="ferro"))
 
 
 def _stendardo(tela, v, g, posa):
     """Il drappo blu strappato appeso sotto la punta dell'asta, con la spada bianca."""
-    d = g["arma_dir"]
-    tip = g["mano_r"] - d * 2.6 + d * 24.0
+    tip = g["arma_pomo"] + g["arma_d"] * 28.0
 
     def f():
         x, y = v.xy(tip)
@@ -42,7 +41,7 @@ def _stendardo(tela, v, g, posa):
 
 EXTRA = (_stendardo,)
 
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _umano_nemico.anim_nemico(asta=True)
 
 
 def disegna(tela, v, g, posa):

@@ -1827,3 +1827,28 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - [2026-12-23] generale — il container cloud si rinnova: Godot va riscaricato (4.3-stable da GitHub releases) nella
   scratchpad, python-docx reinstallato; il lavoro sta solo nei commit pushati.
 - [2026-12-23] generale — le costanti del sito che leggono D (dati) vanno calcolate al momento, non al caricamento.
+
+## 2026-12-23 — US-8C11: controllo generale (richiesta dell'utente: "vedi se c'e' da sistemare qualcosa")
+- Tasti: `parata` e `attacco_pesante` erano tutti e due su K (project.godot, da US-8C02): la parata parte prima e blocca
+  il pesante, che da tastiera non partiva MAI. Parata su L (come nell'arena del sito) o tasto destro. Provato con un
+  InputEventKey vero, prima e dopo. `attacco_pesante` si puo' cambiare dal libro (settings_store AZIONI). Via lo schema
+  dei comandi del colophon (COLOPHON_SCHEMA_COMANDI): doppione e sbagliato. Test nuovi in test_settings: nessun tasto fa
+  due cose, ogni azione si puo' cambiare.
+- Oggetti introvabili: 16 su 359 senza nessuna fonte (cuoio_conciato serviva a forgia, biblioteca e deposito). Fonti come
+  diceva prd-design-oggetti-economia: cuoio da Bruno e Greta, reagenti da Sidon, sigilli minori e pergamene da Greta e
+  Dario; i tre maledetti solo nei forzieri (cripta, fogne; peso 1). Il validator ora da' errore se un oggetto non ha fonti.
+- Note del 23/11: turbine (cella 96, anello ai piedi, raggio 18->35), disinnesco ridisegnato (nel gioco toglie 2 effetti
+  negativi da chi lancia: niente danno, le trappole non esistono, il `raggio` non e' usato), anteprime delle abilita' con
+  danno che arrivano sul lupo e lo fanno barcollare (pagina.html abilitaInScena), dettagli su ogni scheda (info.py
+  schede_prova, dettagli_oggetto). build.py SCHEDA_RIFATTA: le note chiuse senza cambiare il disegno tornano da testare
+  (sei del 19-22/11 erano rimaste bloccate fra le mandate).
+- Figure (motore): `presa` dell'arma, pose ASTA (stendardo e alabarda dritti, affondo tenuto a meta' asta), `arma_a_terra`
+  e arma in mano in stagger/death per tutti i nemici umani (spariva), g["arma_pomo"]/g["arma_d"] per i pezzi attaccati
+  all'arma, fodero che si stende quando si cade. Cervo rosso: corna a rami, due anche di profilo. Archivista: tre libri
+  ognuno alla sua profondita'. Enel, lupo e tutto cio' che e' approvato: fogli identici byte per byte.
+- Comandi: build_griglia.py --only <id>, --effetti; generate_all.py --only nemico_base (nessun seed: niente caso).
+- Documenti: CLAUDE.md, prossimi-passi, README, roadmap, documentazione, previsti.json allineati (davano per mancanti
+  suoni, nemici diversi e finale). Story nuove US-8C12..19 per le note del 18/11 rimaste senza.
+- Verifiche: 1105 test verdi, validator 0 errori, sito controllato con Playwright (340 schede).
+- Aperto: test_sigillato (2), test_vertical_slice e test_synergy_engine contano sull'ordine della suite; la piuma dei
+  venti (approvata) sembra una scaletta; domande d4, d5, d6 sul sito; PR #11 da unire quando lo dice l'utente.

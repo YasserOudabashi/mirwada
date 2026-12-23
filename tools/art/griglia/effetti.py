@@ -837,24 +837,33 @@ def scavo(n, S=64):
 
 
 def disinnesco(n, S=64):
-    """paragon_disinnesco (davanti): sopra la trappola compare lo schema con le linee e gli ingranaggi, un filo
-    acceso viene tagliato da due lame a forbice, le scintille si spengono."""
+    """paragon_disinnesco (sul corpo): toglie da chi lancia fino a 2 effetti negativi. Uno schema a cerchio con gli
+    ingranaggi si accende attorno al corpo, i due mali legati a lui (un filo ciascuno) vengono agganciati, il filo si
+    taglia con una scintilla e il male cade a pezzi."""
+    cx, cy = S / 2, S / 2
+
     def d(liv, X, Y, t):
-        _metti(liv, (np.abs(X - 32) <= 10) & (np.abs(Y - 36) <= 8), SCURO)
-        for k in range(3):
-            _metti(liv, (np.abs(Y - (30 + k * 6)) <= 0.4) & (np.abs(X - 32) <= 9), PRIMARIO)
-        ang = np.arctan2(Y - 36, X - 22)
-        _metti(liv, (np.hypot(X - 22, Y - 36) <= 5) & (np.cos((ang - t * 6) * 6) > 0), PRIMARIO)
-        taglio = t > 0.5
-        _metti(liv, _lin(X, Y, 32, 28, 44, 18, 0.8) & ~(taglio & (np.abs(X - 38) <= 1.5)), ACCENTO)
-        if not taglio:
-            for k in range(5):
-                a = k * 1.3 + t * 20
-                _metti(liv, np.hypot(X - (44 + math.cos(a) * 3), Y - (18 + math.sin(a) * 3)) <= 0.8, ACCENTO)
-        cl = min(max(t - 0.35, 0) / 0.15, 1)
-        for verso in (-1, 1):
-            _metti(liv, _lin(X, Y, 38 - 6, 23 + verso * 6 * (1 - cl), 38 + 2, 23, 0.8), PRIMARIO)
-    return _frame(n, S, d, lampo=lambda X, Y: (np.abs(X - 32) <= 10) & (np.abs(Y - 36) <= 8))
+        rr, ang = np.hypot(X - cx, Y - cy), np.arctan2(Y - cy, X - cx)
+        if t < 0.9:                               # lo schema: una ruota dentata sottile che gira piano
+            _metti(liv, np.abs(rr - 26) <= 0.9, PRIMARIO)
+            _metti(liv, (rr >= 26) & (rr <= 29.5) & (np.cos(ang * 10 + t * 5) > 0.45), PRIMARIO)
+        for lato, quando in ((-1, 0.4), (1, 0.62)):
+            mx, my = cx + lato * 17, cy - 7
+            if t < quando:                        # il male (un grumo con le spine) legato al corpo dal filo
+                _metti(liv, _lin(X, Y, cx + lato * 4, cy + 2, mx, my, 0.6), ACCENTO)
+                a = np.arctan2(Y - my, X - mx)
+                _metti(liv, np.hypot(X - mx, Y - my) <= 3.6 + 1.6 * np.cos(a * 5 + t * 9), SCURO)
+                _metti(liv, np.hypot(X - mx, Y - my) <= 1.3, ACCENTO)
+            else:                                 # tagliato: scintilla a croce, poi i pezzi che cadono
+                k = (t - quando) / (1 - quando)
+                tx, ty = cx + lato * 11, cy - 3
+                if k < 0.4:
+                    _metti(liv, ((np.abs(X - tx) <= 0.6) | (np.abs(Y - ty) <= 0.6)) &
+                           (np.hypot(X - tx, Y - ty) <= 6 * (1 - k)), ACCENTO)
+                for q in range(4):
+                    px, py = mx + (q - 1.5) * (2 + k * 5), my + k * k * 26 - (q % 2) * 3
+                    _metti(liv, np.hypot(X - px, Y - py) <= 1.8 * (1 - k * 0.7), SCURO)
+    return _frame(n, S, d, lampo=lambda X, Y: np.abs(np.hypot(X - cx, Y - cy) - 26) <= 2.5)
 
 
 def carica_spalla(n, S=64):
@@ -878,18 +887,25 @@ def carica_spalla(n, S=64):
     return _frame(n, S, d, lampo=lambda X, Y: _ell(X, Y, 26, 36, 6, 10))
 
 
-def turbine(n, S=64):
-    """tg_turbine (sul corpo): l'arma gira tutt'intorno a chi lancia: un anello di tagli che ruota, piu' veloce e
-    piu' largo, con le scie, poi si apre e si spegne."""
+def turbine(n, S=96):
+    """tg_turbine (sul corpo, ai piedi): l'arma gira rasoterra tutt'intorno a chi lancia: un anello di tagli basso, a
+    terra, che si allarga mentre gira e alza la polvere, poi si spegne."""
+    cx, cy = S / 2, S / 2 + 20                    # l'altezza dei piedi quando il foglio e' centrato sul corpo
+
     def d(liv, X, Y, t):
-        rr = np.hypot(X - 32, (Y - 40) * 1.8)
-        ang = np.arctan2((Y - 40) * 1.8, X - 32)
-        r = 14 + t * 10
+        rr = np.hypot(X - cx, (Y - cy) * 2.2)
+        ang = np.arctan2((Y - cy) * 2.2, X - cx)
+        r = 18 + t * 17
         giro = t * 14
-        banda = (np.abs(rr - r) <= 3 * (1 - max(t - 0.7, 0) * 3))
-        _metti(liv, banda & (np.cos(ang * 3 - giro) > 0.2), PRIMARIO)
-        _metti(liv, banda & (np.cos(ang * 3 - giro) > 0.85), ACCENTO)
-    return _frame(n, S, d, lampo=lambda X, Y: _ell(X, Y, 32, 40, 16, 9))
+        banda = np.abs(rr - r) <= 4.2 * (1 - max(t - 0.7, 0) * 2.6)
+        _metti(liv, banda & (np.cos(ang * 3 - giro) > 0.0), PRIMARIO)
+        _metti(liv, banda & (np.cos(ang * 3 - giro) > 0.8), ACCENTO)
+        if t < 0.8:                               # polvere che resta fuori dall'anello, piu' larga col giro
+            for k in range(6):
+                a = k * math.pi / 3 + t * 4
+                px, py = cx + math.cos(a) * (r + 7), cy + math.sin(a) * (r + 7) / 2.2 - 1 - t * 3
+                _metti(liv, _ell(X, Y, px, py, 3.0 * (1 - t) + 0.8, 1.8 * (1 - t) + 0.7), SCURO)
+    return _frame(n, S, d, lampo=lambda X, Y: _ell(X, Y, cx, cy, 20, 8))
 
 
 EFFETTI = {

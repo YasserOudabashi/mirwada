@@ -579,5 +579,6 @@ decide di farla davvero.
 ## Fasi 15-17 — Nemici e boss, Audio, Rilascio (aggiunte il 2026-11-10)
 
 > **PRD**: `006_PRD/prd-fasi-15-17-gioco-completo.md`. Dal controllo generale del 2026-11-10: per giocare tutto il
-> gioco servono nemici diversi (oggi tutti `nemico_base`), i file audio (oggi nessuno) e una partita intera provata
+> gioco servivano nemici diversi, i file audio e una partita intera provata (al 2026-12-23: 42 tipi di nemico e 27 suoni
+> ci sono, mancano le figure dei boss, la musica e la partita intera)
 > fino al finale con l'eseguibile per Windows. Ordine di tutto il backlog in `006_PRD/prossimi-passi.md`.

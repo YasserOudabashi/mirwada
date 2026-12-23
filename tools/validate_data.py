@@ -2453,6 +2453,34 @@ def main():
             f"nessuna fonte in gioco (ne' drop, ne' listino, ne' oggetti a "
             f"terra): {', '.join(_mancanti)}")
 
+    # US-8C11: OGNI oggetto deve potersi ottenere, non solo gli ingredienti delle formule (il cuoio conciato, che serve
+    # a forgia e biblioteca, non si trovava da nessuna parte). Alle fonti di sopra si sommano forzieri e case, interni,
+    # ricette, forgia, quest, esperimenti e le chiavi che il mondo posa da se' (mezzi.json).
+    for _t in tabelle_bottino.values():
+        fonti_trovate.update(_v.get("item_id") for _v in _t.get("voci", []))
+
+    def _raccogli(nodo, chiavi):
+        if isinstance(nodo, dict):
+            for _k, _v in nodo.items():
+                if _k in chiavi and isinstance(_v, str):
+                    fonti_trovate.add(_v)
+                _raccogli(_v, chiavi)
+        elif isinstance(nodo, list):
+            for _v in nodo:
+                _raccogli(_v, chiavi)
+
+    for _rel, _chiavi in ((("potions", "recipes.json"), {"item_id"}), (("forge", "blueprints.json"), {"item_id"}),
+                          (("potions", "experiment_outcomes.json"), {"produce"}), (("world", "mezzi.json"), {"chiave"})):
+        _raccogli(load_json(os.path.join(DATA, *_rel)) or {}, _chiavi)
+    for _dir, _campo in ((interni_dir, "oggetti"), (os.path.join(DATA, "quests"), "ricompense")):
+        for fn in sorted(os.listdir(_dir)) if os.path.isdir(_dir) else []:
+            if fn.endswith(".json"):
+                _raccogli((load_json(os.path.join(_dir, fn)) or {}).get(_campo, []), {"item_id"})
+    _introvabili = sorted(set(item_ids) - fonti_trovate)
+    if _introvabili:
+        err(f"data/items/: {len(_introvabili)} oggetti che nel gioco non si possono ottenere (ne' drop, negozi, terra, "
+            f"forzieri, ricette, forgia, quest): {', '.join(_introvabili)}")
+
     # --- fazioni (data/factions.json, US-615) ---
     tracked_ev0 = load_json(os.path.join(DATA, "schema", "tracked_events.json")) or {}
     ev_names0 = set(tracked_ev0.get("events", {}).keys())

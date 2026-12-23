@@ -50,7 +50,7 @@ def spiega(p):
         "fear": (f"Paura {_s(g('durata'))}" + (f" in un raggio di {g('raggio')} caselle" if g("raggio") else " sul bersaglio") + f"; resiste chi supera {g('soglia_resistenza')}.", "Il nemico scappa spaventato."),
         "heal": (f"Cura {g('quantita')} di vita " + ("subito" if g("istantaneo") else _s(g("durata"))) + f" a {'te' if g('bersaglio') in (None, 'self') else g('bersaglio')}.", "Ti cura."),
         "illusion": (f"Illusione '{str(g('tipo_illusione')).replace('_', ' ')}' di potenza {g('potenza')}, raggio {g('raggio')} caselle, {_s(g('durata'))}.", "Un'immagine falsa che inganna i nemici."),
-        "light_purify": (f"Luce di potenza {g('potenza')} in {g('raggio')} caselle: toglie gli stati negativi" + (" e abbassa la Sequenza" if g("riduce_sequenza") else "") + ".", "Luce che pulisce i mali."),
+        "light_purify": (f"Toglie da te fino a {g('potenza')} effetti negativi (veleno, maledizioni, debolezze, status col bordo rosso). Non fa danno.", "Ti pulisce dai mali: non colpisce i nemici."),
         "mind_read": (f"Legge {str(g('rivela', '')).replace('_', ' ')} (profondita' {g('profondita')}) entro {g('raggio')} caselle.", "Capisci cosa pensa il nemico."),
         "plant_growth": (f"Fa crescere {str(g('specie', '')).replace('_', ' ')} in {g('raggio')} caselle a velocita' {g('velocita')}" + (", restano" if g("persistente") else "") + ".", "Fa spuntare piante."),
         "possess": (f"Prende i {str(g('controllo', '')).replace('_', ' ')} del bersaglio {_s(g('durata'))}; il tuo corpo prende {g('vulnerabilita_corpo', 0) * 100:.0f}% di danno in piu'; resiste oltre {g('soglia_resistenza')}.", "Controlli un nemico."),
@@ -84,6 +84,69 @@ def _layouts():
 
 def _in_zona(x, y, r):
     return r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3]
+
+
+INTERE = {"hp_max", "spiritualita_max", "velocita"}          # stat in punti; le altre sono frazioni (0.1 = 10%)
+
+
+def _stat(s, v, molt=False):
+    return f"{STAT.get(s, s.replace('_', ' '))} " + (f"{v:+g}" if s in INTERE and not molt else f"{v * 100:+.0f}%")
+
+
+def _effetto_sigillo(e, abil):
+    if e["tipo"] == "stat_modifier":
+        return _stat(e["stat"], e["valore"], e.get("moltiplicativo"))
+    if e["tipo"] == "tag_grant":
+        return f"da' il tag '{e['tag']}' (accende le sinergie che lo chiedono)"
+    a = abil.get(e.get("ability_id"), {})
+    return f"ti fa usare {a.get('nome', e.get('ability_id'))}: " + " ".join(spiega(p)[0] for p in a.get("_prim", []))
+
+
+def dettagli_oggetto(it, abil, sigilli, tr):
+    """-> [[titolo, righe]]: cosa migliora, cosa peggiora, come si usa, quanto vale. Tutto dai dati dell'oggetto."""
+    su, giu, uso, cat = [], [], [], it.get("categoria")
+    for st, v in (it.get("stat_modifiers") or {}).items():
+        (su if v > 0 else giu).append(_stat(st, v))
+    col = it.get("effetto_collaterale")
+    if col:
+        giu.append({"follia_al_secondo": f"finche' lo indossi la follia sale di {col.get('valore')} al secondo",
+                    "spiritualita_drain_al_secondo": f"finche' lo indossi perdi {col.get('valore')} di spiritualita' al secondo",
+                    "tag_negativo": f"finche' lo indossi porti il tag '{col.get('tag')}'"}.get(col["tipo"], col["tipo"]))
+    if cat == "equip":
+        uso.append(f"Libro, pagina Indosso: va nello slot {it.get('slot')}. L'effetto vale finche' lo indossi.")
+        n = it.get("slot_sigilli", 0)
+        uso.append(f"ci si incastonano {n} sigill{'o' if n == 1 else 'i'}" if n else "non accetta sigilli")
+    elif cat == "sigillo":
+        sg = sigilli.get(it.get("sigillo_ref"), {})
+        if sg.get("effetto"):
+            su.append(_effetto_sigillo(sg["effetto"], abil))
+        if sg.get("effetto_collaterale"):
+            giu.append(_effetto_sigillo(sg["effetto_collaterale"], abil))
+        uso.append("Libro, pagina Indosso: si incastona in un pezzo indossato che ha uno slot per i sigilli libero; si puo' togliere e torna nello zaino.")
+    elif it.get("effetto"):
+        su.append(spiega(it["effetto"])[0])
+        uso.append("Libro, zaino: si usa e si consuma (1 per volta).")
+    elif it.get("stored_ability_id"):
+        a = abil.get(it["stored_ability_id"], {})
+        su.append(f"Contiene l'abilita' {a.get('nome', it['stored_ability_id'])}: " + " ".join(spiega(p)[0] for p in a.get("_prim", [])))
+        uso.append("Libro, zaino: la lanci una volta sola, anche se non e' del tuo Pathway, senza pagare spiritualita' e senza ricarica; poi la pergamena sparisce.")
+    elif it.get("insegna_ricetta"):
+        uso.append("Libro, zaino: leggendola impari per sempre la ricetta " + it["insegna_ricetta"].replace("ric_", "").replace("_", " ") + "; poi sparisce.")
+    elif it.get("stored_flag"):
+        uso.append("Libro, zaino: leggendolo impari per sempre quello che apre certi luoghi (" + it["stored_flag"].replace("_", " ") + "); poi sparisce.")
+    elif it.get("nutre_pet"):
+        uso.append("Si da' al compagno animale: serve a farlo crescere.")
+    elif cat == "valuta":
+        uso.append("E' denaro: si spende nei negozi.")
+    elif cat == "ingrediente":
+        uso.append("Si mette nelle pozioni (libro, Prepara)" + ("; si puo' anche piantare nell'orto della base." if it.get("coltivabile") else "."))
+    elif cat == "materiale":
+        uso.append("Non si usa da solo: serve per le cose elencate sotto.")
+    mult = {l["id"]: l["moltiplicatore_prezzo"] for l in j("data", "schema", "item_rarity.json")["livelli"]}[it.get("rarita") or "comune"]
+    prezzo = int(it.get("valore", 0) * mult)
+    return [["Cosa migliora", su], ["Cosa peggiora", giu if giu or not su else ["niente"]], ["Come si usa", uso],
+            ["Rarita' e prezzo", [str(it.get("rarita") or "comune").replace("_", " "),
+                                  f"costa {prezzo} monete, si rivende a {max(1, prezzo // 2)}" if prezzo else "non si compra"]]]
 
 
 def costruisci(dati, tr):
@@ -123,8 +186,30 @@ def costruisci(dati, tr):
     for tab, t in bott["tabelle"].items():
         if tab.startswith("_"):
             continue
+        pesi = sum(v["peso"] for v in t.get("voci", []))
         for v in t.get("voci", []):
-            f(v["item_id"], f"nei forzieri e nelle case (tabella {tab})")
+            f(v["item_id"], ("a terra nelle case" if tab == "casa" else f"nei forzieri: {tab}") + f" ({v['peso'] / pesi * 100:.0f}% a ogni estrazione, {t['tiri'][0]}-{t['tiri'][1]} estrazioni)")
+    mezzi = j("data", "world", "mezzi.json")
+    for m, cosa in (("volo", "fa volare (tasto V)"), ("soglia_faro", "apre la soglia del faro verso la Frontiera")):
+        f(mezzi[m]["chiave"], "nel mondo: " + str(mezzi[m].get("chiave_luogo", "osservatorio dell'Archivio")).replace("_", " "))
+        usi.setdefault(mezzi[m]["chiave"], []).append(cosa)
+    for b in j("data", "forge", "blueprints.json")["blueprints"].values():
+        mat = ", ".join(f"{n} {no(i)}" for i, n in b["materiali"].items())
+        f(b["output"]["item_id"], f"si forgia nella forgia della base ({mat})")
+        for i, n in b["materiali"].items():
+            usi.setdefault(i, []).append(f"forgia: {n} per {no(b['output']['item_id'])}")
+    for rid, r in j("data", "base", "rooms.json")["rooms"].items():
+        for liv, l in enumerate(r["livelli"], 1):
+            for i, n in l["costo"].items():
+                usi.setdefault(i, []).append(f"base: {n} per {rid.replace('_', ' ')} livello {liv}")
+    for st in j("data", "structures", "core.json")["structures"]:
+        for i, n in (st.get("costo") or {}).items():
+            usi.setdefault(i, []).append(f"base: {n} per {st['id'].replace('_', ' ')}")
+    for fi in glob.glob(os.path.join(DATA, "quests", "*.json")):
+        q = json.load(open(fi, encoding="utf-8"))
+        for r in q.get("ricompense", []):
+            if r.get("item_id"):
+                f(r["item_id"], "ricompensa di una quest: " + tr(q.get("name_i18n"), q.get("name", q["id"])))
     for n in j("data", "npc", "roster.json")["npcs"]:
         for i in (n.get("vendor") or {}).get("listino", []):
             f(i, "in vendita da " + nome_npc.get(n["id"], n["id"]))
@@ -142,12 +227,18 @@ def costruisci(dati, tr):
             rit = s.get("advancement_ritual") or {}
             for i in rit.get("sacrifices", []) + rit.get("sigils", []):
                 usi.setdefault(i, []).append(f"rituale di {pw['nome']}, Sequenza {s['sequence']}")
+    grezzi = {i["id"]: i for fi in glob.glob(os.path.join(DATA, "items", "*.json"))
+              for i in json.load(open(fi, encoding="utf-8")).get("items", [])}
+    abil = {a["id"]: a for pw in dati["tecniche"]["pathway"] for s in pw["sequenze"] for a in s["abilita"]}
+    sigilli = j("data", "sigils", "core.json")["sigils"]
     icone = {}
     for o in dati["oggetti"]:
         icone.setdefault(o["icona"], []).append(o["nome"])
     for o in dati["oggetti"]:
         k = "oggetto:" + o["id"]
         add(k, "Cos'e'", [o["descrizione"]])
+        for titolo, righe in dettagli_oggetto(grezzi.get(o["id"], {}), abil, sigilli, tr):
+            add(k, titolo, righe)
         add(k, "Dove si trova", sorted(set(fonti.get(o["id"], []))) or ["in nessun posto dei dati: non si trova ancora nel gioco"])
         add(k, "A cosa serve", sorted(set(usi.get(o["id"], []))))
         altri = [x for x in icone.get(o["icona"], []) if x != o["nome"]]
@@ -211,11 +302,22 @@ def costruisci(dati, tr):
                     drop_di.setdefault(n.get("tipo"), set()).update(items)
     spiega_comp = {"mischia": "si avvicina e colpisce da vicino", "distanza": "resta lontano e tira", "carica": "prende la rincorsa e carica in linea retta",
                    "volo": "vola sopra i dislivelli (non sopra l'acqua)"}
+    gregari = {}
+    for b in dati["boss"]:
+        for i, fase in enumerate(b["fasi"] or [], 1):
+            if fase.get("gregari"):
+                gregari.setdefault(fase["gregari"]["tipo"], []).append(f"arriva con {b['nome']}, fase {i} (x{fase['gregari']['quanti']})")
+    tell = j("data", "audio.json").get("telegraph", {})
+    come = {"schivabile": "si schiva o si para", "parabile": "si para o si schiva", "solo_schivata": "NON si para: si schiva"}
     for n in dati["nemici"]:
         k = "nemico:" + n["id"]
+        q, te = n["numeri"], tell.get(n["numeri"].get("telegraph"), {})
+        add(k, "Numeri", [f"danno a colpo {q['danno_attacco']}", f"ti vede da {q['raggio_aggro']} unita' (32 = una casella), colpisce da {q['raggio_attacco']}",
+                          f"postura {q['postura_massimo']}: finita quella barcolla", f"dopo un colpo resta scoperto {q['recupero_s']} s",
+                          f"segnale prima dell'attacco {te['anticipo_ms']} ms, {come.get(te.get('categoria'), te.get('categoria', ''))}" if te.get("anticipo_ms") else None])
         add(k, "Come combatte", [spiega_comp.get(n["comportamento"], n["comportamento"]),
                                  "tell lungo e leggibile" if n["rarita"] == "comune" else "tell corto: piu' teso da affrontare"])
-        add(k, "Dove", [f"{r.replace('_', ' ')} ×{c}" for r, c in n["dove"].items()] or ["non posato nel mondo"])
+        add(k, "Dove", [f"{r.replace('_', ' ')} ×{c}" for r, c in n["dove"].items()] + gregari.get(n["id"], []) or ["non ancora posato nel mondo"])
         add(k, "Cosa lascia", sorted(no(i) for i in drop_di.get(n["id"], [])))
     for b in dati["boss"]:
         k = "boss:" + b["id"]
@@ -253,4 +355,93 @@ def costruisci(dati, tr):
                                                   "Colori: quelli del Pathway di chi la lancia."])
     for sid, s in dati["stati"].items():
         add("stato:" + sid, "Cos'e'", [s["descrizione"]])
+    schede_prova(dati, INFO, add, abil)
     return INFO
+
+
+# Le cose da testare (chiavi prova:<id>) mostrano la stessa scheda della cosa vera, piu' i dettagli dell'animazione:
+# richiesta dell'utente del 2026-11-23, "scrivi tutti i dettagli: oggetto, personaggio, animazione, animale".
+NPC_DI = {"rivale": "npc_aldo", "investigatore": "npc_doran", "guaritrice": "npc_vesna", "mercante": "npc_sidon"}
+LUOGO_DI = {"cattedrale": "cattedrale", "faro": "faro", "dogana": "dogana", "museo": "museo", "cantiere_navale": "cantiere_navale",
+            "casa_antica": "centro_antico", "casa_antica_pergola": "centro_antico", "casa_antica_loggia": "centro_antico",
+            "bottega": "piazza_mercato", "bottega_pesce": "piazza_mercato", "bottega_speziale": "piazza_mercato",
+            "bottega_armaiolo": "piazza_mercato", "bottega_sarta": "piazza_mercato", "taverna": "porto",
+            "casa_pescatore": "porto", "casa_operaia": "quartiere_operaio"}
+DANNO = {"projectile", "melee_arc", "dot", "decay"}
+QUANDO = {"idle": "quando sta fermo", "walk": "quando cammina", "dash": "quando schiva (Spazio)", "attack_light": "attacco leggero (J)",
+          "attack_heavy": "attacco pesante (K, tenendo premuto si carica)", "parry": "quando para (L)", "hurt": "quando viene colpito",
+          "death": "quando muore: l'ultimo fotogramma resta a terra", "cast": "quando lancia un'abilita'", "meditate": "quando medita",
+          "interact": "quando tocca porte, leve o persone", "pickup": "quando raccoglie da terra", "drink": "quando beve", "ritual": "durante un rituale",
+          "fly": "in volo", "sail": "in barca", "anticipo": "il segnale: subito prima di attaccare", "attack": "il colpo, dopo il segnale",
+          "stagger": "quando la sua postura si rompe o viene parato", "fuga": "quando scappa"}
+
+
+def schede_prova(dati, INFO, add, abil):
+    anim, g2 = j("data", "animations.json"), dati["giro2"]
+    copia = lambda da, a: INFO.setdefault(a, []).extend(INFO.get(da, []))
+    comb = dati["combattimento"]
+
+    def animazioni(chiave, cat, extra=None):
+        for nome, a in anim[cat].items():
+            if not isinstance(a, dict) or "frames" not in a:
+                continue
+            ms = a.get("durate_ms") or [int(1000 / float(a.get("fps", 8)))] * int(a["frames"])
+            fasi = [f"fotogrammi {f}: {', '.join(str(x + 1) for x in a[f])}" for f in ("anticipo", "attivi", "recupero") if isinstance(a.get(f), list)]
+            add(f"prova:{chiave}_{nome}", "Quando si vede", [QUANDO.get(nome)])
+            add(f"prova:{chiave}_{nome}", "Tempi", [f"{a['frames']} fotogrammi, {sum(ms) / 1000:.2f} secondi in tutto",
+                "si ripete" if a.get("loop", True) else "si fa una volta sola", "4 direzioni" if a.get("direzionale") else "una vista sola"] + fasi)
+            add(f"prova:{chiave}_{nome}", "Numeri", (extra or {}).get(nome, []))
+
+    leg, pes, sch = comb["attacco_leggero"], comb["attacco_pesante"], anim["personaggio"]["dash"]
+    animazioni("enel", "personaggio", {
+        "attack_light": [f"danno {leg['danno']}, sbilanciamento {leg['stagger']}, ventaglio di {leg['angolo']} gradi, raggio {leg['raggio']} unita' (32 = una casella)"],
+        "attack_heavy": [f"danno {pes['danno']}, sbilanciamento {pes['stagger']}, ventaglio di {pes['angolo']} gradi, raggio {pes['raggio']} unita'",
+                         f"caricato {pes['carica_max_s']} s: danno x{pes['danno_x']}, area x{pes['area_x']}"],
+        "dash": [f"invulnerabile dal fotogramma {sch['iframe_da'] + 1} al {sch['iframe_a'] + 1}"]})
+    for asp in g2["personaggi"] + [{"id": "mercante"}]:
+        copia("npc:" + NPC_DI[asp["id"]], "prova:" + asp["id"])
+        animazioni(asp["id"], "personaggio")
+    fauna = j("data", "world", "fauna.json")["specie"]
+    fugge = {"vola": "vola via", "corre": "scappa correndo", "resta": "non scappa"}
+    for asp in g2["animali"] + [{"id": "cervo"}]:
+        sp, k = fauna.get(asp["id"]), "prova:" + asp["id"]
+        add(k, "A cosa serve", ["Animale d'atmosfera: rende vivo il mondo, non combatte e non lascia niente."])
+        add(k, "Dove e quando", ["regioni: " + ", ".join(r.replace("_", " ") for r in sp["regioni"]), "momenti: " + ", ".join(m.replace("_", " ") for m in sp["momenti"]),
+                                 f"a gruppi di {sp['gruppo'][0]}-{sp['gruppo'][1]}, {sp['probabilita'] * 100:.0f}% di trovarne in ogni pezzo di mappa di 16x16 caselle"] if sp else
+            ["Non ancora nel mondo: ce lo metto quando approvi il disegno."])
+        if sp:
+            add(k, "Come si comporta", [f"{fugge.get(sp['fugge'], sp['fugge'])} se ti avvicini a {sp['raggio_fuga']} caselle, a {sp['velocita']} unita' al secondo"])
+        animazioni(asp["id"], "fauna")
+    tipi = {n["id"]: n["numeri"] for n in dati["nemici"]}
+    for asp in g2["nemici"] + [{"id": "lupo_della_luna", "k": "lupo"}]:
+        k, q = asp.get("k", asp["id"]), tipi.get(asp["id"], {})
+        copia("nemico:" + asp["id"], "prova:" + k)
+        animazioni(k, "nemico_base", {"attack": [f"danno {q.get('danno_attacco')} a colpo, poi resta scoperto {q.get('recupero_s')} s"]} if q else None)
+    for b in dati["boss"]:
+        for i, fa in enumerate(b["fasi"] or [], 1):
+            c = [f"{k.replace('_', ' ')}: {v}" for k, v in (fa.get("cfg") or {}).items()]
+            gr = fa.get("gregari")
+            add("boss:" + b["id"], f"Fase {i}", [f"da {fa['da'] * 100:.0f}% di vita", *c, f"arrivano {gr['quanti']} {gr['tipo'].replace('_', ' ')}" if gr else None])
+    for asp in g2["boss"]:
+        copia("boss:" + asp["id"], "prova:" + asp["id"])
+        animazioni(asp["id"], "nemico_base")
+    for o in g2["oggetti"]:
+        copia("oggetto:" + o["id"], "prova:oggetto_" + o["id"])
+    for e in dati["tecniche"]["effetti"]:
+        a = abil.get(e.get("abilita"))
+        if not (e.get("unico") and a):
+            continue
+        k, prim = "prova:" + e["sprite"][4:], a.get("_prim", [])
+        colpi = [spiega(p)[0] for p in prim if p.get("tipo") in DANNO]
+        add(k, "Fa danno ai nemici?", colpi or ["No: " + " ".join(spiega(p)[1] for p in prim)])
+        copia("abilita:" + a["id"], k)
+        add(k, "Come si usa", ["Libro, diagramma dei Pathway, «Abilita' nei tasti»: scegli uno dei quattro tasti (1-4), poi la lanci con quello."])
+    for e in dati["edifici_prova"]:
+        ed = e["id"].replace("edificio_", "")
+        lu = LUOGO_DI.get(ed)
+        add("prova:" + e["id"], "Dove andra'", [f"{lu.replace('_', ' ')} (Mirwada)" if lu else {"mulino": "villaggi della Valle", "capanna_paglia": "villaggi della Valle",
+                                                "torre_guardia": "Marche del Crepuscolo"}.get(ed, "da decidere"),
+                                                "Nel gioco c'e' ancora la casa di prima: questa ci va quando la approvi.",
+                                                f"grande {e['w'] / 64:.0f} caselle, alta {e['h'] / 64:.1f} a schermo"])
+        if lu:
+            copia("luogo:" + lu, "prova:" + e["id"])

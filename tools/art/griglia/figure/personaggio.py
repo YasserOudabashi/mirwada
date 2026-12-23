@@ -233,6 +233,8 @@ def disegna(tela, v, g, posa, st=None):
     if schiena and S.get("fodero") == "fianco":  # al fianco sinistro, punta in giu' e indietro (stocco, sciabola)
         avanti = np.cross(g["su"], g["destra"])
         d = -g["su"] * 0.7 - avanti * 0.75
+        if posa.get("cade", 0) > 0:              # chi cade all'indietro: il fodero si stende a terra, non ci entra
+            d[2] = max(d[2], -0.1)
         d /= np.linalg.norm(d)
         pomo = g["bacino"] - g["destra"] * 3.6 + g["su"] * 2.0 + avanti * 1.4
     elif schiena:                                # sulla schiena: elsa sopra la spalla destra, punta al fianco sinistro
@@ -240,11 +242,15 @@ def disegna(tela, v, g, posa, st=None):
         d = -g["su"] * 1.0 - g["destra"] * 0.75 - avanti * 0.55
         d /= np.linalg.norm(d)
         pomo = g["spalle_c"] + g["destra"] * 8.5 + g["su"] * 6.0 - avanti * 1.6
+    elif posa.get("arma_a_terra"):               # caduta di mano (morte dei nemici): stesa a terra accanto al corpo
+        d = np.array([0.25, -1.0, 0.0]) / np.hypot(0.25, 1.0)
+        pomo = np.array([8.0, S["arma"]["lama"] / 2, 0.6])
     else:
         d = g["arma_dir"]
-        pomo = g["mano_r"] - d * 2.6
+        pomo = g["mano_r"] - d * posa.get("presa", S["arma"].get("presa", 2.6))      # quanto manico sporge sotto la mano
 
     A = S["arma"]
+    g["arma_pomo"], g["arma_d"] = pomo, d        # per i pezzi attaccati all'arma (drappo, scure, turibolo)
 
     def arma():
         perp = np.cross(d, np.array([0, 0, 1.0]))

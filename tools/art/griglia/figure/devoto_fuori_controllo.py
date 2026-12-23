@@ -27,8 +27,8 @@ S = dict(P.S, falde=10.0, sciarpa=False, fiale=False, busto="saio", braccio="sai
 
 def _turibolo(tela, v, g, posa):
     """La sfera di ottone traforata in fondo alla catena, con il fumo che esce."""
-    d = g["arma_dir"]
-    tip = g["mano_r"] - d * 2.6 + d * 10.5
+    d = g["arma_d"]
+    tip = g["arma_pomo"] + d * 10.5
 
     def f():
         x, y = v.xy(tip)

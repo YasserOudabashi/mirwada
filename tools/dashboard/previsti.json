@@ -9,9 +9,9 @@
     {"sezione": "bestiario", "nome": "Varianti rare di notte", "tipo": "sistema", "cosa": "Lo stesso nemico con un altro colore, piu' frequente di notte; e nemici che escono solo di notte.", "story": "US-1507"},
     {"sezione": "bestiario", "nome": "Pagina Bestiario nel libro", "tipo": "pagina", "cosa": "Nome, punti deboli dopo averne battuti abbastanza, cosa lascia.", "story": "US-1507"},
     {"sezione": "personaggi", "nome": "Evocazioni nel mondo", "tipo": "figure", "cosa": "La primitiva summon mette una figura vera che combatte.", "story": "US-8B60a"},
-    {"sezione": "oggi", "nome": "Audio: effetti, musica, ambienti", "tipo": "audio", "cosa": "Nessun file audio: bip di prova e musiche mute.", "story": "US-1601..1605"},
+    {"sezione": "oggi", "nome": "Audio: musica e ambienti di regione", "tipo": "audio", "cosa": "27 suoni veri ci sono; mancano tutta la musica e 10 ambienti di regione.", "story": "US-1601..1605"},
     {"sezione": "paesi", "nome": "Mondo vivo: punti d'interesse, villaggi, dungeon", "tipo": "mondo", "cosa": "Fase 12 da riscrivere sul mondo generato.", "story": "US-1200"},
-    {"sezione": "paesi", "nome": "Monumenti di Mirwada (cattedrale, museo, mercato, dogana, cantiere)", "tipo": "arte", "cosa": "Ogni edificio speciale col suo disegno (note dell'utente, skill arte-architettura).", "story": "da scrivere"},
-    {"sezione": "tecniche", "nome": "Effetti unici per abilita'", "tipo": "arte", "cosa": "Oggi un effetto per primitiva ricolorato per Pathway: da decidere con l'utente (skill arte-effetti).", "story": "da scrivere"}
+    {"sezione": "paesi", "nome": "Monumenti di Mirwada (cattedrale, museo, mercato, dogana, cantiere)", "tipo": "arte", "cosa": "I disegni ci sono (pagina Da testare): vanno messi nel mondo quando li approvi.", "story": "US-8C12..14"},
+    {"sezione": "tecniche", "nome": "Effetti unici per abilita'", "tipo": "arte", "cosa": "34 disegni unici fatti, da collegare nel gioco; gli altri a giri.", "story": "US-8C17"}
   ]
 }

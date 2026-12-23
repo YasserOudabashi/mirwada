@@ -4,64 +4,64 @@
   "v": "a04ddd462090"
  },
  "prova:alfiere_spettrale": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "43f632758731"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "ef1465c318e2"
  },
  "prova:alfiere_spettrale_anticipo": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "3c8cc767e20b"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "dfc492bc0cf9"
  },
  "prova:alfiere_spettrale_attack": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "409025ffcaa5"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "6905da6ffe35"
  },
  "prova:alfiere_spettrale_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "f320201e7a4f"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "e7b4e1ce1af5"
  },
  "prova:alfiere_spettrale_idle": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "1caf99d24d76"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "683178e02cef"
  },
  "prova:alfiere_spettrale_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "0315901729cf"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "a9f968f2fc65"
  },
  "prova:alfiere_spettrale_walk": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "dc4d517a047c"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "89dd39821fa4"
  },
  "prova:analisi": {
   "dal": "2026-11-22T00:16:30Z",
   "v": "e1ad1d1dc3d9"
  },
  "prova:archivista_capo": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "076c7defac96"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "214d53d976c8"
  },
  "prova:archivista_capo_anticipo": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "279adf7ae35b"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "f68204f4fbc5"
  },
  "prova:archivista_capo_attack": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "9624a67e59a1"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "09a87f25bbd8"
  },
  "prova:archivista_capo_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "3f7c7a9c65e1"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "4ba42b1a06f9"
  },
  "prova:archivista_capo_idle": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "dc52b7963da6"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "45cfc0a6802d"
  },
  "prova:archivista_capo_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "029ce5cb623c"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "6ee3d67652c7"
  },
  "prova:archivista_capo_walk": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "9e1579232bb9"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "8f4ae0ea2121"
  },
  "prova:belva_dei_moli": {
   "dal": "2026-11-23T12:02:34Z",
@@ -120,8 +120,8 @@
   "v": "eb7fbcc805b0"
  },
  "prova:carica_spalla": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "d583b94e99ca"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "801c84f47738"
  },
  "prova:cavallo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -140,32 +140,32 @@
   "v": "951bdf0327dc"
  },
  "prova:cervo_corna_rosse": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "a68e61041bad"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "91094f9535ea"
  },
  "prova:cervo_corna_rosse_anticipo": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "297c9d5fb430"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "f9e7d4028e00"
  },
  "prova:cervo_corna_rosse_attack": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "abaa17cf9c71"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "84ab665f55f8"
  },
  "prova:cervo_corna_rosse_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "43cf35d3821f"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "16fb147724f9"
  },
  "prova:cervo_corna_rosse_idle": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "1ebf5fb4cf57"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "eeb4766e61f2"
  },
  "prova:cervo_corna_rosse_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "b621932de1b0"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "f6541754cec7"
  },
  "prova:cervo_corna_rosse_walk": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "6a2949e4ca4b"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "d9789823cebe"
  },
  "prova:cervo_fuga": {
   "dal": "2026-11-21T12:52:47Z",
@@ -188,8 +188,8 @@
   "v": "8c1228679642"
  },
  "prova:contrabbandiere_balestra": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "f82c387270fa"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "1a9102ed1648"
  },
  "prova:contrabbandiere_balestra_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -200,16 +200,16 @@
   "v": "cb37b94516f5"
  },
  "prova:contrabbandiere_balestra_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "8b94ce56db33"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "3b5fa07460d7"
  },
  "prova:contrabbandiere_balestra_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "ddabbdcf3dab"
  },
  "prova:contrabbandiere_balestra_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "8fcc4d150c91"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "691575b094fd"
  },
  "prova:contrabbandiere_balestra_walk": {
   "dal": "2026-11-23T12:02:34Z",
@@ -220,8 +220,8 @@
   "v": "d7f4280839dd"
  },
  "prova:custode_della_cripta": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "ab5846256815"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "673f5b1fc94b"
  },
  "prova:custode_della_cripta_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -232,24 +232,24 @@
   "v": "d7a16294477c"
  },
  "prova:custode_della_cripta_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "00f818ab5e67"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "be589beb4563"
  },
  "prova:custode_della_cripta_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "5418d1c9feb7"
  },
  "prova:custode_della_cripta_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "91899e22527a"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "d5145cab342e"
  },
  "prova:custode_della_cripta_walk": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "fa72ae9ac266"
  },
  "prova:devoto_fuori_controllo": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "ba5f17351022"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "8be234e69f8d"
  },
  "prova:devoto_fuori_controllo_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -260,32 +260,32 @@
   "v": "069fa3a4e153"
  },
  "prova:devoto_fuori_controllo_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "6835ab4814c4"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "a398d7a4900b"
  },
  "prova:devoto_fuori_controllo_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "fb7a2fc04ed0"
  },
  "prova:devoto_fuori_controllo_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "97989294c778"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "dbae81abe598"
  },
  "prova:devoto_fuori_controllo_walk": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "f0ba198b041e"
  },
  "prova:disinnesco": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "8fa18190e4e5"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "6beeb0d64266"
  },
  "prova:distillato_curativo": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "b0a62e828738"
  },
  "prova:edificio_bottega": {
-  "dal": "2026-11-22T00:16:30Z",
-  "v": "8b8fb8d83ed1"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "394eb6b6018d"
  },
  "prova:edificio_bottega_armaiolo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -312,8 +312,8 @@
   "v": "c9e1b46e6eab"
  },
  "prova:edificio_casa_antica": {
-  "dal": "2026-11-21T12:17:06Z",
-  "v": "74092ec0ef29"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "f55f65807dfc"
  },
  "prova:edificio_casa_antica_loggia": {
   "dal": "2026-11-21T12:52:47Z",
@@ -452,8 +452,8 @@
   "v": "4aacadb36a47"
  },
  "prova:granchio_corazzato": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "84dff1e21766"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "f2e70d9ef256"
  },
  "prova:granchio_corazzato_anticipo": {
   "dal": "2026-11-22T00:18:08Z",
@@ -468,8 +468,8 @@
   "v": "b732d4031f73"
  },
  "prova:granchio_corazzato_idle": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "94328d4b8f81"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "06854278c2c5"
  },
  "prova:granchio_corazzato_stagger": {
   "dal": "2026-11-22T00:18:08Z",
@@ -480,32 +480,32 @@
   "v": "c29372d0586c"
  },
  "prova:guardia_corrotta": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "ac520f89c97d"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "e9a92e22d793"
  },
  "prova:guardia_corrotta_anticipo": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "aec59089daf1"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "46ca4281bc9e"
  },
  "prova:guardia_corrotta_attack": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "d27d07445870"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "7e7bf98e8f70"
  },
  "prova:guardia_corrotta_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "f72054415c7c"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "be6971d56128"
  },
  "prova:guardia_corrotta_idle": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "8759305a94ab"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "fe4085daf8b9"
  },
  "prova:guardia_corrotta_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "f6c2ed560a88"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "a2108d876a34"
  },
  "prova:guardia_corrotta_walk": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "62893b9cb6c4"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "6a21e4eeca2f"
  },
  "prova:guaritrice": {
   "dal": "2026-11-23T12:02:34Z",
@@ -588,8 +588,8 @@
   "v": "ffcc18dbf8d7"
  },
  "prova:investigatore": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "518934d4a0e3"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "6c1e5445ef75"
  },
  "prova:investigatore_attack_heavy": {
   "dal": "2026-11-23T12:02:34Z",
@@ -608,8 +608,8 @@
   "v": "60a7922d3400"
  },
  "prova:investigatore_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "c522033e9534"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "76e94bd10974"
  },
  "prova:investigatore_drink": {
   "dal": "2026-11-23T12:02:34Z",
@@ -676,8 +676,8 @@
   "v": "2495188b92a0"
  },
  "prova:lettore_proibito": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "5c2f02230610"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "8365a06f5689"
  },
  "prova:lettore_proibito_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -688,16 +688,16 @@
   "v": "fdb1c90126b3"
  },
  "prova:lettore_proibito_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "013707fcd0bd"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "705873a548f5"
  },
  "prova:lettore_proibito_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "a681e13cb15b"
  },
  "prova:lettore_proibito_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "d0187aea0ad8"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "25fd9dce2597"
  },
  "prova:lettore_proibito_walk": {
   "dal": "2026-11-23T12:02:34Z",
@@ -740,8 +740,8 @@
   "v": "6209dc07bd92"
  },
  "prova:lupo_stagger": {
-  "dal": "2026-11-19T14:14:58Z",
-  "v": "01c1ffa0bf93"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "d86a9d0e44ec"
  },
  "prova:lupo_walk": {
   "dal": "2026-11-18T00:00:00Z",
@@ -904,8 +904,8 @@
   "v": "f9a33418437d"
  },
  "prova:oggetto_pergamena_alba": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "4b9cc5b55003"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "7b6a5b526538"
  },
  "prova:oggetto_pergamena_vigore": {
   "dal": "2026-11-22T00:16:30Z",
@@ -976,8 +976,8 @@
   "v": "a2664cab4832"
  },
  "prova:pirata_naufrago": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "5ad6389ad2b6"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "b17a9f33707c"
  },
  "prova:pirata_naufrago_anticipo": {
   "dal": "2026-11-22T00:18:08Z",
@@ -988,16 +988,16 @@
   "v": "1565d96b0a49"
  },
  "prova:pirata_naufrago_death": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "febf060be39f"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "68f4acc81b92"
  },
  "prova:pirata_naufrago_idle": {
   "dal": "2026-11-22T00:18:08Z",
   "v": "981a6a31bd51"
  },
  "prova:pirata_naufrago_stagger": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "019e7b54b6ad"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "234d9bc3e681"
  },
  "prova:pirata_naufrago_walk": {
   "dal": "2026-11-22T00:18:08Z",
@@ -1008,8 +1008,8 @@
   "v": "a8a1a4e0a453"
  },
  "prova:pugnalata_furtiva": {
-  "dal": "2026-11-22T00:16:30Z",
-  "v": "70c00e3ae9de"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "1b6058b50af8"
  },
  "prova:ratto_delle_fogne": {
   "dal": "2026-11-22T00:18:08Z",
@@ -1040,8 +1040,8 @@
   "v": "5dd1bf3c34ec"
  },
  "prova:re_dei_ratti": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "e6fe6bb72fa5"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "89249f55571d"
  },
  "prova:re_dei_ratti_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -1052,16 +1052,16 @@
   "v": "c6143e85baad"
  },
  "prova:re_dei_ratti_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "77f9609c5512"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "0f33ea23adaf"
  },
  "prova:re_dei_ratti_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "2801a2c70863"
  },
  "prova:re_dei_ratti_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "a0a320fea033"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "a2de055f1c3a"
  },
  "prova:re_dei_ratti_walk": {
   "dal": "2026-11-23T12:02:34Z",
@@ -1088,8 +1088,8 @@
   "v": "e83257ae7ab8"
  },
  "prova:rivale": {
-  "dal": "2026-11-22T00:16:30Z",
-  "v": "9e9a4fe926c8"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "9fa8153689cd"
  },
  "prova:rivale_attack_heavy": {
   "dal": "2026-11-22T00:16:30Z",
@@ -1108,8 +1108,8 @@
   "v": "fc161ea8dbef"
  },
  "prova:rivale_death": {
-  "dal": "2026-11-22T00:16:30Z",
-  "v": "596991153fce"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "d043a792a916"
  },
  "prova:rivale_drink": {
   "dal": "2026-11-22T00:16:30Z",
@@ -1160,8 +1160,8 @@
   "v": "f171624e46dc"
  },
  "prova:scaricatore_ubriaco": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "ed8425936567"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "006d3c923281"
  },
  "prova:scaricatore_ubriaco_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -1172,16 +1172,16 @@
   "v": "b755f8de9176"
  },
  "prova:scaricatore_ubriaco_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "1afe973d234d"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "2eccd17f3e71"
  },
  "prova:scaricatore_ubriaco_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "341c9b42f94c"
  },
  "prova:scaricatore_ubriaco_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "3bd818eba220"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "eafbc16219e7"
  },
  "prova:scaricatore_ubriaco_walk": {
   "dal": "2026-11-23T12:02:34Z",
@@ -1196,8 +1196,8 @@
   "v": "c22fce3652b5"
  },
  "prova:scheletro_catacombe": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "d02a054da087"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "6ccb7fb86d52"
  },
  "prova:scheletro_catacombe_anticipo": {
   "dal": "2026-11-22T00:18:08Z",
@@ -1208,16 +1208,16 @@
   "v": "82933002b9c9"
  },
  "prova:scheletro_catacombe_death": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "0fef2f2e9795"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "1f7475c5312a"
  },
  "prova:scheletro_catacombe_idle": {
   "dal": "2026-11-22T00:18:08Z",
   "v": "48e96564ed28"
  },
  "prova:scheletro_catacombe_stagger": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "4eec68452ef2"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "e25e73364491"
  },
  "prova:scheletro_catacombe_walk": {
   "dal": "2026-11-22T00:18:08Z",
@@ -1256,8 +1256,8 @@
   "v": "eb09dc2620e1"
  },
  "prova:soldato_caduto": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "96612e7fde65"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "49783cd9f72e"
  },
  "prova:soldato_caduto_anticipo": {
   "dal": "2026-11-22T00:18:08Z",
@@ -1268,16 +1268,16 @@
   "v": "20ba51629ee5"
  },
  "prova:soldato_caduto_death": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "04696845269a"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "7164cf73d247"
  },
  "prova:soldato_caduto_idle": {
   "dal": "2026-11-22T00:18:08Z",
   "v": "485e1cd1624e"
  },
  "prova:soldato_caduto_stagger": {
-  "dal": "2026-11-22T00:18:08Z",
-  "v": "d36f3df87f7e"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "3caf54c5999d"
  },
  "prova:soldato_caduto_walk": {
   "dal": "2026-11-22T00:18:08Z",
@@ -1292,8 +1292,8 @@
   "v": "a73ca1c4f8d8"
  },
  "prova:tagliaborse": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "bfbcc2919be4"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "2db561654b84"
  },
  "prova:tagliaborse_anticipo": {
   "dal": "2026-11-23T12:02:34Z",
@@ -1304,16 +1304,16 @@
   "v": "1f2979632f7c"
  },
  "prova:tagliaborse_death": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "4f6c9274dd50"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "d98324a442fe"
  },
  "prova:tagliaborse_idle": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "63321ea59018"
  },
  "prova:tagliaborse_stagger": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "778d233b2663"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "674cba40149d"
  },
  "prova:tagliaborse_walk": {
   "dal": "2026-11-23T12:02:34Z",
@@ -1340,8 +1340,8 @@
   "v": "86c54751cb50"
  },
  "prova:turbine": {
-  "dal": "2026-11-23T12:02:34Z",
-  "v": "dac3edaec95e"
+  "dal": "2026-12-23T10:22:05Z",
+  "v": "1f6b45a22e1b"
  },
  "prova:velo_illusorio": {
   "dal": "2026-11-22T00:16:30Z",

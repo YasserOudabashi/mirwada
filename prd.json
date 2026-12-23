@@ -1,7 +1,7 @@
 {
   "project": "Mirwada",
   "branchName": "claude/map-creation-resources-g0g7d5",
-  "description": "Backlog di tutto il gioco (riordinato il 2026-11-10). Ordine: ritocchi rapidi 8b (41-44), Atto II e III fase 13 (50-63, senza la prova finale non si supera), nemici e boss fase 15 (65-72), audio fase 16 (75-79), Mondo vivo fase 12 (80-96), fusioni fase 7b (100-106), rilascio fase 17 (108-111: partita intera, bilanciamento, primi minuti, eseguibile), rifiniture d'arte (115-119), inglese (125-129). Dettaglio in 006_PRD/prossimi-passi.md e 006_PRD/prd-fasi-15-17-gioco-completo.md.",
+  "description": "Backlog di tutto il gioco (aggiornato il 2026-12-23). In corso la fase 8c: l'arte rifatta a griglia, a giri giudicati dall'utente sul sito (1-9). Poi nemici e boss fase 15 (70-72), audio fase 16 (75-79), Mondo vivo fase 12 (80-96), fusioni fase 7b (100-106), rilascio fase 17 (108-111), rifiniture d'arte (114-119), inglese (125-129). Dettaglio in 006_PRD/prossimi-passi.md e 006_PRD/prd-fasi-15-17-gioco-completo.md.",
   "userStories": [
     {
       "id": "US-8B12",
@@ -2231,7 +2231,7 @@
       "priority": 2,
       "fase": "8c",
       "passes": false,
-      "notes": ""
+      "notes": "Da confermare: sul sito l'utente ha risposto «lo spadone resta sempre» (d3), in chat «si', vorrei vedere». Domanda d6 sul sito (2026-12-23): si comincia dopo la risposta."
     },
     {
       "id": "US-8C09",
@@ -2267,6 +2267,137 @@
       "fase": "8c",
       "passes": true,
       "notes": "Fatta il 2026-11-23; dettagli in progress.txt. Da giudicare dall'utente."
+    },
+    {
+      "id": "US-8C11",
+      "title": "Controllo generale del 2026-12-23: note del 23/11, difetti di figure, oggetti introvabili, tasto K, documenti",
+      "description": "Richiesta dell'utente: guardare il progetto e sistemare quello che non va (sprite, story, diari, tutto).",
+      "acceptanceCriteria": [
+        "le quattro note del 23/11 sul sito sono sistemate",
+        "ogni oggetto si puo' ottenere nel gioco (controllo nel validator)",
+        "nessun tasto fa due cose (test)",
+        "ogni cosa da testare ha la sua scheda con tutti i dettagli",
+        "documenti allineati allo stato vero"
+      ],
+      "priority": 1,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatta il 2026-12-23; dettagli in progress.txt."
+    },
+    {
+      "id": "US-8C12",
+      "title": "Gli edifici approvati nel mondo",
+      "description": "Note dell'utente del 2026-11-18 (cattedrale, museo, faro, dogana, centro antico, casa del porto): ogni edificio col suo disegno, porte su lati diversi, case meno addossate. Gli edifici a griglia approvati (arte/prova/edificio_*) sostituiscono quelli di oggi nell'esportatore; il resto della mappa approvata non cambia.",
+      "acceptanceCriteria": [
+        "cattedrale, museo, faro, dogana, casa del pescatore e case del centro antico approvate si vedono nel gioco al loro luogo",
+        "collisioni e porte tornano (test di raggiungibilita')",
+        "nessuna casa ripetuta piu' di due volte nello stesso quartiere",
+        "foto nuove sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C13",
+      "title": "La piazza del mercato e i luoghi raccontati",
+      "description": "Note dell'utente del 2026-11-18: la piazza del mercato piu' grande, con la gente e le botteghe aperte che si capisce cosa vendono; il cantiere navale con le navi; il campo di battaglia con resti, armi e segni; alla dogana le guardie.",
+      "acceptanceCriteria": [
+        "piazza con almeno cinque botteghe diverse e gente",
+        "navi in costruzione al cantiere",
+        "resti e segni di battaglia sul campo",
+        "giudicati sulla pagina Da testare"
+      ],
+      "priority": 4,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C14",
+      "title": "Ogni NPC ha casa sua",
+      "description": "Nota dell'utente del 2026-11-18: le case degli NPC si riconoscono dall'aspetto (si capisce di chi sono).",
+      "acceptanceCriteria": [
+        "ogni NPC con un nome ha una casa col suo disegno",
+        "la porta porta al suo interno",
+        "giudicate sulla pagina Da testare"
+      ],
+      "priority": 5,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C15",
+      "title": "Libro: niente barra di scorrimento, scritte piu' grandi",
+      "description": "Note dell'utente del 2026-11-18 su colophon e diagramma: e' un libro, le pagine lunghe si sfogliano invece di scorrere con la barra a destra; le scritte si leggono da lontano.",
+      "acceptanceCriteria": [
+        "nessuna barra di scorrimento nel libro: il contenuto lungo va su piu' fogli da voltare",
+        "corpo minimo dei testi piu' grande, in data/ui/book.json",
+        "test: nessuna facciata chiede piu' spazio di quello che ha"
+      ],
+      "priority": 6,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C16",
+      "title": "Libro: diagramma scenografico e ricettario coi disegni",
+      "description": "Note dell'utente del 2026-11-18: il diagramma dei Pathway piu' «wow», con segni e figure; nel ricettario i disegni degli oggetti; sul sito le foto di dialogo, diario e mappa pieni.",
+      "acceptanceCriteria": [
+        "diagramma con figure e segni per Pathway, senza rivelare Sequenze non raggiunte",
+        "ricettario con le icone di ingredienti e risultato",
+        "foto sul sito di dialogo, diario pieno e mappa sbloccata"
+      ],
+      "priority": 7,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C17",
+      "title": "Effetti e icone approvati nel gioco",
+      "description": "I disegni unici delle abilita' (assets/vfx/vfx_<nome>.png) e degli oggetti (arte/prova/oggetto_*) approvati oggi si vedono solo sul sito: nel gioco c'e' ancora la forma della primitiva e l'icona di famiglia.",
+      "acceptanceCriteria": [
+        "vfx.json lega l'abilita' al suo effetto (dato, mai nel codice); senza effetto suo resta quello della primitiva",
+        "icone.json usa l'icona propria dell'oggetto quando c'e'",
+        "verifica a schermo di almeno cinque abilita'"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C18",
+      "title": "Una schivata diversa per ogni Pathway",
+      "description": "Scelta dell'utente del 2026-11-21 (domanda d2). La proposta e' la domanda d4 sul sito, ancora senza risposta: si comincia da li'.",
+      "acceptanceCriteria": [
+        "dieci schivate, una per Pathway, scelte dai dati",
+        "stessi fotogrammi e stessa invulnerabilita' per tutte",
+        "giudicate sulla pagina Da testare"
+      ],
+      "priority": 8,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C19",
+      "title": "Il resto dei nemici, gli NPC e le forme nel nuovo stile",
+      "description": "Restano col disegno 3D di prima 26 tipi di nemico, gli NPC senza figura a griglia, i pet e le forme di Enel. La barca fantasma deve avere un cannone che spara (nota dell'utente del 2026-11-18).",
+      "acceptanceCriteria": [
+        "tutti i tipi di balance.json nemici_tipi a griglia",
+        "NPC, pet e forme a griglia",
+        "barca fantasma col cannone",
+        "giudicati a giri sulla pagina Da testare"
+      ],
+      "priority": 9,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
     }
   ]
 }

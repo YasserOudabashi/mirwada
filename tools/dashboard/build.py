@@ -60,6 +60,13 @@ REGISTRO = os.path.join(ROOT, "tools", "dashboard", "versioni.json")
 GIUDICATO = "e501670"         # il commit che l'utente ha giudicato per primo (la pagina Da testare del 2026-11-18)
 
 
+# Cose sistemate senza cambiare il disegno (la scheda, l'anteprima, una risposta): la data entra nell'impronta, cosi'
+# la nota mandata torna "da testare" come quando si rifa il disegno.
+SCHEDA_RIFATTA = {"prova:" + k: "2026-12-23" for k in (
+    "oggetto_pergamena_alba", "carica_spalla", "pugnalata_furtiva", "granchio_corazzato", "granchio_corazzato_idle",
+    "edificio_bottega", "edificio_casa_antica", "lupo_stagger")}
+
+
 def _sha(*blobs):
     import hashlib
     h = hashlib.sha256()
@@ -143,7 +150,7 @@ GIRO2 = {
                 "distillato_curativo": ("moon_distillato_curativo", 8, "corpo"),
                 "legame_bestiale": ("moon_legame_bestiale", 7, "corpo"), "sutura": ("mother_sutura", 8, "corpo"),
                 "mano_verde": ("mother_mano_verde", 8, "chi_lancia"), "scavo": ("paragon_scavo", 7, "chi_lancia"),
-                "disinnesco": ("paragon_disinnesco", 8, "chi_lancia"),
+                "disinnesco": ("paragon_disinnesco", 8, "corpo"),
                 "carica_spalla": ("tg_carica_spalla", 7, "chi_lancia"), "turbine": ("tg_turbine", 8, "corpo")},
 }
 PROVA_DIR = os.path.join(ROOT, "arte", "prova")
@@ -161,7 +168,7 @@ def versioni():
         dati = [open(os.path.join(ROOT, f), "rb").read() for f in files if os.path.isfile(os.path.join(ROOT, f))]
         if not dati:
             continue
-        v = _sha(*dati)
+        v = _sha(*dati, *([SCHEDA_RIFATTA[k].encode()] if k in SCHEDA_RIFATTA else []))
         if k not in reg:                          # prima volta: com'era al commit giudicato?
             prima = []
             for f in files:
@@ -190,7 +197,8 @@ def _descrizioni():
     from griglia.effetti import EFFETTI
     from griglia.oggetti import OGGETTI
     out.update({"prova:edificio_" + k: pulisci(f.__doc__) for k, f in EDIFICI.items()})
-    out.update({"prova:" + k[4:]: pulisci(f.__doc__) for k, (f, _) in EFFETTI.items()})
+    senza_id = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^\w+ \([^)]*\): ", "", t))      # via l'id tecnico davanti
+    out.update({"prova:" + k[4:]: senza_id(pulisci(f.__doc__)) for k, (f, _) in EFFETTI.items()})
     out.update({"prova:oggetto_" + k: pulisci(f.__doc__) for k, f in OGGETTI.items()})
     return out
 

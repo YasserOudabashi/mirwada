@@ -51,32 +51,34 @@ def _cappuccio(tela, v, g, posa):
     return (v.prof(g["testa"]) + 1.2, 3, f)
 
 
-def _libri(tela, v, g, posa):
-    """Tre libri aperti che gli girano intorno all'altezza delle spalle."""
-    avanti = np.cross(g["su"], g["destra"])
+def _libro(k):
+    """Uno dei tre libri aperti che gli girano intorno all'altezza del petto, ognuno alla sua profondita': quello
+    dall'altra parte passa dietro la testa, non davanti alla faccia."""
+    def pezzo(tela, v, g, posa):
+        a = k * 2 * np.pi / 3 + 0.5
+        avanti = np.cross(g["su"], g["destra"])
+        p = g["spalle_c"] - g["su"] * 8.0 + g["destra"] * np.cos(a) * 25 + avanti * np.sin(a) * 25
 
-    def f():
-        for k in range(3):
-            a = k * 2 * np.pi / 3 + 0.5
-            p = g["spalle_c"] + g["su"] * 4.0 + g["destra"] * np.cos(a) * 26 + avanti * np.sin(a) * 12
+        def f():
             x, y = v.xy(p)
             segmento(tela, (x - 4, y), (x + 4, y), 2.0, 2.0, R["libro"], f"libro{k}", tappi=False)
             segmento(tela, (x - 3.5, y - 1), (x - 0.5, y - 1), 1.2, 1.2, R["pagine"], f"pagine{k}", separa=False)
             segmento(tela, (x + 0.5, y - 1), (x + 3.5, y - 1), 1.2, 1.2, R["pagine"], f"pagine{k}", separa=False)
-    return (99, 2, f)
+        return (v.prof(p), 2, f)
+    return pezzo
 
 
 def _piuma(tela, v, g, posa):
     """La piuma bianca in fondo alla penna (dietro la mano)."""
-    d = g["arma_dir"]
-    pomo = g["mano_r"] - d * 2.6
+    d = g["arma_d"]
+    pomo = g["arma_pomo"]
 
     def f():
         segmento(tela, v.xy(pomo), v.xy(pomo - d * 9), 2.6, 0.6, R["penna"], "piuma")
     return (v.prof(pomo) - 0.2, 2.4, f)
 
 
-EXTRA = (_cappuccio, _libri, _piuma)
+EXTRA = (_cappuccio, _libro(0), _libro(1), _libro(2), _piuma)
 ANIM = _umano_nemico.anim_nemico()
 
 

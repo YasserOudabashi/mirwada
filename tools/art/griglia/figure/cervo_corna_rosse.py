@@ -14,6 +14,7 @@ CORPO = Quadrupede(lungo=15.0, largo=2.6, zampa=(8.0, 7.6), collo=7.5, piedi_par
 R = {"manto": Rampa("brown_dd", "brown_d", "brown"), "manto_scuro": Rampa("ink", "brown_dd", "brown_d"),
      "piede": Rampa("ink", "ink", "brown_dd"), "pancia": Rampa("brown_d", "brown", "tan"),
      "corna": Rampa("red_d", "red", "pink"), "punte": Rampa("red", "pink", "white"),
+     "corna_lontane": Rampa("brown_dd", "red_d", "red"),
      "sangue": Rampa("red_d", "red_d", "red")}
 M = {"b": colore("brown_d"), "B": colore("brown_dd"), "t": colore("brown"), "E": colore("red"), "K": colore("ink"),
      "w": colore("white")}
@@ -27,19 +28,28 @@ B = dict(zampa=(2.2, 2.8, 1.1), corpo=(4.4, 4.8), coda="corta", pancia=True, col
 
 
 def _corna(tela, v, g, posa):
-    """Corna rosse enormi, a rami: tre punte per lato, accese in cima."""
+    """Corna rosse enormi, a rami: l'asta esce di lato e curva in su, tre punte per corno, accese in cima. Di profilo
+    si vedono tutte e due: quella lontana piu' indietro e piu' scura."""
+    def corno(x, y, s, r, gr, k=1.0):
+        h = min(1.0, (y - 3.0) / 17.0)               # nel balzo visto da dietro le corna si accorciano: restano nella cella
+        asta = [(x, y), (x + s * 5 * k, y - 4 * h), (x + s * 7.5 * k, y - 9 * h), (x + s * 6 * k, y - 15 * h)]
+        for i, (a, b) in enumerate(zip(asta, asta[1:])):
+            segmento(tela, a, b, 1.3 - i * 0.25, 1.05 - i * 0.25, r, gr, uniti=(gr,), separa=i == 0)
+        for (px, py), (dx, dy) in ((asta[1], (s * 5 * k, -1.5)), (asta[2], (s * 5 * k, -4)), (asta[2], (-s * 4 * k, -4))):
+            q = (px + dx, py + dy * h)
+            segmento(tela, (px, py), q, 0.8, 0.6, r, gr, uniti=(gr,), separa=False)
+            segmento(tela, q, q, 0.6, 0.6, R["punte"], gr, uniti=(gr,), separa=False)
+        segmento(tela, asta[3], asta[3], 0.6, 0.6, R["punte"], gr, uniti=(gr,), separa=False)
+
     def f():
         x, y = v.xy(g["testa"])
-        lati = (-1, 1) if v.dir in ("down", "up") else ((1,) if v.dir == "left" else (-1,))
-        for s in lati:
-            bx = x + (s * 2 if v.dir in ("down", "up") else s * 2)
-            a, b = (bx, y - 3), (bx + s * 6, y - 12)
-            segmento(tela, a, b, 1.2, 0.8, R["corna"], f"corna{s}")
-            for k, (fx, fy) in enumerate(((0.4, -5), (0.7, -4), (1.0, 0))):
-                p = (a[0] + (b[0] - a[0]) * fx, a[1] + (b[1] - a[1]) * fx)
-                q = (p[0] + s * 3, p[1] + fy) if k < 2 else (p[0] + s * 1, p[1] - 3)
-                segmento(tela, p, q, 0.7, 0.4, R["corna"], f"corna{s}", uniti=(f"corna{s}",))
-                segmento(tela, q, q, 0.5, 0.5, R["punte"], f"corna{s}", uniti=(f"corna{s}",), separa=False)
+        if v.dir in ("down", "up"):
+            for s in (-1, 1):
+                corno(x + s * 1.5, y - 3, s, R["corna"], f"corna{s}")
+        else:
+            s = 1 if v.dir == "left" else -1          # all'indietro rispetto al muso
+            corno(x - s * 0.5, y - 3.5, -s, R["corna_lontane"], "corna_l", 0.7)
+            corno(x + s * 1.0, y - 3, s, R["corna"], "corna_v", 0.9)
     return (v.prof(g["testa"]) + (8.5 if v.dir == "up" else 2.5), 3.2, f)
 
 

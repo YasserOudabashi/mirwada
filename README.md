@@ -203,11 +203,16 @@ versioni, stanze, orto, strutture, nave), icone, VFX di tutte le primitive, il
 libro sulle due facciate. 1076 test.
 PRD: `006_PRD/prd-fase-8b-arte.md`.
 
-**Cosa manca** (tutto in `prd.json`, 57 story aperte; ordine in
-`006_PRD/prossimi-passi.md`): la storia dell'Atto II e III (fase 13: senza, la
-prova finale non si supera), il Mondo vivo (fase 12, da riscrivere sul mondo
-generato), le fusioni ancora stub, la traduzione inglese, un po' di arte
-(creature, luci di notte, nuoto, arrampicata) e alcuni miglioramenti.
+**Fase 13 — Atto II e III: chiusa.** Quest di fazione, il duello con Aldo, le scene di Doran, Lena e Vesna, i rituali nel
+mondo: il gioco si gioca dalla Sequenza 9 fino al finale. **Fase 15** (nemici e boss): 42 tipi di nemico e boss con le
+fasi. **Fase 16** (audio): 27 suoni CC0.
+
+**In corso — Fase 8c, arte nel nuovo stile a griglia**: figure, edifici, effetti e icone rifatti a giri
+(`tools/art/griglia/`, `tools/art/build_griglia.py`) e giudicati uno per uno. 1105 test.
+
+**Cosa manca** (tutto in `prd.json`, 55 story aperte; ordine in `006_PRD/prossimi-passi.md`): portare nel gioco i disegni
+approvati, le figure dei boss, la musica, il Mondo vivo (fase 12), sette fusioni ancora stub, una partita intera giocata a
+mano, l'eseguibile per Windows, la traduzione inglese.
 
 ## Setup
 

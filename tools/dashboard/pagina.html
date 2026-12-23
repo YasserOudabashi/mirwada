@@ -1,4 +1,5 @@
 <title>Officina di Mirwada</title>
+<meta name="claude:search" content="Officina di Mirwada: la pagina di lavoro di un gioco di ruolo 2D in pixel art. Si guardano e si provano personaggi, nemici, animali, edifici, abilita' e oggetti, si approvano o si scrive una nota, e si segue l'avanzamento del progetto con mappa del mondo, bestiario e tecniche.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -824,26 +825,37 @@ function figuraAnim(fid, nome, scala = 5) {
 const MISCHIA = {tocco_gelido: "attack_light", pugnalata_furtiva: "attack_light", contrattacco: "parry", fendente_pesante: "attack_heavy",
   carica_spalla: "dash", turbine: "attack_heavy", scavo: "attack_heavy", acrobazia: "dash", scasso: "interact", disinnesco: "interact",
   distillato_curativo: "drink", sutura: "interact", percezione_mistica: "meditate", passo_breve: "dash", scambio_di_posto: "cast"};
+// Le abilita' che fanno danno arrivano davvero sul lupo (nota dell'utente del 2026-11-23): da vicino Enel gli sta accanto,
+// con la carica gli corre addosso; al colpo il lupo barcolla.
+const FA_DANNO = ["melee_arc", "projectile", "dot", "decay"];
+const CORRE = {carica_spalla: 1};
+const primitiveDi = id => { for (const p of D.tecniche.pathway) for (const s of p.sequenze) for (const a of s.abilita) if (a.id === id) return a.primitive || []; return []; };
 function abilitaInScena(e, pal, scala = 4, chi = "enel") {
-  const W = 176, H = 96, c = h("canvas", {class: "px", width: W, height: H}); c.style.width = W * scala + "px";
+  const W = 176, H = 108, SUOLO = H - 14, c = h("canvas", {class: "px", width: W, height: H}); c.style.width = W * scala + "px";
   const nome = e.sprite.slice(4), F = D.figure[chi], an = F && (F.anims.find(a => a.nome === (MISCHIA[nome] || "cast")) || F.anims[0]);
-  const bers = D.figure.nem_lupo_della_luna, bi = bers && bers.anims.find(a => a.nome === "idle");
+  const bers = D.figure.nem_lupo_della_luna, bi = bers && bers.anims.find(a => a.nome === "idle"), bc = bers && bers.anims.find(a => a.nome === "stagger");
   let fx = null, fig = null, bimg = null, T = 0;
   foglioColorato(e, pal).then(i => fx = i); immagine(F.file).then(i => fig = i); if (bers) immagine(bers.file).then(i => bimg = i);
-  const durA = an.durate.reduce((a, b) => a + b, 0), via = durA * 0.45, passoFx = 100, giro = Math.max(durA, via + e.frames * passoFx) + 700;
-  const dove = e.centro ? "corpo" : e.sul_nemico ? "nemico" : "davanti";
+  const dove = e.centro ? "corpo" : e.sul_nemico ? "nemico" : "davanti", prim = primitiveDi(e.abilita), corre = CORRE[nome];
+  const colpisce = nome === "fendente_pesante" || prim.some(p => FA_DANNO.includes(p)), LUPO = 104, VICINO = 62;
+  const daDove = corre || dove === "nemico" || !colpisce ? 8 : VICINO, durCorsa = 420;
+  const durA = an.durate.reduce((a, b) => a + b, 0), via = corre ? durCorsa * 0.6 : durA * 0.45, passoFx = 100;
+  const colpo = via + (corre ? 3 : 1) * passoFx, durC = bc ? bc.durate.reduce((a, b) => a + b, 0) : 0;
+  const giro = Math.max(durA, via + e.frames * passoFx, colpo + durC) + 700;
+  const fotogramma = (a, t) => { let k = 0, acc = 0; while (k < a.frames - 1 && acc + a.durate[k] <= t) { acc += a.durate[k]; k++; } return k; };
   return guarda(c, {passo(dt) {
     if (!fig) return; T = (T + dt) % giro;
     const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.fillStyle = "#c8d0ba"; g.fillRect(0, 0, W, H);
-    let k = 0, acc = 0; while (k < an.frames - 1 && acc + an.durate[k] <= T) { acc += an.durate[k]; k++; }
-    const riga = an.righe > 1 ? 3 : 0;
-    if (bimg && bi) g.drawImage(bimg, 0, bi.y + (bi.righe > 1 ? 2 : 0) * bi.h, bi.w, bi.h, 104, H - bi.h - 4, bi.w, bi.h);
-    g.drawImage(fig, k * an.w, an.y + riga * an.h, an.w, an.h, 8, H - an.h - 4, an.w, an.h);
-    const f = Math.floor((T - via) / passoFx);
-    if (fx && f >= 0 && f < e.frames) { const w = fx.width / e.frames, hh = fx.height;
-      const x = dove === "corpo" ? 8 + an.w / 2 - w / 2 : dove === "nemico" ? 104 + 32 - w / 2 : 8 + an.w * 0.55;
-      const y = dove === "davanti" ? H - 4 - 40 - hh / 2 : H - 4 - 30 - hh / 2;
-      g.drawImage(fx, f * w, 0, w, hh, Math.round(x), Math.round(y), w, hh); }
+    const k = corre ? Math.min(an.frames - 1, Math.floor(T / durCorsa * an.frames)) : fotogramma(an, T);
+    const ex = Math.round(corre ? daDove + (VICINO - daDove) * Math.min(1, T / durCorsa) : daDove);
+    const riga = an.righe > 1 ? 3 : 0, colpito = colpisce && bc && T >= colpo && T < colpo + durC, ba = colpito ? bc : bi;
+    const disegnaFx = () => { const f = Math.floor((T - via) / passoFx); if (!fx || f < 0 || f >= e.frames) return; const w = fx.width / e.frames, hh = fx.height;
+      const x = dove === "corpo" ? ex + an.w / 2 - w / 2 : dove === "nemico" ? LUPO + 32 - w / 2 : ex + an.w * 0.55;
+      const y = dove === "davanti" ? SUOLO - 40 - hh / 2 : SUOLO - 30 - hh / 2;
+      g.drawImage(fx, f * w, 0, w, hh, Math.round(x), Math.round(y), w, hh); };
+    if (bimg && bi) g.drawImage(bimg, (colpito ? fotogramma(bc, T - colpo) : 0) * ba.w, ba.y + (ba.righe > 1 ? 2 : 0) * ba.h, ba.w, ba.h, LUPO + (colpito && corre ? 8 : 0), SUOLO - ba.h, ba.w, ba.h);
+    g.drawImage(fig, k * an.w, an.y + riga * an.h, an.w, an.h, ex, SUOLO - an.h, an.w, an.h);
+    disegnaFx();
   }});
 }
 // i fotogrammi di un effetto, numerati
