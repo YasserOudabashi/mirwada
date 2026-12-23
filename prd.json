@@ -2317,7 +2317,7 @@
     {
       "id": "US-8C14",
       "title": "Ogni NPC ha casa sua",
-      "description": "Nota dell'utente del 2026-11-18: le case degli NPC si riconoscono dall'aspetto (si capisce di chi sono).",
+      "description": "Nota dell'utente del 2026-11-18: le case degli NPC si riconoscono dall'aspetto (si capisce di chi sono). Le descrizioni delle case sono in data/lore/storia.json (npc.<id>.casa_i18n).",
       "acceptanceCriteria": [
         "ogni NPC con un nome ha una casa col suo disegno",
         "la porta porta al suo interno",
@@ -2459,6 +2459,272 @@
       "fase": "8c",
       "passes": true,
       "notes": "Fatta il 2026-12-23. Idle, walk, attack_light, attack_heavy e parry propri per Aldo (guardia da schermidore, saluto, affondi di punta; il pesante si carica basso e il fotogramma 6 e' quello tenuto), Doran (bastone da passeggio, colpo corto di polso, nel pesante scatta la lama nascosta) e Vesna (bastone a due mani, spazzata e colpo a terra). Le altre mosse sono quelle di Enel; `di_enel` in _mosse.py toglie la morte e la barca dal bordo della cella. Enel e mercante identici byte per byte. 1105 test, validator 0 errori."
+    },
+    {
+      "id": "US-D20",
+      "title": "La storia del gioco",
+      "description": "Non c'era una storia unica: solo indizi sparsi. Una storia sola che lega Sedie, Ancore, boss, terre, personaggi e finali.",
+      "acceptanceCriteria": [
+        "data/lore/storia.json con capitoli, dieci Sedie, dieci Ancore, nemici e personaggi",
+        "regole in 006_PRD/storia.md",
+        "non contraddice dialoghi, antagonisti e finali gia' scritti",
+        "pagina Storia sul sito",
+        "validator 0 errori"
+      ],
+      "priority": 1,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1508",
+      "title": "Un boss ha mosse sue (motore)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Le mosse sono dati: balance.json boss.<id>.mosse, con forme da un vocabolario chiuso (cerchio, linea, cono, anello, proiettili) che si vedono a terra prima del colpo.",
+      "acceptanceCriteria": [
+        "ogni mossa ha la sua animazione in animations.json (categoria boss_<id>) e l'evento 'colpo'",
+        "la zona si vede a terra per tutto il segnale e colpisce chi e' dentro: si para, si schiva e si esce",
+        "mosse che si sbloccano con le fasi, mai la stessa due volte di fila",
+        "salto, attrazione, cura e status nei dati",
+        "nessun boss ha codice suo; test"
+      ],
+      "priority": 1,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1509",
+      "title": "Il Re dei Ratti, il sarto della statua",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: forbici da sarto giganti; Imbastitura, Marea di ratti, Punto e tiro, Scucitura.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1510",
+      "title": "La Madre delle Radici, la levatrice",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Radici in cerca, Culla, Ninna nanna, Annaffiare.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1511",
+      "title": "L'Archivista Capo, l'allievo che leggeva",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Pioggia di libri, Cancellatura, Silenzio, Chiudi il libro.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1512",
+      "title": "Il Custode senza Nome, quella che non fu sepolta",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Rintocco, Lapidi, La porta, Sepoltura.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1513",
+      "title": "Il Gigante sul Trono, lo scudiero",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: combatte seduto, poi si alza; Spade dei ladri, Manata, Passo del gigante, Tramonto.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1514",
+      "title": "Il Burattinaio, il suggeritore",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Fili, Cambio di scena, Sipario, Imbeccata.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1515",
+      "title": "L'Ombra di Nessuno (boss segreto)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Tante, Una sola, La tua forma, Sotto i piedi.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1516",
+      "title": "La Santa Quiete (boss segreto)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Bordata, Ancora, Alta marea, Lanterne.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1517",
+      "title": "La Belva dei Moli e il Coccodrillo che rima (mini-boss)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: il cane: Riporto, Chiamata; il coccodrillo: Strofa, Ritornello, Finale.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C23",
+      "title": "Nemici nuovi delle Marche",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: corvo della battaglia, ombra strisciante, colosso arrugginito, capitano senza riposo.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C24",
+      "title": "Nemici nuovi della Valle",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: germoglio spinoso, guardiana delle radici, sciame di spore, madre dei lupi.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C25",
+      "title": "Nemici nuovi dell'Archivio",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: scrivano di carta, automa custode, glifo vivente, bibliotecario muto, custode del sapere.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C26",
+      "title": "Nemici nuovi della Frontiera",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: maschera senza volto, viandante delle porte, marionetta del teatro, ladro di tempo, il Doppio.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C27",
+      "title": "Nemici nuovi del sottosuolo e del mare",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: melma, pipistrello cieco, gabbiano ladro, voce dell'acqua, barca senza nessuno (col cannone), brigante.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C28",
+      "title": "Gli abitanti di Mirwada nel nuovo stile",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mirco, Sidon, Ottavia, Bruno, Lena, Rosalba, Bram, Fenwick, Greta, Orsolya, Dario e la Soglia, ognuno col suo modo di stare e di camminare.",
+      "acceptanceCriteria": [
+        "faccia, vestiti e gesto propri, coerenti con la loro storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
     }
   ]
 }
