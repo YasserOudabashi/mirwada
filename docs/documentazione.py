@@ -13,7 +13,7 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 
 PROGETTO = "Mirwada"
-AGGIORNATO_AL = "29.10.2026"  # data ultimo aggiornamento, formato GG.MM.AAAA
+AGGIORNATO_AL = "23.12.2026"  # data ultimo aggiornamento, formato GG.MM.AAAA
 
 # Le 5 sezioni fisse della documentazione. Testo discorsivo, righe "- " = bullet.
 SEZIONI = {
@@ -27,10 +27,13 @@ Il principio architetturale e' uno: il codice implementa primitive parametriche 
 - Contenuto: NPC con aspetto e ritratto, nemici e boss dei layout portati sul mondo, forzieri con tabelle di bottino, oggetti nelle case; ogni oggetto fisso si prende una volta sola (nel salvataggio).
 - Base del giocatore: quattro basi (casa al porto, capanna nella Valle, rifugio nelle Marche, nave al cantiere navale) con tre stanze che si arredano col livello; la sede si sposta; fuori ci sono l'orto con le piante che crescono e le strutture costruite dalla pagina Base.
 - Arte: personaggi a 64 px con tutte le animazioni (anche gesti, volo, barca e due forme di Enel), VFX di tutte le primitive colorati dalla palette del Pathway, icone di oggetti, stati e primitive, ritratti, panorama all'avvio.
+- Arte nuova (dal 18.11): stile a griglia su scheletro 2D (tools/art/griglia/, tools/art/build_griglia.py): ogni figura ha i suoi pezzi disegnati in griglia, lo scheletro e' l'unica cosa comune. Gli umani (Enel, Aldo, Doran, Vesna, i nemici umani, i boss) usano il disegno di Enel con il loro stile (personaggio.disegna con S: vestiti, arma, spessore, pezzi propri); le bestie usano _bestia.py. Su richiesta "prepara i prossimi disegni test" si fa un giro intero (personaggi completi, edifici, animali, nemici, boss, abilita', oggetti) giudicato dall'utente sulla pagina Da testare della dashboard. Fatti finora 3 personaggi completi, 16 edifici, 16 animali, 16 nemici, 3 boss (cella 160), 34 effetti unici e 30 icone; boss, edifici e icone restano in arte/prova/ finche' non sono approvati.
+- Combattimento: l'attacco pesante si carica tenendo premuto K (fino a 2,5 volte il danno e 1,8 volte l'area).
 - Il libro e' tutta l'interfaccia (scaffale, frontespizio, diagramma, inventario con la Base, mappa, dialoghi, negozio, colophon), sulle due facciate e senza scrivere sulla piega.
 - data/: pathways, abilities, synergies, schema/ (registri), animations.json, vfx.json, audio.json, balance.json, world/ (regioni, layout, interni, bottino, fauna, mezzi, luce, cannocchiali), base/, structures/, ui/.
 - tools/: validate_data.py (esce 0/1), run_tests.sh (suite + controllo degli errori nascosti), art/ (generatori rilanciabili).
-- tests/: 1076 test headless.""",
+- tests/: 1103 test headless.
+- Dashboard (Officina di Mirwada, pagina privata su claude.ai): tools/dashboard/build.py; pagine Da testare e Note e testate, giudizi, domande e risposte, consumo di token.""",
     "Perché funziona così": """Tutto e' data-driven perche' il progetto e' enorme per una persona: aggiungere contenuto deve costare una riga di JSON e mai una classe. La prova: dieci Pathway completi con zero righe di codice che ne nominino uno.
 
 - I nomi (opera di riferimento protetta) vivono solo nei dati e nelle chiavi i18n: il flag SERIAL_NUMBERS_FILED_OFF permette la rinominazione completa.
@@ -47,22 +50,21 @@ Il principio architetturale e' uno: il codice implementa primitive parametriche 
 - CI: GitHub Actions su push a main e sulle pull request (validator + suite con il controllo degli errori nascosti). Dal 29.10 tutto il lavoro e' su main; i controlli della CI si guardano solo quando li chiede l'utente.
 - Rigenerare l'arte: tools/art/build_*.py; il mondo con tools/art/esporta_mondo.py (circa 1 ora per tutto; --edifici, --barca, --varchi, --sottosuolo, --solo-blocchi per le parti).
 - Repo: https://github.com/YasserOudabashi/mirwada. Nota IP nel CLAUDE.md: non distribuibile ne' monetizzabile coi nomi attuali.""",
-    "Cosa migliorare": """Dal controllo completo del 29.10.2026 (tutto segnato in prd.json):
+    "Cosa migliorare": """Dopo il controllo generale (23.12.2026):
 
-- La storia dell'Atto II e III manca: 4 quest in tutto il gioco, le tribolazioni hanno solo contatori, e la prova finale (trib_1_0) non ha nessuna fonte che la segni superata: oggi il gioco non si puo' finire.
-- Gli effetti delle primitive che colpiscono un altro stanno su chi lancia; alcuni durano troppo poco per vedersi.
-- Il negozio e la pagina Indosso non mostrano le icone; le icone hanno una serie sola anche nella modalita' cupa; i sigilli incastonati non si vedono.
-- La barca va alla velocita' a piedi; i pontili stretti del porto non si raggiungono a piedi; nelle stanze piccole i nemici arrivano subito addosso.
-- Mancano le luci di notte (finestre, lampioni, faro), i panorami per regione, le creature (evocazioni, antagonisti), nuoto e arrampicata, il cannocchiale da tasca.
-- 7 percorsi di fusione su 8 sono stub; l'inglese manca per 1496 testi su 1784.
-- Da provare giocando: i tempi d'attacco nuovi, la durata dei tragitti, il caricamento del mondo su Windows.""",
-    "Prossimi punti": """In ordine di priorita' (prd.json, 57 story aperte):
+- Una parte dell'arte del gioco e' ancora nello stile vecchio (forge3d 3D): NPC generici, interni, mondo, icone in uso.
+- I boss nuovi, gli edifici, gli effetti unici e le icone non sono ancora collegati nel gioco: si collegano dopo l'approvazione.
+- L'equipaggiamento cambia solo i numeri: Enel ha sempre lo spadone (US-8C08; due risposte diverse dell'utente, domanda d6 sul sito).
+- Difetti noti: la piuma dei venti sembra una scaletta; quattro test contano sull'ordine della suite.
+- Audio: 27 suoni veri (CC0), nessuna musica; 7 percorsi di fusione su 8 sono stub; l'inglese manca per gran parte dei testi.""",
+    "Prossimi punti": """In ordine (prd.json, 55 story aperte):
 
-- Miglioramenti rapidi: effetti sul bersaglio, icone nel negozio e in Indosso, barca piu' veloce, pontili, cannocchiale, gesti, nemici nelle stanze, sigilli (US-8B44..US-8B73e).
-- Arte rimasta: cannocchiale da tasca, luci di notte, panorami per regione, evocazioni e antagonisti, nuoto, arrampicata (US-8B26..US-8B92).
-- Fase 13 Atto II e III (US-1301..US-1313): quello che serve per arrivare alla fine.
-- Fase 12 Mondo vivo: prima riscrivere il PRD sul mondo generato (US-1200), poi US-1201..US-1216.
-- Fusioni (US-7B01..07) e traduzione inglese (US-EN01..05).""",
+- Leggere i giudizi dell'utente sulle schede rifatte (US-8C11) e le risposte alle domande d4, d5, d6; poi il prossimo giro di disegni test quando lo chiede.
+- Collegare nel gioco l'arte approvata: edifici nel mondo, effetti per abilita' (vfx.json), icone (data/ui/icone.json), boss (US-8C12, US-8C17, US-1506).
+- Note del 18.11 su mercato, cantiere, campo di battaglia, case degli NPC e libro (US-8C13..16).
+- Equipaggiamento visibile su Enel (US-8C08) e schivata diversa per Pathway (risposta dell'utente in sospeso).
+- Fasi 15-17: nemici e boss col bestiario deciso, audio, rilascio (US-1501..US-1704).
+- Fase 12 Mondo vivo (US-1200 poi US-1201..), fusioni (US-7B01..07), inglese (US-EN01..05).""",
 }
 
 BLU = RGBColor(0x1A, 0x23, 0x7E)

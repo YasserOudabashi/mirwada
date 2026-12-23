@@ -1,6 +1,7 @@
 # Prossimi passi — istruzioni per la prossima sessione di Claude Code
 
-> Riscritto il 2026-11-10 dopo il controllo generale (la versione del 2026-10-29 metteva l'arte prima del finale).
+> Aggiornato il 2026-12-23 dopo il controllo generale (la versione del 2026-11-10 dava per mancanti il finale, i nemici
+> diversi e i suoni, che ora ci sono).
 > Leggilo **dopo** `CLAUDE.md` e **prima** di toccare qualunque file. Il dettaglio di ogni story fatta e' in
 > `progress.txt` (le fasi 1-11 in `archive/progress-fasi-1-11.txt`), le story aperte in `prd.json`.
 
@@ -8,19 +9,20 @@
 
 ## 0. Il quadro in tre righe
 
-Le fasi 1-11 e la fase 8b (arte) sono chiuse e tutto e' su `main`. Il gioco si gioca nel mondo generato con arte
-vera, interni, base, mezzi, fauna, notte. **Non si puo' ancora finire** (la prova finale non si supera) e per
-giocarlo tutto mancano anche **nemici diversi**, l'**audio** e una **partita intera provata dall'inizio alla fine**.
+Il gioco si gioca dalla Sequenza 9 al finale (fase 13 chiusa), con 42 tipi di nemico, 6 boss con le fasi e 27 suoni veri.
+Si sta rifacendo tutta l'arte nel nuovo stile a griglia, a giri giudicati dall'utente sul sito (fase 8c). Mancano la
+**musica**, i **disegni approvati dentro al gioco** e una **partita intera giocata a mano** dall'inizio alla fine.
 
 ---
 
-## 1. Stato del repo (2026-11-10)
+## 1. Stato del repo (2026-12-23)
 
-- `main` contiene tutto (ultima PR unita: #9, US-8B24c).
+- `main` e' fermo alla PR #10 (2026-11-11). Tutto il lavoro da allora e' nella **PR #11** (bozza, CI verde): va unita
+  quando lo dice l'utente.
 - CI GitHub Actions accesa su push a `main` e sulle pull request (validator + `tools/run_tests.sh`).
-- Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1093 test, ~5 minuti).
+- Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1105 test, ~2 minuti).
 - **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29).
-- 133 story in `prd.json`: 69 fatte, 64 aperte (2026-11-11).
+- 169 story in `prd.json`: 114 fatte, 55 aperte.
 
 ---
 
@@ -30,28 +32,24 @@ Tutto in `prd.json` (`passes: false`), la priorita' e' il numero tra parentesi.
 
 | # | Blocco | Story | Perche' |
 |---|---|---|---|
-| 1 | Ritocchi rapidi (41-46) | **fatti** il 2026-11-10: US-8B80c, 8B21d, 8B73e, 8B75b, 8B75c | bere dallo zaino, nemici delle stanze, sigilli, hotbar su due righe e a scelta |
-| 2 | **Atto II e III** (50-63), fase 13 | US-8B60b, US-1303..1313 (fatte US-1301 e US-1302: la Frontiera si apre dalla Sequenza 4, Fool/Error/Door sempre) | **senza, il gioco non si finisce**: la prova finale `trib_1_0` non si supera nel mondo vero; solo 4 quest in tutto il gioco, tutte dell'Atto I |
-| 3 | **Nemici e boss** (65-72), fase 15 | US-1501..1507 + US-8B60a | i 72 nemici e i 6 boss sono tutti `nemico_base` ingrandito; le evocazioni non si vedono |
-| 4 | **Audio** (75-79), fase 16 | US-1601..1605 | nessun file audio: bip di prova e musiche mute |
-| 5 | Mondo vivo (80-96), fase 12 | US-1200..1216 | punti d'interesse, villaggi, dungeon tra le regioni; prima US-1200 riscrive il PRD sul mondo generato |
-| 6 | Fusioni (100-106), fase 7b | US-7B01..07 | 7 percorsi di fusione su 8 sono vuoti (stub) |
-| 7 | **Rilascio** (108-111), fase 17 | US-1701..1704 | quattro partite intere fino al finale, bilanciamento, primi minuti chiari, eseguibile per Windows |
-| 8 | Rifiniture d'arte (114-119) | US-8B80d, 8B26, 8B27, 8B74b, 8B90, 8B92 | cannocchiale da tasca, luci di notte, panorami per regione, nuoto, arrampicata: non bloccano niente |
-| 9 | Inglese (125-129) | US-EN01..05 | mancano 1496 voci su 1784 di `data/i18n/en.json` |
+| 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..19 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
+| 2 | **Nemici e boss** (70-72), fase 15 | US-1506, US-1507, US-8B60a | figure dei boss nel gioco, nemici giusti per regione, evocazioni che si vedono |
+| 3 | **Audio** (75-79), fase 16 | US-1601..1605 | manca tutta la musica (la sceglie l'utente) e 10 ambienti di regione |
+| 4 | Mondo vivo (80-96), fase 12 | US-1200..1216 | punti d'interesse, villaggi, dungeon tra le regioni; prima US-1200 riscrive il PRD sul mondo generato |
+| 5 | Fusioni (100-106), fase 7b | US-7B01..07 | 7 percorsi di fusione su 8 sono vuoti (stub) |
+| 6 | **Rilascio** (108-111), fase 17 | US-1701..1704 | quattro partite intere fino al finale, bilanciamento, primi minuti chiari, eseguibile per Windows |
+| 7 | Rifiniture d'arte (114-119) | US-8B80d, 8B26, 8B74b, 8B90, 8B92 | cannocchiale da tasca, panorami per regione, nuoto, arrampicata: non bloccano niente |
+| 8 | Inglese (125-129) | US-EN01..05 | mancano 1496 voci su 1784 di `data/i18n/en.json` |
 | — | Facoltativa | fase 14 | altri Pathway Non-Standard |
 
-Il **gioco e' finito e giocabile al 100% in italiano** alla fine del blocco 7. PRD dei blocchi:
-`prd-fase-13-atto-2-3.md` (vi si chiamano ancora US-1201..1213), `prd-fasi-15-17-gioco-completo.md` (nemici, audio,
-rilascio), `prd-fase-12-mondo-vivo.md` (da riscrivere con US-1200).
+Il **gioco e' finito e giocabile al 100% in italiano** alla fine del blocco 6.
 
-**Decisioni che spettano all'utente** prima di cominciare il blocco:
-- blocco 3: quali tipi di nemico in quale regione (proposta: uno per regione e uno per il sottosuolo, poi si allarga);
-- blocco 4: suoni generati da Claude con uno script (come gli sprite) oppure presi da librerie libere CC0;
-- blocco 8: il cannocchiale da tasca si trova o si compra (US-8B26).
+**Decisioni che aspettano l'utente** (domande sul sito): l'equipaggiamento si vede su Enel (d6)? la proposta delle
+schivate per Pathway (d4)? il Disinnesco fa danno (d5)? In piu': quale musica fra i candidati CC0 di
+`data/audio_fonti.json`, e quando unire la PR #11.
 
-**Controlli che spettano all'utente** (non si fanno in headless): giocare per provare i tempi d'attacco (leggero
-450 ms, pesante 850 ms), la durata dei tragitti, la base, il caricamento del mondo su Windows.
+**Controlli che spettano all'utente** (non si fanno in headless): giocare per provare i tempi d'attacco, la durata dei
+tragitti, la base, il caricamento del mondo su Windows; ascoltare i 27 suoni, scelti dal nome del file.
 
 ---
 
@@ -60,6 +58,10 @@ rilascio), `prd-fase-12-mondo-vivo.md` (da riscrivere con US-1200).
 - **Un test che va in errore risulta superato**: GDScript non ha eccezioni. Usa sempre
   `bash tools/run_tests.sh`, che fallisce se nell'output compare `SCRIPT ERROR` o un errore di
   formattazione. Mai `"%s" % lista` con un Array: si scrive `"%s" % [lista]`.
+- **Quattro test contano sull'ordine** (test_sigillato, test_vertical_slice, test_synergy_engine): lanciati da soli o in
+  un altro ordine falliscono, nella suite intera no. Da rendere indipendenti quando li si tocca.
+- **Un test che chiama la funzione non prova il tasto**: l'attacco pesante e' rimasto un mese senza partire (K faceva anche
+  la parata). Per i comandi si prova con un `InputEventKey` vero.
 - **Zone dei layout** = `[x, y, larghezza, altezza]`, non due angoli.
 - **Il giocatore sta dentro il nodo mondo** (`Mondo`, y_sort): chi lo cerca usa il gruppo `player`;
   chi lo sposta usa `mondo.colloca()` (porta anche la telecamera).

@@ -89,6 +89,27 @@ func test_azioni_include_hotbar_e_interagisci() -> void:
 		assert_true(a in az, "'%s' e' fra le azioni rimappabili del colophon" % a)
 
 
+## US-8C11: ogni azione di gioco si puo' cambiare nel libro (l'attacco pesante, arrivato dopo, mancava).
+func test_ogni_azione_di_gioco_si_puo_cambiare() -> void:
+	var azioni: Array = _ss().call("azioni")
+	for a in ProjectSettings.get_property_list():
+		var nome: String = str(a["name"])
+		if nome.begins_with("input/") and not nome.begins_with("input/ui_") and not nome.begins_with("input/debug"):
+			assert_true(nome.trim_prefix("input/") in azioni, "%s si cambia dalle impostazioni" % nome)
+
+
+## US-8C11: parata e attacco pesante erano tutti e due su K e il pesante non partiva mai.
+func test_nessun_tasto_fa_due_cose() -> void:
+	var di_chi: Dictionary = {}
+	for nome in _ss().call("azioni"):
+		for ev in (ProjectSettings.get_setting("input/" + str(nome)) as Dictionary)["events"]:
+			if ev is InputEventKey:
+				var kc: int = (ev as InputEventKey).physical_keycode
+				assert_true(not di_chi.has(kc), "%s: '%s' e '%s' sullo stesso tasto" % [
+					OS.get_keycode_string(kc), nome, di_chi.get(kc, "")])
+				di_chi[kc] = nome
+
+
 func test_colophon_elenca_i_tasti_abilita_e_interagisci() -> void:
 	var ov: CanvasLayer = OverlayScene.instantiate()
 	Engine.get_main_loop().root.add_child(ov)

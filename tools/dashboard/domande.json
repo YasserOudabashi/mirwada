@@ -1,0 +1,233 @@
+[
+ {
+  "id": "d1-lupo-sangue",
+  "k": "prova:lupo_stagger",
+  "tipo": "domanda",
+  "quando": "2026-11-19",
+  "testo": "I punti rossi sono gocce di sangue: quando il lupo viene colpito schizzano dal fianco (avevi chiesto il sangue su tutti). Come li vuoi?",
+  "opzioni": [
+   "Vanno bene così",
+   "Più grandi e più rossi",
+   "Che colino fino a terra",
+   "Toglili"
+  ]
+ },
+ {
+  "id": "d2-schivata-quale",
+  "k": "prova:enel_dash",
+  "tipo": "domanda",
+  "quando": "2026-11-19",
+  "testo": "Hai approvato la schivata attuale e anche le quattro versioni. Quale va nel gioco?",
+  "opzioni": [
+   "Quella attuale (chinato in avanti)",
+   "Scivolata",
+   "Capriola",
+   "Affondo",
+   "Passo d'ombra",
+   "Diversa per ogni Pathway"
+  ]
+ },
+ {
+  "id": "s1-tell-occhi",
+  "k": "boss:re_dei_ratti",
+  "tipo": "spiegazione",
+  "quando": "2026-11-19",
+  "testo": "Fatto: il segnale prima dell'attacco ora è il lampo negli occhi (bianco e giallo), senza la linea rossa. Lo vedi già sul lupo; il Re dei Ratti e gli altri nemici lo avranno quando li rifaccio nel nuovo stile."
+ },
+ {
+  "id": "s2-pesante-due-mani",
+  "k": "prova:enel_attack_heavy",
+  "tipo": "spiegazione",
+  "quando": "2026-11-19",
+  "testo": "Ora lo spadone è tenuto a due mani in tutto l'attacco pesante: la mano sinistra va sull'elsa sotto la destra."
+ },
+ {
+  "id": "s3-cervo-zampe",
+  "k": "prova:cervo",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "Sistemato: ora le quattro zampe toccano terra alla stessa altezza (le anche e le spalle si mettono all'altezza giusta da sole) e il collo arriva fino alla testa, anche mentre bruca."
+ },
+ {
+  "id": "s4-case-antiche",
+  "k": "prova:edificio_casa_antica",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "No, non sarà la stessa casa ripetuta: ogni casa del centro antico avrà il suo disegno. Intanto ne ho fatte altre due diverse da giudicare (con la pergola e la scala esterna; lunga con la loggia di tre archi e il tetto sfondato). Le altre verranno con lo stesso stile ma ognuna diversa."
+ },
+ {
+  "id": "s5-museo",
+  "k": "prova:edificio_museo",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "Rifatto: il tetto ora è a quattro falde (non sembra più un muro alto), i lucernari sono pochi, sparsi e appoggiati ognuno sulla sua falda (niente più finestrone sul colmo), e sui muri ci sono due affreschi incorniciati d'oro, due nicchie con le statue e una fascia a mosaico."
+ },
+ {
+  "id": "s6-capriola",
+  "k": "prova:schivata_capriola",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "La capriola è una delle versioni della schivata da scegliere (mi avevi chiesto più versioni). Ho sistemato la testa storta a destra e sinistra (ora gira insieme al corpo a quarti di giro) e il corpo non esce più dal fondo del riquadro. Sotto l'animazione ora c'è «Tutti i fotogrammi, numerati»: puoi scrivermi per esempio «Sinistra, fotogramma 4»."
+ },
+ {
+  "id": "s7-pesante-mano",
+  "k": "prova:enel_attack_heavy",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "Sistemato: guardando a sinistra la mano non sparisce più dietro la testa (il braccio dal lato di chi guarda ora si disegna sempre davanti)."
+ },
+ {
+  "id": "s8-gambe-camminata",
+  "k": "prova:enel_walk",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "Ora quando cammina il ginocchio della gamba che passa sale molto di più e il piede si stacca da terra, e il busto dondola un poco: il passo si capisce anche guardando su e giù, non solo dalle braccia."
+ },
+ {
+  "id": "s9-spada",
+  "k": "prova:enel",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "Oggi nel gioco Enel ha sempre lo spadone, sulla schiena: l'equipaggiamento (armi, armature, sigilli) cambia solo i numeri (danno, difesa...), non il disegno. Quando beve, raccoglie o usa qualcosa si vede l'oggetto in mano solo per quel gesto. Sotto ti faccio una domanda su come lo vuoi."
+ },
+ {
+  "id": "d3-arma-visibile",
+  "k": "prova:enel",
+  "tipo": "domanda",
+  "quando": "2026-11-21",
+  "testo": "Vuoi che l'arma o l'oggetto che indossi si veda su Enel?",
+  "opzioni": [
+   "Sì: ogni arma il suo disegno (spadone, spada, lancia, bastone...) e cambia quando la cambio",
+   "Sì l'arma, e anche l'armatura e il mantello",
+   "No, lo spadone resta sempre: i cambi si vedono solo nel libro"
+  ]
+ },
+ {
+  "id": "d4-schivata-pathway",
+  "k": "prova:enel_dash",
+  "tipo": "domanda",
+  "quando": "2026-11-21",
+  "testo": "Hai scelto una schivata diversa per ogni Pathway. Proposta: Gigante = affondo in avanti; Oscurità = passo d'ombra (le sagome viola); Morte = scivola come fumo; Porta = sparisce e ricompare un passo più in là; Errore = si sdoppia e sfarfalla; Matto = capriola; Eremita = scivolata con un sigillo sotto i piedi; Luna = salto da bestia a quattro zampe; Madre = rotolata tra le foglie; Paragone = scatto con una molla/ingranaggio. Quelle nuove le disegno e le metto qui da provare.",
+  "opzioni": [
+   "Va bene così",
+   "Va bene, ma ne cambio qualcuna (scrivo sotto quali)",
+   "Rifai la proposta"
+  ]
+ },
+ {
+  "id": "s10-capriola-mento",
+  "k": "prova:schivata_capriola",
+  "tipo": "spiegazione",
+  "quando": "2026-11-21",
+  "testo": "Rifatta: vista da davanti, appena si china e per tutta la capriola il mento va sul petto e si vedono i capelli (a testa in giù capovolti), non più la faccia. La faccia torna solo quando si rialza."
+ },
+ {
+  "id": "s11-dogana",
+  "k": "prova:edificio_dogana",
+  "tipo": "spiegazione",
+  "quando": "2026-11-22",
+  "testo": "Mi avevi chiesto «dogana de che? a che serve?». È il posto dove chi porta merci dal mare paga una tassa (il dazio) per farle entrare in città. Per questo ha lo stemma con la bilancia, la bilancia per pesare le merci, la garitta della guardia e la sbarra. Nel gioco può diventare un luogo dove le guardie controllano e si paga per far passare le merci; se vuoi, lo aggiungo come idea di gioco."
+ },
+ {
+  "id": "s12-bottega",
+  "k": "prova:edificio_bottega",
+  "tipo": "spiegazione",
+  "quando": "2026-11-22",
+  "testo": "Il mercato avrà una bottega per ogni mestiere, ognuna con la sua insegna a forma di quello che vende (qui il fornaio con la pagnotta), il banco aperto con la merce e la gente davanti. Questa è la prima: dimmi se lo stile ti va e faccio le altre."
+ },
+ {
+  "id": "s13-boss",
+  "k": "prova:re_dei_ratti",
+  "tipo": "spiegazione",
+  "quando": "2026-11-22",
+  "testo": "Il Re dei Ratti è il primo boss grande (cella 160 pixel, più del doppio di Enel). Per ora è solo da guardare qui: nel gioco i boss avranno il loro posto quando li fai tutti (fase dei nemici e boss)."
+ },
+ {
+  "id": "s14-turbine",
+  "k": "prova:turbine",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Rifatto: ora gira rasoterra attorno ai piedi, si allarga di più mentre gira e alza un po' di polvere. Nell'anteprima Enel è vicino al lupo e il colpo lo prende."
+ },
+ {
+  "id": "s15-carica",
+  "k": "prova:carica_spalla",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Sistemato: nell'anteprima Enel corre fino al lupo, lo colpisce e il lupo barcolla all'indietro. Vale anche per le altre abilità che fanno danno da vicino: ora arrivano davvero sul lupo."
+ },
+ {
+  "id": "s16-disinnesco",
+  "k": "prova:disinnesco",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Hai ragione, non si capiva, e il vecchio disegno (una trappola) ingannava. Oggi nel gioco questa abilità NON fa danno: toglie da te fino a 2 effetti negativi (veleno, maledizioni, debolezze). Le trappole nel gioco non esistono. Ho rifatto il disegno per dirlo: una ruota dentata attorno a te, i due mali legati col filo, il filo si taglia e cadono a pezzi. Sotto ti chiedo se vuoi che faccia anche danno."
+ },
+ {
+  "id": "d5-disinnesco-danno",
+  "k": "prova:disinnesco",
+  "tipo": "domanda",
+  "quando": "2026-12-23",
+  "testo": "Vuoi che il Disinnesco faccia anche qualcosa contro i nemici?",
+  "opzioni": [
+   "No, va bene che pulisca solo me",
+   "Sì: i mali tolti esplodono addosso ai nemici vicini (danno ad area piccolo)",
+   "Sì: rompe la guardia del nemico davanti (tanto sbilanciamento, poco danno)",
+   "Sì, e metti anche le trappole vere nel mondo da disinnescare"
+  ]
+ },
+ {
+  "id": "s17-dettagli",
+  "k": "prova:oggetto_pergamena_alba",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Fatto, su tutte le schede: oggetti (cosa migliora e peggiora coi numeri, come si usa, quanto costa, dove si trova, a cosa serve), abilità (danno, costo, ricarica, di chi è), nemici e boss (danno, vista, segnale, fasi), personaggi (chi è, dove sta e quando), animali (dove, quando, come scappano) e animazioni (tempi e fotogrammi). Scrivendola ho scoperto che questa pergamena non si trovava da nessuna parte nel gioco: ora la vende Greta."
+ },
+ {
+  "id": "s18-granchio",
+  "k": "prova:granchio_corazzato",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Non si vedeva per un errore della pagina, non del disegno: sistemato, riguardalo."
+ },
+ {
+  "id": "s19-pugnalata",
+  "k": "prova:pugnalata_furtiva",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Fatto per tutte le abilità: ora vedi Enel che la lancia e il lupo che la subisce, più l'effetto da solo sotto."
+ },
+ {
+  "id": "s20-botteghe",
+  "k": "prova:edificio_bottega",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ogni bottega ora è diversa (fornaio, pescivendolo, speziale, armaiolo, sarta): muro, tetto, tenda, merce e insegna propri. Doppioni al massimo due, mai tre."
+ },
+ {
+  "id": "s21-alfiere",
+  "k": "prova:alfiere_spettrale",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Corretto prima che lo guardassi: portava lo stendardo a testa in giù e lo trascinava. Ora lo tiene dritto. Stessa cosa per l'alabarda della Guardia corrotta. E tutti i nemici umani tengono l'arma in mano quando li colpisci e la lasciano cadere quando muoiono (prima spariva)."
+ },
+ {
+  "id": "s22-cervo-rosso",
+  "k": "prova:cervo_corna_rosse",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Corretto: le corna erano due bastoncini, ora sono ramificate e di profilo si vedono tutte e due."
+ },
+ {
+  "id": "d6-arma-visibile",
+  "k": "prova:enel",
+  "tipo": "domanda",
+  "quando": "2026-12-23",
+  "testo": "Mi hai dato due risposte diverse: qui sul sito «lo spadone resta sempre», in chat «sì, vorrei vedere» l'equipaggiamento addosso. Quale vale?",
+  "opzioni": [
+   "Si deve vedere: arma, armatura e oggetti cambiano la figura",
+   "Solo l'arma cambia, il resto no",
+   "Lo spadone resta sempre"
+  ]
+ }
+]
