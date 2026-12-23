@@ -22,12 +22,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # Listino API in dollari per milione di token (skill claude-api, aggiornato il 2026-11-03). Cache scritta: 1.25x
 # l'entrata a 5 minuti, 2x a 1 ora; cache letta: il suo prezzo.
 PREZZI = {
+    "claude-opus-5-6": {"in": 4.0, "out": 20.0, "letta": 0.20},
     "claude-opus-5-5": {"in": 4.0, "out": 20.0, "letta": 0.20},
     "claude-fable-5-2": {"in": 8.0, "out": 40.0, "letta": 0.20},
     "claude-sonnet-5-5": {"in": 2.0, "out": 10.0, "letta": 0.10},
     "claude-haiku-5-5": {"in": 0.10, "out": 0.50, "letta": 0.01},
 }
-LISTINO = "listino API del 2026-11-03"
+LISTINO = "listino API del 2026-12-23"
 
 
 def costo(modello, u):
