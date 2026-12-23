@@ -1,7 +1,7 @@
 """L'alfiere spettrale delle Marche (nemico_base, aspetto alfiere_spettrale), a griglia: anima trasparente in
 armatura leggera azzurro-grigia, testa scoperta da morto con le orbite che brillano d'azzurro, capelli lunghi
-bianchi mossi; porta lo stendardo strappato dell'esercito caduto (asta lunga, drappo blu con la spada bianca) e
-lo usa come una lancia. Scheletro e pose di Enel."""
+bianchi mossi; porta lo stendardo strappato dell'esercito caduto (asta lunga, drappo blu con la spada bianca) che
+sventola sempre, e lo usa per una spazzata larga da destra a sinistra. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

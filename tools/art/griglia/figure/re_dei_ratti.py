@@ -1,7 +1,8 @@
 """Il Re dei Ratti (boss delle fogne di Mirwada: `balance.json boss`), a griglia, cella 160: un uomo enorme cucito al
 suo branco. Corona di ferro arrugginito a punte, capelli grigi sporchi, faccia malata piena di cuciture, occhi rossi,
 denti gialli; manto di pelli di ratto a brandelli che striscia a terra, braccia nude cucite, una mannaia arrugginita a
-due mani, due ratti vivi sulle spalle e uno che esce dal manto. Scheletro e pose dei nemici umani, pezzi suoi.
+due mani, due ratti vivi sulle spalle e uno che esce dal manto. Respira pesante,
+alza la mannaia e spacca il terreno; quando muore i ratti scappano. Pose sue (_mosse.py).
 """
 import sys
 

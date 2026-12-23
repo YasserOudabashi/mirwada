@@ -1,6 +1,7 @@
 """Il soldato caduto delle Marche (nemico_base, aspetto soldato_caduto), a griglia: un'anima in armatura, elmo chiuso
 col cimiero rosso, dalla fessura due occhi azzurri che brillano, il mento di luce spettrale; tabarda blu strappata,
-scudo tondo di legno col bordo di ferro, spada a una mano scheggiata. Scheletro e pose di Enel, pezzi suoi."""
+scudo tondo di legno col bordo di ferro, spada a una mano scheggiata. Sta e cammina dietro lo scudo, ti
+spinge con quello e poi cala il fendente. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

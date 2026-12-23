@@ -1,5 +1,6 @@
 """La volpe (fauna, specie `volpe`), a griglia: arancio vivo, petto e punta della coda bianchi, zampe e punte delle
-orecchie nere, muso lungo e appuntito, coda folta. Da ferma annusa e drizza le orecchie; in fuga corre bassa."""
+orecchie nere, muso lungo e appuntito, coda folta. Annusa la traccia, poi si ferma di colpo con la zampa alzata; in
+fuga galoppa bassa con la coda tesa."""
 import sys
 
 from . import _bestia

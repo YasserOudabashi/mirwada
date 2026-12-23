@@ -1,5 +1,6 @@
 """Il cinghiale (fauna, specie `cinghiale`), a griglia: tozzo e gobbo, setole scure ritte sul dorso, testa grossa a
-cuneo col grugno chiaro, zanne bianche, zampe corte, codino sottile. Da fermo grufola; in fuga carica a testa bassa."""
+cuneo col grugno chiaro, zanne bianche, zampe corte, codino sottile. Da fermo raspa la terra con lo zoccolo; in fuga
+trotta a testa bassa."""
 import sys
 
 import numpy as np

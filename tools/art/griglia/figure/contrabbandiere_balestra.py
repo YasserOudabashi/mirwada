@@ -1,6 +1,7 @@
 """Il contrabbandiere con la balestra (nemico_base, aspetto contrabbandiere_balestra), a griglia: berretto di lana
 verde scuro, cicatrice sulla guancia, barba nera corta, sciarpa color sabbia, giaccone di cuoio scuro con la
-bandoliera dei dardi, pantaloni grigi, stivali; la balestra di legno con l'arco di ferro. Scheletro e pose di Enel."""
+bandoliera dei dardi, pantaloni grigi, stivali; la balestra di legno con l'arco di ferro. La tiene
+a due mani, mira in ginocchio, il dardo parte e il rinculo gliela alza. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

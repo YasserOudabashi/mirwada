@@ -1,6 +1,7 @@
 """Lo scaricatore ubriaco del porto (nemico_base, aspetto scaricatore_ubriaco), a griglia: grosso e pesante,
 pelato, naso rosso, barba ispida, occhi lucidi, canottiera bianca macchiata sulla pancia, braccia nude con le
-cinghie, pantaloni di tela blu con le bretelle, una bottiglia verde rotta come arma. Scheletro e pose di Enel."""
+cinghie, pantaloni di tela blu con le bretelle, una bottiglia verde rotta come arma.
+Barcolla da fermo e quando cammina; si carica largo e tira una bottigliata che lo porta via con se'. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

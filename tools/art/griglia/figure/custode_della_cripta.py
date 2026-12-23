@@ -1,6 +1,7 @@
 """Il custode della cripta (nemico_base, aspetto custode_della_cripta), a griglia: guardiano alto e lento avvolto
 nelle bende ingiallite, una maschera d'oro funeraria con gli occhi vuoti verdi, un collare di pietra con le rune,
-le braccia lunghe; brandisce una mazza di pietra pesante a due mani. Scheletro e pose di Enel."""
+le braccia lunghe; sta appoggiato a una mazza di pietra, camminando la trascina e la schianta a terra a due mani: il
+terreno si crepa. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

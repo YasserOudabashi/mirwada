@@ -1,5 +1,6 @@
-"""La lontra (fauna, specie `lontra`), a griglia: lunga e bassa, pelo bruno lucido bagnato, muso chiaro coi
-baffi, occhietti neri, coda grossa che si assottiglia, zampe palmate. Si drizza a guardare; scappa scivolando."""
+"""La lontra (fauna, specie `lontra`), a griglia: lunga e bassa, pelo bruno lucido bagnato, muso chiaro coi baffi,
+occhietti neri, coda grossa che si assottiglia, zampe palmate. Dritta in piedi si guarda intorno sfregandosi le
+zampette; scappa a balzi inarcando la schiena."""
 import sys
 
 import numpy as np

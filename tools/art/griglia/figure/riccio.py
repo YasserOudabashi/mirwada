@@ -1,5 +1,5 @@
-"""Il riccio (fauna, specie `riccio`), a griglia: piccolissimo, una palla di aculei bruni con la punta chiara,
-musetto appuntito chiaro col naso nero, zampette corte. Annusa per terra; se spaventato scappa veloce."""
+"""Il riccio (fauna, specie `riccio`), a griglia: piccolissimo, una palla di aculei bruni con la punta chiara, musetto
+appuntito chiaro col naso nero, zampette corte. Annusa per terra a scattini; se spaventato scappa trotterellando."""
 import sys
 
 import numpy as np

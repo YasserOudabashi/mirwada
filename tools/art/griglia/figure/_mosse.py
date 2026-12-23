@@ -61,6 +61,24 @@ def unisci(*liste):
     return [{k: x for p in pezzi for k, x in p.items()} for pezzi in zip(*liste)]
 
 
+def di_enel(anim):
+    """Le mosse di Enel per Aldo, Doran e Vesna (quelle che non hanno di loro): l'arma con una mano, chi muore steso sopra il
+    terreno (le falde e il fodero non escono dalla cella), in barca il fodero indietro e non dentro lo scafo."""
+    out = {}
+    for nome, a in anim.items():
+        chiavi = []
+        for t, p in a["chiavi"]:
+            p = {k: x for k, x in p.items() if k != "due_mani"}
+            if nome == "death":
+                p["alza"] = 5.0 * float(np.sin(np.radians(p.get("cade", 0))))
+                p["fodero_giu"] = 0.5 if p.get("cade", 0) < 30 else -0.35
+            if nome == "sail":
+                p["fodero_giu"] = 0.05
+            chiavi.append((t, p))
+        out[nome] = {**a, "chiavi": chiavi}
+    return out
+
+
 # --- Colpiti e morti -----------------------------------------------------------------------------------------------------
 # visto da davanti chi va giu' a faccia avanti sarebbe solo una nuca con due gambe dietro: cade seduto all'indietro
 SUPINO = dict(cade=90, alza=0, braccio_l=(112, 62, 8), braccio_r=(106, 50, 12), gamba_l=(12, 14, 12), gamba_r=(4, 6, 6))

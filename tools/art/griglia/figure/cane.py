@@ -1,5 +1,6 @@
-"""Il cane (fauna, specie `cane`), a griglia: cane da pastore di taglia media, pelo bianco e marrone, orecchie
-morbide che cadono, lingua fuori, coda folta che scodinzola, collare rosso. Annusa; corre via abbaiando."""
+"""Il cane (fauna, specie `cane`), a griglia: cane da pastore di taglia media, pelo bianco e marrone, orecchie morbide
+che cadono, lingua fuori, coda folta che scodinzola, collare rosso. Sta seduto e scodinzola piegando la testa; scappa
+al galoppo."""
 import sys
 
 import numpy as np

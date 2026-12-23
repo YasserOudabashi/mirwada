@@ -1,7 +1,8 @@
 """La Madre delle Radici (boss della Valle), a griglia, cella 160: un albero che cammina. Corpo di corteccia
 grigio-bruna con le venature, braccia di rami nodosi che finiscono in dita di legno, gambe di radici che si aprono a
 terra, una chioma enorme di foglie verdi con i fiori bianchi al posto dei capelli, il volto e' una maschera di legno
-chiaro con gli occhi verdi che brillano. Colpisce coi rami a due mani. Scheletro e pose dei nemici umani.
+chiaro con gli occhi verdi che brillano. Alza i rami al cielo, la terra davanti a lei si gonfia, li
+abbatte e le radici escono dal terreno. Perde le foglie. Pose sue (_mosse.py).
 """
 import sys
 

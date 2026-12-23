@@ -1886,3 +1886,20 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   bocca; chi muore sul fianco guardando a destra cade dall'altra parte (`steso`), cosi' e' lo specchio della sinistra.
 - Comandi: build_griglia.py --only <specie> (15 animali e 2 nemici), generate_all.py --only nemico_base.
 - Verifiche: fogli guardati nelle 4 direzioni, nessun pixel sul bordo, approvati identici, 1105 test, validator 0 errori.
+
+## 2026-12-23 — US-8C22: Aldo, Doran e Vesna colpiscono con la loro arma
+- Prima: le mosse di Enel con un'altra arma in mano (Aldo dava sciabolate con lo stocco). Ora idle, walk, leggero, pesante e
+  parata sono loro (nei file rivale.py, doran.py, vesna.py); dash, hurt, death e i gesti restano quelli di Enel.
+- Aldo: di taglio con la mano dietro alzata; leggero = affondo di punta (colpo al quarto fotogramma), pesante = saluto con la
+  lama davanti al viso, si carica basso con la punta in linea (sesto, tenuto), affondo lunghissimo (settimo e ottavo). Da fermo
+  si passa la mano nei capelli. Doran: appoggiato al bastone, si tocca il cappello; colpo corto di polso; nel pesante la lama
+  nascosta scatta fuori (`lama_fuori`). Il bastone ora e' di legno (prima si vedeva sempre una spada). Vesna: tiene il bastone a
+  meta', lo fa girare sopra la testa e lo cala a terra.
+- `di_enel` (in _mosse.py): le mosse prese da Enel per chi ha un'altra arma; chi muore sta sopra il terreno, in barca il fodero
+  va indietro: prima uscivano dal fondo della cella.
+- Imparato: in un affondo la punta deve ARRETRARE nella carica (12 px di corsa), se no di profilo sta ferma e il colpo non si vede.
+- Le descrizioni delle figure (docstring, si leggono sul sito) ora dicono come si muovono.
+- Comandi: build_griglia.py --only rivale | doran | vesna.
+- Verifiche: tutti i 15 fogli direzionali guardati nelle 4 direzioni, nessun pixel sul bordo, Enel e mercante identici, 1105
+  test, validator 0 errori.
+- Aperto: i giudizi dell'utente sul sito; le figure dei boss restano in arte/prova finche' non arriva US-1506.

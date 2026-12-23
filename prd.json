@@ -2457,8 +2457,8 @@
       ],
       "priority": 2,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fatta il 2026-12-23. Idle, walk, attack_light, attack_heavy e parry propri per Aldo (guardia da schermidore, saluto, affondi di punta; il pesante si carica basso e il fotogramma 6 e' quello tenuto), Doran (bastone da passeggio, colpo corto di polso, nel pesante scatta la lama nascosta) e Vesna (bastone a due mani, spazzata e colpo a terra). Le altre mosse sono quelle di Enel; `di_enel` in _mosse.py toglie la morte e la barca dal bordo della cella. Enel e mercante identici byte per byte. 1105 test, validator 0 errori."
     }
   ]
 }

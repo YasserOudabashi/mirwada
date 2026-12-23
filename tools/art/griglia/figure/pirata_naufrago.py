@@ -1,6 +1,6 @@
 """Il pirata naufrago (nemico_base, aspetto pirata_naufrago), a griglia: tricorno blu notte col bordo d'oro, fazzoletto
 rosso, benda sull'occhio, barba nera, maglia a righe bianche e blu, calzoni strappati, piedi scalzi, sciabola larga.
-Scheletro e pose di Enel di _mosse.py, pezzi suoi."""
+Se la batte sulla spalla, cammina come in barca e tira un fendente orizzontale. Pose sue (_mosse.py)."""
 import sys
 
 from . import _mosse, personaggio as P

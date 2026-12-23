@@ -939,19 +939,10 @@ function elementiProva() {
   }
   // giro del 2026-11-22: 1 personaggio completo, 5 edifici, 5 animali, 5 nemici, 1 boss, 10 abilita', 10 oggetti
   const G2 = D.giro2 || {};
+  // le altre figure prendono la descrizione dalla docstring del loro disegno (build.py _descrizioni)
   const DESCR = {
-    rivale: "Aldo, il rivale: spadaccino elegante, capelli biondi all'indietro, occhi verdi, sorriso storto, camicia bianca e farsetto di cuoio, mantellina color vino, stocco al fianco. Più alto e sottile di Enel. Ha TUTTE le mosse di Enel (16 animazioni), con lo stocco a una mano.",
-    lepre: "Lepre: piccola, orecchie lunghe con la punta scura, coda a fiocco bianca. Annusa e si drizza; in fuga balza lunga.",
-    volpe: "Volpe: arancio vivo, petto e punta della coda bianchi, zampe e punte delle orecchie nere, muso lungo. Corre bassa.",
-    cinghiale: "Cinghiale: tozzo e gobbo, setole ritte sul dorso, grugno chiaro, zanne bianche. Grufola; in fuga carica a testa bassa.",
-    capra: "Capra di montagna: bianca, corna grigie a falce, barbetta, zoccoli scuri. Bruca; in fuga salta alto.",
-    orso: "Orso bruno: grosso, gobba sulle spalle, orecchie tonde, muso chiaro. Annusa l'aria; corre goffo.",
-    scheletro_catacombe: "Scheletro delle catacombe: ossa sottili, costole che si vedono, orbite nere col punto rosso, spada corta arrugginita.",
-    pirata_naufrago: "Pirata naufrago: tricorno col bordo d'oro, fazzoletto rosso, benda sull'occhio, barba nera, maglia a righe, piedi scalzi, sciabola larga.",
-    soldato_caduto: "Soldato caduto delle Marche: un'anima in armatura, elmo chiuso col cimiero rosso, occhi azzurri nella fessura, tabarda blu, scudo tondo, spada scheggiata.",
     ratto_delle_fogne: "Ratto delle fogne: grosso come un cane, pelo grigio a ciuffi, orecchie e coda rosa, occhi rossi, denti gialli.",
     granchio_corazzato: "Granchio corazzato: guscio largo color ruggine con le borchie, occhi sui peduncoli, due chele grandi che si aprono quando prepara il colpo e quando morde.",
-    re_dei_ratti: "Il Re dei Ratti (boss delle fogne), grande (cella 160): un uomo enorme cucito al suo branco. Corona di ferro arrugginito, faccia piena di cuciture, occhi rossi, denti gialli, manto di pelli di ratto, braccia nude cucite, mannaia a due mani, ratti vivi sulle spalle e uno che esce dal manto.",
     incubo: "Incubo (Oscurità): un occhio enorme si apre nel buio sopra il nemico, la pupilla a fessura lo fissa, tentacoli di fumo scendono a stringerlo.",
     tocco_gelido: "Tocco gelido (Morte): tre artigli di brina graffiano in diagonale, crescono cristalli di ghiaccio, poi si spezzano in schegge.",
     passo_breve: "Passo breve (Porta): una porta di luce si apre dietro di te, una seconda compare davanti; restano due anelli a terra.",

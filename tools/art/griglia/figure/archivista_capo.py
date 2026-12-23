@@ -1,7 +1,7 @@
-"""L'Archivista Capo (boss dell'Archivio Sepolto), a griglia, cella 160: altissimo e magro, la veste lunga blu
-notte coi bordi d'oro che striscia a terra, il cappuccio profondo e dentro una maschera di carta bianca scritta
-d'inchiostro con gli occhi gialli che brillano; tre libri aperti gli girano intorno alle spalle; impugna una penna
-d'oca gigante col pennino d'argento come una lancia. Scheletro e pose dei nemici umani, pezzi suoi.
+"""L'Archivista Capo (boss dell'Archivio Sepolto), a griglia, cella 160: altissimo e magro, la veste lunga blu notte
+coi bordi d'oro che striscia a terra, il cappuccio profondo e dentro una maschera di carta bianca scritta d'inchiostro
+con gli occhi gialli che brillano; tre libri aperti gli girano intorno battendo le copertine; impugna una penna d'oca
+gigante col pennino d'argento come una lancia. Raduna i libri in alto e te li scaglia addosso. Pose sue (_mosse.py).
 """
 import sys
 

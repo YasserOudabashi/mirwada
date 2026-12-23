@@ -229,5 +229,243 @@
    "Solo l'arma cambia, il resto no",
    "Lo spadone resta sempre"
   ]
+ },
+ {
+  "id": "s23-tagliaborse",
+  "k": "prova:tagliaborse",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: sta accucciato e fa roteare il coltello, poi si tira indietro col braccio e parte in un affondo basso, tutto allungato."
+ },
+ {
+  "id": "s24-scaricatore",
+  "k": "prova:scaricatore_ubriaco",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: barcolla da fermo e quando cammina, si carica girandosi tutto e tira una bottigliata così larga che perde l'equilibrio."
+ },
+ {
+  "id": "s25-guardia",
+  "k": "prova:guardia_corrotta",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: mentre aspetta tira in aria una moneta (è corrotta), marcia con l'alabarda in spalla e colpisce in affondo tenendola a due mani."
+ },
+ {
+  "id": "s26-alfiere-mosse",
+  "k": "prova:alfiere_spettrale",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: lo stendardo sventola davvero e si vede la spada bianca. Attacca con una spazzata larga da destra a sinistra, col drappo che resta indietro."
+ },
+ {
+  "id": "s27-devoto",
+  "k": "prova:devoto_fuori_controllo",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: il turibolo pende dalla catena e dondola mentre prega; prima di attaccare lo fa roteare sopra la testa, poi sputa le braci in avanti."
+ },
+ {
+  "id": "s28-balestra",
+  "k": "prova:contrabbandiere_balestra",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: ora è una balestra vera, con l'arco e la corda. Mira in ginocchio, il dardo parte e il rinculo gli alza l'arma."
+ },
+ {
+  "id": "s29-custode",
+  "k": "prova:custode_della_cripta",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: sta appoggiato alla mazza e respira piano, camminando la trascina, poi la alza e la schianta: il terreno si crepa e saltano i sassi."
+ },
+ {
+  "id": "s30-lettore",
+  "k": "prova:lettore_proibito",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: legge e volta le pagine; per attaccare il libro si alza da solo e brilla, poi parte un glifo viola."
+ },
+ {
+  "id": "s31-soldato",
+  "k": "prova:soldato_caduto",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: sta dietro lo scudo e ci batte sopra la spada; ti spinge con lo scudo e solo dopo cala il fendente."
+ },
+ {
+  "id": "s32-pirata",
+  "k": "prova:pirata_naufrago",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: si batte la sciabola sulla spalla, cammina come in barca e tira un fendente orizzontale."
+ },
+ {
+  "id": "s33-scheletro",
+  "k": "prova:scheletro_catacombe",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: si muove a scatti come un burattino, con la testa che ciondola. Quando muore crolla in un mucchio d'ossa e il teschio rotola via."
+ },
+ {
+  "id": "s34-re",
+  "k": "prova:re_dei_ratti",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: respira pesante coi ratti che saltellano sulle spalle, alza la mannaia a due mani e spacca il terreno. Quando muore i ratti scappano e la corona gli cade."
+ },
+ {
+  "id": "s35-madre",
+  "k": "prova:madre_delle_radici",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: alza i rami al cielo e la terra davanti a lei si gonfia (è il segnale di dove colpirà), poi li abbatte e le radici escono dal terreno. Perde foglie."
+ },
+ {
+  "id": "s36-archivista",
+  "k": "prova:archivista_capo",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: i tre libri gli girano davvero intorno battendo le copertine. Li raduna in alto, brillano d'oro, e te li scaglia addosso."
+ },
+ {
+  "id": "s37-cervo-rosso-mosse",
+  "k": "prova:cervo_corna_rosse",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove, non più quelle del lupo: raspa la terra, abbassa le corna in avanti, carica e quando arriva le butta in su."
+ },
+ {
+  "id": "s38-belva",
+  "k": "prova:belva_dei_moli",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove, non più quelle del lupo: ringhia a denti scoperti, si schiaccia a terra, salta, morde e scuote la presa di qua e di là."
+ },
+ {
+  "id": "s39-aldo",
+  "k": "prova:rivale",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Prima dava sciabolate con lo stocco. Ora è uno schermidore: guardia di fianco con la mano dietro alzata e solo colpi di punta. Nel pesante saluta con la lama, si carica basso e fa un affondo lunghissimo. Da fermo si passa la mano nei capelli."
+ },
+ {
+  "id": "s40-doran",
+  "k": "prova:investigatore",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: si appoggia al bastone, si tocca il cappello, cammina puntandolo a terra. Dà colpi corti di polso; nel pesante dal bastone scatta fuori la lama nascosta."
+ },
+ {
+  "id": "s41-vesna",
+  "k": "prova:guaritrice",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Mosse nuove: sta aggrappata al bastone e si guarda intorno, diffidente. Colpisce a due mani; nel pesante lo fa girare sopra la testa e lo cala a terra."
+ },
+ {
+  "id": "s42-cane",
+  "k": "prova:cane",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora sta seduto, scodinzola e piega la testa; scappa al galoppo vero, con le zampe che si raccolgono e si stendono."
+ },
+ {
+  "id": "s43-gatto",
+  "k": "prova:gatto",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora sta seduto e si lecca la zampa, poi se la passa sul muso; scappa inarcando la schiena."
+ },
+ {
+  "id": "s44-lepre",
+  "k": "prova:lepre",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora rosicchia l'erba, poi si drizza e si guarda intorno; scappa a balzi lunghi."
+ },
+ {
+  "id": "s45-volpe",
+  "k": "prova:volpe",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora annusa la traccia e si ferma di colpo con la zampa alzata; scappa al galoppo con la coda tesa."
+ },
+ {
+  "id": "s46-orso",
+  "k": "prova:orso",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora si drizza in piedi e fiuta l'aria di qua e di là; scappa al trotto, goffo e dondolante."
+ },
+ {
+  "id": "s47-lontra",
+  "k": "prova:lontra",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora sta dritta in piedi, si guarda intorno e si sfrega le zampette; scappa a balzi inarcando la schiena."
+ },
+ {
+  "id": "s48-scoiattolo",
+  "k": "prova:scoiattolo",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora sta seduto con la ghianda fra le zampe e la rosicchia; scappa a balzi."
+ },
+ {
+  "id": "s49-cavallo",
+  "k": "prova:cavallo",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora pascola col muso a terra e scaccia le mosche con la coda; scappa al galoppo."
+ },
+ {
+  "id": "s50-mucca",
+  "k": "prova:mucca",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora bruca e mastica piano, con la coda che batte sui fianchi; scappa al trotto, pesante."
+ },
+ {
+  "id": "s51-pecora",
+  "k": "prova:pecora",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora strappa l'erba a strattoni e fa un passetto; scappa al trotto saltellando."
+ },
+ {
+  "id": "s52-capra",
+  "k": "prova:capra",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora strappa l'erba a scatti e batte lo zoccolo; scappa con salti alti."
+ },
+ {
+  "id": "s53-maiale",
+  "k": "prova:maiale",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora spinge il grugno nella terra e la rivolta; scappa trotterellando."
+ },
+ {
+  "id": "s54-cinghiale",
+  "k": "prova:cinghiale",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora raspa la terra con lo zoccolo, a testa bassa; scappa al trotto."
+ },
+ {
+  "id": "s55-tasso",
+  "k": "prova:tasso",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora scava a zampate, una e poi l'altra, e la terra gli vola dietro; scappa al trotto."
+ },
+ {
+  "id": "s56-riccio",
+  "k": "prova:riccio",
+  "tipo": "spiegazione",
+  "quando": "2026-12-23",
+  "testo": "Ora annusa per terra a scattini e ogni tanto alza il naso; scappa trotterellando."
  }
 ]

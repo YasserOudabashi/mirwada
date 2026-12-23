@@ -1,7 +1,7 @@
 """Il lettore proibito dell'Archivio (nemico_base, aspetto lettore_proibito), a griglia: studioso curvo con la
 veste viola lunga e il cappuccio abbassato, capelli grigi radi, occhiali tondi che brillano di viola, barba bianca a
 punta; nella sinistra un libro aperto che brilla (le pagine si sfogliano da sole), nella destra un pugnale da carte.
-Scheletro e pose di Enel."""
+Legge e volta le pagine; per attaccare il libro si alza da solo, brilla e ne parte un glifo. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

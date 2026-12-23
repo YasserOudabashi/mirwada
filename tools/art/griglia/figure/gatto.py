@@ -1,5 +1,6 @@
-"""Il gatto (fauna, specie `gatto`), a griglia: gatto di strada grigio tigrato a righe scure, orecchie a punta,
-occhi verdi a mandorla, baffi bianchi, coda lunga che si alza a punto di domanda. Si lecca; scappa con un balzo."""
+"""Il gatto (fauna, specie `gatto`), a griglia: gatto di strada grigio tigrato a righe scure, orecchie a punta, occhi
+verdi a mandorla, baffi bianchi, coda lunga che si alza a punto di domanda. Seduto, si lecca la zampa e se la passa
+sul muso; scappa al galoppo inarcando la schiena."""
 import sys
 
 import numpy as np

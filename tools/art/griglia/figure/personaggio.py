@@ -239,7 +239,7 @@ def disegna(tela, v, g, posa, st=None):
     schiena = posa.get("arma_su", "mano") == "schiena"
     if schiena and S.get("fodero") == "fianco":  # al fianco sinistro, punta in giu' e indietro (stocco, sciabola)
         avanti = np.cross(g["su"], g["destra"])
-        d = -g["su"] * 0.7 - avanti * 0.75
+        d = -g["su"] * posa.get("fodero_giu", S.get("fodero_giu", 0.7)) - avanti * 0.75
         if posa.get("cade", 0) > 0:              # chi cade all'indietro: il fodero si stende a terra, non ci entra
             d[2] = max(d[2], -0.1)
         d /= np.linalg.norm(d)

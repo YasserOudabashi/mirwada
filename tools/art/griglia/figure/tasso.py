@@ -1,5 +1,6 @@
-"""Il tasso (fauna, specie `tasso`), a griglia: basso e largo, pelo grigio argento, testa bianca con le due
-strisce nere dal naso alle orecchie, zampe corte nere con gli unghioni. Scava; in fuga corre a testa bassa."""
+"""Il tasso (fauna, specie `tasso`), a griglia: basso e largo, pelo grigio argento, testa bianca con le due strisce
+nere dal naso alle orecchie, zampe corte nere con gli unghioni. Scava a zampate e la terra vola dietro; in fuga trotta
+a testa bassa."""
 import sys
 
 import numpy as np

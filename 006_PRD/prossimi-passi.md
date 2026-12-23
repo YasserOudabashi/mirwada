@@ -17,11 +17,11 @@ Si sta rifacendo tutta l'arte nel nuovo stile a griglia, a giri giudicati dall'u
 
 ## 1. Stato del repo (2026-12-23)
 
-- `main` contiene tutto fino al 2026-12-23 (PR #11 unita). In corso le animazioni: US-8C20, US-8C21, US-8C22.
+- `main` contiene tutto fino al 2026-12-23 (PR #11 unita). Le animazioni nuove (US-8C20, US-8C21, US-8C22: nemici umani, boss, animali, Aldo, Doran e Vesna) sono fatte nella PR #12, da unire quando lo dice l'utente.
 - CI GitHub Actions accesa su push a `main` e sulle pull request (validator + `tools/run_tests.sh`).
 - Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1105 test, ~2 minuti).
 - **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29).
-- 172 story in `prd.json`: 114 fatte, 58 aperte.
+- 172 story in `prd.json`: 117 fatte, 55 aperte.
 
 ---
 
@@ -31,7 +31,7 @@ Tutto in `prd.json` (`passes: false`), la priorita' e' il numero tra parentesi.
 
 | # | Blocco | Story | Perche' |
 |---|---|---|---|
-| 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..22 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
+| 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..19 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
 | 2 | **Nemici e boss** (70-72), fase 15 | US-1506, US-1507, US-8B60a | figure dei boss nel gioco, nemici giusti per regione, evocazioni che si vedono |
 | 3 | **Audio** (75-79), fase 16 | US-1601..1605 | manca tutta la musica (la sceglie l'utente) e 10 ambienti di regione |
 | 4 | Mondo vivo (80-96), fase 12 | US-1200..1216 | punti d'interesse, villaggi, dungeon tra le regioni; prima US-1200 riscrive il PRD sul mondo generato |
@@ -61,6 +61,8 @@ tragitti, la base, il caricamento del mondo su Windows; ascoltare i 27 suoni, sc
   un altro ordine falliscono, nella suite intera no. Da rendere indipendenti quando li si tocca.
 - **Un test che chiama la funzione non prova il tasto**: l'attacco pesante e' rimasto un mese senza partire (K faceva anche
   la parata). Per i comandi si prova con un `InputEventKey` vero.
+- **Le pose dei nemici umani e dei boss** (`tools/art/griglia/figure/_mosse.py`) sono una per fotogramma: cambiare `frames` di
+  `nemico_base` in `data/animations.json` ferma il generatore finche' non si scrivono le pose mancanti.
 - **Zone dei layout** = `[x, y, larghezza, altezza]`, non due angoli.
 - **Il giocatore sta dentro il nodo mondo** (`Mondo`, y_sort): chi lo cerca usa il gruppo `player`;
   chi lo sposta usa `mondo.colloca()` (porta anche la telecamera).

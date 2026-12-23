@@ -1,5 +1,6 @@
 """La lepre (fauna, specie `lepre`), a griglia: piccola, orecchie lunghe con la punta scura, manto fulvo, pancia e
-muso crema, coda a fiocco bianca. Da ferma annusa e si drizza; in fuga balza lunga."""
+muso crema, coda a fiocco bianca. Rosicchia l'erba accucciata, poi si drizza e si guarda intorno; in fuga fa balzi
+lunghi."""
 import sys
 
 from . import _bestia

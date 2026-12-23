@@ -1,5 +1,5 @@
 """L'orso bruno (fauna, specie `orso`), a griglia: grosso e pesante, gobba sulle spalle, orecchie tonde, muso chiaro
-col naso nero, zampe larghe. Da fermo annusa l'aria alzando il muso; in fuga corre goffo e dondolante."""
+col naso nero, zampe larghe. Si drizza in piedi e fiuta l'aria di qua e di la'; in fuga trotta goffo e dondolante."""
 import sys
 
 from . import _bestia

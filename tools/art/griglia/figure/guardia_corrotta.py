@@ -1,6 +1,7 @@
 """La guardia corrotta di Mirwada (nemico_base, aspetto guardia_corrotta), a griglia: elmo a cresta di ferro, baffi
 neri a punta, occhi piccoli e avidi, tabarda rossa col sole di Mirwada stinto, cotta di maglia grigia sotto, guanti
-di cuoio, stivali alti; un'alabarda (asta lunga con la scure e la punta). Scheletro e pose di Enel."""
+di cuoio, stivali alti; un'alabarda (asta lunga con la scure e la punta). Mentre aspetta
+tira in aria una moneta; marcia con l'alabarda in spalla e colpisce in affondo a due mani. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

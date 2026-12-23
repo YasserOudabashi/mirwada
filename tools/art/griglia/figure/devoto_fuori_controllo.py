@@ -1,6 +1,7 @@
 """Il devoto fuori controllo (nemico_base, aspetto devoto_fuori_controllo), a griglia: monaco fanatico con la
 tonsura, occhi spiritati bianchi, bocca aperta che urla, saio bianco sporco e strappato, cordone rosso alla vita,
-piedi nudi; agita un turibolo di ottone fumante come una mazza (la catena e la sfera). Scheletro e pose di Enel."""
+piedi nudi; un turibolo di ottone fumante (la catena e la sfera) che dondola mentre prega. Lo fa roteare sopra la testa e
+sputa braci in avanti. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

@@ -1,6 +1,7 @@
 """Il tagliaborse dei bassifondi (nemico_base, aspetto tagliaborse), a griglia: magro e svelto, cappuccio grigio
 scuro calato sulla fronte, fazzoletto nero sul naso, occhi gialli furbi, giubba di cuoio rattoppata, pantaloni scuri,
-piedi fasciati, coltello corto curvo. Scheletro e pose di Enel, pezzi suoi."""
+piedi fasciati, coltello corto curvo. Sta accucciato
+e fa roteare il coltello; colpisce con un affondo basso, in allungo. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np

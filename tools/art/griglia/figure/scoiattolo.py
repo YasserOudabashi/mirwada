@@ -1,5 +1,6 @@
-"""Lo scoiattolo (fauna, specie `scoiattolo`), a griglia: piccolo e rosso fuoco, pancia bianca, orecchie a
-pennello, coda enorme e folta piegata in su sopra la schiena. Rosicchia una ghianda; scappa a balzi."""
+"""Lo scoiattolo (fauna, specie `scoiattolo`), a griglia: piccolo e rosso fuoco, pancia bianca, orecchie a pennello,
+coda enorme e folta piegata in su sopra la schiena. Seduto, rosicchia una ghianda che tiene fra le zampe; scappa a
+balzi."""
 import sys
 
 import numpy as np

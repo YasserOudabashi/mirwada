@@ -189,10 +189,17 @@ def _descrizioni():
     sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
     out = {}
     pulisci = lambda d: " ".join((d or "").split("\n\n")[0].split())
+    def senza_sigle(d):                              # tutta la docstring, senza gli id e i nomi dei file
+        d = " ".join((d or "").split())
+        d = re.sub(r" \((?:nemico_base, aspetto|fauna, specie|aspetto) [^)]*\)", "", d)
+        d = re.sub(r" \([\w/]+\.py\)|,? a griglia(?=[,:])|, cella \d+| Pose sue(?= \(_mosse\.py\)|\.)|: `balance\.json boss`", "", d)
+        for brutto, bello in (("iu'", "iù"), ("se'", "sé"), ("la'", "là"), ("meta'", "metà"), ("giu'", "giù"), ("e'", "è")):
+            d = re.sub(r"\b(\w*)" + brutto + r"(?=[ .,;:])", lambda m, b=bello: m.group(1) + b, d)
+        return re.sub(r"(?<=\.)\.+", "", re.sub(r"\s+([.,:;])", r"\1", d)).strip()
     for mod in os.listdir(os.path.join(ROOT, "tools", "art", "griglia", "figure")):
         if mod.endswith(".py") and not mod.startswith("_"):
             m = importlib.import_module("griglia.figure." + mod[:-3])
-            out["prova:" + getattr(m, "ASPETTO", mod[:-3])] = pulisci(m.__doc__)
+            out["prova:" + getattr(m, "ASPETTO", mod[:-3])] = senza_sigle(m.__doc__)
     from griglia.edifici import EDIFICI
     from griglia.effetti import EFFETTI
     from griglia.oggetti import OGGETTI

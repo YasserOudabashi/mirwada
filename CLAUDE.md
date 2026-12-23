@@ -475,7 +475,9 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
 - Fase 14 — altri Pathway Non-Standard: facoltativa.
 - Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito.
   Rifatti: Enel, Aldo, Doran, Vesna, il mercante, 16 tipi di nemico su 42, 3 boss (in prova), 16 animali, 19 edifici e
-  30 icone (in prova), 34 effetti unici. Story aperte US-8C08 e US-8C12..19.
+  30 icone (in prova), 34 effetti unici. Dal 2026-12-23 ogni nemico umano, boss e animale ha le sue mosse
+  (US-8C20..22: `tools/art/griglia/figure/_mosse.py`, una posa per fotogramma; andature degli animali in `_bestia.py`):
+  una figura nuova ha pose sue, non quelle di Enel. Story aperte US-8C08 e US-8C12..19.
 - Fase 15 — Nemici e boss: 42 tipi nei dati con la loro figura, boss con le fasi (US-1501..1505). Restano le figure dei
   boss nel gioco, i nemici giusti al posto giusto e le evocazioni (US-1506, US-1507, US-8B60a).
 - Fase 16 — Audio: 27 suoni CC0 veri (`assets/audio/`, fonti in `data/audio_fonti.json`); mancano la musica (tutta), 10
@@ -483,7 +485,7 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
 - Fase 17 — Rilascio: **PIANIFICATA** (US-1701..1704): nessuno ha ancora giocato a mano una partita intera.
   PRD delle fasi 15-17: `prd-fasi-15-17-gioco-completo.md`.
 
-**Lavoro corrente** (aggiornato il 2026-12-23): tutto il lavoro che manca e' in `prd.json` (58 story aperte, con la
+**Lavoro corrente** (aggiornato il 2026-12-23): tutto il lavoro che manca e' in `prd.json` (55 story aperte, con la
 fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`: prima la fase 8c (note dell'utente e approvati nel gioco),
 poi il resto di nemici e boss, audio, Mondo vivo, fusioni, rilascio (qui il gioco e' finito in italiano), poi rifiniture
 d'arte e inglese.

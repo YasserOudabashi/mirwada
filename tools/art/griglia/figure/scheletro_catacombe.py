@@ -1,6 +1,7 @@
 """Lo scheletro delle catacombe (nemico_base, aspetto scheletro_catacombe), a griglia: ossa bianche sottili, costole
 che si vedono, teschio con le orbite nere e un punto rosso negli occhi, una cintura di cuoio marcio, la spada corta
-arrugginita. Scheletro e pose di Enel di _mosse.py, pezzi suoi."""
+arrugginita. Si muove a scatti come un burattino; quando muore crolla in un mucchio d'ossa e il teschio rotola via.
+Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np
