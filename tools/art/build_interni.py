@@ -339,14 +339,18 @@ def arredi(t):
 
 def main():
     temi = ("luminoso", "cupo")
+    solo = sys.argv[1:]                                   # python build_interni.py marche_cripta ...: solo quelle stanze
     for t in temi:
         tema.imposta(t)
-        arredi(t)
+        if not solo:
+            arredi(t)
         C = tavolozza()
         consentiti = {tuple(int(c) for c in v) for v in C.values()}
         os.makedirs(os.path.join(OUT, t), exist_ok=True)
         for path in sorted(glob.glob(os.path.join(DATI, "*.json"))):
             doc = json.load(open(path))
+            if solo and doc["interno_id"] not in solo:
+                continue
             rng = np.random.RandomState(SEED)
             img = interno(doc, rng, C)
             usati = {tuple(int(c) for c in p) for p in img.reshape(-1, 3)}

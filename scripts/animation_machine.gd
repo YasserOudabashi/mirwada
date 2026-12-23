@@ -137,18 +137,23 @@ func configura(categoria: String, aspetto: String = "") -> void:
 
 ## Riproduce lo stato nella direzione data (gia' ridotta a 4: le diagonali
 ## riusano l'orizzontale). Se lo stato non esiste nei dati, non fa nulla.
+## Un boss puo' fare le stesse cose con altri fogli (US-1513: seduto sul trono, "idle" e' "siede"): stato -> animazione.
+var alias: Dictionary = {}
+
+
 func riproduci(stato: String, direzione: String = "down") -> void:
 	var gd: Node = _game_data()
 	if gd == null:
 		return
-	var anim_dict: Dictionary = gd.call("get_animation", _categoria, stato)
+	var foglio: String = str(alias.get(stato, stato))
+	var anim_dict: Dictionary = gd.call("get_animation", _categoria, foglio)
 	if anim_dict.is_empty():
 		return
 	var spec: RefCounted = AnimationSpec.new(anim_dict)
 
-	var chiave: String = stato
+	var chiave: String = foglio
 	if spec.is_directional():
-		chiave = "%s_%s" % [stato, direzione]
+		chiave = "%s_%s" % [foglio, direzione]
 	if sprite_frames == null or not sprite_frames.has_animation(chiave):
 		return
 

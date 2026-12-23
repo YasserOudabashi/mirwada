@@ -45,6 +45,8 @@ func effetto_mossa(e: Dictionary, dove: Vector2, verso: float, madre: Node) -> v
 		s.offset = Vector2(float(tex.get_width()) / s.hframes / 2.0, 0)
 	elif not bool(e.get("a_terra", false)):               # in piedi: la base del disegno sta sul punto
 		s.offset = Vector2(0, -h / 2.0 + 12.0)
+	if bool(e.get("sotto", false)):                       # sta per terra: sotto chi ci cammina
+		s.z_index = -3
 	madre.add_child(s)
 	s.global_position = dove + Vector2(0, -0.5 if bool(e.get("a_terra", false)) else 0.5)
 	_anima(s, false, 1.0 / maxf(1.0, float(e.get("fps", 12.0))))

@@ -25,20 +25,37 @@ func _initialize() -> void:
 	for x in get_nodes_in_group("boss"):
 		if x.get_node("Boss").get("boss_id") == id:
 			b = x
+	if b == null:                                          # sta in un interno: si entra dalla sua porta
+		for porta in mondo.get_children():
+			if not porta.has_meta("interno_id"):
+				continue
+			for n in (mondo.call("ospiti_del_varco", porta) as Dictionary).get("nemici", []):
+				if str(n.get("boss", "")) == id:
+					porta.set_meta("chiave", "piuma_dei_venti")
+					get_root().get_node("Inventory").call("aggiungi", "piuma_dei_venti", 1)
+					mondo.call("entra", porta)
+		await _aspetta(20)
+		for x in get_nodes_in_group("boss"):
+			if x.get_node("Boss").get("boss_id") == id:
+				b = x
 	if str(b.get_meta("livello", "superficie")) != str(mondo.get("livello")):
 		mondo.call("cambia_livello", str(b.get_meta("livello")))
-	mondo.call("colloca", p, b.position + Vector2(0, 70))
+	if mondo.is_ancestor_of(b):
+		mondo.call("colloca", p, b.position + Vector2(0, 70))
+	else:
+		p.global_position = b.global_position + Vector2(0, 70)
 	await _aspetta(120)
 	var boss: Node = b.get_node("Boss")
 	var m: Node = boss.get("mosse")
-	m.set_physics_process(false)
 	for mossa in (boss.get("dati") as Dictionary)["mosse"]:
+		m.set("_pausa", 9999.0)
 		for i in 200:
 			await process_frame
 			if bool(b.call("puo_fare_una_mossa")) and (m.get("corrente") as Dictionary).is_empty():
 				break
-		mondo.call("colloca", p, b.position + Vector2(95, 20))
+		p.global_position = b.global_position + Vector2(95, 20)
 		await _aspetta(3)
+		m.set("_pausa", 9999.0)                            # le mosse le comincia la prova
 		m.call("comincia", mossa)
 		var t: float = 0.0
 		var spec = b.get_node("AnimationMachine").call("spec_corrente")

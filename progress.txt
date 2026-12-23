@@ -1927,3 +1927,14 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - `pixel.py`: ogni pezzo si calcola solo nel suo riquadro. Tutte le figure, effetti e icone rigenerati identici, 39 s invece di minuti.
 - Notato: arte/prova/edificio_bottega_armaiolo.png e' piu' vecchio del suo script (la spada dell'insegna): lasciato com'e', si rifa' con le case.
 - Comandi: build_griglia.py --only archivista_capo, --mosse pioggia_di_libri cancellatura silenzio chiudi_il_libro.
+
+## 2026-12-23 — US-1512 e US-1513: il Custode senza Nome e il Gigante sul Trono
+- Custode = la moglie non sepolta del Primo Necroforo: armatura vuota col velo, il coperchio della bara per scudo (targa vuota),
+  una campana da morto a catena. Muore inginocchiandosi e il coperchio la copre.
+- Gigante = Ostro, lo scudiero che tenne il posto: elmetto minuscolo in testa, tunica rossa strappata, scudo col sole a meta'.
+- Motore: una fase puo' cambiare i fogli (`anim`: idle -> siede), aprirsi con una mossa (`mossa`), lasciare un disegno fermo
+  (`lascia`); `fermo` in nemico_base (non insegue); `fino_fase` per le mosse da seduto; effetti `sotto` (per terra, z -3).
+- La cripta (data/world/interni/marche_cripta.json) e' 23x16 con le tombe lungo i muri; build_interni.py <id> rifa' solo quella.
+- Nei pavimenti degli interni z -10 e -9 (tappeti): prima i segnali a terra finivano sotto il pavimento.
+- qa_mosse.gd entra da solo negli interni. Le mosse si scrivono a riga unica in balance.json.
+- Comandi: build_griglia.py --only custode_senza_nome | gigante_sul_trono, --mosse <nomi>; build_interni.py marche_cripta.

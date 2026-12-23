@@ -75,6 +75,8 @@ FIGURE = {
     "lontra": ("lontra", "fauna", "lontra"),
     "madre_delle_radici": ("madre_delle_radici", "boss_madre_delle_radici", ""),
     "archivista_capo": ("archivista_capo", "boss_archivista_capo", ""),
+    "custode_senza_nome": ("custode_senza_nome", "boss_custode_senza_nome", ""),
+    "gigante_sul_trono": ("gigante_sul_trono", "boss_gigante_sul_trono", ""),
 }
 
 

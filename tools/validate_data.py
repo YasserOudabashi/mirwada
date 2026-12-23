@@ -1962,6 +1962,7 @@ def main():
     _anim_boss = load_json(os.path.join(DATA, "animations.json")) or {}
     _status_noti = (load_json(os.path.join(DATA, "status_effects.json")) or {}).get("statuses", {})
     _status_noti = set(_status_noti) if isinstance(_status_noti, dict) else {s.get("id") for s in _status_noti}
+    _tag_danno = set((load_json(os.path.join(DATA, "tags.json")) or {}).get("tags", [])) | {"fisico", "veleno"}
     _tell_noti = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("telegraph", {}))
 
     def _valida_mosse(ctx, bid, bd):
@@ -1969,6 +1970,14 @@ def main():
         if bd.get("mosse") and not anims:
             err(f"{ctx}: ha mosse ma non la sua figura (data/animations.json, categoria boss_{bid})")
         ids = [m.get("id") for m in bd.get("mosse", [])]
+        for f in bd.get("fasi", []):
+            for v in (f.get("anim") or {}).values():
+                if v not in anims:
+                    err(f"{ctx}: la fase usa l'animazione '{v}' che boss_{bid} non ha")
+            if f.get("mossa") is not None and f["mossa"] not in ids:
+                err(f"{ctx}: la fase si apre con la mossa '{f['mossa']}' che non c'e'")
+            if f.get("lascia") and not os.path.isfile(os.path.join(ROOT, "assets", "vfx", f"{f['lascia']}.png")):
+                err(f"{ctx}: la fase lascia '{f['lascia']}' che non ha il foglio in assets/vfx")
         if len(ids) != len(set(ids)):
             err(f"{ctx}: due mosse con lo stesso id")
         for m in bd.get("mosse", []):
@@ -1980,6 +1989,8 @@ def main():
                 err(f"{c}: l'animazione '{m.get('anim')}' non c'e' in boss_{bid} o non ha l'evento 'colpo'")
             if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"boss_{bid}_{m.get('anim')}.png")):
                 err(f"{c}: manca il foglio assets/placeholder/boss_{bid}_{m.get('anim')}.png (tools/art/build_griglia.py)")
+            if m.get("tag_danno") and m["tag_danno"] not in _tag_danno:
+                err(f"{c}: tag_danno '{m['tag_danno']}' fuori da data/tags.json")
             if m.get("tell") not in _tell_noti:
                 err(f"{c}: tell '{m.get('tell')}' fuori da audio.json telegraph")
             if m.get("salto") not in (None, *_voc.get("salti", [])):

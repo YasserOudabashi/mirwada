@@ -86,7 +86,7 @@ func _arte() -> void:
 	spr.name = "Arte"
 	spr.texture = preload("res://scripts/world/mondo.gd")._texture(path)
 	spr.centered = false
-	spr.z_index = -2                               # sotto tutto, anche sotto i tappeti (-1)
+	spr.z_index = -10                              # sotto tutto: tappeti (-9) e segnali delle mosse a terra (-4)
 	add_child(spr)
 	self_modulate = Color(1, 1, 1, 0)
 
@@ -120,7 +120,7 @@ func _crea_arredi(layout: Dictionary, stanza: String = "") -> void:
 		spr.offset = -Vector2(float(an[0]), float(an[1]))
 		spr.position = Vector2((c.x + float(m[0]) / 2.0) * TILE, (c.y + int(m[1])) * TILE)
 		if bool(voce.get("a_terra", false)):
-			spr.z_index = -1                          # i tappeti stanno sotto chi ci passa
+			spr.z_index = -9                          # i tappeti stanno sotto chi ci passa
 		if not stanza.is_empty():
 			spr.set_meta("stanza", stanza)            # US-8B20b: si rifanno quando la stanza cambia livello
 		add_child(spr)

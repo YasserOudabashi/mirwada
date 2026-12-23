@@ -77,6 +77,8 @@ func _ready() -> void:
 	_stats.call("set_base", "hp_max", _stats.call("get_base", "hp_max") * float(dati.get("vita_x", 1.0)))
 	_stats.set("hp", _stats.get_stat("hp_max"))
 	_stats.hp_changed.connect(_su_vita)
+	if not _fasi().is_empty():                            # gia' seduto prima che cominci
+		_nemico.get_node("AnimationMachine").set("alias", (_fasi()[0] as Dictionary).get("anim", {}))
 	if not (dati.get("mosse", []) as Array).is_empty() and not str(_nemico.get("figura")).is_empty():
 		mosse = preload("res://scripts/boss_mosse.gd").new()
 		mosse.name = "Mosse"
@@ -115,6 +117,11 @@ func _entra(i: int) -> void:
 	fase = i
 	var f: Dictionary = _fasi()[i]
 	(_nemico.get("_cfg") as Dictionary).merge((f.get("cfg", {}) as Dictionary).duplicate(true), true)
+	_nemico.get_node("AnimationMachine").set("alias", f.get("anim", {}))     # US-1513: seduto, poi in piedi
+	if f.has("lascia"):
+		_lascia(str(f["lascia"]))
+	if mosse != null and f.has("mossa"):                  # la fase si apre con la sua mossa, appena puo'
+		mosse.set("prossima", str(f["mossa"]))
 	var g: Dictionary = f.get("gregari", {})
 	for k in int(g.get("quanti", 0)):
 		_gregario(str(g.get("tipo", "")), k, int(g.get("quanti", 0)))
@@ -122,6 +129,20 @@ func _entra(i: int) -> void:
 	if vfx != null:
 		vfx.call("evento_combat", "posture_break", _nemico)
 	fase_cambiata.emit(i)
+
+
+## Qualcosa che resta al suo posto quando il boss se ne va (il trono): un disegno fermo, coi piedi dov'era lui.
+func _lascia(foglio: String) -> void:
+	var p := "res://assets/vfx/%s.png" % foglio
+	if not ResourceLoader.exists(p):
+		return
+	var s := Sprite2D.new()
+	s.texture = load(p)
+	s.scale = Vector2(0.5, 0.5)
+	s.offset = Vector2(0, -float(s.texture.get_height()) / 2.0)
+	_nemico.get_parent().add_child(s)
+	s.global_position = _nemico.global_position + Vector2(0, -1)      # dietro di lui
+	s.add_to_group("lasciti")
 
 
 ## I gregari escono in cerchio attorno al boss, della sua Sequenza, e si accorgono subito del giocatore.

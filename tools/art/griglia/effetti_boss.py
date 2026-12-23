@@ -365,8 +365,314 @@ def chiudi_il_libro(n=8, W=660, H=300):
     return fotogrammi(n, W, H, d)
 
 
+# --- Custode senza Nome ---------------------------------------------------------------------------------------------------
+ANIMA = Rampa("blue_d", "cyan", "white")
+OTTONE = Rampa("brown_d", "orange_d", "amber", riflesso="yellow")
+LAPIDE = Rampa("slate_d", "slate", "grey_l")
+
+
+def _spettro(t, x, y, a, nome, s=1.0):
+    """Una faccia fredda con la coda: due occhi e la bocca aperta, che vola nel verso `a`."""
+    dx, dy = math.cos(a), math.sin(a)
+    segmento(t, (x, y), (x - dx * 15 * s, y - dy * 15 * s), 5.0 * s, 0.6, ANIMA, nome)
+    for o in (-1, 1):
+        punto(t, x + dx * 1.2 - dy * o * 2 * s, y + dy * 1.2 + dx * o * 2 * s - 1, 0.9 * s, None, nome, colore("ink"), separa=False)
+    punto(t, x + dx * 1.2, y + dy * 1.2 + 2.4 * s, 1.1 * s, None, nome, colore("ink"), separa=False)
+
+
+def _onda(n, S, torna):
+    c = S / 2
+
+    def d(t, k, u):
+        r = 24 + (S / 2 - 34) * ((k + 0.5) / n if not torna else 1 - (k + 0.5) / n)
+        q = max(10, int(r / 9))
+        if not torna:                                      # il suono: un cerchio d'ottone spezzato, doppio
+            for g, (rr, sp) in enumerate(((r, 2.6), (r * 0.9, 1.4))):
+                for i in range(q):
+                    a0, a1 = (i + 0.12 * g) * 2 * math.pi / q, (i + 0.68) * 2 * math.pi / q
+                    segmento(t, (c + math.cos(a0) * rr, c + math.sin(a0) * rr), (c + math.cos(a1) * rr, c + math.sin(a1) * rr), sp, sp, OTTONE, f"o{g}{i}")
+        else:                                              # l'eco: tornano loro
+            for i in range(max(8, int(r / 18))):
+                m = max(8, int(r / 18))
+                a = i * 2 * math.pi / m + 0.3
+                _spettro(t, c + math.cos(a) * r, c + math.sin(a) * r, a + math.pi, f"e{i}", 1.9)
+    return fotogrammi(n, S, S, d)
+
+
+def rintocco(n=8, S=560):
+    """Il colpo di campana che si allarga: due cerchi d'ottone spezzati."""
+    return _onda(n, S, False)
+
+
+def rintocco_eco(n=8, S=560):
+    """L'eco che torna indietro: un cerchio di facce fredde che si stringe verso di lei."""
+    return _onda(n, S, True)
+
+
+def lapidi(n=8, W=64, H=92):
+    """Una lapide senza nome spunta storta dalla terra, trema e si sbriciola."""
+    cx, cy = W / 2, H - 16
+
+    def d(t, k, u):
+        alto = (12, 44, 58, 56, 56, 56, 34, 10)[k]
+        st = (0, 3, -2, 1, 0, 0, 4, 0)[k]
+        for i, dx in enumerate((-18, -8, 6, 17)):          # la zolla
+            punto(t, cx + dx, cy + 3 + (i % 2) * 3, 5.0, TERRA, f"zolla{i}")
+        segmento(t, (cx, cy + 2), (cx + st, cy - alto + 14), 14.0, 14.0, LAPIDE, "lapide", tappi=False, piatto=0.6)
+        if alto > 20:
+            segmento(t, (cx + st, cy - alto + 14), (cx + st, cy - alto + 14), 14.0, 14.0, LAPIDE, "lapide", uniti=("lapide",), piatto=0.6)
+            segmento(t, (cx + st - 7, cy - alto + 20), (cx + st + 7, cy - alto + 20), 3.4, 3.4, None, "lapide", separa=False, colore_fisso=colore("slate_d"))
+            linea(t, (cx + st - 7, cy - alto + 20), (cx + st + 7, cy - alto + 20), 2.0, colore("grey"), "lapide")
+            linea(t, (cx - 6, cy - 6), (cx - 2, cy - 18), 0.6, colore("ink"), "lapide")
+            linea(t, (cx - 2, cy - 18), (cx - 5, cy - 26), 0.6, colore("ink"), "lapide")
+        for i, dx in enumerate((-15, -4, 9, 16)):          # erba e terriccio davanti
+            punto(t, cx + dx, cy + 7, 3.6, TERRA, f"davanti{i}")
+        if k in (1, 2, 6):
+            for i in range(7):
+                a = i * 0.9
+                punto(t, cx + math.cos(a) * (18 + k), cy - 12 - abs(math.sin(a)) * 18, 1.8, LAPIDE if k == 6 else TERRA, f"sasso{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def fossa(n=9, W=150, H=168):
+    """Sotto i piedi si apre la fossa: un rettangolo di buio con le mani che cercano una caviglia, poi la terra si richiude."""
+    cx, cy = W / 2, H / 2
+
+    def d(t, k, u):
+        q = (0.35, 0.8, 1, 1, 1, 1, 0.85, 0.55, 0.25)[k]
+        segmento(t, (cx - 38 * q, cy), (cx + 38 * q, cy), 27 * q, 27 * q, TERRA, "bordo", tappi=False)
+        segmento(t, (cx - 32 * q, cy + 2), (cx + 32 * q, cy + 2), 21 * q, 21 * q, None, "buio", tappi=False, colore_fisso=colore("ink"))
+        for i in range(12):                                # la terra ammucchiata attorno
+            a = i * 2 * math.pi / 12
+            punto(t, cx + math.cos(a) * 50 * q, cy + math.sin(a) * 31 * q, 5.5 + (i % 3), TERRA, f"zolla{i}")
+        for i, (dx, h) in enumerate(((-24, 38), (-9, 52), (7, 44), (22, 34))):
+            alto = h * max(0, math.sin(min(1, max(0, (k - 1) / 6)) * math.pi)) * (0.85 + 0.15 * ((k + i) % 2))
+            if alto < 6:
+                continue
+            x = cx + dx + math.sin(k * 1.3 + i * 2) * 3
+            segmento(t, (cx + dx, cy + 14), (x, cy + 14 - alto), 3.2, 2.4, ANIMA, f"braccio{i}")
+            for e in (-1, 0, 1, 2):
+                segmento(t, (x, cy + 14 - alto), (x + e * 3.4 - 1.5, cy + 5 - alto + abs(e) * 1.5), 1.5, 0.7, ANIMA, f"braccio{i}", uniti=(f"braccio{i}",))
+        for i in range(4):                                 # il bordo davanti copre le braccia
+            punto(t, cx - 27 * q + i * 18 * q, cy + 27 * q, 6.0, TERRA, f"davanti{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def la_porta(n=8, W=380, H=96):
+    """Il solco della carica: la terra aperta in due, le zolle che saltano ai lati, il freddo che resta."""
+    rng = np.random.RandomState(8)
+    zolle = [(rng.randint(12, W - 14), rng.choice([-1, 1]), rng.rand()) for _ in range(34)]
+
+    def d(t, k, u):
+        testa = min(1.0, (k + 1) / 3) * (W - 16)
+        coda = max(0, k - 4) / 4 * (W - 60)
+        cy = H / 2
+        if testa > coda + 40:
+            segmento(t, (22 + coda, cy), (testa - 14, cy), 20 * (1 - u * 0.4), 24 * (1 - u * 0.4), TERRA, "solco")
+            segmento(t, (24 + coda, cy + 1), (testa - 18, cy + 1), 12 * (1 - u * 0.5), 15 * (1 - u * 0.5), None, "solco", separa=False, colore_fisso=colore("ink"))
+        for i, (x, s, z) in enumerate(zolle):
+            eta = (testa - x) / 130 + max(0, k - 2) * 0.35
+            if 0 < eta < 1.6 and x > coda:
+                y = cy + s * (22 + eta * 18)
+                punto(t, x, min(max(y - math.sin(min(eta, 1) * math.pi) * 9, 5), H - 6), 2.2 + z * 2.6, TERRA if i % 4 else ANIMA, f"z{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def sepoltura(n=9, W=310, H=300):
+    """Le mani di tutti quelli che ha rimandato indietro: escono a ventaglio, afferrano e tornano a lei tirando."""
+    cy = H / 2
+
+    def d(t, k, u):
+        lungo = (0.3, 0.7, 1, 1, 0.92, 0.75, 0.55, 0.32, 0.12)[k]
+        for i in range(9):
+            a = math.radians(-27 + i * 6.75)
+            l = (W - 26) * lungo * (0.78 + 0.22 * ((i * 5) % 4) / 3)
+            pti = []
+            for j in range(9):
+                r = 8 + l * j / 8
+                o = math.sin(j * 1.1 + k * 1.2 + i * 1.7) * 6 * (j / 8)
+                pti.append((math.cos(a) * r - math.sin(a) * o, cy + math.sin(a) * r + math.cos(a) * o))
+            for j in range(8):
+                segmento(t, pti[j], pti[j + 1], 2.2 + j * 0.18, 2.4 + j * 0.18, ANIMA, f"b{i}", uniti=(f"b{i}",))
+            x, y = pti[-1]
+            chiusa = k >= 3
+            for e in range(4):                             # le dita: aperte all'andata, a pugno al ritorno
+                b = a + (e - 1.5) * (0.5 if not chiusa else 1.0)
+                f = 11 if not chiusa else 6
+                segmento(t, (x, y), (x + math.cos(b) * f, y + math.sin(b) * f), 2.3, 1.1, ANIMA, f"b{i}", uniti=(f"b{i}",))
+    return fotogrammi(n, W, H, d)
+
+
+def chiusura(n=7, S=150):
+    """La corazza che si richiude: uno schianto di ferro, scintille fredde e il coperchio disegnato a terra dalla polvere."""
+    c = S / 2
+
+    def d(t, k, u):
+        r = 16 + 48 * min(1, (k + 1) / 4)
+        for i in range(18):
+            a = i * 2 * math.pi / 18
+            if (i + k) % 3 or k < 3:
+                punto(t, c + math.cos(a) * r, c + math.sin(a) * r * 0.9, max(0.6, 6.5 * (1 - u)), Rampa("slate", "grey", "grey_l"), f"p{i}")
+        if k < 4:
+            for i in range(10):
+                a = i * 2 * math.pi / 10 + 0.3
+                l0, l1 = 18 + k * 9, 30 + k * 12
+                segmento(t, (c + math.cos(a) * l0, c + math.sin(a) * l0), (c + math.cos(a) * l1, c + math.sin(a) * l1), 2.2 - k * 0.4, 0.4, ANIMA if i % 2 else OTTONE, f"s{i}")
+    return fotogrammi(n, S, S, d)
+
+
+# --- Gigante sul Trono ----------------------------------------------------------------------------------------------------
+def trono_vuoto(n=1, W=192, H=150):
+    """Il trono che resta quando lui si alza (balance.json fasi[].lascia): lo stesso disegno della figura seduta."""
+    from .figure.gigante_sul_trono import spade_a_terra, trono
+
+    def d(t, k, u):
+        trono(t, W / 2, H - 0.0)
+        spade_a_terra(t, W / 2, H - 6, 2)
+    return fotogrammi(n, W, H, d)
+
+
+def spade_dei_ladri(n=8, W=480, H=44):
+    """Una spada di ladro lanciata di piatto: vola dritta, si pianta in fondo e resta li' a tremare."""
+    from .figure.gigante_sul_trono import spada
+
+    def d(t, k, u):
+        cy = H / 2
+        if k < 4:
+            x = (40, 170, 310, 420)[k]
+            for i, dy in enumerate((-8, 0, 8)):
+                segmento(t, (max(4, x - 110 - i * 14), cy + dy), (x - 34, cy + dy), 0.4, 1.3, None, f"aria{i}", colore_fisso=colore("cream"))
+            spada(t, (x - 30, cy), (x + 34, cy), "spada", 3.6)
+        else:
+            st = (6, -4, 2, 0)[k - 4]
+            for i in range(5):
+                punto(t, W - 34 + (i - 2) * 6, cy + 12 + (i % 2) * 2, 3.0, TERRA, f"zolla{i}")
+            spada(t, (W - 38 + st, cy - 17), (W - 33, cy + 13), "spada", 3.0)
+            if k == 4:
+                for i in range(6):
+                    a = i * 1.05
+                    punto(t, W - 34 + math.cos(a) * 17, cy + 6 + math.sin(a) * 9, 2.0, TERRA, f"s{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def manata(n=9, W=170, H=344):
+    """La mano del Gigante che cade dall'alto, si apre a terra e lascia l'impronta."""
+    PELLE = Rampa("brown_d", "brown", "tan")
+    cx, cy = W / 2, H / 2
+
+    def mano(t, x, y, s, polso):
+        segmento(t, (x, y - 22 * s), (x, y - polso), 14 * s, 17 * s, PELLE, "polso")
+        segmento(t, (x - 12 * s, y), (x + 12 * s, y), 20 * s, 20 * s, PELLE, "mano", uniti=("polso",))
+        for i in range(4):
+            a = math.radians(38 + i * 34)
+            m = (x + math.cos(a) * 24 * s, y + 6 * s + math.sin(a) * 12 * s)
+            segmento(t, m, (x + math.cos(a) * 50 * s, y + 8 * s + math.sin(a) * 34 * s), 8 * s, 6.5 * s, PELLE, f"dito{i}")
+            z = (x + math.cos(a) * 52 * s, y + 9 * s + math.sin(a) * 36 * s)
+            segmento(t, z, z, 3.4 * s, 3.0 * s, Rampa("tan", "cream", "white"), f"dito{i}", separa=False)
+        segmento(t, (x - 24 * s, y - 4 * s), (x - 46 * s, y + 8 * s), 8 * s, 6.5 * s, PELLE, "pollice")
+        for i in range(3):
+            linea(t, (x - 14 * s + i * 12 * s, y - 6 * s), (x - 10 * s + i * 12 * s, y + 2 * s), 0.8, colore("brown_d"), "mano")
+
+    def d(t, k, u):
+        if k == 0:
+            mano(t, cx, cy - 88, 0.9, 120)
+        elif k < 5:
+            for i in range(16):                            # la polvere che scappa
+                a = i * 2 * math.pi / 16
+                r = 54 + k * 7
+                punto(t, cx + math.cos(a) * min(r, 78), cy + 10 + math.sin(a) * r * 0.55, max(1, 9 - k * 1.8), Rampa("brown_d", "tan", "cream"), f"p{i}")
+            mano(t, cx, cy, (1.06, 1.0, 1.0, 1.0)[k - 1], 160)
+        else:                                              # l'impronta: palmo e dita incavati, che si richiudono
+            q = 1 - (k - 5) / 4
+            segmento(t, (cx - 12, cy + 4), (cx + 12, cy + 4), 21 * q, 21 * q, None, "buca", colore_fisso=colore("brown_dd"))
+            for i in range(4):
+                a = math.radians(38 + i * 34)
+                segmento(t, (cx + math.cos(a) * 24, cy + 6 + math.sin(a) * 12), (cx + math.cos(a) * 50, cy + 8 + math.sin(a) * 34), 8 * q, 6 * q, None, "buca", uniti=("buca",), colore_fisso=colore("brown_dd"))
+            for i in range(9):
+                a = i * 0.7
+                punto(t, cx + math.cos(a) * 44, cy + 8 + math.sin(a) * 30, 3.0 * q, TERRA, f"z{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def passo_del_gigante(n=8, W=390, H=60):
+    """Una crepa che corre dritta dal piede: la terra si spacca, i massi saltano, poi si richiude."""
+    rng = np.random.RandomState(31)
+    pti = [(8 + i * 34, H / 2 + (rng.rand() - 0.5) * 16) for i in range(12)]
+    pti[0] = (6, H / 2)
+
+    def d(t, k, u):
+        q = min(12, (5, 10, 12, 12, 12, 12, 12, 12)[k])
+        largo = (1.0, 1.0, 1.0, 1.0, 0.85, 0.65, 0.4, 0.2)[k]
+        for i in range(q - 1):
+            r = (9 - i * 0.55) * largo
+            segmento(t, pti[i], pti[i + 1], r + 2.4, r + 1.8, TERRA, "bordo", uniti=("bordo",))
+        for i in range(q - 1):
+            r = (9 - i * 0.55) * largo
+            segmento(t, pti[i], pti[i + 1], max(0.4, r - 1.5), max(0.4, r - 2), None, "crepa", separa=False, colore_fisso=colore("ink"))
+        for i in range(1, q - 1, 1):                       # massi che saltano fuori uno dopo l'altro
+            e = k - i * 0.35
+            if 0 <= e < 3.2:
+                y = pti[i][1] - math.sin(e / 3.2 * math.pi) * 18 + (6 if i % 2 else -6)
+                punto(t, pti[i][0] + (i % 3) * 4, max(6, y), 4.6 - i * 0.2, PIETRA, f"masso{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def _scudo_vola(n, W, H, torna):
+    from .figure.gigante_sul_trono import disco
+
+    def d(t, k, u):
+        x = 34 + (W - 72) * (u if not torna else 1 - u)
+        cy = H / 2
+        v = -1 if not torna else 1
+        for i in range(4):                                 # la scia a mezzelune
+            q = x + v * (22 + i * 24)
+            if 10 < q < W - 10:
+                for s in (-1, 1):
+                    segmento(t, (q, cy + s * (24 - i * 3)), (q + v * 16, cy + s * (18 - i * 3)), 2.0 - i * 0.35, 0.5, None, f"scia{i}{s}", colore_fisso=colore("yellow"))
+        disco(t, x, cy, 27.0, 1.0, giro=k * 1.1 * -v)
+        if k in (0, n - 1):
+            for i in range(8):
+                a = i * math.pi / 4
+                segmento(t, (x + math.cos(a) * 30, cy + math.sin(a) * 28), (x + math.cos(a) * 38, cy + math.sin(a) * 33), 1.8, 0.5, Rampa("orange", "yellow", "white"), f"botta{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def scudo_va(n=8, W=520, H=72):
+    """Lo scudo del Gigante che rotola via come un disco."""
+    return _scudo_vola(n, W, H, False)
+
+
+def scudo_torna(n=8, W=520, H=72):
+    """E che torna indietro al suo braccio."""
+    return _scudo_vola(n, W, H, True)
+
+
+def tramonto(n=6, W=400, H=290):
+    """Uno spicchio di sole basso: raggi arancio e oro che entrano di taglio, il terreno che si accende e si spegne."""
+    cy = H / 2
+
+    def d(t, k, u):
+        forza = (0.5, 1.0, 1.0, 0.8, 0.5, 0.25)[k]
+        for i in range(9):
+            a = math.radians(-18.5 + i * 4.6)
+            l = (W - 16) * (0.84 + 0.16 * ((i * 3 + k) % 4) / 3) * (0.55 if k == 0 else 1)
+            r = (15 if i % 2 else 11) * forza * l / W
+            col = Rampa("rust", "orange", "amber") if i % 2 else Rampa("orange", "amber", "yellow")
+            segmento(t, (12, cy), (12 + math.cos(a) * l, cy + math.sin(a) * l), 1.2, r, col, f"raggio{i}", piatto=0.6)
+        if k in (1, 2):
+            for i in range(12):
+                a = math.radians(-18 + (i * 37 % 37))
+                l = 80 + (i * 53) % (W - 110)
+                punto(t, 12 + math.cos(a) * l, cy + math.sin(a) * l, 2.4, Rampa("yellow", "white", "white"), f"scintilla{i}")
+    return fotogrammi(n, W, H, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
            "radici_in_cerca": (radici_in_cerca, 7), "culla": (culla, 9), "ninna_nanna": (ninna_nanna, 8),
-           "pioggia_di_libri": (pioggia_di_libri, 8), "cancellatura": (cancellatura, 12), "silenzio": (silenzio, 8), "chiudi_il_libro": (chiudi_il_libro, 8)}
+           "pioggia_di_libri": (pioggia_di_libri, 8), "cancellatura": (cancellatura, 12), "silenzio": (silenzio, 8), "chiudi_il_libro": (chiudi_il_libro, 8),
+           "rintocco": (rintocco, 8), "rintocco_eco": (rintocco_eco, 8), "lapidi": (lapidi, 8), "fossa": (fossa, 9), "la_porta": (la_porta, 8),
+           "sepoltura": (sepoltura, 9), "chiusura": (chiusura, 7),
+           "trono_vuoto": (trono_vuoto, 1), "spade_dei_ladri": (spade_dei_ladri, 8), "manata": (manata, 9), "passo_del_gigante": (passo_del_gigante, 8),
+           "scudo_va": (scudo_va, 8), "scudo_torna": (scudo_torna, 8), "tramonto": (tramonto, 6)}

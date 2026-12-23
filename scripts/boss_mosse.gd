@@ -18,6 +18,7 @@ var bersaglio: Node2D = null
 var rng := RandomNumberGenerator.new()
 
 var corrente: Dictionary = {}
+var prossima: String = ""                  # la mossa che apre una fase (balance.json fasi[].mossa): appena il boss e' libero
 var _ultima: String = ""
 var _pausa: float = 0.0                    # secondi fino alla prossima mossa
 var _ricariche: Dictionary = {}            # id -> secondi
@@ -52,6 +53,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if not bool(boss.get("arena_chiusa")) or not bool(nemico.call("puo_fare_una_mossa")):
 		return
+	if not prossima.is_empty():
+		for m in _mosse():
+			if str(m["id"]) == prossima:
+				prossima = ""
+				comincia(m)
+				return
 	_pausa -= delta
 	if _pausa <= 0.0:
 		var m: Dictionary = scegli()
@@ -69,7 +76,7 @@ func possibili() -> Array:
 	for m in _mosse():
 		var d: Array = m.get("distanza", [0, 9999])
 		if fase >= int(m.get("dalla_fase", 0)) and fase <= int(m.get("fino_fase", 99)) \
-				and dist >= float(d[0]) and dist <= float(d[1]) and float(_ricariche.get(m["id"], 0.0)) <= 0.0:
+				and float(m.get("peso", 1.0)) > 0.0 and dist >= float(d[0]) and dist <= float(d[1]) and float(_ricariche.get(m["id"], 0.0)) <= 0.0:
 			out.append(m)
 	var altre: Array = out.filter(func(m): return str(m["id"]) != _ultima)
 	return altre if not altre.is_empty() else out

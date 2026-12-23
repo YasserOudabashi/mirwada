@@ -87,9 +87,11 @@ func test_gli_interni_mettono_i_forzieri_dei_dati() -> void:
 	_root().add_child(cripta)
 	var f: Area2D = cripta.get_node_or_null("Forziere_marche_cripta_1")
 	assert_true(f != null, "il forziere della cripta c'e'")
-	assert_eq(f.position, cripta.map_to_local(Vector2i(6, 1)), "dove dicono i dati")
+	var d: Dictionary = (_root().get_node("GameData").call("get_interno", "marche_cripta") as Dictionary)["forzieri"][0]
+	var c := Vector2i(int(d["x"]), int(d["y"]))
+	assert_eq(f.position, cripta.map_to_local(c), "dove dicono i dati")
 	assert_eq(str(f.get("tabella")), "cripta", "con la sua tabella")
-	assert_eq(cripta.get_cell_atlas_coords(Vector2i(6, 1)), Vector2i(1, 0), "la sua casella non si attraversa")
+	assert_eq(cripta.get_cell_atlas_coords(c), Vector2i(1, 0), "la sua casella non si attraversa")
 	var spr: Sprite2D = f.get("_sprite")
 	assert_true(spr.texture != null, "si vede il disegno del forziere")
 	cripta.free()

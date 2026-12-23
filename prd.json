@@ -2553,8 +2553,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Figura nuova (custode_senza_nome.py): armatura vuota, velo, coperchio della bara, campana. Rintocco con l'eco, lapidi e fossa, la porta (carica), sepoltura (tira e poi schiaccia). La cripta e' piu' grande (23x16). Guardata nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
     },
     {
       "id": "US-1513",
@@ -2569,8 +2569,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Figura nuova a cella 192 (gigante_sul_trono.py): seduto nelle prime due fasi, poi si alza e il trono resta. Spade dei ladri, manata, si alza, passo del Gigante, scudo lanciato, tramonto. Guardato nel gioco. Resta la scheda sul sito."
     },
     {
       "id": "US-1514",

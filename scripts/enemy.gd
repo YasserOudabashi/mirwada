@@ -138,7 +138,7 @@ func _physics_process(delta: float) -> void:
 			elif dist > float(_cfg.get("raggio_aggro", 140.0)) * 1.3:
 				_vai(Stato.IDLE)
 			elif is_instance_valid(_bersaglio):
-				var v: float = _stats.get_stat("velocita")
+				var v: float = 0.0 if bool(_cfg.get("fermo", false)) else _stats.get_stat("velocita")   # US-1513: seduto
 				velocity = global_position.direction_to(_bersaglio.global_position) * v
 		Stato.ANTICIPO:
 			velocity = Vector2.ZERO
