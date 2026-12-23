@@ -20,7 +20,12 @@ TESTA = {
 B = dict(zampa=(1.8, 2.2, 0.9), corpo=(3.2, 3.6), coda="folta", pancia=True, collo=2.0, muso=2)
 EXTRA = ()
 
-ANIM = _bestia.anim_fauna(giu=50, coda_su=60, balzo=3.0)
+SEDUTO = _bestia.seduto(CORPO)
+ANIM = _bestia.fauna(
+    # seduto, la lingua fuori, scodinzola e piega la testa
+    idle=[dict(SEDUTO, coda=(24, 62), testa=(-4, 0)), dict(SEDUTO, coda=(48, 0), testa=(4, 0)),
+          dict(SEDUTO, coda=(24, -62), testa=(-4, 0)), dict(SEDUTO, coda=(48, 0), testa=(6, 30))],
+    fuga=_bestia.andatura("galoppo", ampia=50, dietro=54, alza=86, alto=4.2, becco=10, arco=0.8, coda=(40, 0), testa=0))
 
 
 def disegna(tela, v, g, posa):

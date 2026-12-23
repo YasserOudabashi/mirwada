@@ -37,7 +37,13 @@ def _setole(tela, v, g, posa):
 
 
 EXTRA = (_setole,)
-ANIM = _bestia.anim_fauna(giu=40, coda_su=50, balzo=2.0, testa_alta=10)
+BASSO = dict(testa=(34, 0), piega=9, post_l=(-8, 3, 6), post_r=(6, 3, 6))
+ANIM = _bestia.fauna(
+    # raspa la terra con lo zoccolo, a testa bassa
+    idle=[dict(BASSO, ant_l=(38, 2, -84), coda=(40, 0)), dict(BASSO, ant_l=(6, 2, -10), coda=(20, 30), zolle=(5, 1, 0.35)),
+          dict(BASSO, ant_l=(-34, 2, -14), coda=(50, 0), zolle=(4, 1, 0.65), testa=(40, 0)),
+          dict(BASSO, ant_l=(4, 2, -50), coda=(20, -30), testa=(28, 0))],
+    fuga=_bestia.andatura("trotto", ampia=36, alza=76, alto=2.0, becco=7, coda=(70, 0), testa=24))
 
 
 def disegna(tela, v, g, posa):

@@ -19,7 +19,12 @@ TESTA = {
              "nwwwwwgg...", ".wgwgg.....", "..g........"],
 }
 B = dict(zampa=(2.2, 2.6, 1.0), corpo=(3.6, 3.8), coda="corta", collo=2.2, muso=2, testa_dy=-1)
-ANIM = _bestia.anim_fauna(giu=60, coda_su=70, balzo=6.0)
+BRUCA = dict(piega=5, coda=(60, 0), post_r=(-8, 2, 0))
+ANIM = _bestia.fauna(
+    # strappa l'erba a scatti, battendo lo zoccolo
+    idle=[dict(BRUCA, bruca=1.0, bruca_z=3.6, erba=1), dict(BRUCA, bruca=1.0, bruca_z=5.6, erba=2, coda=(80, 30)),
+          dict(BRUCA, bruca=1.0, bruca_z=4.0, ant_l=(40, 2, -80), erba=0.5), dict(BRUCA, bruca=1.0, bruca_z=5.0, avanti=-0.8, erba=1.5, coda=(80, -30))],
+    fuga=_bestia.andatura("galoppo", ampia=42, dietro=50, alza=90, alto=6.5, becco=13, coda=(80, 0), testa=-6))
 
 
 def disegna(tela, v, g, posa):

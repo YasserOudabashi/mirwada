@@ -34,7 +34,12 @@ def _macchie(tela, v, g, posa):
 
 EXTRA = (_macchie,)
 
-ANIM = _bestia.anim_fauna(giu=55, coda_su=30, balzo=1.5, raccolto=0.7)
+PASCOLA = dict(piega=3, bruca=1.0, avanti=-3)
+ANIM = _bestia.fauna(
+    # bruca piano, strappa e mastica; la coda col fiocco batte sui fianchi
+    idle=[dict(PASCOLA, bruca_z=4.0, erba=1.4, coda=(-76, 0)), dict(PASCOLA, bruca_z=4.0, avanti=-3.8, erba=0.6, coda=(-60, 30)),
+          dict(PASCOLA, bruca_z=6.4, erba=2.6, coda=(-20, 60)), dict(PASCOLA, bruca_z=5.0, erba=1.0, coda=(-60, 20))],
+    fuga=_bestia.andatura("trotto", ampia=28, alza=64, alto=1.4, becco=9, coda=(30, 0), testa=6, dondola=10, avanti=-2))
 
 
 def disegna(tela, v, g, posa):

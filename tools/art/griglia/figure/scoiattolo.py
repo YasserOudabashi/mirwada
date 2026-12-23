@@ -18,9 +18,30 @@ TESTA = {
     "left": [".r.r.", ".oro.", "Eooo.", "wwo..", "K...."],
 }
 B = dict(zampa=(0.8, 1.0, 0.5), corpo=(1.8, 2.0), coda="folta", pancia=True, collo=1.0, muso=1, testa_dy=-1)
-EXTRA = ()
 
-ANIM = _bestia.anim_fauna(giu=20, coda_su=85, balzo=5.0)
+
+def _ghianda(tela, v, g, posa):
+    """La ghianda che tiene fra le zampe davanti e rosicchia."""
+    c = (g["ant_l_2"] + g["ant_r_2"]) / 2 + np.array([0, 0.8, 0.6])
+
+    def f():
+        if not posa.get("ghianda"):
+            return
+        x, y = v.xy(c)
+        segmento(tela, (x, y - 0.4), (x, y + 0.8), 1.3, 1.0, None, "ghianda", colore_fisso=colore("tan"))
+        segmento(tela, (x - 0.8, y - 1.2), (x + 0.8, y - 1.2), 0.7, 0.7, None, "ghianda", separa=False,
+                 colore_fisso=colore("brown_d"))
+    return (v.prof(c) + 0.6, 3.6, f)
+
+
+EXTRA = (_ghianda,)
+
+SEDUTO = dict(_bestia.seduto(CORPO, post=(80, 10, 124), ant=(-4, 2, 0)), piega=-62, ant_l=(40, -8, 84), ant_r=(40, -8, 84))
+ANIM = _bestia.fauna(
+    # seduto con la ghianda fra le zampe, rosicchia; la coda freme sopra la schiena
+    idle=[dict(SEDUTO, testa=(30, 0), coda=(98, 0), ghianda=1), dict(SEDUTO, testa=(16, 0), coda=(104, 10), ghianda=1),
+          dict(SEDUTO, testa=(30, 0), coda=(94, 0), ghianda=1), dict(SEDUTO, testa=(-6, 26), coda=(88, -10), ghianda=1, piega=-68)],
+    fuga=_bestia.andatura("balzi", ampia=50, dietro=62, alza=70, alto=6.5, becco=18, arco=1.0, coda=(36, 0), testa=0))
 
 
 def disegna(tela, v, g, posa):

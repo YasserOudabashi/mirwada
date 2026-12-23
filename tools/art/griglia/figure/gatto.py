@@ -33,7 +33,12 @@ def _righe(tela, v, g, posa):
 
 EXTRA = (_righe,)
 
-ANIM = _bestia.anim_fauna(giu=30, coda_su=80, balzo=4.0)
+SEDUTO = _bestia.seduto(CORPO, post=(78, 10, 122), ant=(-6, 2, 0))
+ANIM = _bestia.fauna(
+    # seduto, si lecca la zampa e se la passa sul muso
+    idle=[dict(SEDUTO, ant_l=(36, 0, 104), testa=(36, 0), coda=(-10, 50)), dict(SEDUTO, ant_l=(42, 0, 116), testa=(18, 0), coda=(-4, 40)),
+          dict(SEDUTO, ant_l=(36, 0, 104), testa=(40, 0), coda=(6, 20)), dict(SEDUTO, ant_l=(64, 0, 110), testa=(10, 20), coda=(-4, 40))],
+    fuga=_bestia.andatura("galoppo", ampia=54, dietro=58, alza=90, alto=4.5, becco=12, arco=1.5, coda=(20, 0), testa=8))
 
 
 def disegna(tela, v, g, posa):

@@ -33,7 +33,11 @@ def _aculei(tela, v, g, posa):
 
 EXTRA = (_aculei,)
 
-ANIM = _bestia.anim_fauna(giu=50, coda_su=0, balzo=1.0)
+ANIM = _bestia.fauna(
+    # annusa per terra a scattini: naso giu', avanti, naso su
+    idle=[dict(testa=(56, 0), piega=3), dict(testa=(64, 0), piega=5, avanti=1.0), dict(testa=(26, 0), avanti=1.0, ant_l=(26, 2, -40)),
+          dict(testa=(-6, 24), piega=-6)],
+    fuga=_bestia.andatura("trotto", ampia=54, alza=70, alto=1.0, becco=9, coda=(0, 0), testa=20))
 
 
 def disegna(tela, v, g, posa):

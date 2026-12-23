@@ -2439,8 +2439,8 @@
       ],
       "priority": 2,
       "fase": "8c",
-      "passes": false,
-      "notes": "Motore pronto dal 2026-12-23: posa `volo` (stacco da terra) e `bruca` / `bruca_z` (muso a terra, testa ruotata)."
+      "passes": true,
+      "notes": "Fatta il 2026-12-23. _bestia.py: andature calcolate (galoppo, balzi, trotto, passo: ogni zampa ha appoggio e volo, il corpo si stacca da terra quando nessuna tocca), pose `seduto` (l'inclinazione si trova da sola) e `ritto`, schiena che si inarca, zolle ed erba. Un gesto da fermo per ognuno dei 15 animali. Cervo dalle corna rosse e belva dei moli hanno le loro sei animazioni (carica con le corna puntate; morso e scossa). Le figure approvate identiche byte per byte. 1105 test, validator 0 errori."
     },
     {
       "id": "US-8C22",

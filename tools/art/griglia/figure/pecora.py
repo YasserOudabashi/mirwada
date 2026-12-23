@@ -34,7 +34,12 @@ def _riccioli(tela, v, g, posa):
 
 EXTRA = (_riccioli,)
 
-ANIM = _bestia.anim_fauna(giu=55, coda_su=20, balzo=3.0)
+PASCOLA = dict(piega=6, bruca=1.0)
+ANIM = _bestia.fauna(
+    # tira l'erba a strattoni, fa un passetto e ricomincia
+    idle=[dict(PASCOLA, bruca_z=3.0, erba=1.2), dict(PASCOLA, bruca_z=4.4, avanti=-1.2, erba=2.4),
+          dict(PASCOLA, bruca_z=3.0, ant_r=(24, 2, -44), avanti=0.6, erba=0.8), dict(PASCOLA, bruca_z=4.0, ant_l=(-10, 2, 0), avanti=0.6, erba=1.6)],
+    fuga=_bestia.andatura("trotto", ampia=36, alza=84, alto=3.2, becco=11, coda=(40, 0), testa=0))
 
 
 def disegna(tela, v, g, posa):

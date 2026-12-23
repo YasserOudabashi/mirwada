@@ -33,7 +33,12 @@ def _criniera(tela, v, g, posa):
 
 EXTRA = (_criniera,)
 
-ANIM = _bestia.anim_fauna(giu=60, coda_su=40, balzo=4.0)
+PASCOLA = dict(piega=4, bruca=1.0, post_l=(10, 2, 34), avanti=-3)
+ANIM = _bestia.fauna(
+    # pascola col muso a terra, una zampa a riposo, la coda che scaccia le mosche
+    idle=[dict(PASCOLA, bruca_z=3.4, erba=1, coda=(-64, 0)), dict(PASCOLA, bruca_z=5.4, erba=2.4, coda=(-40, 46)),
+          dict(PASCOLA, bruca_z=3.4, avanti=-2.2, erba=0.6, coda=(-60, 10)), dict(PASCOLA, bruca_z=4.6, erba=1.4, coda=(-40, -46))],
+    fuga=_bestia.andatura("galoppo", ampia=40, dietro=44, alza=96, alto=4.5, becco=9, coda=(24, 0), testa=6, avanti=-3))
 
 
 def disegna(tela, v, g, posa):

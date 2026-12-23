@@ -144,7 +144,7 @@ class Quadrupede:
     """Quattro zampe. Misure: lungo (spalle-anche), anca e spalla (altezze), larghezza, zampa (due pezzi),
     collo. Posa: bob, avanti, piega (in avanti = il davanti scende), testa (giu', girata), ant_l/ant_r/post_l/post_r
     (avanti, fuori, piega), coda (alzata, di lato), cade (sul fianco, gradi), a_terra, volo (stacco da terra),
-    bruca (0..1, il muso a terra)."""
+    bruca (0..1, il muso a terra), testa_off (la testa spostata)."""
 
     def __init__(self, lungo=18.0, anca=13.0, spalla=14.0, largo=3.2, zampa=(6.8, 6.6), collo=4.0, piedi_pari=False):
         # piedi_pari: anche e spalle all'altezza giusta perche' da fermo tutte e quattro le zampe tocchino terra (la
@@ -195,6 +195,8 @@ class Quadrupede:
         if bruca:
             giu = np.array([0.0, g["collo"][1] + m["collo"] * 0.75 + 1.0, p.get("bruca_z", 3.0)])
             g["testa"] = g["testa"] * (1 - bruca) + giu * bruca
+        if p.get("testa_off"):                   # la testa piu' in la' o piu' su del collo (chi si drizza): (destra, avanti, su)
+            g["testa"] = g["testa"] + np.array(p["testa_off"], float)
         cade = math.radians(p.get("cade", 0.0))
         if cade:
             for k in punti:

@@ -1871,3 +1871,18 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Comandi (nessun seed): build_griglia.py --only <id> per le 14 figure, generate_all.py --only nemico_base.
 - Verifiche: ogni foglio guardato ingrandito nelle 4 direzioni, nessun pixel sul bordo, Enel, lupo, cervo, mercante,
   granchio e ratto identici byte per byte, 1105 test, validator 0 errori.
+
+## 2026-12-23 — US-8C21: ogni animale si muove da animale
+- Prima: stessa posa da fermi e stesso galoppo per tutti (anim_fauna, tolto). Ora in _bestia.py `andatura(nome, ...)` calcola
+  la corsa: ogni zampa ha la sua fase, un tratto di appoggio e uno di volo; quando nessuna tocca terra il corpo si stacca.
+  Galoppo: cavallo, cane, volpe, gatto, capra. Balzi: lepre, scoiattolo, lontra. Trotto: mucca, pecora, maiale, cinghiale,
+  orso, tasso, riccio. `seduto(corpo)` trova da solo l'inclinazione perche' i quattro piedi tocchino terra.
+- Da fermi: cane seduto che scodinzola, gatto che si lecca la zampa, lepre che si drizza, orso e lontra in piedi, scoiattolo
+  con la ghianda, cavallo mucca pecora e capra col muso a terra e il ciuffo d'erba, maiale grufola, cinghiale raspa, tasso
+  scava, volpe annusa e si ferma con la zampa alzata, riccio annusa a scattini.
+- Cervo dalle corna rosse: raspa, punta le corna (`corna_avanti`) e carica, poi le butta in su. Belva: ringhia, passo
+  pesante, salta, morde e scuote la presa. Non usano piu' le pose del lupo (ratto e granchio, approvati, si').
+- Imparato: nelle zampe davanti la piega NEGATIVA porta lo stinco indietro (come un cavallo vero), positiva lo porta alla
+  bocca; chi muore sul fianco guardando a destra cade dall'altra parte (`steso`), cosi' e' lo specchio della sinistra.
+- Comandi: build_griglia.py --only <specie> (15 animali e 2 nemici), generate_all.py --only nemico_base.
+- Verifiche: fogli guardati nelle 4 direzioni, nessun pixel sul bordo, approvati identici, 1105 test, validator 0 errori.

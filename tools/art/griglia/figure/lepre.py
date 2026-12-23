@@ -20,7 +20,13 @@ TESTA = {
              ".ccctb..."],
 }
 B = dict(zampa=(1.6, 2.2, 0.8), corpo=(2.6, 2.2), coda="fiocco", pancia=True, collo=1.2, muso=1, testa_dy=-2)
-ANIM = _bestia.anim_fauna(giu=55, coda_su=40, balzo=5.0)
+FERMA = dict(post_l=(58, 6, 96), post_r=(58, 6, 96), coda=(30, 0))
+SU = dict(_bestia.ritto(-70, zampe=(30, 6, -40), post=(48, 8, 84)), coda=(10, 0))
+ANIM = _bestia.fauna(
+    # rosicchia accucciata, poi si drizza con le orecchie su e si guarda intorno
+    idle=[dict(FERMA, testa=(48, 0), piega=8, bruca=0.35, erba=1), dict(FERMA, testa=(34, 0), piega=6, bruca=0.2, erba=0.5),
+          dict(SU, testa=(-6, 0)), dict(SU, testa=(0, 34))],
+    fuga=_bestia.andatura("balzi", ampia=46, dietro=66, alza=80, alto=7.5, becco=16, arco=1.6, coda=(70, 0), testa=-4))
 
 
 def disegna(tela, v, g, posa):

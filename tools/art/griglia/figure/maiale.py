@@ -20,7 +20,12 @@ TESTA = {
 B = dict(zampa=(2.0, 2.4, 1.0), corpo=(4.6, 4.8), coda="sottile", muso=2)
 EXTRA = ()
 
-ANIM = _bestia.anim_fauna(giu=40, coda_su=50, balzo=1.8)
+GRUFOLA = dict(piega=9, bruca=0.95)
+ANIM = _bestia.fauna(
+    # spinge il grugno nella terra e la rivolta
+    idle=[dict(GRUFOLA, bruca_z=3.4, coda=(60, 0)), dict(GRUFOLA, bruca_z=2.8, avanti=1.6, coda=(80, 40), zolle=(10, 1, 0.35)),
+          dict(GRUFOLA, bruca_z=4.6, avanti=2.2, coda=(50, 0), zolle=(10, 1, 0.65)), dict(GRUFOLA, bruca_z=3.8, avanti=0.6, coda=(80, -40))],
+    fuga=_bestia.andatura("trotto", ampia=38, alza=80, alto=2.4, becco=12, coda=(80, 0), testa=0))
 
 
 def disegna(tela, v, g, posa):
