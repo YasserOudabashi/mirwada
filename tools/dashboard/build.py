@@ -99,12 +99,16 @@ def _file_prova():
     giro = [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["personaggi"]]
     giro += [(sp, "fauna", ("idle", "fuga"), "assets/placeholder") for sp in GIRO2["animali"]]
     giro += [(asp, "nemico_base", tuple(lupo), "assets/placeholder") for asp in GIRO2["nemici"]]
-    giro += [(b, "nemico_base", tuple(lupo), "arte/prova") for b in GIRO2["boss"]]
     for asp, cat, anims, cart in giro:
         fs = [f"{cart}/{cat}_{asp}_{n}.png" for n in anims]
         out[f"prova:{asp}"] = fs
         for n, f in zip(anims, fs):
             out[f"prova:{asp}_{n}"] = [f]
+    for b in BOSS:                                       # US-1508: la figura del boss e, per ogni mossa, anche i suoi effetti
+        fs = [f"assets/placeholder/boss_{b}_{n}.png" for n in _anims("boss_" + b)]
+        out[f"prova:{b}"] = fs
+        for n, f in zip(_anims("boss_" + b), fs):
+            out[f"prova:{b}_{n}"] = [f] + [f"assets/vfx/{e}.png" for m in _mosse_di(b) if m["anim"] == n for e in _effetti_di(m)]
     for nome in GIRO2["abilita"]:
         out[f"prova:{nome}"] = [f"assets/vfx/vfx_{nome}.png"]
     for f in glob.glob(os.path.join(ROOT, "arte", "prova", "oggetto_*.png")):
@@ -127,7 +131,6 @@ GIRO2 = {
                "tagliaborse", "scaricatore_ubriaco", "guardia_corrotta", "devoto_fuori_controllo",
                "contrabbandiere_balestra", "alfiere_spettrale", "custode_della_cripta", "lettore_proibito",
                "cervo_corna_rosse", "belva_dei_moli"),
-    "boss": ("re_dei_ratti", "madre_delle_radici", "archivista_capo"),
     # effetto -> (abilita', frame, dove: chi_lancia | corpo | nemico)
     "abilita": {"incubo": ("darkness_incubo", 8, "nemico"), "tocco_gelido": ("death_tocco_gelido", 7, "chi_lancia"),
                 "passo_breve": ("door_passo_breve", 7, "corpo"),
@@ -154,6 +157,15 @@ GIRO2 = {
                 "carica_spalla": ("tg_carica_spalla", 7, "chi_lancia"), "turbine": ("tg_turbine", 8, "corpo")},
 }
 PROVA_DIR = os.path.join(ROOT, "arte", "prova")
+BOSS = [k[5:] for k in ANIM if k.startswith("boss_")]                 # i boss con la figura loro (animations.json)
+
+
+def _mosse_di(bid):
+    return j("data", "balance.json")["boss"].get(bid, {}).get("mosse", [])
+
+
+def _effetti_di(m):
+    return [z["effetto"]["sprite"] for z in m.get("zone", []) if z.get("effetto")]
 
 
 def _anims(cat):
@@ -222,9 +234,13 @@ def giro2():
     for asp in GIRO2["nemici"]:
         if figura("nem_" + asp, "nemico_base", asp):
             out["nemici"].append({"id": asp, "figura": "nem_" + asp})
-    for b in GIRO2["boss"]:
-        if figura("boss_" + b, "nemico_base", b, cartella=PROVA_DIR):
+    for b in BOSS:
+        if figura("boss_" + b, "boss_" + b):
+            FIGURE["boss_" + b]["piedi"] = ANIM["boss_" + b]["_cella"]["piedi"]
             out["boss"].append({"id": b, "figura": "boss_" + b})
+            for m in _mosse_di(b):
+                for e in _effetti_di(m):
+                    shutil.copy(os.path.join(ROOT, "assets", "vfx", e + ".png"), os.path.join(IMG, e + ".png"))
     nomi = {}
     for f in glob.glob(os.path.join(DATA, "items", "*.json")):
         for it in json.load(open(f, encoding="utf-8")).get("items", []):
@@ -478,8 +494,29 @@ def nemici():
         asp = tipi.get(p.get("tipo"), {}).get("aspetto", "nemico_base")
         boss.append({"id": bid, "nome": tr(b.get("name_i18n"), bid), "vita_x": b.get("vita_x"), "arena": b.get("arena"),
                      "fasi": b.get("fasi"), "posato": p,
-                     "figura": "nemico_base" if asp == "nemico_base" else "nem_" + asp})
+                     "figura": "boss_" + bid if bid in BOSS else "nemico_base" if asp == "nemico_base" else "nem_" + asp,
+                     "colore_zone": b.get("colore_zone"), "storia": _ancora(bid),
+                     "mosse": [{**m, "nome": tr(m["name_i18n"]), "descrizione": tr(m["descrizione_i18n"]),
+                                "colpo_frame": next(e["frame"] for e in ANIM["boss_" + bid][m["anim"]]["eventi"] if e["evento"] == "colpo")} for m in b.get("mosse", [])]})
     return out, boss
+
+
+def _ancora(bid):
+    a = j("data", "lore", "storia.json")["ancore"].get(bid, {})
+    return {k[:-5]: tr(v) for k, v in a.items()}
+
+
+def storia():
+    """data/lore/storia.json per la pagina Storia."""
+    s = j("data", "lore", "storia.json")
+    nomi = {p["id"]: tr(p.get("name_i18n"), p["id"]) for p in (json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(DATA, "pathways", "*.json")))}
+    tipi = j("data", "balance.json")["nemici_tipi"]
+    return {"capitoli": [{"titolo": tr(c["titolo_i18n"]), "testo": tr(c["testo_i18n"])} for c in s["capitoli"]],
+            "sedie": [{"pathway": nomi.get(x["pathway_id"], x["pathway_id"]), "dovere": tr(x["dovere_i18n"]), "testo": tr(x["testo_i18n"]),
+                       "ancora": x["ancora"], "nome_ancora": tr("boss." + x["ancora"]), "boss": _ancora(x["ancora"])} for x in s["sedie"]],
+            "nemici": [{"id": k, "nome": tr(tipi.get(k, {}).get("name_i18n"), k.replace("_", " ")), "testo": tr(v)} for k, v in s["nemici"].items()],
+            "npc": [{"id": k, "nome": tr(v["nome_i18n"]), "storia": tr(v["storia_i18n"]), "casa": tr(v["casa_i18n"]) if v.get("casa_i18n") else ""}
+                    for k, v in s["npc"].items()]}
 
 
 # --- personaggi --------------------------------------------------------------------------------------------------
@@ -664,6 +701,7 @@ def main():
     dati["avanzamento"] = avanzamento()
     dati["nemici"], dati["boss"] = nemici()
     dati["personaggi"] = personaggi()
+    dati["storia"] = storia()
     dati["tecniche"] = tecniche()
     dati["edifici_prova"] = edifici_prova()
     dati["giro2"] = giro2()
@@ -682,6 +720,12 @@ def main():
     dati["previsti"] = json.load(open(os.path.join(ROOT, "tools", "dashboard", "previsti.json"), encoding="utf-8"))["voci"]
     dati["figure"] = FIGURE
     dati["atlanti"] = ATLANTI
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from accenti import correggi
+
+    def accenti(o):                                          # "c'e'" -> "c'è" in tutto quello che si legge sul sito
+        return {k: accenti(v) for k, v in o.items()} if isinstance(o, dict) else [accenti(x) for x in o] if isinstance(o, list) else correggi(o) if isinstance(o, str) else o
+    dati = accenti(dati)
     with open(os.path.join(OUT, "dati.json"), "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, separators=(",", ":"))
     shutil.copy(os.path.join(ROOT, "tools", "dashboard", "pagina.html"), os.path.join(OUT, "index.html"))

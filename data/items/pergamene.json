@@ -65,7 +65,7 @@
       "categoria": "pergamena",
       "name": "Trattato dell'Ordine Minore",
       "name_i18n": "item.libro_ordine_minore",
-      "descrizione": "Un tomo scomodo da leggere. Chi lo finisce puo' varcare le ali interne dell'Archivio Sepolto.",
+      "descrizione": "Un tomo scomodo da leggere. Chi lo finisce può varcare le ali interne dell'Archivio Sepolto.",
       "descrizione_i18n": "item.libro_ordine_minore.desc",
       "tag": [
         "occulto",

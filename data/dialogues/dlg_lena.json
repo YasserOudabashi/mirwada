@@ -10,7 +10,7 @@
       "text_i18n": "dialogue.lena.n1",
       "choices": [
         {
-          "text": "Va bene. Solo un momento pero'.",
+          "text": "Va bene. Solo un momento però.",
           "text_i18n": "dialogue.lena.n1.gioca",
           "condizioni": [],
           "effetti": [
@@ -93,7 +93,7 @@
     },
     "n4": {
       "speaker": "npc_lena",
-      "text": "Hai gli occhi di quando piove e non c'e' nessuno in strada. Pero' la voce e' la tua. Sei ancora tu, vero?",
+      "text": "Hai gli occhi di quando piove e non c'è nessuno in strada. Però la voce è la tua. Sei ancora tu, vero?",
       "text_i18n": "dialogue.lena.n4",
       "choices": [
         {
@@ -168,7 +168,7 @@
     },
     "n6": {
       "speaker": "npc_lena",
-      "text": "Va bene. Pero' io ti guardo lo stesso, da lontano.",
+      "text": "Va bene. Però io ti guardo lo stesso, da lontano.",
       "text_i18n": "dialogue.lena.n6",
       "choices": [
         {

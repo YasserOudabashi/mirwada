@@ -193,7 +193,7 @@
           "progresso": 0.25,
           "ripetibile": true,
           "descrizione_i18n": "acting.paragon.paragon_7_mercante",
-          "descrizione": "Sconfiggi 12 nemici sfruttando cio' che hai valutato"
+          "descrizione": "Sconfiggi 12 nemici sfruttando ciò che hai valutato"
         }
       ],
       "potion": {
@@ -670,7 +670,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.paragon.paragon_0_civilta",
-          "descrizione": "Imponi la civilta' come dominio 5 volte"
+          "descrizione": "Imponi la civiltà come dominio 5 volte"
         },
         {
           "id": "paragon_0_ordine",

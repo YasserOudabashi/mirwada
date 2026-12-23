@@ -607,7 +607,7 @@
           "progresso": 0.35,
           "ripetibile": true,
           "descrizione_i18n": "acting.hermit.hermit_1_sovrano",
-          "descrizione": "Sconfiggi 15 nemici gia' segnati"
+          "descrizione": "Sconfiggi 15 nemici già segnati"
         },
         {
           "id": "hermit_1_scriba",

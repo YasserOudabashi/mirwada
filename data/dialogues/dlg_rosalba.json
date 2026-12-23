@@ -6,7 +6,7 @@
   "nodes": {
     "n1": {
       "speaker": "npc_rosalba",
-      "text": "Le radici parlano, se sai ascoltarle. Portami cio' che serve e ti preparo qualcosa di vero.",
+      "text": "Le radici parlano, se sai ascoltarle. Portami ciò che serve e ti preparo qualcosa di vero.",
       "text_i18n": "dialogue.rosalba.n1",
       "choices": [
         {

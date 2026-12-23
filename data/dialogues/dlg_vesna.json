@@ -111,7 +111,7 @@
       "text_i18n": "dialogue.vesna.n4",
       "choices": [
         {
-          "text": "Qui c'e' gente che ha bisogno di te. E io ho bisogno che qualcuno mi guardi come guardi i feriti.",
+          "text": "Qui c'è gente che ha bisogno di te. E io ho bisogno che qualcuno mi guardi come guardi i feriti.",
           "text_i18n": "dialogue.vesna.n4.resta",
           "condizioni": [],
           "effetti": [
@@ -139,7 +139,7 @@
           "goto": "n5"
         },
         {
-          "text": "Non te la do. Vai, finche' puoi.",
+          "text": "Non te la do. Vai, finché puoi.",
           "text_i18n": "dialogue.vesna.n4.vai",
           "condizioni": [],
           "effetti": [
@@ -184,7 +184,7 @@
     },
     "n6": {
       "speaker": "npc_vesna",
-      "text": "Almeno sei onesto. Il quartiere si arrangera'. Addio.",
+      "text": "Almeno sei onesto. Il quartiere si arrangerà. Addio.",
       "text_i18n": "dialogue.vesna.n6",
       "choices": [
         {

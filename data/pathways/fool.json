@@ -187,7 +187,7 @@
           "progresso": 0.35,
           "ripetibile": true,
           "descrizione_i18n": "acting.fool.fool_7_colpo_finto",
-          "descrizione": "Infliggi 2500 danni percepiti (tag follia): fanno male perche' ci credi"
+          "descrizione": "Infliggi 2500 danni percepiti (tag follia): fanno male perché ci credi"
         },
         {
           "id": "fool_7_evocatore",
@@ -254,7 +254,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.fool.fool_6_infiltrato",
-          "descrizione": "Inganna 12 NPC con un volto che non e' il tuo"
+          "descrizione": "Inganna 12 NPC con un volto che non è il tuo"
         },
         {
           "id": "fool_6_porte_chiuse",
@@ -533,7 +533,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.fool.fool_2_miracolato",
-          "descrizione": "Invoca 12 miracoli spendendo spiritualita'"
+          "descrizione": "Invoca 12 miracoli spendendo spiritualità"
         },
         {
           "id": "fool_2_iettatore",
@@ -624,7 +624,7 @@
           "progresso": 0.35,
           "ripetibile": true,
           "descrizione_i18n": "acting.fool.fool_1_manomissione",
-          "descrizione": "Manometti 12 volte la realta' locale"
+          "descrizione": "Manometti 12 volte la realtà locale"
         },
         {
           "id": "fool_1_dietro_le_quinte",
@@ -691,7 +691,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.fool.fool_0_dominio",
-          "descrizione": "Falsifica la realta' 5 volte su scala d'area"
+          "descrizione": "Falsifica la realtà 5 volte su scala d'area"
         },
         {
           "id": "fool_0_maschera_finale",
@@ -713,7 +713,7 @@
           "progresso": 0.25,
           "ripetibile": true,
           "descrizione_i18n": "acting.fool.fool_0_burla_del_mondo",
-          "descrizione": "Sconfiggi 30 nemici: per il mondo non e' successo niente"
+          "descrizione": "Sconfiggi 30 nemici: per il mondo non è successo niente"
         }
       ],
       "potion": {

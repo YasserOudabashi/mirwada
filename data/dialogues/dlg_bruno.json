@@ -75,7 +75,7 @@
     },
     "n2": {
       "speaker": "npc_bruno",
-      "text": "Bravo. Adesso il molo di notte e' anche tuo. E la strada per le Marche.",
+      "text": "Bravo. Adesso il molo di notte è anche tuo. E la strada per le Marche.",
       "text_i18n": "dialogue.bruno.n2",
       "choices": [
         {
@@ -89,7 +89,7 @@
     },
     "n3": {
       "speaker": "npc_bruno",
-      "text": "Le ho io. L'Ordine le chiude a chiave; io le faccio leggere a chi ne ha bisogno, e ci campa mezzo molo. Decidi tu dove vanno: ma poi si sapra' da che parte stai.",
+      "text": "Le ho io. L'Ordine le chiude a chiave; io le faccio leggere a chi ne ha bisogno, e ci campa mezzo molo. Decidi tu dove vanno: ma poi si saprà da che parte stai.",
       "text_i18n": "dialogue.bruno.n3",
       "choices": [
         {
@@ -106,7 +106,7 @@
           "goto": "n4"
         },
         {
-          "text": "Restano al porto. Ottavia non le rivedra'.",
+          "text": "Restano al porto. Ottavia non le rivedrà.",
           "text_i18n": "dialogue.bruno.n3.porto",
           "condizioni": [],
           "effetti": [

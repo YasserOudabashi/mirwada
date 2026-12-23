@@ -27,7 +27,7 @@
           "goto": "n2"
         },
         {
-          "text": "So gia' badare a me stesso.",
+          "text": "So già badare a me stesso.",
           "text_i18n": "dialogue.mirco.n1.b",
           "condizioni": [
             {

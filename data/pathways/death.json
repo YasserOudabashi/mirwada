@@ -39,7 +39,7 @@
           "progresso": 0.4,
           "ripetibile": false,
           "descrizione_i18n": "acting.death.death_9_raccolta",
-          "descrizione": "Sconfiggi 8 nemici: ogni caduto e' un cadavere raccolto"
+          "descrizione": "Sconfiggi 8 nemici: ogni caduto è un cadavere raccolto"
         },
         {
           "id": "death_9_gelo",
@@ -671,7 +671,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.death.death_0_dominio",
-          "descrizione": "Imponi l'autorita' finale 5 volte"
+          "descrizione": "Imponi l'autorità finale 5 volte"
         },
         {
           "id": "death_0_mietitura",

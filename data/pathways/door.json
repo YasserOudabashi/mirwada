@@ -236,7 +236,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.door.door_6_scriba",
-          "descrizione": "Registra 12 abilita' osservate"
+          "descrizione": "Registra 12 abilità osservate"
         },
         {
           "id": "door_6_copista",
@@ -258,7 +258,7 @@
           "progresso": 0.25,
           "ripetibile": true,
           "descrizione_i18n": "acting.door.door_6_biblioteca",
-          "descrizione": "Sconfiggi 15 nemici con le loro stesse abilita' fotocopiate"
+          "descrizione": "Sconfiggi 15 nemici con le loro stesse abilità fotocopiate"
         }
       ],
       "potion": {
@@ -535,7 +535,7 @@
           "progresso": 0.35,
           "ripetibile": true,
           "descrizione_i18n": "acting.door.door_2_replicante",
-          "descrizione": "Replica 12 abilita' che gia' conosci, senza registrarle"
+          "descrizione": "Replica 12 abilità che già conosci, senza registrarle"
         },
         {
           "id": "door_2_ubiquo",

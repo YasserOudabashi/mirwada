@@ -6,11 +6,11 @@
   "nodes": {
     "n1": {
       "speaker": "npc_aldo",
-      "text": "Basta. Basta, hai vinto. Sei salito piu' in fretta di me, e non so ancora come.",
+      "text": "Basta. Basta, hai vinto. Sei salito più in fretta di me, e non so ancora come.",
       "text_i18n": "dialogue.aldo_vinto.n1",
       "choices": [
         {
-          "text": "Potevi esserci tu al mio posto. La scala e' lunga per tutti e due.",
+          "text": "Potevi esserci tu al mio posto. La scala è lunga per tutti e due.",
           "text_i18n": "dialogue.aldo_vinto.n1.rispetto",
           "condizioni": [],
           "effetti": [

@@ -6,7 +6,7 @@
   "nodes": {
     "n1": {
       "speaker": "npc_ottavia",
-      "text": "L'Archivio non e' per curiosi. Cosa cerchi?",
+      "text": "L'Archivio non è per curiosi. Cosa cerchi?",
       "text_i18n": "dialogue.ottavia.n1",
       "choices": [
         {
@@ -22,7 +22,7 @@
           "goto": "n2"
         },
         {
-          "text": "So gia' abbastanza da meritarlo.",
+          "text": "So già abbastanza da meritarlo.",
           "text_i18n": "dialogue.ottavia.n1.insisti",
           "condizioni": [
             {
@@ -34,7 +34,7 @@
           "goto": "n2"
         },
         {
-          "text": "C'e' qualcosa che posso fare per l'Ordine?",
+          "text": "C'è qualcosa che posso fare per l'Ordine?",
           "text_i18n": "dialogue.ottavia.n1.ordine",
           "condizioni": [
             {
@@ -96,7 +96,7 @@
     },
     "n3": {
       "speaker": "npc_ottavia",
-      "text": "Delle carte escono dall'Archivio di notte e finiscono al porto. Chi scarica le casse sa chi le compra. Riportamele, e l'Ordine se ne ricordera'.",
+      "text": "Delle carte escono dall'Archivio di notte e finiscono al porto. Chi scarica le casse sa chi le compra. Riportamele, e l'Ordine se ne ricorderà.",
       "text_i18n": "dialogue.ottavia.n3",
       "choices": [
         {

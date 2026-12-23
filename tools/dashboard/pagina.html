@@ -190,7 +190,7 @@ img.foto { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 
 
 <script>
 "use strict";
-const SEZIONI = [["oggi", "Oggi"], ["provare", "Da testare"], ["note", "Note e testate"], ["avanzamento", "Avanzamento"], ["mondo", "Mondo"], ["paesi", "Paesi e case"], ["personaggi", "Personaggi"],
+const SEZIONI = [["oggi", "Oggi"], ["provare", "Da testare"], ["note", "Note e testate"], ["storia", "Storia"], ["avanzamento", "Avanzamento"], ["mondo", "Mondo"], ["paesi", "Paesi e case"], ["personaggi", "Personaggi"],
   ["bestiario", "Bestiario"], ["tecniche", "Tecniche"], ["oggetti", "Oggetti"], ["libro", "Libro e HUD"], ["consumo", "Consumo"]];
 const DIREZ = ["giù", "su", "sinistra", "destra"];
 let D = null;
@@ -883,7 +883,91 @@ function fotogrammi(fid, nome, scala = 3) {
     } });
   return h("details", {class: "blocco"}, h("summary", {text: "Tutti i fotogrammi, numerati (per dirmi il fotogramma preciso)"}), h("div", {style: "overflow:auto"}, griglia));
 }
-const NOMI_ANIM = {idle: "Fermo", walk: "Camminata", dash: "Schivata", attack_light: "Attacco leggero", attack_heavy: "Attacco pesante", parry: "Parata",
+// ---------- la mossa di un boss in scena: come nel gioco (scripts/boss_mosse.gd, boss_zona.gd, vfx.gd effetto_mossa) ----------
+// Il boss fa la sua animazione, le zone si riempiono a terra, al colpo parte l'effetto, Enel (che non si sposta) lo prende.
+function mossaInScena(b, m) {
+  const U = 2, W = 760, H = 470, c = h("canvas", {class: "px", width: W, height: H}); c.style.width = "100%"; c.style.maxWidth = W + "px";
+  const F = D.figure[b.figura], an = F.anims.find(a => a.nome === m.anim), EN = D.figure.enel, eIdle = EN.anims.find(a => a.nome === "idle"), eHurt = EN.anims.find(a => a.nome === "hurt");
+  const fermo = F.anims.find(a => a.nome === (m.fino_fase !== undefined && F.anims.some(x => x.nome === "siede") ? "siede" : "idle"));
+  const durA = an.durate.reduce((a, x) => a + x, 0), colpo = an.durate.slice(0, an.colpo).reduce((a, x) => a + x, 0), raggio = b.arena.raggio;
+  const lontano = Math.max(70, Math.min(110, ((m.distanza || [0, 200])[0] + Math.min((m.distanza || [0, 200])[1], 190)) / 2));
+  const arena = (m.zone || []).some(z => z.dove === "arena" || z.dove === "a_caso"), B0 = {x: arena ? 190 : 120, y: 132}, E0 = {x: B0.x + lontano, y: B0.y + 18}, C = {x: B0.x + (arena ? 0 : 40), y: B0.y};
+  const img = {}, carica = f => { if (f && !(f in img)) { img[f] = null; immagine(f).then(i => img[f] = i); } };
+  carica(F.file); carica(EN.file); for (const z of m.zone || []) if (z.effetto) carica("img/" + z.effetto.sprite + ".png");
+  let T = 0, B, E, zone, preso, fx, tirato;
+  const rnd = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const dove = (z, i, n) => {
+    const u = Math.atan2(E0.y - B0.y, E0.x - B0.x), giro = (z.giro || 0) * Math.PI / 180, a = u + giro, P = (p, g, r) => ({x: p.x + Math.cos(g) * r, y: p.y + Math.sin(g) * r});
+    if (z.dove === "giocatore") return {...E0, v: a};
+    if (z.dove === "davanti") return {...P(B0, a, z.distanza || 40), v: a};
+    if (z.dove === "fila") return {...P(B0, a, (z.passo || 24) * (i + 1)), v: a};
+    if (z.dove === "attorno") { const p = P(E0, 2 * Math.PI * i / n + giro, z.distanza || 40); return {...p, v: Math.atan2(E0.y - p.y, E0.x - p.x)}; }
+    if (z.dove === "a_caso") return {...P(C, rnd(i + 3) * 2 * Math.PI, Math.sqrt(rnd(i * 7 + 11)) * raggio * .8), v: a};
+    if (z.dove === "arena") { if (z.forma !== "linea") return {...C, v: a}; const o = (z.passo || 40) * (i - (n - 1) / 2), l = z.lunga / 2;
+      return {x: C.x - Math.sin(giro) * o - Math.cos(giro) * l, y: C.y + Math.cos(giro) * o - Math.sin(giro) * l, v: giro}; }
+    return {...B0, v: n > 1 ? u + giro * (i - (n - 1) / 2) : a}; };
+  const riparti = () => { T = 0; B = {...B0}; E = {...E0}; preso = -1; tirato = null; fx = []; zone = [];
+    for (const z of m.zone || []) { const n = Math.max(1, z.n || 1); for (let i = 0; i < n; i++) { const al = colpo + (z.ritardo_ms || 0) + i * (z.passo_ms || 0), av = Math.min(z.avviso_ms ?? 1e9, al);
+      zone.push({z, ...dove(z, i, n), da: al - av, al, fine: al + (z.dura_ms || 120), av}); } } };
+  riparti();
+  const fineTutto = Math.max(durA, ...zone.map(q => Math.max(q.fine, q.al + (q.z.effetto ? q.z.effetto.frames * 1000 / q.z.effetto.fps : 0)))) + 900;
+  const onda = (q, t) => { const k = Math.max(0, Math.min(1, (t - q.al) / Math.max(1, q.fine - q.al))); return (q.z.raggio_da || 0) + ((q.z.raggio || 0) - (q.z.raggio_da || 0)) * k; };
+  const dentro = (q, p, t) => { const dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy), z = q.z;
+    if (z.forma === "cerchio") return d <= z.raggio;
+    if (z.forma === "cono") { let g = Math.atan2(dy, dx) - q.v; g = Math.atan2(Math.sin(g), Math.cos(g)); return d <= z.raggio && Math.abs(g) <= z.gradi * Math.PI / 360; }
+    if (z.forma === "linea") { const x = dx * Math.cos(q.v) + dy * Math.sin(q.v), y = -dx * Math.sin(q.v) + dy * Math.cos(q.v); return x >= 0 && x <= z.lunga && Math.abs(y) <= z.larga / 2; }
+    return Math.abs(d - onda(q, t)) <= z.spesso / 2; };
+  const col = b.colore_zone || "#e43b44", alfa = a => col + Math.round(a * 255).toString(16).padStart(2, "0"), INKC = "#181425";
+  const tratto = (g, f, l = 1) => { for (const [s, w] of [[INKC, 6], [col, 3]]) { g.strokeStyle = s; g.lineWidth = w * l; g.beginPath(); f(); g.stroke(); } };
+  const disegnaZona = (g, q, t) => { const z = q.z, att = t >= q.al, k = Math.min(1, (t - q.da) / Math.max(1, q.av)), piena = att ? "#ffffff55" : alfa(.16 + .26 * k), X = q.x * U, Y = q.y * U;
+    g.fillStyle = piena;
+    if (z.forma === "cerchio") { g.beginPath(); g.arc(X, Y, z.raggio * U * (att ? 1 : k), 0, 7); g.fill(); tratto(g, () => g.arc(X, Y, z.raggio * U, 0, 7)); }
+    else if (z.forma === "cono") { const m2 = z.gradi * Math.PI / 360, R = z.raggio * U; g.beginPath(); g.moveTo(X, Y); g.arc(X, Y, R * (att ? 1 : Math.max(k, .05)), q.v - m2, q.v + m2); g.fill(); tratto(g, () => { g.moveTo(X, Y); g.arc(X, Y, R, q.v - m2, q.v + m2); g.closePath(); }); }
+    else if (z.forma === "linea") { g.save(); g.translate(X, Y); g.rotate(q.v); g.fillRect(0, -z.larga, z.lunga * U * (att ? 1 : k), z.larga * U); tratto(g, () => g.rect(0, -z.larga, z.lunga * U, z.larga * U)); g.restore(); }
+    else { const fisso = z.raggio_da === z.raggio, r = onda(q, t) * U, s = z.spesso * U;
+      if (att || fisso) { g.strokeStyle = fisso ? piena : alfa(.35); g.lineWidth = s; g.beginPath(); g.arc(X, Y, Math.max(1, r), 0, 7); g.stroke(); for (const o of [-s / 2, s / 2]) if (r + o > 1) tratto(g, () => g.arc(X, Y, r + o, 0, 7), .7); }
+      else { tratto(g, () => g.arc(X, Y, Math.max(6, z.raggio_da || 0) * U, 0, 2 * Math.PI * k)); g.globalAlpha = .5; tratto(g, () => g.arc(X, Y, z.raggio * U, 0, 7)); g.globalAlpha = 1; } } };
+  const disegnaFx = (g, q, t) => { const e = q.z.effetto, i = e && img["img/" + e.sprite + ".png"]; if (!i) return; const f = Math.floor((t - q.al) * e.fps / 1000); if (f < 0 || f >= e.frames) return;
+    const w = i.width / e.frames, hh = i.height, v = e.gira ? q.v : 0; g.save(); g.translate(q.x * U, q.y * U); g.rotate(v); if (Math.cos(v) < -.01) g.scale(1, -1);
+    g.drawImage(i, f * w, 0, w, hh, e.gira ? 0 : -w / 2, e.gira || e.a_terra ? -hh / 2 : -hh + 12, w, hh); g.restore(); };
+  const fotogramma = (a, t) => { let k = 0, s = 0; while (k < a.frames - 1 && s + a.durate[k] <= t) { s += a.durate[k]; k++; } return k; };
+  const ciclo = (a, t) => fotogramma(a, t % a.durate.reduce((x, y) => x + y, 0));
+  const figura = (g, f, a, k, p, piedi, riga) => { const i = img[f.file]; if (i) g.drawImage(i, k * a.w, a.y + (a.righe > 1 ? riga : 0) * a.h, a.w, a.h, Math.round(p.x * U - a.w / 2), Math.round(p.y * U - piedi), a.w, a.h); };
+  const l = {velocita: 1, pausa: false, passo(dt) {
+    if (!this.pausa) T += dt * this.velocita; if (T > fineTutto) riparti();
+    if (T >= colpo && m.salto) { const p = m.salto === "giocatore" ? E0 : m.salto === "centro" ? C : m.salto === "dietro" ? {x: E0.x + 34, y: E0.y} : B; B = {...p}; }
+    if (m.carica) { const u = Math.atan2(E0.y - B0.y, E0.x - B0.x), q = Math.max(0, Math.min(m.carica.durata_s, (T - colpo) / 1000)) * m.carica.velocita; B = {x: B0.x + Math.cos(u) * q, y: B0.y + Math.sin(u) * q}; }
+    for (const q of zone) if (!q.preso && T >= q.al && T <= q.fine && dentro(q, E, T)) { q.preso = true; preso = T; if (m.tira && !tirato) tirato = {t: T, x: E.x, y: E.y}; }
+    if (tirato) { const d = Math.hypot(B.x - tirato.x, B.y - tirato.y), k = Math.min(1, (T - tirato.t) / 220) * Math.min(m.tira, Math.max(d - 22, 0)) / Math.max(d, 1); E = {x: tirato.x + (B.x - tirato.x) * k, y: tirato.y + (B.y - tirato.y) * k}; }
+    const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.fillStyle = "#5a5f6b"; g.fillRect(0, 0, W, H); g.fillStyle = "#535864"; for (let y = 0; y < H; y += 64) for (let x = (y / 64 % 2) * 64; x < W; x += 128) g.fillRect(x, y, 64, 64);
+    const vive = zone.filter(q => T >= q.da && T <= q.fine); for (const q of vive) disegnaZona(g, q, T);
+    for (const q of zone) if (q.z.effetto?.sotto) disegnaFx(g, q, T);
+    const durH = eHurt ? eHurt.durate.reduce((a, x) => a + x, 0) : 0, col1 = eHurt && preso >= 0 && T - preso < durH, ea = col1 ? eHurt : eIdle;
+    const strati = [[B.y, () => T < durA ? figura(g, F, an, fotogramma(an, T), B, F.piedi, 3) : figura(g, F, fermo, ciclo(fermo, T), B, F.piedi, 3)],
+      [E.y, () => figura(g, EN, ea, col1 ? fotogramma(ea, T - preso) : ciclo(ea, T), E, 54, 2)],
+      ...zone.filter(q => q.z.effetto && !q.z.effetto.sotto).map(q => [q.y + (q.z.effetto.a_terra ? -.5 : .5), () => disegnaFx(g, q, T)])];
+    for (const [, f] of strati.sort((a, z) => a[0] - z[0])) f();
+  }};
+  const vel = h("input", {type: "range", min: "0.1", max: "1.5", step: "0.05", value: "1", id: "vel-mossa"}); vel.addEventListener("input", () => l.velocita = +vel.value);
+  const pausa = h("button", {class: "btn", type: "button", onclick: () => { l.pausa = !l.pausa; pausa.textContent = l.pausa ? "▶ Avvia" : "❚❚ Pausa"; }}, "❚❚ Pausa");
+  return h("div", {}, guarda(c, l), h("div", {class: "controlli"}, pausa, h("button", {class: "btn", type: "button", onclick: riparti}, "⟲ Da capo"), h("label", {for: "vel-mossa"}, "Velocità", vel)));
+}
+// la storia di un boss: chi era, cosa aspetta, cosa lascia, la sua frase
+const storiaBoss = b => b && b.storia && b.storia.chi_era ? h("div", {class: "blocco"}, h("h4", {text: b.storia.titolo}), h("p", {}, h("i", {text: b.storia.frase})), h("p", {text: b.storia.chi_era}), h("p", {text: b.storia.aspetta}), h("p", {class: "sotto", text: "Lascia: " + b.storia.lascia})) : null;
+function gruppiBoss(gruppo, anim, DESCR) {
+  for (const x of (D.giro2 || {}).boss || []) { const b = D.boss.find(q => q.id === x.id) || {id: x.id, nome: bello(x.id), mosse: [], storia: {}, fasi: []}, F = D.figure[x.figura]; if (!F) continue;
+    const descr = () => (D.giro2.descr || {})["prova:" + x.id] || "";
+    const mossaDi = n => b.mosse.find(m => m.anim === n);
+    for (const a of F.anims) { const m = mossaDi(a.nome); if (m) a.colpo = m.colpo_frame; }
+    const mosse = b.mosse.map(m => ({k: `prova:${x.id}_${m.anim}`, titolo: `${b.nome}: ${m.nome}`, breve: m.descrizione, anteprima: () => lettore(x.figura, {scala: 1, giro: false, dir: 0, anim: m.anim}),
+      media: () => [h("p", {text: m.descrizione}), h("h4", {text: "La mossa in scena (come nel gioco: Enel qui sta fermo e la prende)"}), mossaInScena(b, m), h("h4", {text: "La figura, da vicino"}), ...figuraAnim(x.figura, m.anim, 3), fotogrammi(x.figura, m.anim)]}));
+    gruppo("Boss: " + b.nome, "", [{k: "prova:" + x.id, titolo: b.nome + ": aspetto e storia", breve: b.storia?.titolo || "", anteprima: () => lettore(x.figura, {scala: 1, giro: false, anim: F.anims.some(a => a.nome === "siede") ? "siede" : "idle"}),
+      media: () => [storiaBoss(b), h("p", {text: descr()}), ...studioFigura(x.figura, 3)]}, ...mosse,
+      ...F.anims.filter(a => !mossaDi(a.nome)).map(a => { const e = anim(x.figura, x.id, a.nome); return {...e, titolo: b.nome + ": " + e.titolo, anteprima: () => lettore(x.figura, {scala: 1, giro: false, anim: a.nome})}; })]);
+  }
+}
+
+const NOMI_ANIM = {siede: "Seduto", siede_anticipo: "Seduto: segnale", siede_colpo: "Seduto: colpo", siede_stagger: "Seduto: barcolla", idle: "Fermo", walk: "Camminata", dash: "Schivata", attack_light: "Attacco leggero", attack_heavy: "Attacco pesante", parry: "Parata",
   hurt: "Colpito", death: "Morte", cast: "Magia", meditate: "Meditazione", interact: "Interagire", pickup: "Raccogliere", drink: "Bere", ritual: "Rituale",
   fly: "Volo", sail: "In barca", anticipo: "Segnale prima dell'attacco", attack: "Attacco", stagger: "Barcolla", fuga: "Fuga"};
 const SPIEGA_ANIM = {idle: "Fermo: respira.", walk: "Cammina (8 fotogrammi).", dash: "Schivata in uso nel gioco.", attack_light: "Attacco leggero (tasto J).",
@@ -904,6 +988,7 @@ function elementiProva() {
   const anim = (fid, chiave, nome) => ({k: `prova:${chiave}_${nome}`, titolo: NOMI_ANIM[nome] || bello(nome), breve: SPIEGA_ANIM[nome] || "",
     anteprima: () => lettore(fid, {scala: 2, giro: false, anim: nome}),
     media: () => [h("p", {text: SPIEGA_ANIM[nome] || ""}), ...figuraAnim(fid, nome, 5), fotogrammi(fid, nome)]});
+  gruppiBoss(gruppo, anim);
   if (D.figure.enel) {
     const tutto = {k: "prova:enel", titolo: "Enel: proporzioni e aspetto", breve: "Gambe corte, busto e spalle larghi, sciarpa sul petto, fiale alla cintura, spadone sulla schiena.",
       anteprima: () => lettore("enel", {scala: 2, giro: false, anim: "idle"}), media: () => studioFigura("enel", 5)};
@@ -965,7 +1050,6 @@ function elementiProva() {
   for (const p of G2.personaggi || []) giroFig(p.figura, p.id, NOMI_PG[p.id] || bello(p.id), "Personaggi completi (tutte le mosse)");
   for (const a of G2.animali || []) giroFig(a.figura, a.id, bello(a.id), "Animali");
   for (const n of G2.nemici || []) giroFig(n.figura, n.id, bello(n.id), "Nemici");
-  for (const b of G2.boss || []) giroFig(b.figura, b.id, bello(b.id), "Boss");
   const palDi = abId => (T.pathway.find(p => p.sequenze.some(sq => sq.abilita.some(a => a.id === abId))) || {}).palette || pal;
   const nomeAb = abId => { for (const p of T.pathway) for (const sq of p.sequenze) for (const a of sq.abilita) if (a.id === abId) return a.nome || bello(abId); return bello(abId); };
   const VECCHI = ["vfx_fendente_pesante", "vfx_incantesimo", "vfx_incantesimo_scoppio", "vfx_stretta_ferrea"];
@@ -1002,8 +1086,8 @@ VISTE.provare = () => {
 };
 
 // ---------- Note e testate: cartelle per argomento, dentro le note mandate e le approvate ----------
-const CARTELLE_F = () => [["prova:enel", "Enel"], ["prova:schivata", "Schivate"], ["prova:lupo", "Lupo della luna"], ["prova:edificio", "Edifici"], ["prova:mercante", "Mercante"], ["prova:cervo", "Cervo"], ["prova:rivale", "Aldo"], ["prova:investigatore", "Doran"], ["prova:guaritrice", "Vesna"], ["prova:madre_delle_radici", "Boss"], ["prova:archivista_capo", "Boss"], ["prova:oggetto", "Oggetti"],
-  ["prova:re_dei_ratti", "Boss"], ...((D.giro2 || {}).nemici || []).map(n => ["prova:" + n.id, "Nemici"]),
+const CARTELLE_F = () => [["prova:enel", "Enel"], ["prova:schivata", "Schivate"], ["prova:lupo", "Lupo della luna"], ["prova:edificio", "Edifici"], ["prova:mercante", "Mercante"], ["prova:cervo", "Cervo"], ["prova:rivale", "Aldo"], ["prova:investigatore", "Doran"], ["prova:guaritrice", "Vesna"], ["prova:oggetto", "Oggetti"],
+  ...((D.giro2 || {}).boss || []).map(n => ["prova:" + n.id, "Boss"]), ...((D.giro2 || {}).nemici || []).map(n => ["prova:" + n.id, "Nemici"]),
   ...((D.giro2 || {}).animali || []).map(n => ["prova:" + n.id, "Animali"]), ["prova:", "Effetti e combattimento"],
   ["boss:", "Boss"], ["nemico:", "Nemici"], ["personaggio:", "Personaggi"], ["luogo:", "Luoghi"], ["villaggio:", "Paesi e case"], ["interno:", "Interni"],
   ["libro:", "Libro e HUD"], ["oggetto:", "Oggetti"], ["", "Altro"]];
@@ -1156,11 +1240,11 @@ VISTE.bestiario = () => {
   const st = stato("bestiario"), g = h("div", {class: "griglia"});
   const regioni = [...new Set(D.nemici.flatMap(n => Object.keys(n.dove)).filter(r => !r.startsWith("interno:")))].sort();
   ELENCO = [];
-  const boss = D.boss.map(b => carta({k: "boss:" + b.id, titolo: b.nome, inc: "Figura provvisoria: quella del suo tipo. La figura grande del boss è la story US-1506.",
-    media: () => [h("h3", {text: "Combattilo: il boss usa le sue fasi dei dati"}), arena({boss: b}), h("h3", {text: "La figura e le animazioni"}), ...studioFigura(b.figura, 5)],
-    dati: () => [["Vita", "×" + b.vita_x], ["Arena", b.arena.raggio + " unità"], ["Posato", b.posato.regione ? bello(b.posato.regione) + ", Sequenza " + b.posato.sequenza : "no"], ["Figura", "provvisoria: quella del " + bello(b.posato.tipo)]],
+  const boss = D.boss.map(b => carta({k: "boss:" + b.id, titolo: b.nome, inc: b.mosse.length ? null : "Figura provvisoria: quella del suo tipo.",
+    media: () => [storiaBoss(b), ...b.mosse.flatMap(m => [h("h4", {text: m.nome}), h("p", {text: m.descrizione}), mossaInScena(b, m)]), h("h3", {text: "Combattilo: il boss usa le sue fasi dei dati"}), arena({boss: b}), h("h3", {text: "La figura e le animazioni"}), ...studioFigura(b.figura, 5)],
+    dati: () => [["Vita", "×" + b.vita_x], ["Arena", b.arena.raggio + " unità"], ["Posato", b.posato.regione ? bello(b.posato.regione) + ", Sequenza " + b.posato.sequenza : "no"], ["Figura", b.mosse.length ? "sua" : "provvisoria: quella del " + bello(b.posato.tipo)], ["Mosse sue", b.mosse.map(m => m.nome).join(", ") || "nessuna"]],
     extra: () => h("div", {class: "blocco"}, h("h4", {text: "Cosa fa, fase per fase"}), h("ul", {}, fasiAParole(b).map(t => h("li", {text: t}))))},
-    h("div", {class: "vetrina"}, lettore(b.figura, {scala: 3})), h("div", {class: "nome", text: b.nome}), h("div", {class: "chips"}, chip(b.fasi.length + " fasi"), chip("vita ×" + b.vita_x), chip("figura provvisoria", "att")),
+    h("div", {class: "vetrina"}, lettore(b.figura, {scala: 3})), h("div", {class: "nome", text: b.nome}), h("div", {class: "chips"}, chip(b.fasi.length + " fasi"), chip("vita ×" + b.vita_x), b.mosse.length ? chip(b.mosse.length + " mosse sue") : chip("figura provvisoria", "att")),
     h("ul", {class: "sotto", style: "margin:0;padding-left:16px"}, fasiAParole(b).map(t => h("li", {text: t})))));
   const quanti = ELENCO.length;
   const pop = () => { ELENCO = ELENCO.slice(0, quanti);
@@ -1176,6 +1260,15 @@ VISTE.bestiario = () => {
       h("div", {class: "chips"}, INC(), chip(x.tipo)), h("div", {class: "nome", text: x.nome}), h("div", {class: "sotto", text: x.cosa}), h("div", {class: "sotto", text: "Story: " + x.story})))),
     h("h3", {text: "Nemici"}), f, h("div", {class: "scorri"}, g)];
 };
+
+// ---------- Storia: data/lore/storia.json ----------
+VISTE.storia = () => { const S = D.storia, det = (t, ...x) => h("details", {class: "cartella"}, h("summary", {}, h("b", {text: t})), ...x);
+  return [h("h2", {text: "Storia"}), h("p", {class: "intro", text: "La storia unica del gioco: dieci persone tengono chiusa una porta e hanno lasciato indietro chi le aspettava. Boss, nemici, abitanti e case vengono da qui. Attenzione: ci sono dentro i finali."}),
+    h("h3", {text: "I capitoli"}), ...S.capitoli.map((c, i) => h("details", {class: "cartella", open: i < 3 ? "" : null}, h("summary", {}, h("b", {text: (i + 1) + ". " + c.titolo})), h("p", {text: c.testo}))),
+    h("h3", {text: "Le dieci Sedie e chi hanno lasciato indietro (i boss)"}), h("div", {class: "griglia larga"}, S.sedie.map(x => h("div", {class: "scheda"}, h("div", {class: "nome", text: x.pathway}), h("div", {class: "sotto", text: x.dovere}), h("p", {text: x.testo}),
+      h("div", {class: "blocco"}, h("h4", {text: x.nome_ancora + " · " + x.boss.titolo}), h("p", {}, h("i", {text: x.boss.frase})), h("p", {text: x.boss.chi_era}), h("p", {text: x.boss.aspetta}), h("p", {class: "sotto", text: "Lascia: " + x.boss.lascia}))))),
+    h("h3", {text: "Gli abitanti e le loro case"}), h("div", {class: "griglia larga"}, S.npc.map(x => h("div", {class: "scheda"}, h("div", {class: "nome", text: x.nome}), h("p", {text: x.storia}), x.casa ? h("p", {class: "sotto", text: "Casa: " + x.casa}) : null))),
+    h("h3", {text: "I nemici: una riga di storia ciascuno"}), h("div", {class: "lista"}, S.nemici.map(x => h("div", {}, h("span", {class: "id", text: x.nome}), h("span", {class: "tx", text: x.testo}))))]; };
 
 VISTE.tecniche = () => {
   const st = stato("tecniche"), T = D.tecniche; st.pw = st.pw || T.pathway[0].id;

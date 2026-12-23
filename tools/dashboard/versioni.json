@@ -36,32 +36,48 @@
   "v": "e1ad1d1dc3d9"
  },
  "prova:archivista_capo": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "098ed2b1d6a7"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "436f60b7fd33"
  },
  "prova:archivista_capo_anticipo": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "ff010f1a1dc3"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "e90eeddf719e"
  },
  "prova:archivista_capo_attack": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "cd838facb45d"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "aaf4d280c387"
+ },
+ "prova:archivista_capo_cancellatura": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "ce08aee7effb"
+ },
+ "prova:archivista_capo_chiudi_il_libro": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "57e621db4b0b"
  },
  "prova:archivista_capo_death": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "b68aee398628"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "a9241aad95bf"
  },
  "prova:archivista_capo_idle": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "d69ab47d36a0"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "3ae87803d059"
+ },
+ "prova:archivista_capo_pioggia_di_libri": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "4fe575804132"
+ },
+ "prova:archivista_capo_silenzio": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "bbfbdcdd3d3a"
  },
  "prova:archivista_capo_stagger": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "5f03e0cd2548"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "fbdc62069d3f"
  },
  "prova:archivista_capo_walk": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "f8a6c4da33f3"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "ce8b15285052"
  },
  "prova:belva_dei_moli": {
   "dal": "2026-12-23T11:31:31Z",
@@ -246,6 +262,50 @@
  "prova:custode_della_cripta_walk": {
   "dal": "2026-12-23T11:31:31Z",
   "v": "ee7ed49fa966"
+ },
+ "prova:custode_senza_nome": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "93571ee13320"
+ },
+ "prova:custode_senza_nome_anticipo": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "b2b7cd79ebb2"
+ },
+ "prova:custode_senza_nome_attack": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "8f51d5f5d2c2"
+ },
+ "prova:custode_senza_nome_death": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "a41a14262d07"
+ },
+ "prova:custode_senza_nome_idle": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "73d30fe96f5b"
+ },
+ "prova:custode_senza_nome_la_porta": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "69a0cf841c15"
+ },
+ "prova:custode_senza_nome_lapidi": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "0bdffc321f2d"
+ },
+ "prova:custode_senza_nome_rintocco": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "19ff7ad36b4b"
+ },
+ "prova:custode_senza_nome_sepoltura": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "680c0ae4ee06"
+ },
+ "prova:custode_senza_nome_stagger": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "adbce79312c5"
+ },
+ "prova:custode_senza_nome_walk": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "f1692b6d22e5"
  },
  "prova:devoto_fuori_controllo": {
   "dal": "2026-12-23T11:31:31Z",
@@ -450,6 +510,74 @@
  "prova:germoglio_rapido": {
   "dal": "2026-11-22T00:16:30Z",
   "v": "4aacadb36a47"
+ },
+ "prova:gigante_sul_trono": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "5d772617fec9"
+ },
+ "prova:gigante_sul_trono_anticipo": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "ba2dcb5163b2"
+ },
+ "prova:gigante_sul_trono_attack": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "02976df593bd"
+ },
+ "prova:gigante_sul_trono_death": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "dbc37b3eab83"
+ },
+ "prova:gigante_sul_trono_idle": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "a67c3e31ae23"
+ },
+ "prova:gigante_sul_trono_manata": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "d798d3540031"
+ },
+ "prova:gigante_sul_trono_passo_del_gigante": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "96093ed055b5"
+ },
+ "prova:gigante_sul_trono_scudo_lanciato": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "730679404cc0"
+ },
+ "prova:gigante_sul_trono_si_alza": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "d8e2391e04fe"
+ },
+ "prova:gigante_sul_trono_siede": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "181a4ddeaecb"
+ },
+ "prova:gigante_sul_trono_siede_anticipo": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "bf65f153eec2"
+ },
+ "prova:gigante_sul_trono_siede_colpo": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "ff41d487e824"
+ },
+ "prova:gigante_sul_trono_siede_stagger": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "f0e37c61a799"
+ },
+ "prova:gigante_sul_trono_spade_dei_ladri": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "411c1aaa01fd"
+ },
+ "prova:gigante_sul_trono_stagger": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "2eea8d5f3f3f"
+ },
+ "prova:gigante_sul_trono_tramonto": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "9a795ec12d3d"
+ },
+ "prova:gigante_sul_trono_walk": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "02de564dd2f9"
  },
  "prova:granchio_corazzato": {
   "dal": "2026-12-23T10:22:05Z",
@@ -748,32 +876,48 @@
   "v": "e0fba0ad3b12"
  },
  "prova:madre_delle_radici": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "328c7b85de3c"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "27315445c14a"
+ },
+ "prova:madre_delle_radici_annaffiare": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "f073f481e542"
  },
  "prova:madre_delle_radici_anticipo": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "3ae64c04aea2"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "8390644c1c94"
  },
  "prova:madre_delle_radici_attack": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "1c683a8d1ef9"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "bdea7609c1bc"
+ },
+ "prova:madre_delle_radici_culla": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "d02e223f6487"
  },
  "prova:madre_delle_radici_death": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "05cc660b2a14"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "ee153f4964c9"
  },
  "prova:madre_delle_radici_idle": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "3d3d960ebd91"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "8c89b7f93686"
+ },
+ "prova:madre_delle_radici_ninna_nanna": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "5decbc18367a"
+ },
+ "prova:madre_delle_radici_radici_in_cerca": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "fc9228eef8e9"
  },
  "prova:madre_delle_radici_stagger": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "edbcc8399c25"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "31a1a322f2e9"
  },
  "prova:madre_delle_radici_walk": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "ec9098b30984"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "f8c29c873ace"
  },
  "prova:maiale": {
   "dal": "2026-12-23T11:31:31Z",
@@ -1040,32 +1184,48 @@
   "v": "5dd1bf3c34ec"
  },
  "prova:re_dei_ratti": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "79dff55464d1"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "c93aa0a84e1c"
  },
  "prova:re_dei_ratti_anticipo": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "b35f8fde9061"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "286e533bd785"
  },
  "prova:re_dei_ratti_attack": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "d90338501e4c"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "17141517cd69"
  },
  "prova:re_dei_ratti_death": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "1b82e3ef3c38"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "d06039148d14"
  },
  "prova:re_dei_ratti_idle": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "1ac9f5fbf9f7"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "5df346755931"
+ },
+ "prova:re_dei_ratti_imbastitura": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "215988ed052b"
+ },
+ "prova:re_dei_ratti_marea_di_ratti": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "2649371aa003"
+ },
+ "prova:re_dei_ratti_punto_e_tiro": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "4ccd5100152b"
+ },
+ "prova:re_dei_ratti_scucitura": {
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "ac9532e4be99"
  },
  "prova:re_dei_ratti_stagger": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "2129093a5b6f"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "8e42de438d81"
  },
  "prova:re_dei_ratti_walk": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "e7f31a2c6961"
+  "dal": "2026-12-23T23:41:02Z",
+  "v": "f5cfd0148172"
  },
  "prova:rianima_servo": {
   "dal": "2026-11-23T12:02:34Z",

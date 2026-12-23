@@ -10,7 +10,7 @@
       "text_i18n": "dialogue.antagonista.n1",
       "choices": [
         {
-          "text": "Sono venuto a prendere cio' che era tuo.",
+          "text": "Sono venuto a prendere ciò che era tuo.",
           "text_i18n": "dialogue.antagonista.n1.varca",
           "condizioni": [
             { "tipo": "tier_min", "valore": "angel" }
@@ -32,7 +32,7 @@
           "goto": null
         },
         {
-          "text": "Non ancora. Ma verro'.",
+          "text": "Non ancora. Ma verrò.",
           "text_i18n": "dialogue.antagonista.n1.congedo",
           "condizioni": [],
           "effetti": [],
@@ -42,7 +42,7 @@
     },
     "n2": {
       "speaker": "npc_antagonista",
-      "text": "Allora la soglia e' tua da varcare. Come lo fu per me. Vedremo se ti reggera' meglio.",
+      "text": "Allora la soglia è tua da varcare. Come lo fu per me. Vedremo se ti reggerà meglio.",
       "text_i18n": "dialogue.antagonista.n2",
       "choices": [
         {

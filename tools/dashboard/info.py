@@ -373,7 +373,9 @@ QUANDO = {"idle": "quando sta fermo", "walk": "quando cammina", "dash": "quando 
           "death": "quando muore: l'ultimo fotogramma resta a terra", "cast": "quando lancia un'abilita'", "meditate": "quando medita",
           "interact": "quando tocca porte, leve o persone", "pickup": "quando raccoglie da terra", "drink": "quando beve", "ritual": "durante un rituale",
           "fly": "in volo", "sail": "in barca", "anticipo": "il segnale: subito prima di attaccare", "attack": "il colpo, dopo il segnale",
-          "stagger": "quando la sua postura si rompe o viene parato", "fuga": "quando scappa"}
+          "stagger": "quando la sua postura si rompe o viene parato", "fuga": "quando scappa",
+          "siede": "nelle prime fasi: sta seduto e non si muove", "siede_anticipo": "da seduto: il segnale se gli vai vicino", "siede_colpo": "da seduto: il colpo da vicino",
+          "siede_stagger": "da seduto: quando gli si rompe la postura"}
 
 
 def schede_prova(dati, INFO, add, abil):
@@ -424,7 +426,23 @@ def schede_prova(dati, INFO, add, abil):
             add("boss:" + b["id"], f"Fase {i}", [f"da {fa['da'] * 100:.0f}% di vita", *c, f"arrivano {gr['quanti']} {gr['tipo'].replace('_', ' ')}" if gr else None])
     for asp in g2["boss"]:
         copia("boss:" + asp["id"], "prova:" + asp["id"])
-        animazioni(asp["id"], "nemico_base")
+        animazioni(asp["id"], "boss_" + asp["id"])
+        b = next(x for x in dati["boss"] if x["id"] == asp["id"])
+        for m in b["mosse"]:
+            k = f"prova:{asp['id']}_{m['anim']}"
+            fasi = b["fasi"]
+            da, a = m.get("dalla_fase", 0), m.get("fino_fase")
+            INFO.pop(k, None)
+            quando = "apre la fase: la fa una volta, appena ci entra" if m.get("peso") == 0 else f"dal {fasi[da]['da'] * 100:.0f}% di vita" + (f" fino al {fasi[a + 1]['da'] * 100:.0f}%" if a is not None and a + 1 < len(fasi) else " fino alla fine")
+            add(k, "Come funziona", [m["descrizione"]])
+            an = anim["boss_" + asp["id"]][m["anim"]]
+            fr = next(e["frame"] for e in an["eventi"] if e["evento"] == "colpo")
+            add(k, "Quando la usa", [quando, f"a distanza {m['distanza'][0]}-{m['distanza'][1]} unita' (32 = una casella)" if m.get("distanza") and m["distanza"][1] < 400 else "a qualunque distanza",
+                                     f"non la rifa' prima di {m['ricarica_s']} s, e mai due volte di fila" if m.get("ricarica_s") else None])
+            add(k, "Numeri", [f"danno {m['danno']}, sbilanciamento {m.get('stagger', 0)}" if m.get("danno") else None, f"il segnale dura {sum(an['durate_ms'][:fr]) / 1000:.2f} s prima del colpo",
+                              f"dopo resta scoperto {m.get('recupero_s', 0.9)} s", f"si cura del {m['cura'] * 100:.0f}% della vita, se non lo fermi" if m.get("cura") else None,
+                              f"se ti prende ti lascia: {dati['stati'][m['status']['id']]['nome'].lower()} per {m['status']['durata_s']} s" if m.get("status") else None,
+                              "non si para" if m.get("tell") == "wind_up_unblockable" else None])
     for o in g2["oggetti"]:
         copia("oggetto:" + o["id"], "prova:oggetto_" + o["id"])
     for e in dati["tecniche"]["effetti"]:

@@ -547,7 +547,7 @@
     {
       "schema_version": 1,
       "id": "fool_realta_manomessa",
-      "name": "Realta' manomessa",
+      "name": "Realtà manomessa",
       "name_i18n": "ability.fool.fool_realta_manomessa",
       "sequence_id": "fool_1",
       "costo_spiritualita": 26,
@@ -584,7 +584,7 @@
     {
       "schema_version": 1,
       "id": "fool_realta_falsificata",
-      "name": "Realta' falsificata",
+      "name": "Realtà falsificata",
       "name_i18n": "ability.fool.fool_realta_falsificata",
       "sequence_id": "fool_0",
       "costo_spiritualita": 55,
