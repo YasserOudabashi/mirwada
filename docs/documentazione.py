@@ -13,7 +13,7 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 
 PROGETTO = "Mirwada"
-AGGIORNATO_AL = "21.11.2026"  # data ultimo aggiornamento, formato GG.MM.AAAA
+AGGIORNATO_AL = "23.12.2026"  # data ultimo aggiornamento, formato GG.MM.AAAA
 
 # Le 5 sezioni fisse della documentazione. Testo discorsivo, righe "- " = bullet.
 SEZIONI = {
@@ -27,7 +27,7 @@ Il principio architetturale e' uno: il codice implementa primitive parametriche 
 - Contenuto: NPC con aspetto e ritratto, nemici e boss dei layout portati sul mondo, forzieri con tabelle di bottino, oggetti nelle case; ogni oggetto fisso si prende una volta sola (nel salvataggio).
 - Base del giocatore: quattro basi (casa al porto, capanna nella Valle, rifugio nelle Marche, nave al cantiere navale) con tre stanze che si arredano col livello; la sede si sposta; fuori ci sono l'orto con le piante che crescono e le strutture costruite dalla pagina Base.
 - Arte: personaggi a 64 px con tutte le animazioni (anche gesti, volo, barca e due forme di Enel), VFX di tutte le primitive colorati dalla palette del Pathway, icone di oggetti, stati e primitive, ritratti, panorama all'avvio.
-- Arte nuova (dal 18.11): stile a griglia su scheletro 2D (tools/art/griglia/, tools/art/build_griglia.py): ogni figura ha i suoi pezzi disegnati in griglia, lo scheletro e' l'unica cosa comune. Fatti Enel, lupo della luna, mercante, cervo, gli effetti unici di fendente pesante, incantesimo tradizionale e Stretta ferrea, e lo stile delle case (tre case del centro antico e il museo, ancora in arte/prova/). Si rifa' un giro alla volta, giudicato dall'utente sulla dashboard.
+- Arte nuova (dal 18.11): stile a griglia su scheletro 2D (tools/art/griglia/, tools/art/build_griglia.py): ogni figura ha i suoi pezzi disegnati in griglia, lo scheletro e' l'unica cosa comune. Gli umani (Enel, Aldo, Doran, Vesna, i nemici umani, i boss) usano il disegno di Enel con il loro stile (personaggio.disegna con S: vestiti, arma, spessore, pezzi propri); le bestie usano _bestia.py. Su richiesta "prepara i prossimi disegni test" si fa un giro intero (personaggi completi, edifici, animali, nemici, boss, abilita', oggetti) giudicato dall'utente sulla pagina Da testare della dashboard. Fatti finora 3 personaggi completi, 16 edifici, 16 animali, 16 nemici, 3 boss (cella 160), 34 effetti unici e 30 icone; boss, edifici e icone restano in arte/prova/ finche' non sono approvati.
 - Combattimento: l'attacco pesante si carica tenendo premuto K (fino a 2,5 volte il danno e 1,8 volte l'area).
 - Il libro e' tutta l'interfaccia (scaffale, frontespizio, diagramma, inventario con la Base, mappa, dialoghi, negozio, colophon), sulle due facciate e senza scrivere sulla piega.
 - data/: pathways, abilities, synergies, schema/ (registri), animations.json, vfx.json, audio.json, balance.json, world/ (regioni, layout, interni, bottino, fauna, mezzi, luce, cannocchiali), base/, structures/, ui/.
@@ -50,18 +50,18 @@ Il principio architetturale e' uno: il codice implementa primitive parametriche 
 - CI: GitHub Actions su push a main e sulle pull request (validator + suite con il controllo degli errori nascosti). Dal 29.10 tutto il lavoro e' su main; i controlli della CI si guardano solo quando li chiede l'utente.
 - Rigenerare l'arte: tools/art/build_*.py; il mondo con tools/art/esporta_mondo.py (circa 1 ora per tutto; --edifici, --barca, --varchi, --sottosuolo, --solo-blocchi per le parti).
 - Repo: https://github.com/YasserOudabashi/mirwada. Nota IP nel CLAUDE.md: non distribuibile ne' monetizzabile coi nomi attuali.""",
-    "Cosa migliorare": """Dal giro di prova dello stile nuovo (21.11.2026):
+    "Cosa migliorare": """Dopo i giri di disegni test (22-23.11.2026):
 
-- Quasi tutta l'arte e' ancora nello stile vecchio (forge3d 3D): va rifatta a griglia, un giro alla volta.
-- Ogni nemico e' ancora nemico_base ingrandito; non c'e' nessun file audio.
-- L'equipaggiamento cambia solo i numeri: Enel ha sempre lo spadone. Deve vedersi quello che indossa e tiene (decisione del 21.11).
-- Gli effetti unici delle abilita' non sono ancora collegati nel gioco (vfx.json per abilita').
-- Le case nuove sono in arte/prova/: vanno nel mondo quando sono approvate.
-- 7 percorsi di fusione su 8 sono stub; l'inglese manca per gran parte dei testi.""",
+- Una parte dell'arte del gioco e' ancora nello stile vecchio (forge3d 3D): NPC generici, interni, mondo, icone in uso.
+- I boss nuovi, gli edifici, gli effetti unici e le icone non sono ancora collegati nel gioco: si collegano dopo l'approvazione.
+- L'equipaggiamento cambia solo i numeri: Enel ha sempre lo spadone (decisione del 21.11: deve vedersi, US-8C08; sul sito una risposta diversa, da confermare).
+- Difetti noti: i libri dell'Archivista Capo passano davanti alla faccia di profilo, le corna del cervo rosso di profilo sono da un lato solo, la piuma dei venti sembra una scaletta.
+- Non c'e' nessun file audio; 7 percorsi di fusione su 8 sono stub; l'inglese manca per gran parte dei testi.""",
     "Prossimi punti": """In ordine (prd.json, 47 story aperte):
 
-- Giri di arte a griglia uno per tipo (edificio, personaggio, animale, abilita'), fino all'approvazione di tutto; in attesa la risposta sulla schivata per Pathway.
-- Equipaggiamento visibile su Enel: arma, armatura e oggetti in mano disegnati e cambiati col gioco (US-8C08).
+- Leggere i giudizi dell'utente sul giro doppio (US-8C10) e sistemare le note; poi il prossimo giro di disegni test quando lo chiede.
+- Collegare nel gioco l'arte approvata: edifici nel mondo, effetti per abilita' (vfx.json), icone (data/ui/icone.json), boss.
+- Equipaggiamento visibile su Enel (US-8C08) e schivata diversa per Pathway (risposta dell'utente in sospeso).
 - Fasi 15-17: nemici e boss col bestiario deciso, audio, rilascio (US-1501..US-1704).
 - Fase 12 Mondo vivo (US-1200 poi US-1201..), fusioni (US-7B01..07), inglese (US-EN01..05).""",
 }

@@ -1820,3 +1820,10 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Aperto: nelle viste di profilo i libri dell'Archivista passano davanti alla faccia; le corna del cervo rosso di
   profilo si vedono da un lato solo; la piuma dei venti sembra una scaletta; il sito d3 dice "spadone sempre", la chat
   "equipaggiamento visibile" (vale la chat, da confermare).
+
+## 2026-12-23 — chiusura del lavoro del 22-23.11
+- [2026-12-23] generale — sul sito "non si vede" puo' essere un errore della pagina (figura dentro un array): controllare
+  con Playwright prima di ridisegnare.
+- [2026-12-23] generale — il container cloud si rinnova: Godot va riscaricato (4.3-stable da GitHub releases) nella
+  scratchpad, python-docx reinstallato; il lavoro sta solo nei commit pushati.
+- [2026-12-23] generale — le costanti del sito che leggono D (dati) vanno calcolate al momento, non al caricamento.
