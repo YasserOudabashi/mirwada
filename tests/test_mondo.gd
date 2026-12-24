@@ -472,7 +472,7 @@ func test_nemici_e_oggetti_dei_layout_stanno_nella_loro_regione() -> void:
 	var boss: Dictionary = {}
 	var posti: Dictionary = {}
 	for c in m.get_children():
-		if not c.has_meta("regione_layout"):
+		if not c.has_meta("regione_layout") or str(c.get_meta("regione_layout")) == "sparsi":   # US-1515: in un luogo suo
 			continue
 		trovati += 1
 		var rid: String = str(c.get_meta("regione_layout"))

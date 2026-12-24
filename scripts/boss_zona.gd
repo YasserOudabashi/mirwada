@@ -27,6 +27,9 @@ var _preso: bool = false
 
 func _ready() -> void:
 	z_index = -4                           # a terra, come il bordo dell'arena
+	var m := CanvasItemMaterial.new()      # di notte la luce del mondo non li spegne: un segnale si legge sempre
+	m.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	material = m
 
 
 func _physics_process(delta: float) -> void:
@@ -112,7 +115,7 @@ func _draw() -> void:
 			var fermo: bool = is_equal_approx(float(z.get("raggio_da", 0.0)), float(z.get("raggio", 0.0)))
 			if _scattata or fermo:             # la fascia che colpisce: ferma (ciambella col buco sicuro) o in viaggio
 				var ro: float = maxf(raggio_onda(), 1.0)
-				draw_arc(Vector2.ZERO, ro, 0.0, TAU, 48, piena if fermo else Color(colore, 0.35), sp)
+				draw_arc(Vector2.ZERO, ro, 0.0, TAU, 48, piena if fermo or z.has("colore") else Color(colore, 0.35), sp)
 				for b in [ro - sp * 0.5, ro + sp * 0.5]:
 					if b > 0.5:
 						_arco(b, 0.0, TAU, ink, bordo)

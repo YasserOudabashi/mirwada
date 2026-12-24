@@ -1946,3 +1946,10 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Sito: `BOSS` si ricava da animations.json (boss_<id>); scheda per mossa con la scena (mossaInScena in pagina.html, stessa logica
   di boss_mosse.gd: se si cambia l'una si cambia l'altra), pagina Storia, `build/.gdignore`.
 - `tools/accenti.py`: accenti veri nei testi del giocatore (252 corretti). Lanciarlo dopo aver scritto testi nuovi.
+
+## 2026-12-23 — US-1515: l'Ombra di Nessuno, boss segreto
+- data/world/boss_sparsi.json: i boss che stanno in un luogo del mondo e non in un layout; `quando` in balance.json (momenti, lune):
+  fuori orario il boss e' trasparente, fermo e non si colpisce.
+- I segnali a terra non si scuriscono di notte (materiale unshaded).
+- "La tua forma" ridisegna Enel con la palette nera (`OMBRA` in figura_nera.py): se cambia Enel, cambia anche lei.
+- Imparato: una lama grande con la punta tonda sembra una mazza: si disegna a foglia (`_lama_grande`), con il filo bianco.

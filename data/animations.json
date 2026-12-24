@@ -1663,5 +1663,195 @@
         }
       ]
     }
+  },
+  "boss_figura_nera": {
+    "_comment": "US-1515: l'Ombra di Nessuno (tools/art/griglia/figure/figura_nera.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "tante": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        190,
+        210,
+        240,
+        70,
+        200,
+        260,
+        300,
+        300,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "una_sola": {
+      "frames": 10,
+      "durate_ms": [
+        160,
+        180,
+        190,
+        200,
+        260,
+        50,
+        90,
+        230,
+        190,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "la_tua_forma": {
+      "frames": 15,
+      "durate_ms": [
+        220,
+        160,
+        60,
+        80,
+        60,
+        60,
+        110,
+        130,
+        80,
+        60,
+        150,
+        80,
+        120,
+        160,
+        240
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "notte_si_stringe": {
+      "frames": 12,
+      "durate_ms": [
+        180,
+        220,
+        280,
+        70,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        220,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    }
   }
 }

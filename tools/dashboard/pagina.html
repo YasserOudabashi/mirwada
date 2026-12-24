@@ -925,7 +925,7 @@ function mossaInScena(b, m) {
     else if (z.forma === "cono") { const m2 = z.gradi * Math.PI / 360, R = z.raggio * U; g.beginPath(); g.moveTo(X, Y); g.arc(X, Y, R * (att ? 1 : Math.max(k, .05)), q.v - m2, q.v + m2); g.fill(); tratto(g, () => { g.moveTo(X, Y); g.arc(X, Y, R, q.v - m2, q.v + m2); g.closePath(); }); }
     else if (z.forma === "linea") { g.save(); g.translate(X, Y); g.rotate(q.v); g.fillRect(0, -z.larga, z.lunga * U * (att ? 1 : k), z.larga * U); tratto(g, () => g.rect(0, -z.larga, z.lunga * U, z.larga * U)); g.restore(); }
     else { const fisso = z.raggio_da === z.raggio, r = onda(q, t) * U, s = z.spesso * U;
-      if (att || fisso) { g.strokeStyle = fisso ? piena : alfa(.35); g.lineWidth = s; g.beginPath(); g.arc(X, Y, Math.max(1, r), 0, 7); g.stroke(); for (const o of [-s / 2, s / 2]) if (r + o > 1) tratto(g, () => g.arc(X, Y, r + o, 0, 7), .7); }
+      if (att || fisso) { g.strokeStyle = fisso || z.colore ? piena : alfa(.35); g.lineWidth = s; g.beginPath(); g.arc(X, Y, Math.max(1, r), 0, 7); g.stroke(); for (const o of [-s / 2, s / 2]) if (r + o > 1) tratto(g, () => g.arc(X, Y, r + o, 0, 7), .7); }
       else { tratto(g, () => g.arc(X, Y, Math.max(6, z.raggio_da || 0) * U, 0, 2 * Math.PI * k)); g.globalAlpha = .5; tratto(g, () => g.arc(X, Y, z.raggio * U, 0, 7)); g.globalAlpha = 1; } } };
   const disegnaFx = (g, q, t) => { const e = q.z.effetto, i = e && img["img/" + e.sprite + ".png"]; if (!i) return; const f = Math.floor((t - q.al) * e.fps / 1000); if (f < 0 || f >= e.frames) return;
     const w = i.width / e.frames, hh = i.height, v = e.gira ? q.v : 0; g.save(); g.translate(q.x * U, q.y * U); g.rotate(v); if (Math.cos(v) < -.01) g.scale(1, -1);

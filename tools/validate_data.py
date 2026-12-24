@@ -1965,7 +1965,17 @@ def main():
     _tag_danno = set((load_json(os.path.join(DATA, "tags.json")) or {}).get("tags", [])) | {"fisico", "veleno"}
     _tell_noti = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("telegraph", {}))
 
+    # US-1515: i boss sparsi nel mondo (data/world/boss_sparsi.json) e quando compaiono (balance.json boss.<id>.quando)
+    _tempo = load_json(os.path.join(DATA, "schema", "time.json")) or {}
+    _luoghi_m = (load_json(os.path.join(ROOT, "assets", "world", "mondo.json")) or {}).get("luoghi", {})
+    for n in (load_json(os.path.join(DATA, "world", "boss_sparsi.json")) or {}).get("boss", []):
+        if n.get("luogo") not in _luoghi_m or n.get("tipo") not in nemici_tipi or n.get("boss") not in (balance.get("boss") or {}):
+            err(f"data/world/boss_sparsi.json [{n.get('boss')}]: luogo, tipo o boss che non esiste")
+
     def _valida_mosse(ctx, bid, bd):
+        q = bd.get("quando", {})
+        if any(m not in _tempo.get("momenti", []) for m in q.get("momenti", [])) or any(f not in _tempo.get("fasi_lunari", []) for f in q.get("lune", [])):
+            err(f"{ctx}: 'quando' fuori da data/schema/time.json")
         anims = _anim_boss.get(f"boss_{bid}", {})
         if bd.get("mosse") and not anims:
             err(f"{ctx}: ha mosse ma non la sua figura (data/animations.json, categoria boss_{bid})")

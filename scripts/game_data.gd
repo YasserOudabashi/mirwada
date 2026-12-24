@@ -69,6 +69,7 @@ const PATH_MEZZI := "res://data/world/mezzi.json"
 const PATH_BOTTINO := "res://data/world/bottino.json"
 const PATH_FAUNA := "res://data/world/fauna.json"
 const PATH_CANNOCCHIALI := "res://data/world/cannocchiali.json"
+const PATH_BOSS_SPARSI := "res://data/world/boss_sparsi.json"
 const PATH_LUCE := "res://data/world/luce.json"
 const PATH_ICONE := "res://data/ui/icone.json"
 const PATH_ROSTER := "res://data/npc/roster.json"
@@ -140,6 +141,7 @@ var _mezzi: Dictionary = {}
 var _bottino: Dictionary = {}
 var _fauna: Dictionary = {}
 var _cannocchiali: Dictionary = {}
+var _boss_sparsi: Dictionary = {}
 var _luce: Dictionary = {}
 var _icone: Dictionary = {}
 var _icone_tex: Dictionary = {}
@@ -242,6 +244,7 @@ func load_all() -> void:
 	_load_single(PATH_BOTTINO, "tabelle", _bottino, TYPE_DICTIONARY)
 	_load_single(PATH_FAUNA, "specie", _fauna, TYPE_DICTIONARY)
 	_load_single(PATH_CANNOCCHIALI, "cannocchiali", _cannocchiali, TYPE_DICTIONARY)
+	_load_single(PATH_BOSS_SPARSI, "boss", _boss_sparsi, TYPE_ARRAY)
 	_load_single(PATH_LUCE, "momenti", _luce, TYPE_DICTIONARY)
 	_load_single(PATH_ICONE, "oggetti", _icone, TYPE_DICTIONARY)
 	_icone_tex.clear()
@@ -733,6 +736,11 @@ func get_tabella_bottino(id: String) -> Dictionary:
 ## US-8B25: la luce del mondo {momenti: {tema: {momento: colore}}, sottosuolo, transizione}.
 func get_luce() -> Dictionary:
 	return _luce
+
+
+## US-1515: i boss che stanno in un luogo del mondo e non in un layout [{boss, tipo, luogo, sequenza}].
+func get_boss_sparsi() -> Array:
+	return _boss_sparsi.get("boss", []) as Array
 
 
 ## US-8B24: i cannocchiali fissi {id: {luogo, scostamento, bersaglio, scostamento_bersaglio}} e la vista {volo}.

@@ -168,6 +168,10 @@ func _physics_process(_delta: float) -> void:
 		return
 	var a: Dictionary = dati.get("arena", {})
 	var raggio: float = float(a.get("raggio", 160.0))
+	if not arena_chiusa and dati.has("quando"):
+		_mostra(compare())
+		if not _presente:
+			return
 	if not arena_chiusa:
 		if bool(_nemico.call("_ingaggiato")) and not bool(_stats.call("is_dead")):
 			_chiudi()
@@ -178,6 +182,26 @@ func _physics_process(_delta: float) -> void:
 		_apri()                                           # morto, o portato lontano (porta, teletrasporto)
 	elif d.length() > raggio:                             # il bordo non si passa
 		_player.global_position = centro + d.normalized() * raggio
+
+
+var _presente: bool = true
+
+
+## US-1515: certi boss ci sono solo in certe ore e con certe lune (balance.json boss.<id>.quando; data/schema/time.json).
+func compare() -> bool:
+	var q: Dictionary = dati.get("quando", {})
+	var ts: Node = get_node_or_null("/root/TimeSystem")
+	return ts == null or ((not q.has("momenti") or (q["momenti"] as Array).has(str(ts.call("momento")))) \
+			and (not q.has("lune") or (q["lune"] as Array).has(str(ts.call("fase_lunare")))))
+
+
+func _mostra(si: bool) -> void:
+	if si == _presente:
+		return
+	_presente = si
+	_nemico.set_physics_process(si)                       # chi non c'e' non insegue e non si colpisce
+	_nemico.get_node("Hurtbox").set_deferred("monitorable", si)
+	create_tween().tween_property(_nemico, "modulate:a", 1.0 if si else 0.0, 0.8 if si else 0.01)
 
 
 func _chiudi() -> void:

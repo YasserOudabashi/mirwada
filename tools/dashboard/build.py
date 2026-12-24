@@ -489,6 +489,8 @@ def nemici():
         for n in lay.get("nemici", []):
             if n.get("boss"):
                 posati[n["boss"]] = {"regione": lay["region_id"], "tipo": n.get("tipo"), "sequenza": n.get("sequenza")}
+    for n in j("data", "world", "boss_sparsi.json")["boss"]:
+        posati[n["boss"]] = {"regione": n["luogo"], "tipo": n["tipo"], "sequenza": n["sequenza"]}
     for bid, b in senza_commenti(bal.get("boss", {})).items():
         p = posati.get(bid, {})
         asp = tipi.get(p.get("tipo"), {}).get("aspetto", "nemico_base")

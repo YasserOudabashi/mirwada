@@ -397,6 +397,10 @@ func popola() -> void:
 	var campagna: Dictionary = gd.call("get_campagna")
 	if not campagna.is_empty():
 		_popola_da("campagna", REGIONE_CAMPAGNA, campagna, occupate, vietate)
+	_popola_da(SPARSI, "", {"nemici": gd.call("get_boss_sparsi")}, occupate, vietate)
+
+
+const SPARSI := "sparsi"                    # US-1515: data/world/boss_sparsi.json
 
 
 ## rid_eventi: la chiave dell'evento area_cleared (la regione, o "campagna").
@@ -410,7 +414,8 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 	_senza_abilita[rid_eventi] = true
 	for n in nemici:
 		var spec: Dictionary = n
-		var posto: Dictionary = posto_dal_layout(rid, layout, int(spec.get("x", 0)), int(spec.get("y", 0)), vietate)
+		var posto: Dictionary = {"cella": _luogo_varco(str(spec["luogo"])), "livello": "superficie"} if spec.has("luogo") \
+				else posto_dal_layout(rid, layout, int(spec.get("x", 0)), int(spec.get("y", 0)), vietate)
 		var c: Vector2i = posto["cella"]
 		if spec.has("boss") and posto["livello"] == "superficie":   # US-1505: il boss si vede, mai sotto le chiome
 			c = _radura(c)
@@ -435,7 +440,8 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 		e.set("sequenza", sequenza)
 		e.get_node("StatsComponent").call("configure_from_balance", sequenza)
 		Boss.monta(e, spec)                              # US-1505: fasi, gregari, arena e barra (balance.json boss)
-		e.connect("morto", _su_nemico_morto.bind(rid_eventi))
+		if rid_eventi != SPARSI:                         # un boss sparso non e' di un'area da ripulire
+			e.connect("morto", _su_nemico_morto.bind(rid_eventi))
 	var ws: Node = Engine.get_main_loop().root.get_node_or_null("WorldState")
 	var oggetti: Array = layout.get("oggetti", [])
 	for i in oggetti.size():

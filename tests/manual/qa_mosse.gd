@@ -25,6 +25,10 @@ func _initialize() -> void:
 	for x in get_nodes_in_group("boss"):
 		if x.get_node("Boss").get("boss_id") == id:
 			b = x
+	if b != null and (b.get_node("Boss").get("dati") as Dictionary).has("quando"):      # compare solo a certe ore e lune
+		var ts: Node = get_root().get_node("TimeSystem")
+		ts.call("forza_momento", str(((b.get_node("Boss").get("dati") as Dictionary)["quando"] as Dictionary).get("momenti", ["notte_fonda"])[0]))
+		ts.set("_fase_corrente", str(((b.get_node("Boss").get("dati") as Dictionary)["quando"] as Dictionary).get("lune", ["nuova"])[0]))
 	if b == null:                                          # sta in un interno: si entra dalla sua porta
 		for porta in mondo.get_children():
 			if not porta.has_meta("interno_id"):

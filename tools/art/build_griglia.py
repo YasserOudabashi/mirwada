@@ -78,6 +78,7 @@ FIGURE = {
     "custode_senza_nome": ("custode_senza_nome", "boss_custode_senza_nome", ""),
     "gigante_sul_trono": ("gigante_sul_trono", "boss_gigante_sul_trono", ""),
     "burattinaio": ("burattinaio", "boss_burattinaio", ""),
+    "figura_nera": ("figura_nera", "boss_figura_nera", ""),
 }
 
 

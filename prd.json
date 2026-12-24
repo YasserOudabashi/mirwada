@@ -2601,8 +2601,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Figura nuova (figura_nera.py): sagoma di buio con la forma di Enel, la dormiente chiara al posto dell'ombra. Tante, una sola, la tua forma (l'Enel di buio usa le pose vere di Enel), la notte si stringe. Al cimitero di Mirwada, solo di notte fonda con la luna nuova o in eclissi. Guardata nel gioco."
     },
     {
       "id": "US-1516",

@@ -2268,5 +2268,13 @@
   "boss.burattinaio.mossa.giostra": "Giostra",
   "boss.burattinaio.mossa.giostra.descrizione": "Apre le braccia e gira: le marionette gli volano attorno a croce, e la croce ruota. Gira anche tu dalla stessa parte, oppure esci dal cerchio.",
   "boss.burattinaio.mossa.occhio_di_bue": "Occhio di bue",
-  "boss.burattinaio.mossa.occhio_di_bue.descrizione": "Schiocca le dita e in sala si spegne tutto, tranne un cerchio di luce. Il buio morde: corri nella luce. Schiocca altre due volte, e la luce si sposta."
+  "boss.burattinaio.mossa.occhio_di_bue.descrizione": "Schiocca le dita e in sala si spegne tutto, tranne un cerchio di luce. Il buio morde: corri nella luce. Schiocca altre due volte, e la luce si sposta.",
+  "boss.figura_nera.mossa.tante": "Tante",
+  "boss.figura_nera.mossa.tante.descrizione": "Lascia uscire tutte le ombre che si è provata addosso: ti corrono contro una alla volta, da sei parti. Di lei resta solo il contorno: è il momento di colpirla.",
+  "boss.figura_nera.mossa.una_sola": "Una sola",
+  "boss.figura_nera.mossa.una_sola.descrizione": "Le richiama tutte dentro la lama, che diventa enorme, e taglia mezza sala in un colpo. Passale dietro, o stai lontano.",
+  "boss.figura_nera.mossa.la_tua_forma": "La tua forma",
+  "boss.figura_nera.mossa.la_tua_forma.descrizione": "Si scioglie e si rialza alta quanto te, con la tua coppola e la tua spada, e fa le tue mosse avanzando: due fendenti e poi il terzo. Le conosci: parale.",
+  "boss.figura_nera.mossa.notte_si_stringe": "La notte si stringe",
+  "boss.figura_nera.mossa.notte_si_stringe.descrizione": "Pianta la spada e tira a sé la notte come una coperta. Il buio entra dai bordi: resta chiaro solo un cerchio piccolo attorno a lei, e lì dentro c'è anche la sua lama."
 }

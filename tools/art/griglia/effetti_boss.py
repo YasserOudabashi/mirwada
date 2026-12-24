@@ -767,6 +767,74 @@ def giostra(n=7, W=280, H=92):
     return fotogrammi(n, W, H, d)
 
 
+# --- Ombra di Nessuno ----------------------------------------------------------------------------------------------------
+OMBRA_S = Rampa("ink", "ink", "navy")
+OMBRA_V = Rampa("ink", "navy", "purple_d")
+
+
+def tante(n=7, W=290, H=84):
+    """Una delle ombre che si e' provata addosso: corre di traverso con la lama bassa, taglia e si sfilaccia."""
+    def d(t, k, u):
+        x = (26, 82, 146, 206, 250, 262, 268)[k]
+        cy = H - 20
+        sv = max(0, k - 4) / 2.0                           # svanisce
+        for i in range(4):                                 # la scia di fumo
+            q = x - 22 - i * 24
+            if q > 4:
+                segmento(t, (q, cy - 14 - i * 3), (q + 20, cy - 16 - i * 2), 0.8, 4.4 - i * 0.8, OMBRA_V, f"scia{i}")
+        a = math.sin(k * 2.2) * 9
+        c = OMBRA_S if k % 2 else OMBRA_V
+        for s in (-1, 1):
+            segmento(t, (x - 2, cy - 18), (x - 2 + s * a, cy - 2), 3.4 * (1 - sv * 0.6), 1.8, c, "corpo", uniti=("corpo",))
+        segmento(t, (x - 3, cy - 18), (x + 9, cy - 36), 5.0 * (1 - sv * 0.6), 5.8 * (1 - sv * 0.6), c, "corpo", uniti=("corpo",))
+        punto(t, x + 14, cy - 44, 5.6 * (1 - sv * 0.6), c, "corpo")
+        segmento(t, (x + 8, cy - 48), (x + 22, cy - 47), 2.6, 2.0, OMBRA_V, "corpo", uniti=("corpo",))
+        for dx in (1, 5):
+            linea(t, (x + 12 + dx, cy - 44), (x + 14 + dx, cy - 44.5), 0.7, colore("white"), "corpo")
+        if k < 5:                                          # la lama davanti, col filo bianco
+            segmento(t, (x + 10, cy - 28), (x + 44, cy - 20), 2.4, 0.5, OMBRA_V, "lama")
+            linea(t, (x + 14, cy - 28.5), (x + 42, cy - 21.5), 0.5, colore("white"), "lama")
+    return fotogrammi(n, W, H, d)
+
+
+def una_sola(n=7, W=210, H=400):
+    """Un solo taglio per tutte: una falce di buio larga mezza sala, il filo bianco, i brandelli viola dietro."""
+    cy = H / 2
+
+    def d(t, k, u):
+        fine = (-20, 46, 72, 72, 72, 72, 72)[k]
+        inizio = (-72, -72, -72, -50, -14, 24, 54)[k]
+        sp = (13, 17, 15, 12, 9, 6, 3)[k]
+        passi = max(2, int((fine - inizio) / 5))
+        for i in range(passi):
+            a0, a1 = (math.radians(inizio + (fine - inizio) * (i + q) / passi) for q in (0, 1))
+            g = math.sin((i + 0.5) / passi * math.pi) ** 0.6
+            for r, l, col in ((150, sp * g, OMBRA_S), (150 + sp * g * 0.9, 1.4, None)):
+                p0, p1 = (10 + math.cos(a0) * r, cy + math.sin(a0) * r), (10 + math.cos(a1) * r, cy + math.sin(a1) * r)
+                segmento(t, p0, p1, max(0.6, l), max(0.6, l), col, "falce", uniti=("falce",), separa=col is not None,
+                         colore_fisso=None if col else colore("white"))
+        for i in range(9):                                 # brandelli
+            a = math.radians(inizio + (fine - inizio) * (i + 0.5) / 9)
+            r = 118 - k * 5 - (i % 3) * 8
+            segmento(t, (10 + math.cos(a) * r, cy + math.sin(a) * r), (10 + math.cos(a - 0.14) * (r - 14), cy + math.sin(a - 0.14) * (r - 14)), 3.6 - k * 0.4, 0.5, OMBRA_V, f"br{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def tua_forma(n=6, W=130, H=150):
+    """Il tuo stesso fendente, fatto di buio: la stessa curva, il filo bianco."""
+    cy = H / 2
+
+    def d(t, k, u):
+        inizio, fine = ((-62, -10), (-62, 40), (-46, 62), (-10, 62), (26, 62), (46, 62))[k]
+        passi = max(2, int((fine - inizio) / 9))
+        for i in range(passi):
+            a0, a1 = (math.radians(inizio + (fine - inizio) * (i + q) / passi) for q in (0, 1))
+            g = math.sin((i + 0.6) / passi * math.pi * 0.9) * (1 - k * 0.1)
+            segmento(t, (6 + math.cos(a0) * 88, cy + math.sin(a0) * 66), (6 + math.cos(a1) * 88, cy + math.sin(a1) * 66), 1 + 7 * max(g, 0), 1 + 7 * max(g, 0), OMBRA_V, "arco", uniti=("arco",))
+            linea(t, (6 + math.cos(a0) * 95, cy + math.sin(a0) * 71), (6 + math.cos(a1) * 95, cy + math.sin(a1) * 71), 0.8, colore("white"), "filo")
+    return fotogrammi(n, W, H, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
@@ -776,4 +844,5 @@ EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8
            "sepoltura": (sepoltura, 9), "chiusura": (chiusura, 7),
            "trono_vuoto": (trono_vuoto, 1), "spade_dei_ladri": (spade_dei_ladri, 8), "manata": (manata, 9), "passo_del_gigante": (passo_del_gigante, 8),
            "scudo_va": (scudo_va, 8), "scudo_torna": (scudo_torna, 8), "tramonto": (tramonto, 6),
-           "fili": (fili, 8), "botola": (botola, 9), "occhio_di_bue": (occhio_di_bue, 8), "giostra": (giostra, 7)}
+           "fili": (fili, 8), "botola": (botola, 9), "occhio_di_bue": (occhio_di_bue, 8), "giostra": (giostra, 7),
+           "tante": (tante, 7), "una_sola": (una_sola, 7), "tua_forma": (tua_forma, 6)}

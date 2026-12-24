@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "_comment": "US-1515: i boss segreti e i mini-boss che non stanno in un layout: 'luogo' = un luogo di assets/world/mondo.json (il boss va nella radura piu' vicina), 'tipo' = le sue statistiche di base (balance.json nemici_tipi), 'boss' = le sue mosse e fasi (balance.json boss). Quando compaiono (ora e luna) lo dice balance.json boss.<id>.quando.",
+  "boss": [
+    {"boss": "figura_nera", "tipo": "alfiere_spettrale", "luogo": "cimitero", "sequenza": 6}
+  ]
+}
