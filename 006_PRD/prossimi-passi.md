@@ -47,6 +47,18 @@ ascoltare i 27 suoni.
 
 ---
 
+## 2b. Attrezzi (nel repo dal 2026-12-24)
+
+- Godot 4.3 in un container nuovo: si scarica come fa la CI (`.github/workflows/`), poi `export GODOT=/percorso/godot` e
+  `$GODOT --headless --path . --import` una volta.
+- `sha256sum -c tools/art/approvati.sha --quiet`: i disegni approvati devono restare identici. Prima di ogni commit d'arte.
+- `python tools/art/anteprima.py OUT.png 2 <figura> idle,walk,attack 0,2`: una figura ingrandita senza scrivere i fogli, e i pixel sul bordo.
+- `bash tests/manual/foto.sh CARTELLA [notte] [cupo] piazza_mercato 205,47 sotto:fogne_1`: foto dal gioco vero.
+- `tests/manual/qa_effetti.gd` (abilita'), `qa_mosse.gd` (boss): foto delle mosse.
+- Sito: `build.py`, poi `prova_sito.js`, poi `list_files` + `tools/dashboard/cambiati.py ELENCO.json` e `publish_files` coi soli file cambiati.
+
+---
+
 ## 3. Trappole gia' scoperte
 
 - **Un test che va in errore risulta superato**: GDScript non ha eccezioni. Usa sempre
