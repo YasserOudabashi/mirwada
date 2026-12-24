@@ -35,6 +35,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_world as B  # noqa: E402
+import edifici_mondo  # noqa: E402
 from forge3d import tema  # noqa: E402
 from forge3d.creatures import SENO_CAMERA, TIPI_EDIFICIO  # noqa: E402
 from forge3d.pareti import maschera as maschera_pareti  # noqa: E402
@@ -260,8 +261,8 @@ def chiave_edificio(e):
 
 
 def esporta_edifici(w, luoghi, villaggi, temi):
-    """Sprite degli edifici per tema (<tema>/oggetti/edificio_*.png), voce "edifici" e oggetti in mondo.json, e i
-    sedimi come ostacolo in blocchi.png. Le tessere del terreno non cambiano. Gli oggetti di scena (alberi, rocce)
+    """I lotti degli edifici (arte/mondo/edifici_base.json), voce "edifici" e oggetti in mondo.json, e i sedimi come
+    ostacolo in blocchi.png; poi edifici_mondo.py ci mette i disegni (monumenti, case dei personaggi, tutte le altre). Le tessere del terreno non cambiano. Gli oggetti di scena (alberi, rocce)
     che starebbero dentro una casa si tolgono."""
     lista = getattr(w, "edifici", None) or tutti_gli_edifici(w, luoghi, villaggi)
     w.edifici = lista
@@ -270,15 +271,14 @@ def esporta_edifici(w, luoghi, villaggi, temi):
         tema.imposta(t)
         cart = os.path.join(OUT, t, "oggetti")
         os.makedirs(cart, exist_ok=True)
-        for e in lista:
-            k = chiave_edificio(e)
-            img, ax, ay = object_sprite(e, T)
-            Image.fromarray(img).save(os.path.join(cart, k + ".png"))
-            sprite[k] = {"ax": int(ax), "ay": int(ay)}
         img, ax, ay = object_sprite({"type": "ingresso", "kind": "porta", "seed": 3}, T)   # porte nella roccia
         Image.fromarray(img).save(os.path.join(cart, "ingresso_porta.png"))
         sprite["ingresso_porta"] = {"ax": int(ax), "ay": int(ay)}
-        print(f"  {t}: {len(sprite)} sprite di edifici")
+    with open(edifici_mondo.BASE, "w") as f:                    # US-8C12: i lotti; i disegni li mette edifici_mondo.py
+        json.dump({"_comment": "Gli edifici come escono dal generatore (esporta_mondo.py): [x, y, larghezza, altezza, tipo, "
+                   "disegno di allora]. edifici_mondo.py parte sempre da qui.",
+                   "edifici": [[e["x"], e["y"], e["w"], e["h"], e["tipo"], chiave_edificio(e)] for e in lista]}, f,
+                  separators=(",", ":"))
     path = os.path.join(OUT, "mondo.json")
     dati = json.load(open(path))
     dentro = np.zeros(w.alt.shape, bool)
@@ -297,6 +297,7 @@ def esporta_edifici(w, luoghi, villaggi, temi):
     with open(path, "w") as f:
         json.dump(dati, f, separators=(",", ":"))
     Image.fromarray(blocchi(w)).save(os.path.join(OUT, "blocchi.png"))
+    edifici_mondo.posa()
     return lista
 
 
@@ -516,6 +517,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     Image.fromarray(blocchi(w)).save(os.path.join(OUT, "blocchi.png"))
     if a.solo_blocchi:
+        b = edifici_mondo.ritocca_blocchi(np.array(Image.open(os.path.join(OUT, "blocchi.png"))), json.load(open(os.path.join(OUT, "mondo.json"))))
+        Image.fromarray(b).save(os.path.join(OUT, "blocchi.png"))
         print("->", os.path.join(OUT, "blocchi.png"))
         return
     if a.sottosuolo:

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "interno_id": "mirwada_ufficio_doran",
+  "stile": "casa",
+  "mappa": [
+    "#########",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#########"
+  ],
+  "spawn": [4, 5],
+  "arredi": [
+    {"id": "bacheca_indagine", "x": 1, "y": 1},
+    {"id": "scrittoio", "x": 4, "y": 1},
+    {"id": "scaffale", "x": 6, "y": 1},
+    {"id": "letto", "x": 7, "y": 3},
+    {"id": "tappeto", "x": 3, "y": 3},
+    {"id": "sgabello", "x": 4, "y": 2},
+    {"id": "vaso", "x": 1, "y": 5}
+  ],
+  "nemici": [],
+  "oggetti": []
+}

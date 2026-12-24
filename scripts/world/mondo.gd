@@ -568,6 +568,9 @@ func crea_porte() -> void:
 	if gd == null:
 		return
 	var prese: Dictionary = {}
+	for k in ["case_npc", "monumenti"]:               # US-8C14, US-8C12: le case dei personaggi e i monumenti sono solo loro
+		for r in (dati.get(k, {}) as Dictionary).values():
+			prese[int((r as Dictionary)["i"])] = true
 	for reg in gd.call("get_regions"):
 		var rid: String = str((reg as Dictionary).get("id", ""))
 		_porte_da(rid, gd.call("get_layout", rid), prese)
@@ -586,7 +589,10 @@ func _porte_da(rid: String, layout: Dictionary, prese: Dictionary) -> void:
 				if vil.is_empty() else {"cella": Vector2i(int(vil[0]), int(vil[1])), "livello": "superficie"}
 		var c: Vector2i = posto["cella"]
 		if posto["livello"] == "superficie":
-			var i: int = _casa_piu_vicina(c, rid if vil.is_empty() else "", prese)   # un villaggio puo' stare sul confine
+			var sua: Dictionary = (dati.get("case_npc", {}) as Dictionary).get(str(spec.get("npc", "")),
+					(dati.get("monumenti", {}) as Dictionary).get(str(spec.get("monumento", "")), {}))
+			var i: int = int(sua["i"]) if not sua.is_empty() \
+					else _casa_piu_vicina(c, rid if vil.is_empty() else "", prese)   # un villaggio puo' stare sul confine
 			if i < 0:
 				continue
 			prese[i] = true
@@ -911,7 +917,7 @@ func coperto(punto: Vector2) -> bool:
 					continue
 				var img: Image = _immagine_oggetto(str(o[0]))
 				var m: Dictionary = meta.get(str(o[0]), {})
-				var t: Vector2i = Vector2i(punto - base + Vector2(float(m.get("ax", 0)), float(m.get("ay", 0))))
+				var t: Vector2i = Vector2i((punto - base) / float(m.get("scala", 1.0)) + Vector2(float(m.get("ax", 0)), float(m.get("ay", 0))))
 				if img != null and t.x >= 0 and t.y >= 0 and t.x < img.get_width() and t.y < img.get_height() \
 						and img.get_pixel(t.x, t.y).a > 0.5:
 					return true
@@ -1877,6 +1883,7 @@ func _costruisci(b: Vector2i) -> void:
 		s.texture = _texture_oggetto(chiave)
 		s.centered = false
 		s.offset = Vector2(-float(meta.get("ax", 0)), -float(meta.get("ay", 0)))
+		s.scale = Vector2.ONE * float(meta.get("scala", 1.0))       # le case a griglia sono a 64 px per casella (US-8C14)
 		s.position = Vector2(float(o[1]) * tile, float(o[2]) * tile)
 		add_child(s)
 		sprite.append(s)

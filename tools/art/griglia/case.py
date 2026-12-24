@@ -313,12 +313,11 @@ def mirco():
 
 
 def sidon():
-    """La casa di Sidon Trebisonda: una bottega sull'acqua coi vasi colorati in finestra. Palafitta di legno, muri turchesi, una
+    """La casa di Sidon Trebisonda: una bottega su palafitte coi vasi colorati in finestra. Palafitta di legno, muri turchesi, una
     cupola viola a spicchi col puntale d'oro, due finestre ad arco piene di vasi illuminati, la tenda a frange; sul pontile una
     sedia vuota che guarda il mare, e una campanella."""
     d = Casa(3, 2, muro=118, sopra=70, seme=302)
     b = d.terra_y - 24                                 # il pavimento sui pali
-    d.posa(d.qua(d.x0 - 14, d.terra_y - 14, 220, 14), d._tre(K["acqua"], (d.X // 7 + d.Y) % 5 == 0, (d.X // 5 + d.Y * 3) % 11 == 0), "mare")
     for i in range(6):
         segmento(d.t, (d.x0 + 6 + i * 36, b), (d.x0 + 6 + i * 36, d.terra_y - 5), 3.6, 3.6, K["legno"], f"palo{i}", tappi=False)
     d.tetto_piano(d.tegole_m, K["azzurro"], K["blu"], colmo=d.tetto_y + 34)
@@ -349,6 +348,8 @@ def sidon():
         x = d.cx - 34 + i * 7
         L.pezza(d.t, [(x, d.gronda_y + 10), (x + 7, d.gronda_y + 10), (x + 7, d.gronda_y + 23), (x + 3.5, d.gronda_y + 28), (x, d.gronda_y + 23)], K["rosso"] if i % 2 else K["calce"], f"tenda{i}")
     d.assi(d.qua(d.x0 - 14, b, 222, 9), K["legno_c"], "pontile", largo=12)
+    for i in range(3):                                 # la scaletta dal pontile alla banchina
+        d.rett(d.cx - 20 - i * 2, b + 8 + i * 6, 40 + i * 4, 6, K["legno_c"].toni[1 + i % 2], f"scalino{i}", separa=True)
     x, y = d.x1 + 4, b                                 # la sedia che guarda il mare
     for e in (-6, 5):
         segmento(d.t, (x + e, y - 1), (x + e, y - 13), 1.2, 1.2, K["legno"], f"gamba{e}")

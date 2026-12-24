@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "_comment": "US-8C12/8C14: gli edifici del mondo (tools/art/edifici_mondo.py). monumenti = i disegni di griglia/edifici.py al loro luogo (o villaggio) di mondo.json, misura in caselle [larghezza, profondita']; prendono il posto degli edifici anonimi che coprono (libero: anche su terra senza case; acqua: sullo scoglio, accanto al molo). case = la casa di ogni personaggio (griglia/case.py) al posto dell'edificio anonimo piu' vicino. antico = attorno a questo luogo gli edifici sono del tipo antico. Tutto il resto: griglia/citta.py, uno diverso dall'altro. Le porte verso gli interni sono nei layout: edifici[].npc o edifici[].monumento.",
+  "antico": {"luogo": "centro_antico", "raggio": 24},
+  "monumenti": [
+    {"disegno": "cattedrale", "luogo": "cattedrale", "misura": [7, 5]},
+    {"disegno": "museo", "luogo": "museo", "misura": [6, 4]},
+    {"disegno": "faro", "luogo": "faro", "misura": [3, 3], "acqua": true},
+    {"disegno": "dogana", "luogo": "dogana", "misura": [6, 3]},
+    {"disegno": "cantiere_navale", "luogo": "cantiere_navale", "misura": [6, 3], "libero": true},
+    {"disegno": "casa_antica", "luogo": "centro_antico", "misura": [4, 3]},
+    {"disegno": "casa_antica_loggia", "luogo": "centro_antico", "misura": [5, 3]},
+    {"disegno": "casa_antica_pergola", "luogo": "centro_antico", "misura": [3, 3]},
+    {"disegno": "taverna", "luogo": "porto", "misura": [4, 3]},
+    {"disegno": "casa_pescatore", "luogo": "porto", "misura": [3, 2]},
+    {"disegno": "mulino", "luogo": "fattoria_1", "misura": [3, 3], "libero": true},
+    {"disegno": "torre_guardia", "luogo": "soglia_del_crepuscolo", "misura": [2, 2], "libero": true},
+    {"disegno": "capanna_paglia", "luogo": "villaggio_sugli_alberi", "misura": [3, 2], "libero": true}
+  ],
+  "case": [
+    {"npc": "npc_mirco", "luogo": "piazza_mercato", "larghezza": 2},
+    {"npc": "npc_sidon", "luogo": "porto", "larghezza": 3},
+    {"npc": "npc_vesna", "luogo": "bassifondi", "larghezza": 3},
+    {"npc": "npc_aldo", "luogo": "centro_antico", "larghezza": 3},
+    {"npc": "npc_ottavia", "luogo": "archivio_ordine", "larghezza": 3},
+    {"npc": "npc_bruno", "luogo": "porto", "larghezza": 4},
+    {"npc": "npc_lena", "luogo": "quartiere_operaio", "larghezza": 2},
+    {"npc": "npc_doran", "luogo": "citta_nuova", "larghezza": 2},
+    {"npc": "npc_bram", "luogo": "dogana", "larghezza": 3},
+    {"npc": "npc_rosalba", "luogo": "capanna_base_valle", "larghezza": 3},
+    {"npc": "npc_fenwick", "luogo": "villaggio_libero_colline", "larghezza": 3},
+    {"npc": "npc_greta", "luogo": "villaggio_libero_colline", "larghezza": 3},
+    {"npc": "npc_orsolya", "luogo": "villaggio_libero_paludi", "larghezza": 2},
+    {"npc": "npc_dario", "luogo": "villaggio_libero_paludi", "larghezza": 4}
+  ]
+}

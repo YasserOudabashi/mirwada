@@ -570,7 +570,7 @@ func test_ogni_interno_ha_la_sua_porta_su_una_casa() -> void:
 	for reg in gd.call("get_regions"):
 		interni.append_array((gd.call("get_layout", str(reg["id"])) as Dictionary).get("edifici", []))
 	interni.append_array((gd.call("get_campagna") as Dictionary).get("edifici", []))
-	assert_eq(interni.size(), 17, "17 interni nei dati (14 + 3 basi, US-8B20b)")
+	assert_eq(interni.size(), 23, "23 interni nei dati (14 + 3 basi, US-8B20b, + 6 case dei personaggi, US-8C14)")
 	for spec in interni:
 		var iid: String = str(spec["interno_id"])
 		var porta: Area2D = m.get_node_or_null("Porta_%s" % iid)

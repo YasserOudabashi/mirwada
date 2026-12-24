@@ -5,25 +5,25 @@
     {
       "x": 70,
       "y": 58,
-      "interno_id": "marche_villaggio_fabbro",
+      "interno_id": "marche_villaggio_fabbro", "npc": "npc_fenwick",
       "villaggio": "villaggio_libero_colline"
     },
     {
       "x": 80,
       "y": 58,
-      "interno_id": "marche_villaggio_mercante",
+      "interno_id": "marche_villaggio_mercante", "npc": "npc_greta",
       "villaggio": "villaggio_libero_colline"
     },
     {
       "x": 486,
       "y": 50,
-      "interno_id": "archivio_villaggio_alchimista",
+      "interno_id": "archivio_villaggio_alchimista", "npc": "npc_orsolya",
       "villaggio": "villaggio_libero_paludi"
     },
     {
       "x": 496,
       "y": 50,
-      "interno_id": "archivio_villaggio_mercante",
+      "interno_id": "archivio_villaggio_mercante", "npc": "npc_dario",
       "villaggio": "villaggio_libero_paludi"
     }
   ],

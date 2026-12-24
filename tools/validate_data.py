@@ -1322,6 +1322,18 @@ def main():
     _mondo = os.path.join(ROOT, "assets", "world", "mondo.json")
     _mondo_doc = (load_json(_mondo) or {}) if os.path.isfile(_mondo) else None
     villaggi_mondo = (set(_mondo_doc.get("villaggi", {})) | set(_mondo_doc.get("luoghi", {}))) if _mondo_doc is not None else None
+    # US-8C14: la casa di ogni personaggio: un luogo o villaggio del mondo, e il disegno posato (tools/art/edifici_mondo.py)
+    case_npc = {}
+    for i, c in enumerate((load_json(os.path.join(DATA, "world", "edifici_mondo.json")) or {}).get("case", [])):
+        ctx = f"data/world/edifici_mondo.json case[{i}] '{c.get('npc')}'"
+        case_npc[c.get("npc")] = c
+        if villaggi_mondo is not None and c.get("luogo") not in villaggi_mondo:
+            err(f"{ctx}: luogo '{c.get('luogo')}' non e' un villaggio ne' un luogo di assets/world/mondo.json")
+        if _mondo_doc is not None and c.get("npc") not in _mondo_doc.get("case_npc", {}):
+            err(f"{ctx}: non e' posata in mondo.json: lancia tools/art/edifici_mondo.py")
+        for t in ("luminoso", "cupo"):
+            if _mondo_doc is not None and not os.path.isfile(os.path.join(ROOT, "assets", "world", t, "oggetti", f"edificio_{c.get('npc')}.png")):
+                err(f"{ctx}: manca il disegno {t}: lancia tools/art/edifici_mondo.py")
     interni_npc_refs = []   # [(rel, iid, npc_id)] - risolti dopo il roster NPC, sotto
     interni_basi = set()    # gli interni con le stanze della base (US-8B20)
     if os.path.isdir(interni_dir):
@@ -1575,6 +1587,8 @@ def main():
                 if not iid or iid not in interni_ids:
                     err(f"{rel} [{rid}]: edifici[{i}].interno_id '{iid}' non esiste in "
                         f"data/world/interni/")
+                if "npc" in ed and ed["npc"] not in case_npc:
+                    err(f"{rel} [{rid}]: edifici[{i}].npc '{ed['npc']}' non ha una casa in data/world/edifici_mondo.json")
                 if "villaggio" in ed and villaggi_mondo is not None and ed["villaggio"] not in villaggi_mondo:
                     err(f"{rel} [{rid}]: edifici[{i}].villaggio '{ed['villaggio']}' non e' un villaggio ne' un luogo di "
                         f"assets/world/mondo.json")
@@ -1683,6 +1697,8 @@ def main():
             if not iid or iid not in interni_ids:
                 err(f"{rel}: edifici[{i}].interno_id '{iid}' non esiste in "
                     f"data/world/interni/")
+            if "npc" in ed and ed["npc"] not in case_npc:
+                err(f"{rel}: edifici[{i}].npc '{ed['npc']}' non ha una casa in data/world/edifici_mondo.json")
             if "villaggio" in ed and villaggi_mondo is not None and ed["villaggio"] not in villaggi_mondo:
                 err(f"{rel}: edifici[{i}].villaggio '{ed['villaggio']}' non e' un villaggio ne' un luogo di "
                     f"assets/world/mondo.json")

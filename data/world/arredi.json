@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_comment": "US-8B18d: vocabolario chiuso degli arredi degli interni. misura = [larghezza, profondita'] in caselle (un modello per id: tools/art/forge3d/arredi.py), blocca = le sue caselle non si attraversano, a_terra = sta sotto chi ci passa (tappeti). Un interno li elenca in 'arredi': [{id, x, y}] (x, y = casella in alto a sinistra). Validator: id nel vocabolario, sul pavimento, non sopra spawn/uscita/NPC/oggetti/nemici, e dalla porta si arriva ancora a tutto.",
+  "_comment": "US-8B18d: vocabolario chiuso degli arredi degli interni. misura = [larghezza, profondita'] in caselle (un modello per id: tools/art/forge3d/arredi.py; quelli delle case dei personaggi, da lampioni_scorta in poi, tools/art/griglia/arredi.py), blocca = le sue caselle non si attraversano, a_terra = sta sotto chi ci passa (tappeti). Un interno li elenca in 'arredi': [{id, x, y}] (x, y = casella in alto a sinistra). Validator: id nel vocabolario, sul pavimento, non sopra spawn/uscita/NPC/oggetti/nemici, e dalla porta si arriva ancora a tutto.",
   "arredi": {
     "bancone": {"misura": [3, 1], "blocca": true},
     "botte": {"misura": [1, 1], "blocca": true},
@@ -34,6 +34,22 @@
     "altare": {"misura": [2, 1], "blocca": true},
     "roccia": {"misura": [1, 1], "blocca": true},
     "sigillo": {"misura": [2, 2], "blocca": false, "a_terra": true},
-    "cornice_porta": {"misura": [1, 1], "blocca": true}
+    "cornice_porta": {"misura": [1, 1], "blocca": true},
+    "lampioni_scorta": {"misura": [2, 1], "blocca": true},
+    "culla": {"misura": [1, 1], "blocca": true},
+    "mensola_voci": {"misura": [2, 1], "blocca": true},
+    "tavolo_cure": {"misura": [2, 1], "blocca": true},
+    "rastrelliera": {"misura": [2, 1], "blocca": true},
+    "manichino": {"misura": [1, 1], "blocca": true},
+    "leggio_registro": {"misura": [1, 1], "blocca": true},
+    "amaca": {"misura": [2, 1], "blocca": true},
+    "lavagna_giorni": {"misura": [2, 1], "blocca": true},
+    "bacheca_indagine": {"misura": [2, 1], "blocca": true},
+    "serra": {"misura": [2, 1], "blocca": true},
+    "mano_colosso": {"misura": [2, 1], "blocca": true},
+    "scudi_vecchi": {"misura": [2, 1], "blocca": true},
+    "elmi_nomi": {"misura": [2, 1], "blocca": true},
+    "distilleria": {"misura": [2, 1], "blocca": true},
+    "porta_incatenata": {"misura": [2, 1], "blocca": true}
   }
 }

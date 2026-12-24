@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "interno_id": "mirwada_barca_bruno",
+  "stile": "nave",
+  "oggetti_casuali": "casa",
+  "mappa": [
+    "#########",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#########"
+  ],
+  "spawn": [4, 5],
+  "arredi": [
+    {"id": "amaca", "x": 1, "y": 1},
+    {"id": "cassa", "x": 4, "y": 1},
+    {"id": "cassa", "x": 5, "y": 1},
+    {"id": "botte", "x": 7, "y": 1},
+    {"id": "tavolo_rotondo", "x": 6, "y": 3},
+    {"id": "sgabello", "x": 5, "y": 3},
+    {"id": "sacchi", "x": 1, "y": 4},
+    {"id": "cassa", "x": 7, "y": 5}
+  ],
+  "nemici": [],
+  "oggetti": [],
+  "npcs": [{"x": 3, "y": 3, "npc_id": "npc_bruno", "momenti": ["alba", "mezzogiorno"]}]
+}
