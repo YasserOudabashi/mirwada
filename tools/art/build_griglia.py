@@ -79,6 +79,7 @@ FIGURE = {
     "gigante_sul_trono": ("gigante_sul_trono", "boss_gigante_sul_trono", ""),
     "burattinaio": ("burattinaio", "boss_burattinaio", ""),
     "figura_nera": ("figura_nera", "boss_figura_nera", ""),
+    "ammiraglia_vuota": ("ammiraglia_vuota", "boss_ammiraglia_vuota", ""),
 }
 
 

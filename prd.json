@@ -2617,8 +2617,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Figura nuova senza scheletro (ammiraglia_vuota.py): galeone in 4 viste, vele strappate, lanterne, polena, affonda. Bordata, ancora, lanterne, alta marea. Sull'isola del relitto. Guardata nel gioco."
     },
     {
       "id": "US-1517",

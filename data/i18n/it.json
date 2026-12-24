@@ -2276,5 +2276,13 @@
   "boss.figura_nera.mossa.la_tua_forma": "La tua forma",
   "boss.figura_nera.mossa.la_tua_forma.descrizione": "Si scioglie e si rialza alta quanto te, con la tua coppola e la tua spada, e fa le tue mosse avanzando: due fendenti e poi il terzo. Le conosci: parale.",
   "boss.figura_nera.mossa.notte_si_stringe": "La notte si stringe",
-  "boss.figura_nera.mossa.notte_si_stringe.descrizione": "Pianta la spada e tira a sé la notte come una coperta. Il buio entra dai bordi: resta chiaro solo un cerchio piccolo attorno a lei, e lì dentro c'è anche la sua lama."
+  "boss.figura_nera.mossa.notte_si_stringe.descrizione": "Pianta la spada e tira a sé la notte come una coperta. Il buio entra dai bordi: resta chiaro solo un cerchio piccolo attorno a lei, e lì dentro c'è anche la sua lama.",
+  "boss.ammiraglia_vuota.mossa.bordata": "Bordata",
+  "boss.ammiraglia_vuota.mossa.bordata.descrizione": "Apre i portelli e spara tutta la fiancata, una fila dopo l'altra: le cannonate camminano sull'arena da sud a nord. Passa in una fila appena è caduta.",
+  "boss.ammiraglia_vuota.mossa.ancora": "Ancora",
+  "boss.ammiraglia_vuota.mossa.ancora.descrizione": "Fa dondolare l'ancora e te la scaglia addosso. Se ti prende, il verricello ti tira fin sotto lo scafo: subito dopo, allontanati.",
+  "boss.ammiraglia_vuota.mossa.lanterne": "Lanterne",
+  "boss.ammiraglia_vuota.mossa.lanterne.descrizione": "Le lanterne si accendono forte e ne spuntano altre, posate sulla nebbia. Restano lì qualche secondo: non toccarle, e occhio a dove schivi.",
+  "boss.ammiraglia_vuota.mossa.alta_marea": "Alta marea",
+  "boss.ammiraglia_vuota.mossa.alta_marea.descrizione": "Otto colpi di campana, e arriva la marea che aspettava da sempre: un muro d'acqua attraversa tutta l'arena. Non c'è un punto salvo: schiva attraverso l'onda quando ti arriva addosso."
 }

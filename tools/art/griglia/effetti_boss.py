@@ -835,6 +835,109 @@ def tua_forma(n=6, W=130, H=150):
     return fotogrammi(n, W, H, d)
 
 
+# --- Santa Quiete ---------------------------------------------------------------------------------------------------------
+ACQUA = Rampa("blue_d", "blue", "cyan")
+SPUMA = Rampa("grey", "grey_l", "white")
+
+
+def bordata(n=9, W=760, H=110):
+    """Una fila di cannonate che cammina: le palle cadono una dietro l'altra lungo la riga e alzano colonne di terra e fumo."""
+    cy = H - 30
+
+    def d(t, k, u):
+        for i in range(8):
+            x = 46 + i * 95
+            e = k - i * 0.32
+            if e < 0:
+                continue
+            if e < 1:                                      # la palla in arrivo
+                punto(t, x - 8 * (1 - e), cy - 58 * (1 - e) - 6, 5.0, FERRO, f"palla{i}")
+            elif e < 5.4:
+                q = (e - 1) / 4.4
+                for j in range(5):
+                    a = math.radians(-150 + j * 30)
+                    l = 16 + 34 * min(1, q * 2)
+                    segmento(t, (x + math.cos(a) * 6, cy + math.sin(a) * 4), (x + math.cos(a) * l, cy + math.sin(a) * l * (1 - q * 0.5)), 6 * (1 - q) + 1, 2.4 * (1 - q) + 0.5, TERRA if j % 2 else SPUMA, f"col{i}{j}")
+                if q < 0.3:
+                    punto(t, x, cy, 9, LUCE_P, f"vampa{i}")
+                segmento(t, (x - 10, cy + 5), (x + 10, cy + 5), 5, 5, None, f"cratere{i}", colore_fisso=colore("ink"))
+                for j in range(4):
+                    punto(t, x + (j - 1.5) * 9, cy + 10 + (j % 2) * 2, 3.6, TERRA, f"orlo{i}{j}")
+    return fotogrammi(n, W, H, d)
+
+
+def ancora_gettata(n=9, W=390, H=96):
+    """L'ancora che vola in fondo alla catena, morde il terreno e torna indietro arando."""
+    from .figure.ammiraglia_vuota import ancora
+
+    def d(t, k, u):
+        x = (90, 220, 330, 348, 348, 300, 220, 140, 70)[k]
+        cy = H / 2 + (0, -12, -6, 0, 0, 0, 0, 0, 0)[k]
+        for i in range(int((x - 20) / 9)):                 # la catena
+            q = 12 + i * 9
+            sag = math.sin(q / max(x, 1) * math.pi) * (10 if k in (0, 1) else 3)
+            segmento(t, (q, H / 2 + sag), (q + 4, H / 2 + sag), 2.2 if i % 2 else 1.4, 2.2 if i % 2 else 1.4, FERRO, f"anello{i}")
+        if k >= 5:                                         # il solco dell'aratura
+            segmento(t, (x + 20, H / 2 + 6), (352, H / 2 + 6), 7, 5, TERRA, "solco")
+            segmento(t, (x + 24, H / 2 + 6), (346, H / 2 + 6), 3, 2, None, "solco", separa=False, colore_fisso=colore("ink"))
+        for i in range(10):
+            if k in (3, 4) or k >= 5 and i < 5:
+                a = i * 0.63
+                punto(t, x + math.cos(a) * (20 + (k - 2) * 5 if k < 5 else 16), H / 2 + math.sin(a) * (16 + (k - 2) * 4 if k < 5 else 13), 4.2 - (k - 3) * 0.6, TERRA, f"zolla{i}")
+        ancora(t, x, cy, s=2.3)
+    return fotogrammi(n, W, H, d)
+
+
+def alta_marea(n=7, W=760, H=120):
+    """Un muro d'acqua largo quanto l'arena: si alza, la cresta si arriccia, passa e lascia il bagnato."""
+    from .figure.ammiraglia_vuota import pezza
+
+    def d(t, k, u):
+        alto = (22, 58, 78, 70, 46, 22, 8)[k]
+        base = H - 18
+        m = 39
+        cima = [(i * W / (m - 1), base - alto + math.sin(i * 0.9 + k) * 6 + (i % 3) * 2) for i in range(m)]
+        pezza(t, cima + [(W, base + 10), (0, base + 10)], ACQUA, "onda", luce=0.0, buio=2.0)
+        for q, col in ((0.35, "cyan"), (0.68, "blue_d")):
+            for i in range(0, m - 1, 2):
+                a, b = cima[i], cima[i + 1]
+                linea(t, (a[0], a[1] + alto * q), (b[0] + 6, b[1] + alto * q + 2), 1.6, colore(col), "onda")
+        if k < 6:
+            for i in range(m - 1):
+                r = 6.0 if i % 3 == 0 else 4.0
+                segmento(t, cima[i], cima[i + 1], r * min(1, alto / 40), 3.4 * min(1, alto / 40), SPUMA, "cresta", uniti=("cresta", "onda"))
+        for i in range(0, m, 2):                           # la schiuma al piede
+            punto(t, i * W / (m - 1), base + 10 + (i % 4), 5.0 if k < 5 else 3.0, SPUMA, f"piede{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def lanterna_mina(n=12, W=56, H=92):
+    """Una lanterna che galleggia sulla nebbia: dondola, sfarfalla, e chi la tocca (o alla fine, da sola) la fa scoppiare."""
+    cx, cy = W / 2, H - 18
+
+    def d(t, k, u):
+        dy = math.sin(k * 0.9) * 3
+        for i in range(4):
+            punto(t, cx - 15 + i * 10, cy + 2 + (i % 2) * 2, 5.0, SPUMA, f"nebbia{i}")
+        if k < 10:
+            forte = k % 3 == 0
+            y = cy - 30 + dy
+            for i in range(8 if forte else 0):
+                a = i * math.pi / 4
+                segmento(t, (cx + math.cos(a) * 14, y + math.sin(a) * 14), (cx + math.cos(a) * 21, y + math.sin(a) * 21), 1.6, 0.5, LUCE_P, f"raggio{i}")
+            segmento(t, (cx, y - 13), (cx, y - 17), 4.0, 1.2, FERRO, "tetto")
+            segmento(t, (cx, y - 7), (cx, y + 6), 7.5, 7.5, LUCE_P, "vetro", tappi=False)
+            for dx in (-7, 0, 7):
+                linea(t, (cx + dx, y - 8), (cx + dx, y + 7), 0.9, colore("ink"), "vetro")
+            segmento(t, (cx - 7, y + 9), (cx + 7, y + 9), 2.2, 2.2, FERRO, "fondo")
+        else:
+            e = k - 9
+            for i in range(10):
+                a = i * 0.63
+                segmento(t, (cx + math.cos(a) * 6 * e, cy - 28 + math.sin(a) * 6 * e), (cx + math.cos(a) * (12 + 7 * e), cy - 28 + math.sin(a) * (12 + 7 * e)), 4.0 / e, 0.6, LUCE_P, f"scoppio{i}")
+    return fotogrammi(n, W, H, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
@@ -845,4 +948,5 @@ EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8
            "trono_vuoto": (trono_vuoto, 1), "spade_dei_ladri": (spade_dei_ladri, 8), "manata": (manata, 9), "passo_del_gigante": (passo_del_gigante, 8),
            "scudo_va": (scudo_va, 8), "scudo_torna": (scudo_torna, 8), "tramonto": (tramonto, 6),
            "fili": (fili, 8), "botola": (botola, 9), "occhio_di_bue": (occhio_di_bue, 8), "giostra": (giostra, 7),
-           "tante": (tante, 7), "una_sola": (una_sola, 7), "tua_forma": (tua_forma, 6)}
+           "tante": (tante, 7), "una_sola": (una_sola, 7), "tua_forma": (tua_forma, 6),
+           "bordata": (bordata, 9), "ancora_gettata": (ancora_gettata, 9), "alta_marea": (alta_marea, 7), "lanterna_mina": (lanterna_mina, 12)}

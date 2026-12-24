@@ -1853,5 +1853,189 @@
         }
       ]
     }
+  },
+  "boss_ammiraglia_vuota": {
+    "_comment": "US-1516: la Santa Quiete, la nave che seguiva la luna (tools/art/griglia/figure/ammiraglia_vuota.py).",
+    "_cella": {
+      "lato": 192,
+      "piedi": 150
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        420,
+        340,
+        360,
+        420,
+        340,
+        360
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "bordata": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        170,
+        190,
+        230,
+        110,
+        130,
+        130,
+        130,
+        150,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "ancora": {
+      "frames": 11,
+      "durate_ms": [
+        170,
+        190,
+        190,
+        230,
+        80,
+        170,
+        260,
+        240,
+        200,
+        170,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "alta_marea": {
+      "frames": 11,
+      "durate_ms": [
+        200,
+        220,
+        230,
+        250,
+        260,
+        260,
+        260,
+        260,
+        260,
+        220,
+        180
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "lanterne": {
+      "frames": 9,
+      "durate_ms": [
+        220,
+        240,
+        200,
+        210,
+        120,
+        220,
+        240,
+        200,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    }
   }
 }
