@@ -5,6 +5,8 @@ extends SceneTree
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --display-driver x11 --rendering-driver opengl3 \
 ##     --path . --script res://tests/manual/qa_dashboard_foto.gd -- build/dashboard/foto
 ## Scrive <tipo>_<id>.jpg (1280x720) e foto.json con l'elenco e dove il giocatore e' davvero finito.
+## Dopo la cartella, quali pezzi (luoghi villaggi interni libro; nessuno = tutti): in parallelo, ognuno col suo
+## foto_<pezzi>.json che build.py --foto mette insieme.
 
 var OUT := ""
 var main: Node
@@ -62,7 +64,11 @@ func _initialize() -> void:
 	st.set("hp", 999999.0)
 	_n("TimeSystem").call("forza_momento", "mezzogiorno")
 	var dati: Dictionary = mondo.get("dati")
+	var pezzi: Array = Array(OS.get_cmdline_user_args()).slice(1)
+	var tutti: bool = pezzi.is_empty()
 	for tipo in ["luoghi", "villaggi"]:
+		if not tutti and not pezzi.has(tipo):
+			continue
 		var d: Dictionary = dati.get(tipo, {})
 		for id in d:
 			var c := Vector2i(int(d[id][0]), int(d[id][1]))
@@ -74,7 +80,7 @@ func _initialize() -> void:
 	for a in mondo.find_children("*", "Area2D", true, false):
 		if a.has_meta("interno_id") and not a.has_meta("arrivo") and not porte.has(a.get_meta("interno_id")):
 			porte[a.get_meta("interno_id")] = a
-	for iid in porte:
+	for iid in (porte if tutti or pezzi.has("interni") else {}):
 		var porta: Area2D = porte[iid]
 		mondo.call("colloca", p, porta.global_position)
 		await _aspetta(20)
@@ -83,6 +89,10 @@ func _initialize() -> void:
 			await _foto("interno", str(iid))
 			mondo.call("esci")
 			await _aspetta(30)
+	if not tutti and not pezzi.has("libro"):
+		_scrivi("foto_%s.json" % "_".join(pezzi))
+		quit(0)
+		return
 	# HUD in combattimento: vicino a un nemico
 	await _vai(Vector2i(int(dati["luoghi"]["porto"][0]), int(dati["luoghi"]["porto"][1])), 30)
 	var vicino: Node2D = null
@@ -122,7 +132,11 @@ func _initialize() -> void:
 			await _aspetta(40)
 			await _foto("libro", "inventario_" + s)
 	book.call("chiudi")
-	var f := FileAccess.open(OUT + "/foto.json", FileAccess.WRITE)
+	_scrivi("foto.json" if tutti else "foto_%s.json" % "_".join(pezzi))
+	quit(0)
+
+
+func _scrivi(nome: String) -> void:
+	var f := FileAccess.open(OUT + "/" + nome, FileAccess.WRITE)
 	f.store_string(JSON.stringify(elenco, " "))
 	f.close()
-	quit(0)

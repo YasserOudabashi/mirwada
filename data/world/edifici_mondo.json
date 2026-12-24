@@ -7,7 +7,6 @@
     {"disegno": "museo", "luogo": "museo", "misura": [6, 4]},
     {"disegno": "faro", "luogo": "faro", "misura": [3, 3], "acqua": true},
     {"disegno": "dogana", "luogo": "dogana", "misura": [6, 3]},
-    {"disegno": "cantiere_navale", "luogo": "cantiere_navale", "misura": [6, 3], "libero": true},
     {"disegno": "casa_antica", "luogo": "centro_antico", "misura": [4, 3]},
     {"disegno": "casa_antica_loggia", "luogo": "centro_antico", "misura": [5, 3]},
     {"disegno": "casa_antica_pergola", "luogo": "centro_antico", "misura": [3, 3]},

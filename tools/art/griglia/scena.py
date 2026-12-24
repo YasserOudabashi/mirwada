@@ -58,7 +58,7 @@ def _bancarella(mestiere, t1, t2, seme):
             else:
                 segmento(d.t, (x - 3 * s, y - 3 * s), (x + 3 * s, y - 3.6 * s), 4 * s, 3 * s, k, g)
                 L.riga(d.t, (x - 2, y - 5 * s), (x + 1, y - 5.4 * s), 0.7, "cream", g)
-    telo = d.uno_seme(r, (K["verde"], K["blu"], K["cotto"], K["viola"])) if hasattr(d, "uno_seme") else (K["verde"], K["blu"], K["cotto"], K["viola"])[r.randint(4)]
+    telo = (K["verde"], K["blu"], K["cotto"], K["viola"])[r.randint(4)]
     L.pezza(d.t, [(d.x0 - 2, b - 14), (d.x1 + 2, b - 14), (d.x1, b), (d.x0, b)], telo, "gonna")
     for i in range(1, 8):
         L.riga(d.t, (d.x0 + i * 16, b - 12), (d.x0 + i * 16 + (i % 2) * 2 - 1, b - 1), 0.6, "ink", "gonna")
@@ -128,7 +128,7 @@ def fontana():
             t = np.linspace(0, 1, 9)
             pts = [(cx + e * (8 + i * 7) * q, b - 72 - 14 * np.sin(q * np.pi) * (1 - i * 0.12) + 40 * q * q * (0.3 + i * 0.12)) for q in t]
             for p, q in zip(pts, pts[1:]):
-                segmento(d.t, p, q, 1.1, 1.0, K["acqua"] if False else Rampa("blue", "cyan", "white"), f"zam{i}{e}", separa=False)
+                segmento(d.t, p, q, 1.1, 1.0, Rampa("blue", "cyan", "white"), f"zam{i}{e}", separa=False)
     L.punto(d.t, cx, b - 74, 6, K["ottone"], "pesce")
     for i in range(9):
         q = (cx - 60 + i * 15, b - 24 + (i * 5 % 9))
@@ -312,7 +312,7 @@ def spada_piantata():
     L.pezza(d.t, [(x - 10, b + 1), (x - 4, b - 4), (x + 6, b - 5), (x + 11, b + 1)], K["terra_c"], "zolla")
     segmento(d.t, (x - 2, b - 3), (x + 5, b - 40), 2.6, 2.4, K["ferro"], "lama")
     segmento(d.t, (x - 4, b - 41), (x + 14, b - 37), 1.8, 1.8, _RUG, "guardia")
-    segmento(d.t, (x + 5, b - 41), (x + 7, b - 52), 1.8, 1.8, K["cuoio"] if "cuoio" in K else K["legno"], "elsa")
+    segmento(d.t, (x + 5, b - 41), (x + 7, b - 52), 1.8, 1.8, K["legno"], "elsa")
     L.punto(d.t, x + 7, b - 54, 2.6, _RUG, "pomo")
     L.pezza(d.t, [(x + 7, b - 48), (x + 20, b - 44), (x + 17, b - 38), (x + 22, b - 30), (x + 8, b - 36)], K["mattone"], "straccio")
     return d
@@ -431,13 +431,13 @@ def sangue():
     d = _d(2, 0, 547)
     y = d.terra_y - 32
     r = np.random.RandomState(5)
-    k = Rampa("ink", "brown_dd", "red_d")
+    k = Rampa("brown_dd", "red_d", "red")
     for i in range(9):
         q = (d.cx + (r.rand() - 0.5) * 60, y + (r.rand() - 0.5) * 24)
         d.posa(d.ell(q[0], q[1], 9 + r.rand() * 14, 4 + r.rand() * 6), d._tre(k, d._dado(d.X // 3, d.Y // 2) < 0.4, d._dado(d.X // 4, d.Y // 2) > 0.86), "macchia", separa=False)
     for i in range(12):
         q = (d.cx + (r.rand() - 0.5) * 112, y + (r.rand() - 0.5) * 40)
-        L.punto(d.t, q[0], q[1], 1.2 + r.rand() * 1.6, None, "macchia", "brown_dd", separa=False)
+        L.punto(d.t, q[0], q[1], 1.2 + r.rand() * 1.6, None, "macchia", "red_d", separa=False)
     return d
 
 
@@ -490,6 +490,10 @@ SCENA = {**_bancarelle(), **{f.__name__: (f, m, bl) for f, m, bl in (
     (piedistallo, (3, 1), True), (fontana, (3, 1), True), (carretto, (2, 1), True), (lampione, (1, 1), True), (nave_scheletro, (6, 1), True), (nave_scalo, (6, 1), True), (gru, (3, 1), True), (catasta, (2, 1), True),
     (spada_piantata, (1, 1), False), (lance, (1, 1), False), (stendardo_strappato, (1, 1), False), (scheletro_soldato, (1, 1), False), (carro_rovesciato, (3, 1), True), (cannone_rotto, (2, 1), True), (tomba_elmo, (1, 1), True),
     (sangue, (2, 1), False), (cratere, (2, 1), False), (armi_a_terra, (2, 1), False), (ossa_sparse, (1, 1), False))}}
+
+from .scena_luoghi import LUOGHI  # noqa: E402  (usa _d e piatto di qui sopra)
+
+SCENA.update(LUOGHI)
 
 
 def disegna(nome):

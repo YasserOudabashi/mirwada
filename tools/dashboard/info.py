@@ -471,12 +471,19 @@ def schede_prova(dati, INFO, add, abil):
         add(k, "Fa danno ai nemici?", colpi or ["No: " + " ".join(spiega(p)[1] for p in prim)])
         copia("abilita:" + a["id"], k)
         add(k, "Come si usa", ["Libro, diagramma dei Pathway, «Abilita' nei tasti»: scegli uno dei quattro tasti (1-4), poi la lanci con quello."])
+    em = j("data", "world", "edifici_mondo.json")
+    dove_mon = {m["disegno"]: m["luogo"] for m in em["monumenti"]}
+    case_npc = {c["npc"]: c["luogo"] for c in em["case"]}
+    porta_di = {e.get("npc"): e["interno_id"] for f in (*glob.glob(os.path.join(DATA, "world", "layouts", "*.json")), os.path.join(DATA, "world", "campagna.json"))
+                for e in json.load(open(f, encoding="utf-8")).get("edifici", []) if e.get("npc")}
     for e in dati["edifici_prova"]:
         ed = e["id"].replace("edificio_", "")
-        lu = LUOGO_DI.get(ed)
-        add("prova:" + e["id"], "Dove andra'", [f"{lu.replace('_', ' ')} (Mirwada)" if lu else {"mulino": "villaggi della Valle", "capanna_paglia": "villaggi della Valle",
-                                                "torre_guardia": "Marche del Crepuscolo"}.get(ed, "da decidere"),
-                                                "Nel gioco c'e' ancora la casa di prima: questa ci va quando la approvi.",
-                                                f"grande {e['w'] / 64:.0f} caselle, alta {e['h'] / 64:.1f} a schermo"])
-        if lu:
+        lu = dove_mon.get(ed) or case_npc.get(ed) or LUOGO_DI.get(ed)
+        nel = ed in dove_mon or ed in case_npc
+        add("prova:" + e["id"], "Dov'e'", [lu.replace("_", " ") if lu else "da decidere", "E' gia' nel gioco." if nel else "Non e' nel gioco: al suo posto ci sono le case nuove della citta'.",
+                                           f"si entra: {porta_di[ed].replace('_', ' ')}" if ed in porta_di else None,
+                                           f"larga {max(1, round((e['w'] - 40) / 64))} caselle, alta {e['h'] / 64:.1f} a schermo"])
+        if ed in case_npc:
+            copia("npc:" + ed, "prova:" + e["id"])
+        if lu and ed not in case_npc:
             copia("luogo:" + lu, "prova:" + e["id"])

@@ -2296,8 +2296,8 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Monumenti approvati al loro luogo (cattedrale, museo, faro sullo scoglio, dogana, tre case antiche, casa del pescatore) piu' taverna, mulino, torre di guardia, capanna; tutti gli altri edifici dal generatore griglia/citta.py, 341 disegni diversi. Raggiungibilita' controllata da edifici_mondo.py e dai test."
     },
     {
       "id": "US-8C13",
@@ -2311,8 +2311,8 @@
       ],
       "priority": 4,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Piazza con otto bancarelle e il piedistallo rotto, fontana e altre due bancarelle al museo; due navi e la gru al cantiere; oltre 200 resti sul campo di battaglia (data/world/scene.json, griglia/scena.py). Le guardie della dogana restano da fare con gli NPC del mondo vivo."
     },
     {
       "id": "US-8C14",
@@ -2325,8 +2325,8 @@
       ],
       "priority": 5,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "14 case disegnate (griglia/case.py), posate nel mondo (edifici_mondo.py) con la porta verso il loro interno; 6 interni nuovi e 16 arredi loro (griglia/arredi.py); chi ha i 'momenti' in casa c'e' solo allora. Test test_edifici_mondo.gd."
     },
     {
       "id": "US-8C15",
@@ -2723,8 +2723,37 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Mirco, Ottavia, Bruno, Lena, Rosalba, Bram, Fenwick, Greta, Orsolya, Dario, la Soglia, le dieci Soglie degli antagonisti e i tre popolani: figura, gesto da fermo e camminata propri; ritratti dalla stessa figura. (Sidon era gia' approvato.)"
+    },
+    {
+      "id": "US-8C29",
+      "title": "Ritratti e Soglie nel nuovo stile",
+      "description": "Le dieci Soglie (chi sedeva sulle Sedie) hanno figura loro e i ritratti nascono dalla stessa figura a griglia.",
+      "acceptanceCriteria": [
+        "dieci figure diverse",
+        "ritratti dalla figura",
+        "sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatto con US-8C28."
+    },
+    {
+      "id": "US-8C30",
+      "title": "Alberi, rocce e luoghi a griglia, ognuno col suo racconto",
+      "description": "Il mondo aveva ancora alberi e rocce del generatore 3D e molti luoghi vuoti (cimitero, isole, Archivio, Frontiera, villaggi).",
+      "acceptanceCriteria": [
+        "nessun disegno di natura del generatore (test)",
+        "ogni luogo ha cose sue, coerenti con storia.json",
+        "niente scene nelle arene dei boss (test)",
+        "raggiungibilita invariata"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "321 disegni di natura per tema (griglia/natura.py, natura_mondo.py), 90 cose di scena (griglia/scena.py, scena_luoghi.py) posate da data/world/scene.json; bianco dei terreni smorzato nel mondo luminoso. 1119 test."
     }
   ]
 }

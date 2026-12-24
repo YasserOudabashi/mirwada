@@ -159,6 +159,10 @@
   "dal": "2026-12-24T00:48:23Z",
   "v": "7cc54927fa1a"
  },
+ "prova:arredi_case": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "c7fba17e5eca"
+ },
  "prova:automa_custode": {
   "dal": "2026-12-24T00:48:23Z",
   "v": "280391798dc9"
@@ -494,6 +498,46 @@
  "prova:cinghiale_idle": {
   "dal": "2026-12-23T11:31:31Z",
   "v": "c06e0d1134a2"
+ },
+ "prova:citta_antica": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "752b6b5c0198"
+ },
+ "prova:citta_baracca": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "17beaa70fd7d"
+ },
+ "prova:citta_bottega": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "2f810128686f"
+ },
+ "prova:citta_capanna": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "fd4e4b73031c"
+ },
+ "prova:citta_casa": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "847739fa3a04"
+ },
+ "prova:citta_casale": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "76ca2e752180"
+ },
+ "prova:citta_fienile": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "29bad89fa076"
+ },
+ "prova:citta_magazzino": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "4681d2a032ff"
+ },
+ "prova:citta_palazzo": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "c67854cc1d30"
+ },
+ "prova:citta_villa": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "2daf291ca3d8"
  },
  "prova:coccodrillo_rapper": {
   "dal": "2026-12-24T00:14:10Z",
@@ -838,6 +882,62 @@
  "prova:edificio_museo": {
   "dal": "2026-11-21T12:52:47Z",
   "v": "421ab7feac20"
+ },
+ "prova:edificio_npc_aldo": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "bf6463ff26c9"
+ },
+ "prova:edificio_npc_bram": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "fd17712315b3"
+ },
+ "prova:edificio_npc_bruno": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "e167985350a0"
+ },
+ "prova:edificio_npc_dario": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "99fa381f96c9"
+ },
+ "prova:edificio_npc_doran": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "14db86a26e58"
+ },
+ "prova:edificio_npc_fenwick": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "f12c7702f2ec"
+ },
+ "prova:edificio_npc_greta": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "4a835a40d53f"
+ },
+ "prova:edificio_npc_lena": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "d92591f16e05"
+ },
+ "prova:edificio_npc_mirco": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "f1e5482d689e"
+ },
+ "prova:edificio_npc_orsolya": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "fa95df17587d"
+ },
+ "prova:edificio_npc_ottavia": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "d4682f8238f3"
+ },
+ "prova:edificio_npc_rosalba": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "63ae9eb2d253"
+ },
+ "prova:edificio_npc_sidon": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "39f51c7ddaab"
+ },
+ "prova:edificio_npc_vesna": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "1f6e9da63daa"
  },
  "prova:edificio_taverna": {
   "dal": "2026-11-23T12:02:34Z",
@@ -2262,6 +2362,18 @@
  "prova:scavo": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "c22fce3652b5"
+ },
+ "prova:scena_battaglia": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "464cd074dab0"
+ },
+ "prova:scena_cantiere": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "9d8a6c6aa476"
+ },
+ "prova:scena_mercato": {
+  "dal": "2026-12-24T01:29:17Z",
+  "v": "73b9840b9e03"
  },
  "prova:scheletro_catacombe": {
   "dal": "2026-12-23T11:31:31Z",

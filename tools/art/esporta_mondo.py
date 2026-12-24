@@ -36,6 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_world as B  # noqa: E402
 import edifici_mondo  # noqa: E402
+import natura_mondo  # noqa: E402
 from forge3d import tema  # noqa: E402
 from forge3d.creatures import SENO_CAMERA, TIPI_EDIFICIO  # noqa: E402
 from forge3d.pareti import maschera as maschera_pareti  # noqa: E402
@@ -391,6 +392,11 @@ def blocchi_sotto(sotto):
 INGRESSO_DI_ZONA = {"fogne": "botola"}          # le altre zone: "scale"; sotto, sempre "risalita"
 
 
+# il bianco pieno del marmo, della neve e della schiuma abbaglia e si mangia i personaggi vestiti di chiaro (US-8C19):
+# nel mondo luminoso diventa un bianco sporco
+BIANCO_TERRENI = (223, 229, 237)
+
+
 def salva_fogli(tess, cart):
     per_foglio = COL * RIG
     n = (len(tess) + per_foglio - 1) // per_foglio
@@ -400,6 +406,7 @@ def salva_fogli(tess, cart):
         img = np.zeros((righe * T, COL * T, 4), np.uint8)
         for i, tl in enumerate(parte):
             img[(i // COL) * T:(i // COL + 1) * T, (i % COL) * T:(i % COL + 1) * T] = tl
+        img[(img[..., :3] == 255).all(-1), :3] = BIANCO_TERRENI
         Image.fromarray(img).save(os.path.join(cart, f"tessere_{f}.png"), optimize=True)
     return n
 
@@ -558,6 +565,7 @@ def main():
     esporta_edifici(w, luoghi, villaggi, [a.tema] if a.tema else ["luminoso", "cupo"])
     esporta_varchi([a.tema] if a.tema else ["luminoso", "cupo"])
     esporta_barca([a.tema] if a.tema else ["luminoso", "cupo"])
+    natura_mondo.posa()                                          # US-8C19: alberi e rocce a griglia, stesse chiavi
     print("->", OUT)
 
 

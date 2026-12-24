@@ -68,12 +68,15 @@ func test_le_caselle_bloccate_hanno_la_collisione() -> void:
 
 func test_gli_oggetti_arrivano_col_loro_blocco() -> void:
 	var m: Node2D = _mondo()
-	var t: Array = (m.dati["luoghi"] as Dictionary)["trono_del_gigante"]
+	var t: Array = []                                   # il trono e' uno solo: dove dicono i dati (data/world/scene.json sposta)
+	for o in m.dati["oggetti"]:
+		if str(o[0]).begins_with("trono_"):
+			t = [o[1], o[2]]
 	m.call("segui", Vector2(float(t[0]) * m.tile, float(t[1]) * m.tile))
 	var trono: int = 0
 	for c in m.get_children():
 		if c is Sprite2D and (c as Sprite2D).texture != null and (c as Sprite2D).position.distance_to(
-				Vector2(float(t[0]) + 0.5, float(t[1]) + 0.2) * m.tile) < 1.0:
+				Vector2(float(t[0]), float(t[1])) * m.tile) < 1.0:
 			trono += 1
 	assert_eq(trono, 1, "il trono sulla vetta")
 	m.free()

@@ -25,6 +25,7 @@ sys.path.insert(0, HERE)
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "assets", "world")
 DATI = os.path.join(ROOT, "data", "world", "edifici_mondo.json")
+SCENE = os.path.join(ROOT, "data", "world", "scene.json")
 BASE = os.path.join(ROOT, "arte", "mondo", "edifici_base.json")
 PIENO = 128                                       # esporta_mondo.DISLIVELLO: il sedime di un edificio (in volo ci si passa)
 LARGHEZZA = {"magazzino": 5, "palazzo": 5, "casale": 6, "fienile": 6}      # oltre, il lotto si divide (gli altri: 4)
@@ -48,7 +49,7 @@ def salva(im, path):
     a = np.array(im)
     a[a[..., 3] == 0] = 0
     im = Image.fromarray(a)
-    p = im.convert("P", palette=Image.ADAPTIVE, colors=255) if False else im.quantize(colors=256, method=Image.FASTOCTREE, dither=Image.NONE)
+    p = im.quantize(colors=256, method=Image.FASTOCTREE, dither=Image.NONE)
     if (np.array(p.convert("RGBA")) != a).any():                 # non ci sta esatto: resta com'e'
         p = im
     p.save(path, optimize=True)
@@ -57,6 +58,14 @@ def salva(im, path):
 def _disegna(v):
     """(chiave, voce) -> scrive i due temi e rende l'ancora e l'altezza in caselle del disegno."""
     chiave, (gen, arg) = v
+    if gen == "scena":
+        from griglia.scena import disegna
+        im, ax, ay = disegna(arg.removesuffix("_b"))
+        if arg.endswith("_b"):                                # la versione specchiata, per le cose sparse
+            im, ax = im.transpose(Image.FLIP_LEFT_RIGHT), im.width - ax
+        for t in ("luminoso", "cupo"):
+            salva(cupo(im) if t == "cupo" else im, os.path.join(OUT, t, "oggetti", chiave + ".png"))
+        return chiave, {"ax": int(ax), "ay": int(ay), "scala": 0.5}
     if gen == "npc":
         from griglia.case import CASE
         im, m = CASE[arg](), 26
@@ -81,6 +90,8 @@ def ritocca_blocchi(b, dati):
         _sedime(b, e, 0)
     for e in dati["edifici"]:
         _sedime(b, e, PIENO)
+    for x, y, w in dati.get("scene", []):
+        b[y, x:x + w] = PIENO
     return b
 
 
@@ -121,6 +132,52 @@ def raggiungibili(b, da):
     return visto
 
 
+def scene(b, luoghi, soglie):
+    """Le cose di data/world/scene.json: [(chiave, x, y, larghezza, blocca, piatta)], con x, y la casella in basso a sinistra. Una
+    cosa fissa fuori posto e' un errore; quelle sparse cercano un posto libero, mai sopra un'altra."""
+    from griglia.scena import PIATTI, SCENA
+    out, fuori = [], []
+    occ = np.zeros(b.shape, bool)
+    doc = json.load(open(SCENE))
+    for x, y, w, h in doc["arene"]:                              # le radure dei boss e dei varchi restano libere
+        occ[y - 2:y + h + 2, x - 2:x + w + 2] = True
+    for x, y in soglie:
+        occ[y:y + 4, x] = True
+
+    def sta(nome, x, y):
+        w = SCENA[nome][1][0]
+        return 0 < y < b.shape[0] and 0 < x < b.shape[1] - w and not b[y, x:x + w].any() and not occ[y, x:x + w].any()
+
+    def metti(nome, x, y, spec=False):
+        (w, _), blocca = SCENA[nome][1:]
+        out.append(("scena_" + nome + ("_b" if spec else ""), x, y, w, blocca, nome in PIATTI))
+        occ[y, x:x + w] = True
+
+    vicine = sorted(((x, y) for x in range(-5, 6) for y in range(-5, 6)), key=lambda q: (q[0] ** 2 + q[1] ** 2, q))
+    for v in doc["luoghi"]:
+        cx, cy = luoghi[v["luogo"]][:2]
+        for nome, dx, dy in v.get("cose", []):
+            posto = next(((cx + dx + i, cy + dy + j) for i, j in vicine if sta(nome, cx + dx + i, cy + dy + j)), None)
+            if posto is None:
+                fuori.append(f"{v['luogo']}: {nome}")
+            else:
+                metti(nome, *posto)
+        s = v.get("sparsi")
+        if s:
+            r = np.random.RandomState(s["seme"])
+            for nome, n in s["quanti"].items():
+                fatte = 0
+                for _ in range(4000):
+                    a, q = r.rand() * 2 * np.pi, np.sqrt(r.rand())
+                    x, y = int(cx + np.cos(a) * q * s["raggio"][0]), int(cy + np.sin(a) * q * s["raggio"][1])
+                    if fatte < n and sta(nome, x, y) and not occ[y - 1:y + 2, x - 1:x + SCENA[nome][1][0] + 1].any():
+                        metti(nome, x, y, r.rand() < 0.5)
+                        fatte += 1
+    if fuori:
+        print("  senza posto:", ", ".join(fuori))
+    return out
+
+
 def posa(disegni=True):
     path = os.path.join(OUT, "mondo.json")
     dati, piano = json.load(open(path)), json.load(open(DATI))
@@ -128,6 +185,8 @@ def posa(disegni=True):
     base = json.load(open(BASE))["edifici"]
     for e in dati["edifici"]:                               # si riparte da quello del generatore
         _sedime(b, e, 255 if e[4] == "monumento_acqua" else 0)
+    for x, y, w in dati.get("scene", []):
+        b[y, x:x + w] = 0
     for e in base:
         _sedime(b, e, PIENO)
     prima = raggiungibili(b, dati["partenza"])
@@ -218,12 +277,15 @@ def posa(disegni=True):
 
     if disegni:
         for t in ("luminoso", "cupo"):
-            for f in glob.glob(os.path.join(OUT, t, "oggetti", "edificio_*.png")):
+            for f in glob.glob(os.path.join(OUT, t, "oggetti", "edificio_*.png")) + glob.glob(os.path.join(OUT, t, "oggetti", "scena_*.png")):
                 os.remove(f)
+        from griglia.scena import SCENA
+        sparse = {n for v in json.load(open(SCENE))["luoghi"] for n in v.get("sparsi", {}).get("quanti", {})}
         with ProcessPoolExecutor() as p:
-            sprite = dict(p.map(_disegna, chiavi, chunksize=4))
+            sprite = dict(p.map(_disegna, chiavi + [("scena_" + n, ("scena", n)) for n in (*SCENA, *(n + "_b" for n in sorted(sparse)))], chunksize=4))
     else:
-        sprite = {k: dati["sprite"][k] for k, _ in chiavi}
+        sprite = {k: v for k, v in dati["sprite"].items() if k.startswith("scena_")}
+        sprite.update({k: dati["sprite"][k] for k, _ in chiavi})
     for e, (k, (gen, _)) in zip(voci, chiavi):                 # un lotto piu' fondo del disegno: la striscia dietro si libera
         if gen == "citta":
             alte = max(2, int(sprite[k]["ay"] / 64))
@@ -231,17 +293,37 @@ def posa(disegni=True):
                 _sedime(b, e, 0)
                 e[1], e[3] = e[1] + e[3] - alte, alte
                 _sedime(b, e, PIENO)
-    dopo = raggiungibili(b, dati["partenza"])
+    ingressi = [(i[0] + q, i[1] - 1) for i in dati.get("sottosuolo", {}).get("ingressi", {}).values() for q in (-1, 0, 1)]
+    cose = scene(b, luoghi, [(e[0] + e[2] // 2 + q, e[1] + e[3]) for e in voci for q in (-1, 0, 1)] + ingressi)   # davanti alle porte, niente
+    libero = b.copy()
+    for _ in range(12):                                          # chi chiude un passaggio non si posa
+        b = libero.copy()
+        for _, x, y, w, blocca, _ in cose:
+            if blocca:
+                b[y, x:x + w] = PIENO
+        dopo = raggiungibili(b, dati["partenza"])
+        chiuse = np.argwhere(prima & ~dopo & (b == 0))
+        via = [c for c in cose if c[4] and any(c[1] - 2 <= x <= c[1] + c[3] + 1 and abs(y - c[2]) <= 2 for y, x in chiuse)]
+        if not via:
+            break
+        print("  chiudevano un passaggio, tolti:", ", ".join(f"{c[0][6:]} ({c[1]}, {c[2]})" for c in via))
+        cose = [c for c in cose if c not in via]
     perse = prima & (b == 0) & ~dopo
     assert not perse.any(), f"{int(perse.sum())} caselle non si raggiungono piu', per esempio {np.argwhere(perse)[:3][:, ::-1].tolist()}"
 
     dentro = np.zeros(b.shape, bool)
     for e in voci:
         _sedime(dentro, [e[0], e[1], e[2], e[3] + 1], True)
-    dati["oggetti"] = [o for o in dati["oggetti"] if not o[0].startswith("edificio_")
+    for _, x, y, w, _, _ in cose:
+        dentro[y - 1:y + 1, x:x + w] = True
+    dati["oggetti"] = [o for o in dati["oggetti"] if not o[0].startswith(("edificio_", "scena_"))
                        and not dentro[min(int(o[2]), b.shape[0] - 1), min(int(o[1]), b.shape[1] - 1)]]
     dati["oggetti"] += [[k, e[0] + e[2] / 2, e[1] + e[3]] for e, (k, _) in zip(voci, chiavi)]
-    dati["sprite"] = {k: v for k, v in dati["sprite"].items() if not k.startswith("edificio_")}
+    sposta = json.load(open(SCENE)).get("sposta", {})
+    dati["oggetti"] = [[o[0], *sposta.get(o[0], o[1:])] for o in dati["oggetti"]]
+    dati["oggetti"] += [[k, x + w / 2, y + (0.02 if piatta else 0.98)] for k, x, y, w, _, piatta in cose]
+    dati["scene"] = [[x, y, w] for _, x, y, w, blocca, _ in cose if blocca]      # le caselle che occupano (per rifare i blocchi)
+    dati["sprite"] = {k: v for k, v in dati["sprite"].items() if not k.startswith(("edificio_", "scena_"))}
     dati["sprite"].update(sprite)
     dati["edifici"], dati["case_npc"], dati["monumenti"] = voci, case_npc, monumenti
     with open(path, "w") as f:

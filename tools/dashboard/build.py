@@ -2,7 +2,7 @@
 """Dashboard del progetto: raccoglie dai dati e dalle immagini del gioco tutto quello che la pagina mostra.
 
     python tools/dashboard/build.py            # -> build/dashboard/ (dati.json, img/, foto/ gia' fatte)
-    python tools/dashboard/build.py --foto     # rifa anche le foto dal gioco (Godot + Xvfb, ~5 minuti)
+    python tools/dashboard/build.py --foto     # rifa anche le foto dal gioco (Godot + Xvfb, ~2 minuti)
 
 La pagina e' tools/dashboard/pagina.html (copiata come index.html). Si pubblica come pagina privata su claude.ai
 (vedi CLAUDE.md, "Dashboard"). Niente qui cambia il gioco: legge soltanto.
@@ -94,6 +94,8 @@ def _file_prova():
         out[f"prova:{k}"] = [f"assets/vfx/{sp}.png"]
     out["prova:carica"] = ["assets/placeholder/personaggio_attack_heavy.png", "scripts/player.gd"]
     out["prova:stretta_ferrea"] = ["assets/vfx/vfx_stretta_ferrea.png"]
+    for k, (_, _, fonti) in fogli_citta().items():                                       # US-8C12/13/14: i fogli della citta'
+        out["prova:" + k] = fonti
     for f in glob.glob(os.path.join(ROOT, "arte", "prova", "edificio_*.png")):          # edifici a griglia
         out["prova:" + os.path.basename(f)[:-4]] = [os.path.relpath(f, ROOT)]
     giro = [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["personaggi"]]
@@ -172,6 +174,7 @@ GIRO2 = {
                 "carica_spalla": ("tg_carica_spalla", 7, "chi_lancia"), "turbine": ("tg_turbine", 8, "corpo")},
 }
 PROVA_DIR = os.path.join(ROOT, "arte", "prova")
+CASA_DI = {}                                                          # edificio_<npc> -> "Casa di ..."
 BOSS = [k[5:] for k in ANIM if k.startswith("boss_")]                 # i boss con la figura loro (animations.json)
 
 
@@ -235,7 +238,9 @@ def _descrizioni():
     from griglia.edifici import EDIFICI
     from griglia.effetti import EFFETTI
     from griglia.oggetti import OGGETTI
+    from griglia.case import CASE
     out.update({"prova:edificio_" + k: pulisci(f.__doc__) for k, f in EDIFICI.items()})
+    out.update({"prova:edificio_npc_" + k: senza_sigle(f.__doc__) for k, f in CASE.items()})
     senza_id = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^\w+ \([^)]*\): ", "", t))      # via l'id tecnico davanti
     out.update({"prova:" + k[4:]: senza_id(pulisci(f.__doc__)) for k, (f, _) in EFFETTI.items()})
     out.update({"prova:oggetto_" + k: pulisci(f.__doc__) for k, f in OGGETTI.items()})
@@ -284,6 +289,62 @@ def giro2():
     return out
 
 
+TIPI_CITTA = {"antica": ("Centro antico", "Arenaria, terrazze rotte, archi, mosaici e un fregio di glifi: una città più vecchia della città."),
+              "casa": ("Case del porto e del quartiere operaio", "Tetti, muri, finestre, balconi e roba davanti alla porta cambiano in ogni casa."),
+              "palazzo": ("Palazzi", "Mansarde, terrazze con le piante, cupole, lesene, bugnato, stendardi."),
+              "bottega": ("Botteghe", "Quattordici mestieri: l'insegna e la merce sul banco dicono cosa si vende, senza scritte."),
+              "magazzino": ("Magazzini", "Portoni a due battenti, la carrucola col carico, casse e barili."),
+              "villa": ("Ville della città nuova", "Portichetto con le colonne, siepe fiorita e staccionata bianca."),
+              "baracca": ("Baracche dei bassifondi", "Assi di recupero, toppe, tetti storti tenuti dai sassi, panni stesi."),
+              "capanna": ("Capanne dei villaggi", "Paglia, tronchi, erbe appese, qualche trofeo di corna."),
+              "casale": ("Casali", "La stalla col cavallo affacciato, le balle di fieno."), "fienile": ("Fienili", "Il portone con le croci bianche, il fieno, la banderuola.")}
+SCENE_CITTA = {"mercato": ("Il mercato", "Dieci bancarelle, ognuna con la sua merce; in mezzo alla piazza il piedistallo della statua che si ruppe: sono rimasti i piedi.", ("bancarella_", "piedistallo", "fontana", "carretto", "lampione")),
+               "cantiere": ("Il cantiere navale", "Una nave appena impostata, una quasi pronta (manca il nome), la gru a ruota con l'uomo che ci cammina dentro.", ("nave_", "gru", "catasta")),
+               "battaglia": ("Il campo di battaglia", "Carri fermati dalle frecce, cannoni nell'erba, soldati seduti contro lo scudo. I tumuli col fiore fresco li cura Greta.", ("spada_", "lance", "stendardo_", "scheletro_", "carro_", "cannone_", "tomba_", "sangue", "cratere", "armi_", "ossa_"))}
+
+
+def fogli_citta():
+    """chiave -> (titolo, descrizione, file veri che ci stanno): un foglio di prova per tipo di edificio, per scena e per gli arredi."""
+    og = os.path.join(ROOT, "assets", "world", "luminoso", "oggetti")
+    rel = lambda fs: [os.path.relpath(f, ROOT) for f in fs]
+    out = {}
+    for t, (titolo, d) in TIPI_CITTA.items():
+        fs = sorted(glob.glob(os.path.join(og, f"edificio_{t}_*.png")))
+        out["citta_" + t] = (titolo, d, rel(fs[:: max(1, len(fs) // 9)][:9]))
+    for t, (titolo, d, pre) in SCENE_CITTA.items():
+        out["scena_" + t] = (titolo, d, rel(f for f in sorted(glob.glob(os.path.join(og, "scena_*.png"))) if os.path.basename(f)[6:].startswith(pre) and not f.endswith("_b.png")))
+    sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
+    from griglia.arredi import ARREDI
+    out["arredi_case"] = ("Le cose dentro le case", "Un arredo che racconta chi ci abita: la culla rifatta di Mirco, la rastrelliera di Aldo col gancio vuoto, la bacheca di Doran col filo che esce dal bordo, la porta incatenata di Dario.",
+                          [f"assets/interni/luminoso/arredi/{a}.png" for a in ARREDI])
+    return out
+
+
+def fogli():
+    out = []
+    for k, (titolo, d, fs) in fogli_citta().items():
+        ims = [Image.open(os.path.join(ROOT, f)).convert("RGBA") for f in fs]
+        righe, x = [[]], 0
+        for im in ims:
+            if x + im.width > 1100 and righe[-1]:
+                righe.append([])
+                x = 0
+            righe[-1].append(im)
+            x += im.width + 10
+        W, alte = max(sum(i.width + 10 for i in r) for r in righe), [max(i.height for i in r) + 12 for r in righe]
+        foglio = Image.new("RGBA", (W, sum(alte)))
+        y = 0
+        for r, h in zip(righe, alte):
+            x = 0
+            for i in r:
+                foglio.paste(i, (x, y + h - 6 - i.height))
+                x += i.width + 10
+            y += h
+        foglio.save(os.path.join(IMG, k + ".png"), optimize=True)
+        out.append({"id": k, "file": f"img/{k}.png", "w": W, "h": sum(alte), "titolo": titolo, "descrizione": d, "quanti": len(fs)})
+    return out
+
+
 def edifici_prova():
     """Gli edifici a griglia da giudicare (arte/prova/edificio_<id>.png, tools/art/build_griglia.py --edifici)."""
     out = []
@@ -291,7 +352,7 @@ def edifici_prova():
         nome = os.path.basename(f)[:-4]
         shutil.copy(f, os.path.join(IMG, nome + ".png"))
         im = Image.open(f)
-        out.append({"id": nome, "file": f"img/{nome}.png", "w": im.width, "h": im.height})
+        out.append({"id": nome, "file": f"img/{nome}.png", "w": im.width, "h": im.height, "nome": CASA_DI.get(nome)})
     return out
 
 
@@ -726,9 +787,18 @@ def main():
     open(os.path.join(ROOT, "build", ".gdignore"), "w").close()       # Godot non importa le immagini del sito
     if a.foto:
         os.makedirs(os.path.join(OUT, "foto"), exist_ok=True)
-        subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", os.environ.get("GODOT", "godot"),
-                        "--display-driver", "x11", "--rendering-driver", "opengl3", "--path", ROOT,
-                        "--script", "res://tests/manual/qa_dashboard_foto.gd", "--", os.path.join(OUT, "foto")], check=True)
+        pezzi, corse = ("luoghi", "villaggi", "interni", "libro"), []
+        for p in pezzi:                                              # quattro giochi insieme, ognuno col suo salvataggio
+            casa = dict(os.environ, XDG_DATA_HOME=os.path.join(OUT, "foto_dati_" + p))
+            corse.append(subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", os.environ.get("GODOT", "godot"),
+                         "--display-driver", "x11", "--rendering-driver", "opengl3", "--path", ROOT, "--script",
+                         "res://tests/manual/qa_dashboard_foto.gd", "--", os.path.join(OUT, "foto"), p], env=casa))
+        assert all(c.wait() == 0 for c in corse), "una corsa delle foto e' andata male"
+        tutte = [x for p in pezzi for x in json.load(open(os.path.join(OUT, "foto", f"foto_{p}.json"), encoding="utf-8"))]
+        json.dump(tutte, open(os.path.join(OUT, "foto", "foto.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        for p in pezzi:
+            os.remove(os.path.join(OUT, "foto", f"foto_{p}.json"))
+            shutil.rmtree(os.path.join(OUT, "foto_dati_" + p), ignore_errors=True)
     dati = {"generato": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "commit": git("rev-parse", "--short", "HEAD").strip(), "ramo": git("rev-parse", "--abbrev-ref", "HEAD").strip()}
     dati["avanzamento"] = avanzamento()
@@ -736,7 +806,9 @@ def main():
     dati["personaggi"] = personaggi()
     dati["storia"] = storia()
     dati["tecniche"] = tecniche()
+    CASA_DI.update({f"edificio_{n['id']}": "Casa di " + tr(f"lore.npc.{n['id'][4:]}.nome", n["id"]) for n in j("data", "npc", "roster.json")["npcs"]})
     dati["edifici_prova"] = edifici_prova()
+    dati["fogli_citta"] = fogli()
     dati["giro2"] = giro2()
     dati["versioni"] = versioni()
     dati["domande"] = json.load(open(os.path.join(ROOT, "tools", "dashboard", "domande.json"), encoding="utf-8"))

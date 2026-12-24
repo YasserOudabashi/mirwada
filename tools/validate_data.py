@@ -1334,6 +1334,13 @@ def main():
         for t in ("luminoso", "cupo"):
             if _mondo_doc is not None and not os.path.isfile(os.path.join(ROOT, "assets", "world", t, "oggetti", f"edificio_{c.get('npc')}.png")):
                 err(f"{ctx}: manca il disegno {t}: lancia tools/art/edifici_mondo.py")
+    # US-8C13: le scene (data/world/scene.json): luoghi veri e disegni posati (tools/art/edifici_mondo.py)
+    for v in (load_json(os.path.join(DATA, "world", "scene.json")) or {}).get("luoghi", []):
+        if villaggi_mondo is not None and v.get("luogo") not in villaggi_mondo:
+            err(f"data/world/scene.json: luogo '{v.get('luogo')}' non e' un luogo di assets/world/mondo.json")
+        for nome in [c[0] for c in v.get("cose", [])] + list(v.get("sparsi", {}).get("quanti", {})):
+            if _mondo_doc is not None and f"scena_{nome}" not in _mondo_doc.get("sprite", {}):
+                err(f"data/world/scene.json: il disegno '{nome}' non c'e': tools/art/griglia/scena.py, poi tools/art/edifici_mondo.py")
     interni_npc_refs = []   # [(rel, iid, npc_id)] - risolti dopo il roster NPC, sotto
     interni_basi = set()    # gli interni con le stanze della base (US-8B20)
     if os.path.isdir(interni_dir):

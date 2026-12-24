@@ -1995,3 +1995,21 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   ognuno col suo gesto da fermo preso dalla sua storia (_abiti.py: gonne, grembiuli, aste).
 - Ritratti: `build_ritratti.py` usa la figura a griglia ingrandita tre volte (`pixel.Tela(k=3)`): ritratto e sprite sono la
   stessa persona. Chi non ha ancora la figura resta dal modello 3D.
+
+## 2026-12-23 — US-8C12, US-8C13, US-8C14, US-8C28: Mirwada come una citta' vera
+- `python tools/art/edifici_mondo.py` (30 s, rilanciabile): parte da arte/mondo/edifici_base.json (i lotti del generatore), divide i
+  lotti larghi, mette monumenti (data/world/edifici_mondo.json), case dei personaggi, 341 edifici tutti diversi e le scene
+  (data/world/scene.json). Controlla che ogni casella raggiungibile prima lo sia ancora. `--dati` solo dati e collisioni.
+- mondo.json: "sprite" ha "scala" 0.5 per i disegni a 64 px per casella; "monumenti", "case_npc", "scene".
+- PNG a tavolozza: 543 disegni pesano meno dei 350 di prima.
+- Le foto del sito: quattro giochi in parallelo (build.py --foto).
+- Suite: 1117 test, 0 falliti. Validator 0 errori.
+- Da rivedere con l'utente: il bianco della piazza e' molto acceso accanto ai colori nuovi (US-8C19, terreni a griglia).
+
+## US-8C30: alberi, rocce e luoghi (2026-12-24)
+- `python tools/art/natura_mondo.py` (13 s): alberi, rocce, scogli, ossa, spade, stendardi e trono a griglia, stesse chiavi e stessi
+  posti di prima; nella modalita' cupa rami spogli e licheni. Il trono sta dietro l'arena (data/world/scene.json `sposta`).
+- `data/world/scene.json`: cosa c'e' in ogni luogo e villaggio; `arene` = le radure che mondo.gd tiene libere (test).
+- edifici_mondo.py toglie da solo la scena che chiuderebbe un passaggio e lo stampa.
+- Terreni luminosi: il bianco pieno diventa #dfe5ed (esporta_mondo.BIANCO_TERRENI).
+- Guardati nel gioco: 30 luoghi, tutte e due le modalita'. Suite 1119, 0 falliti.
