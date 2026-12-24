@@ -488,19 +488,29 @@ func _avvisa(motivo: String) -> void:
 func _su_evento_anim(nome: String) -> void:
 	match nome:
 		"hitbox_on":
-			var arco: Dictionary = _combat.get("attacco_pesante" if _pesante else "attacco_leggero", {})
-			var danno: float = float(arco.get("danno", 12.0))
+			var colpo: String = "attacco_pesante" if _pesante else "attacco_leggero"
+			var equip: Node = get_node_or_null("/root/Equipment")
+			var arma: String = str(equip.call("disegno", "arma")) if equip != null else ""
+			var arco: Dictionary = _combat.get(colpo, {})
+			# US-8C33: a mani nude i pugni fanno un po' meno e arrivano un po' meno lontano (balance.json combattimento.per_arma)
+			var per_arma: Dictionary = (_combat.get("per_arma", {}) as Dictionary).get(arma, {})
+			var danno: float = float(arco.get("danno", 12.0)) * float(per_arma.get("danno_x", 1.0))
+			var raggio: float = float(arco.get("raggio", 26.0)) * float(per_arma.get("raggio_x", 1.0))
 			if _pesante:                                  # la carica fa crescere danno e area
 				var k: float = carica_pesante()
 				danno *= lerpf(1.0, float(arco.get("danno_x", 1.0)), k)
-				_hitbox.call("configura", float(arco.get("angolo", 140.0)),
-					float(arco.get("raggio", 26.0)) * lerpf(1.0, float(arco.get("area_x", 1.0)), k))
+				raggio *= lerpf(1.0, float(arco.get("area_x", 1.0)), k)
+			_hitbox.call("configura", float(arco.get("angolo", 140.0)), raggio)
 			_hitbox.call("attiva",
 				danno, float(arco.get("stagger", 6.0)), self,
 				str(arco.get("tag_danno", "")))
 			var vfx: Node = get_node_or_null("/root/Vfx")       # US-8B40: il fendente dell'attacco base
 			if vfx != null:
-				vfx.call("gioca_per", "melee_arc", self, "attacco_pesante" if _pesante else "")
+				var gd: Node = get_node_or_null("/root/GameData")
+				var sua: String = "%s_%s" % [colpo, arma]                 # US-8C33: l'effetto di quell'arma, se ce l'ha
+				if gd == null or (gd.call("get_ability_vfx", sua) as Dictionary).is_empty():
+					sua = colpo
+				vfx.call("gioca_per", "melee_arc", self, sua)
 		"hitbox_off":
 			_hitbox.call("disattiva")
 
@@ -672,10 +682,16 @@ func gesto_corrente() -> String:
 
 ## US-8B50: in una forma (data/forms.json "aspetto") Enel ha i suoi fogli; stessi tempi, stesso stato di prima. Senza
 ## forma ha addosso quello che ha equipaggiato (US-8C08).
+func equip_attuale() -> Node:
+	return get_node_or_null("/root/Equipment")
+
+
 func _su_forma(aspetto: String) -> void:
-	if aspetto.is_empty():
-		var equip: Node = get_node_or_null("/root/Equipment")
-		aspetto = str(equip.call("aspetto")) if equip != null else ""
+	var vestito: bool = aspetto.is_empty()
+	if vestito:
+		aspetto = str(equip_attuale().call("aspetto")) if equip_attuale() != null else ""
+	_anim.call("indossa", (equip_attuale().call("accessori_visibili") as Array) if vestito and equip_attuale() != null else [],
+			"_mani" if aspetto.begins_with("veste_mani_") else "")      # US-8C33: ciondolo e anelli, non sulle forme
 	if aspetto == str(_anim.call("aspetto_corrente")):
 		return
 	var stato: String = str(_anim.call("stato_corrente"))

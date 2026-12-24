@@ -331,11 +331,13 @@ def disegna(tela, v, g, posa, st=None):
         parti.append((v.prof(g["mano_l"]) + 1.0, 5, lampo))
 
     if posa.get("scintilla"):                    # parry: il colpo che arriva sulla lama
+        dove = pomo + d * 12 if A["lama"] else (g["mano_l"] + g["mano_r"]) / 2       # a mani nude: sugli avambracci incrociati
+
         def scintilla():
-            x, y = v.xy(pomo + d * 12)
+            x, y = v.xy(dove)
             griglia(tela, ["..Y..", ".YWY.", "YWWWY", ".YWY.", "..Y.."], {"Y": colore("yellow"), "W": colore("white")},
                     int(round(x - 2)), int(round(y - 2)), "scintilla", separa=False)
-        parti.append((v.prof(pomo + d * 12) + 0.1, 6, scintilla))       # alla profondita' della lama
+        parti.append((v.prof(dove) + (0.1 if A["lama"] else 3.0), 6, scintilla))       # alla profondita' della lama
 
     sangue = posa.get("sangue", 0)               # gocce che schizzano dal petto (hurt, death)
     if sangue:

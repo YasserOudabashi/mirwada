@@ -167,17 +167,18 @@ GIRO2 = {
     "compagni": {"lupo_cinereo": ("pet", "Lupo cinereo"), "corvo_veggente": ("pet", "Corvo veggente"), "capra_lunare": ("pet", "Capra lunare"),
                  "gigante": ("personaggio", "Enel gigante"), "arma_luce": ("personaggio", "Enel con l'arma di luce")},
     # US-8C08: coppia arma + armatura -> (titolo, descrizione)
-    "vestiti": {"veste_spada_cappotto": ("Con la spada ferrea", "Lama corta di ferro grezzo, al fianco invece che sulla schiena."),
+    "vestiti": {"veste_mani_cappotto": ("Senza armi", "Enel com'è all'inizio: era un impiegato di dogana, non ha niente addosso. Combatte a pugni: diretto, pugno caricato con tutto il corpo, parata con gli avambracci fasciati."),
+                "veste_spada_cappotto": ("Con la spada ferrea", "Lama corta di ferro grezzo, al fianco invece che sulla schiena."),
                 "veste_lama_rossa_cappotto": ("Con la lama del pentimento", "Rossa, ricurva e seghettata: gocciola anche quando è pulita."),
                 "veste_ascia_cappotto": ("Con l'ascia da guerra", "Manico lungo e due tagli diversi: uno per la legna, uno no."),
                 "veste_spadone_cuoio": ("Con la corazza di cuoio", "Scaglie cucite, fibbie d'ottone, una cinghia di traverso e uno spallaccio solo."),
                 "veste_spadone_espiazione": ("Con la corazza dell'espiazione", "Piastre scure con le punte sulle spalle, una crepa rossa sul petto e il drappo alla cintura."),
                 "veste_spadone_scudo": ("Con lo scudo rinforzato", "Doghe di legno e bordo di ferro sul braccio sinistro: copre davvero quando si gira."),
-                "veste_ascia_espiazione": ("Ascia e corazza dell'espiazione", "Un esempio di coppia: ogni arma sta con ogni armatura, quindici in tutto.")},
+                "veste_ascia_espiazione": ("Ascia e corazza dell'espiazione", "Un esempio di coppia: ogni arma sta con ogni armatura, venti in tutto (mani vuote comprese).")},
 }
 GIRO2["abilita"] = {v["sprite"][4:]: (a, v["frames"], {"davanti": "chi_lancia", "verso": "chi_lancia"}.get(v["dove"], v["dove"]))       # effetto -> (abilita', frame, dove), dai dati del gioco
                     for a, v in json.load(open(os.path.join(ROOT, "data", "vfx.json"), encoding="utf-8"))["abilita_vfx"].items()
-                    if not a.startswith("_") and "sprite" in v and a not in ("attacco_pesante", "tg_stretta_ferrea")}
+                    if not a.startswith("_") and "sprite" in v and not a.startswith("attacco_") and a != "tg_stretta_ferrea"}
 PROVA_DIR = os.path.join(ROOT, "arte", "prova")
 CASA_DI = {}                                                          # edificio_<npc> -> "Casa di ..."
 BOSS = [k[5:] for k in ANIM if k.startswith("boss_")]                 # i boss con la figura loro (animations.json)

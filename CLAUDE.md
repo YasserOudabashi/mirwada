@@ -396,7 +396,7 @@ python tools/art/build_primitive.py            # glifi delle primitive a 4 toni 
 python tools/art/build_vfx.py                  # VFX a 4 toni (attacchi base e primitive, frame da data/vfx.json) -> assets/vfx/
 python tools/art/edifici_mondo.py              # citta', case dei personaggi, monumenti e scene dei luoghi (30 s; --dati solo dati e collisioni)
 python tools/art/natura_mondo.py               # alberi, rocce, trono a griglia nelle due modalita' (13 s)
-python tools/art/build_equip.py                # Enel con addosso arma e armatura: 15 coppie x 16 animazioni (13 s)
+python tools/art/build_equip.py                # Enel con addosso arma (o a mani nude), armatura, ciondolo e anelli: 19 coppie x 16 animazioni (13 s)
 python tools/art/build_interni.py arredi       # solo gli arredi degli interni
 python tools/art/build_griglia.py --oggetti    # un'icona per ogni oggetto (dalla sua scheda) -> assets/icone/oggetti/propri/ (e cupo/)
 python scripts/forge.py contact FILE.png --scale 4
@@ -488,7 +488,7 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
   sigilli come oggetti). Il gioco si gioca dalla Sequenza 4 alla 0 fino al finale: `tests/manual/qa_atto_2.gd`, `qa_atto_3.gd`.
 - Fase 14 — altri Pathway Non-Standard: facoltativa.
 - Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito. **Tutte le
-  figure** sono fatte e nel gioco (Enel con 15 coppie arma + armatura, 2 forme, personaggi, 42 nemici, 10 boss, 3 compagni, 16
+  figure** sono fatte e nel gioco (Enel con 20 coppie arma + armatura, mani nude comprese, e gli accessori, 2 forme, personaggi, 42 nemici, 10 boss, 3 compagni, 16
   animali), piu' la citta' (367 edifici diversi), alberi, rocce, scene dei luoghi, 34 effetti unici e 359 icone (una per
   oggetto). Mancano il libro (US-8C15/16), le schivate (US-8C18), interni e terreni.
 - Fase 15 — Nemici e boss: tutti i 42 tipi si incontrano (`data/world/nemici_sparsi.json`), 10 boss con figura, fasi e mosse

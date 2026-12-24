@@ -1838,9 +1838,14 @@ def main():
     es_doc = load_json(os.path.join(DATA, "schema", "equip_slots.json"))
     equip_tipi = set((es_doc or {}).get("tipi", []))
     dis = (es_doc or {}).get("disegni", {})
+    if (es_doc or {}).get("coi_fogli_base") not in [[a, b] for a in dis.get("arma", []) for b in dis.get("armatura", [])]:
+        err("data/schema/equip_slots.json: 'coi_fogli_base' deve essere [arma, armatura] dei 'disegni'")
+    for c in dis.get("accessorio", []):
+        if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_addosso_{c}_idle.png")):
+            err(f"data/schema/equip_slots.json: mancano i fogli dell'accessorio '{c}': python tools/art/build_equip.py")
     for a in dis.get("arma", []):
         for b in dis.get("armatura", []):
-            if (a, b) != (dis["arma"][0], dis["armatura"][0]) and not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_{a}_{b}_idle.png")):
+            if [a, b] != es_doc.get("coi_fogli_base") and not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_{a}_{b}_idle.png")):
                 err(f"data/schema/equip_slots.json: mancano i fogli di '{a}' + '{b}': python tools/art/build_equip.py")
     sig_doc = load_json(os.path.join(DATA, "schema", "sigillato_effect_types.json"))
     sigillato_tick_tipi = set((sig_doc or {}).get("tick", []))
@@ -1891,8 +1896,9 @@ def main():
                         err(f"{rel} [{iid}]: slot '{it.get('slot')}' non in equip_slots.tipi "
                             f"({sorted(equip_tipi)})")
                     disegni = (es_doc or {}).get("disegni", {}).get(it.get("slot"))      # US-8C08: arma e armatura si vedono addosso
-                    if disegni is not None and it.get("disegno") not in disegni[1:]:
-                        err(f"{rel} [{iid}]: disegno '{it.get('disegno')}' non in equip_slots.disegni ({disegni[1:]})")
+                    ammessi = disegni if it.get("slot") == "accessorio" else (disegni or [])[1:]      # il primo di arma e armatura = niente
+                    if disegni is not None and it.get("disegno") not in ammessi:
+                        err(f"{rel} [{iid}]: disegno '{it.get('disegno')}' non in equip_slots.disegni ({ammessi})")
                     for k, v in (it.get("stat_modifiers") or {}).items():
                         if k not in known_item_stats:
                             err(f"{rel} [{iid}]: stat_modifiers ha una stat ignota '{k}'")
@@ -3348,7 +3354,9 @@ def main():
         for _aid, _e in vfx.get("abilita_vfx", {}).items():
             if _aid.startswith("_"):
                 continue
-            if _aid != "attacco_pesante" and _aid not in _abil:
+            _dis_arma = (load_json(os.path.join(DATA, "schema", "equip_slots.json")) or {}).get("disegni", {}).get("arma", [])
+            _colpi = {"attacco_pesante"} | {f"attacco_{k}_{a}" for k in ("leggero", "pesante") for a in _dis_arma}      # US-8C33
+            if _aid not in _colpi and _aid not in _abil:
                 err(f"data/vfx.json [abilita_vfx.{_aid}]: non e' un'abilita' di data/abilities/")
             if "sprite" in _e and _e.get("dove") not in ("corpo", "davanti", "verso", "nemico"):
                 err(f"data/vfx.json [abilita_vfx.{_aid}]: dove dev'essere corpo, davanti, verso o nemico")

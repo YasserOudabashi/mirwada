@@ -171,5 +171,7 @@
     }
   },
   "nemici": [],
-  "oggetti": []
+  "oggetti": [
+    {"x": 10, "y": 5, "item_id": "spadone_della_dogana", "quantita": 1}
+  ]
 }

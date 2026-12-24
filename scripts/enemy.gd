@@ -224,6 +224,9 @@ func _su_evento_anim(nome: String) -> void:
 				float(_cfg.get("danno_attacco", 10.0)),
 				float(_cfg.get("stagger_attacco", 8.0)), self,
 				str(_cfg.get("tag_danno_attacco", "fisico")))
+			var vfx: Node = get_node_or_null("/root/Vfx")       # il fendente, col colore del suo tipo
+			if vfx != null:
+				vfx.call("gioca_per", "melee_arc", self)
 		"hitbox_off":
 			_hitbox.call("disattiva")
 
@@ -548,6 +551,11 @@ func _guarda_verso(punto: Vector2) -> void:
 		_dir_sguardo = "right" if d.x > 0.0 else "left"
 	else:
 		_dir_sguardo = "down" if d.y > 0.0 else "up"
+
+
+## Dove guarda: ci si girano gli effetti (Vfx) e i tiri delle abilita'.
+func get_facing() -> Vector2:
+	return _vettore_sguardo()
 
 
 func _vettore_sguardo() -> Vector2:

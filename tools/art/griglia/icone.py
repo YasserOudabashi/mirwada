@@ -908,6 +908,8 @@ def dado(t, a, b, v, s, raro):
 
 
 def spada(t, a, b, v, s, raro):
+    if v == 1:                                         # spadone a due mani: lama larga col solco, manico lungo fasciato
+        _poligono(t, [(10, 17), (25, 2), (29, 2), (29, 6), (14, 21)], a, "l"); _riga(t, (13, 18), (26, 5), "l", a.toni[0]); segmento(t, (7, 15), (16, 24), 1.5, 1.5, T["oro"], "g"); segmento(t, (11, 20), (5, 26), 1.6, 1.6, b, "i"); _p(t, 4, 27, 2.3, T["oro"], "p"); return
     segmento(t, (11, 21), (27, 5), 2.6, 1.8, a, "l"); segmento(t, (27, 5), (29, 3), 1.8, 0.4, a, "l", uniti=("l",)); _riga(t, (12, 20), (26, 6), "l", colore("white")); segmento(t, (6, 17), (14, 25), 1.4, 1.4, b, "g"); segmento(t, (9, 23), (5, 27), 1.5, 1.5, T["terra"], "i"); _p(t, 4, 28, 2, b, "p")
 
 

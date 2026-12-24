@@ -648,6 +648,11 @@ func equip_disegni() -> Dictionary:
 	return _dict_or_empty(_equip_slots.get("disegni"))
 
 
+## US-8C33: [arma, armatura] della coppia che usa i fogli personaggio_<animazione>.png di sempre.
+func equip_fogli_base() -> Array:
+	return _equip_slots.get("coi_fogli_base", [])
+
+
 func equip_slot_tipi() -> Array:
 	return _array_or_empty(_equip_slots.get("tipi"))
 

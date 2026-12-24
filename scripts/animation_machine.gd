@@ -29,6 +29,7 @@ var _categoria: String = ""
 ## categoria, fogli propri. Vuoto = i fogli della categoria.
 var _aspetto: String = ""
 var _stato: String = ""
+var _nome_foglio: String = ""                 # l'animazione dei fogli che si vede adesso (di solito = _stato)
 var _spec: RefCounted = null
 var _ultima_fase: String = ""
 var _ultimo_frame_visto: int = -1
@@ -161,6 +162,7 @@ func riproduci(stato: String, direzione: String = "down") -> void:
 		return
 
 	_stato = stato
+	_nome_foglio = foglio
 	_spec = spec
 	_ultima_fase = ""
 	_ultimo_frame_visto = -1
@@ -169,7 +171,47 @@ func riproduci(stato: String, direzione: String = "down") -> void:
 	animation = chiave
 	frame = 0
 	play()
+	_aggiorna_addosso()
 	_processa_frame(0)
+
+
+## US-8C33: gli strati sopra la figura (ciondolo, anelli): fogli <categoria>_addosso_<id>[variante]_<animazione>.png con le stesse
+## caselle della figura e solo i pixel dell'accessorio. Seguono animazione, direzione e frame.
+var _addosso: Array = []                      # [{id, spr: Sprite2D}]
+var _variante: String = ""
+
+
+func indossa(ids: Array, variante: String = "") -> void:
+	_variante = variante
+	if ids != _addosso.map(func(a: Dictionary) -> String: return a["id"]):
+		for a in _addosso:
+			(a["spr"] as Node).queue_free()
+		_addosso.clear()
+		for id in ids:
+			var spr := Sprite2D.new()
+			spr.name = "Addosso_" + str(id)
+			spr.region_enabled = true
+			add_child(spr)
+			_addosso.append({"id": id, "spr": spr})
+	_aggiorna_addosso()
+
+
+func _aggiorna_addosso() -> void:
+	if _addosso.is_empty() or sprite_frames == null or not sprite_frames.has_animation(animation):
+		return
+	var at := sprite_frames.get_frame_texture(animation, frame) as AtlasTexture
+	var nome: String = _nome_foglio
+	for a in _addosso:
+		var spr: Sprite2D = a["spr"]
+		var file: String = "res://assets/placeholder/%s_addosso_%s%s_%s.png"
+		var suo: String = file % [_categoria, a["id"], _variante, nome]
+		if not ResourceLoader.exists(suo):
+			suo = file % [_categoria, a["id"], "", nome]
+		spr.visible = at != null and ResourceLoader.exists(suo)
+		if spr.visible:
+			spr.texture = load(suo)
+			spr.region_rect = at.region
+			spr.offset = offset
 
 
 ## Lampo del colpo subito (vfx.json.lampo_colpito): schiarisce lo sprite e
@@ -206,6 +248,7 @@ func aspetto_corrente() -> String:
 
 
 func _su_frame_cambiato() -> void:
+	_aggiorna_addosso()
 	_processa_frame(frame)
 
 

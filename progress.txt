@@ -2061,3 +2061,12 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 
 ## 2026-12-24 — US-1606: prompt per la skill della musica
 - docs/prompt-skill-musica.md. L'utente lo passa a Claude, la skill torna qui e solo dopo la sua conferma si compone (US-1602).
+
+## 2026-12-24 — US-8C33: Enel senza armi se non le ha equipaggiate
+- `python tools/art/build_equip.py` (13 s): 5 armi (mani comprese) x 4 armature, e `personaggio_addosso_<accessorio>[_mani]_<animazione>.png`
+  (amuleto, anello_richiamo, anello_cristallo) che animation_machine.gd `indossa` mette sopra la figura. `build_griglia.py --effetti`:
+  vfx_pugno e vfx_pugno_caricato. `build_griglia.py --oggetti`: spadone_della_dogana. Niente seed.
+- data/schema/equip_slots.json: il primo di arma e armatura = niente; `coi_fogli_base` = la coppia dei fogli di sempre.
+- balance.json combattimento.per_arma: a mani nude 0.8 di danno e 0.9 di raggio. Lo spadone e' in casa di Enel (base_casa).
+- Prova: tests/manual/qa_equip.gd -- CARTELLA (21 foto guardate).
+- Un accessorio nuovo: la voce in ACCESSORI di _equip.py e in equip_slots.json, `disegno` nell'oggetto, poi build_equip.py.

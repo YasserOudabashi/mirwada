@@ -193,6 +193,10 @@
       "danno_x": 2.5,
       "area_x": 1.8
     },
+    "per_arma": {
+      "_comment": "US-8C33: numeri dell'attacco base secondo il disegno dell'arma in mano (equip_slots.json disegni.arma). mani = niente arma: i pugni fanno e arrivano un po' meno.",
+      "mani": {"danno_x": 0.8, "raggio_x": 0.9}
+    },
     "cap_schivata": 0.85,
     "schivata": {
       "_comment": "La finestra di invulnerabilita' NON e' qui: sono i frame iframe_da/iframe_a di animations.json personaggio.dash. Qui distanza, durata e cooldown.",

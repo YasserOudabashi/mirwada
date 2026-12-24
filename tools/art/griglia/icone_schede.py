@@ -305,6 +305,7 @@ reliquia_profanata: tavoletta vino oro v3 x
 stele_di_rosetta_infranta: tavoletta pietra v2 runa
 dado_truccato: dado bianco
 lama_di_luce_solidificata: spada oro argento
+spadone_della_dogana: spada ferro legno v1
 scudo_fuso: scudo rosso ferro croce
 cesto_di_vimini_intrecciato: cesto legno terra
 cappello_a_cilindro_senza_fondo: stoffa nero rosso v1 spirale:cyan

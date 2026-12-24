@@ -3,6 +3,25 @@
   "_comment": "Equipaggiamento (US-303). stat_modifiers applicati come modificatore per id 'equip:<slot>'. slot_sigilli = quanti sigilli incastonabili (US-317). sigillato:true richiede effetto_collaterale (US-318).",
   "items": [
     {
+      "id": "spadone_della_dogana",
+      "categoria": "equip",
+      "name_i18n": "item.spadone_della_dogana",
+      "descrizione_i18n": "item.spadone_della_dogana.desc",
+      "tag": [
+        "arma",
+        "forza"
+      ],
+      "impilabile": false,
+      "valore": 25,
+      "slot": "arma",
+      "disegno": "spadone",
+      "stat_modifiers": {
+        "forza": 0.05
+      },
+      "slot_sigilli": 1,
+      "rarita": "comune"
+    },
+    {
       "id": "spada_ferrea",
       "categoria": "equip",
       "name_i18n": "item.spada_ferrea",
@@ -53,6 +72,7 @@
       "impilabile": false,
       "valore": 60,
       "slot": "accessorio",
+      "disegno": "amuleto",
       "stat_modifiers": {
         "spiritualita_max": 20
       },
@@ -120,6 +140,7 @@
       "impilabile": false,
       "valore": 0,
       "slot": "accessorio",
+      "disegno": "anello_richiamo",
       "stat_modifiers": {
         "precisione": 0.2
       },
@@ -178,6 +199,7 @@
       "valore": 70,
       "rarita": "raro",
       "slot": "accessorio",
+      "disegno": "anello_cristallo",
       "stat_modifiers": {
         "spiritualita_max": 15,
         "evasione": 0.05
