@@ -17,11 +17,18 @@ PARTI="${PARTI:-4}"
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mktemp -d)"
 if [ $# -gt 0 ]; then FILE=("$@"); PARTI=1; else
-	mapfile -t FILE < <(cd "$RADICE/tests" && ls test_*.gd | grep -v '^test_case.gd$' | sed 's/\.gd$//')
+	# test_mondo e' il piu' lungo: si fa a pezzi (nome#pezzo/pezzi)
+	mapfile -t FILE < <(cd "$RADICE/tests" && ls test_*.gd | grep -v '^test_case.gd$' | sed 's/\.gd$//' \
+		| sed 's|^test_mondo$|test_mondo#1/3\ntest_mondo#2/3\ntest_mondo#3/3|')
 fi
+# Blocchi contigui (l'ordine fra i file resta quello di sempre) che durano circa uguale: i secondi dei file lunghi, 0.4 gli altri.
+mapfile -t PARTE_DI < <(printf '%s\n' "${FILE[@]}" | awk -v n="$PARTI" '
+	{ p = 0.4; if (/^test_mondo#/) p = 13; else if (/^test_main_boot$/) p = 11; else if (/^test_(base_fuori|pet_mondo|luce|slice_fase_3)$/) p = 5.5
+	  else if (/^test_(duelli|edifici_mondo|forzieri|luoghi_rituali|nemici_sparsi|fauna|cannocchiale)$/) p = 3; peso[NR] = p; tot += p }
+	END { for (i = 1; i <= NR; i++) { print int((s + peso[i] / 2) / tot * n); s += peso[i] } }')
 for ((i = 0; i < PARTI; i++)); do
-	da=$((i * ${#FILE[@]} / PARTI)); a=$(((i + 1) * ${#FILE[@]} / PARTI))
-	parte=("${FILE[@]:da:a-da}")               # blocchi contigui: l'ordine fra i file resta quello di sempre
+	parte=(); for k in "${!FILE[@]}"; do [ "${PARTE_DI[k]}" = "$i" ] && parte+=("${FILE[k]}"); done
+	[ ${#parte[@]} -gt 0 ] || { echo 0 > "$OUT/$i.esito"; : > "$OUT/$i.log"; continue; }
 	mkdir -p "$OUT/dati_$i"
 	(XDG_DATA_HOME="$OUT/dati_$i" "$GODOT" --headless --path "$RADICE" --script res://tests/run_tests.gd -- "${parte[@]}" \
 		> "$OUT/$i.log" 2>&1; echo $? > "$OUT/$i.esito") &

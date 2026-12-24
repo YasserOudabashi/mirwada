@@ -231,9 +231,6 @@ def costruisci(dati, tr):
               for i in json.load(open(fi, encoding="utf-8")).get("items", [])}
     abil = {a["id"]: a for pw in dati["tecniche"]["pathway"] for s in pw["sequenze"] for a in s["abilita"]}
     sigilli = j("data", "sigils", "core.json")["sigils"]
-    icone = {}
-    for o in dati["oggetti"]:
-        icone.setdefault(o["icona"], []).append(o["nome"])
     for o in dati["oggetti"]:
         k = "oggetto:" + o["id"]
         add(k, "Cos'e'", [o["descrizione"]])
@@ -241,8 +238,6 @@ def costruisci(dati, tr):
             add(k, titolo, righe)
         add(k, "Dove si trova", sorted(set(fonti.get(o["id"], []))) or ["in nessun posto dei dati: non si trova ancora nel gioco"])
         add(k, "A cosa serve", sorted(set(usi.get(o["id"], []))))
-        altri = [x for x in icone.get(o["icona"], []) if x != o["nome"]]
-        add(k, "Icona", [f"{o['icona']}" + (f" — uguale a: {', '.join(altri[:8])}" + (" e altri" if len(altri) > 8 else "") if altri else " — solo sua")])
 
     # --- luoghi e villaggi ------------------------------------------------------------------------------------------
     for tipo, el in (("luogo", dati["mondo"]["luoghi"]), ("villaggio", dati["mondo"]["villaggi"])):

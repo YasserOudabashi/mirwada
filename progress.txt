@@ -2036,3 +2036,12 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - [2026-12-24] US-8C32 — iniziata: tools/art/griglia/icone.py ha le forme e i segni, mancano SCHEDE e disegna(); mai guardata a schermo.
 - [2026-12-24] generale — build_forme.py (3D) tolto: rifaceva le vecchie forme sopra le nuove. E' nella storia di git.
 - [2026-12-24] generale — consumi: la sessione 305798ea si somma solo dopo la sua "fine", togliendo le risposte gia' contate in 4b10164e.
+
+## 2026-12-24 — US-8C32: ogni oggetto il suo disegno (359 icone)
+- `python tools/art/build_griglia.py --oggetti` (5 s): 30 disegni a mano libera (griglia/oggetti.py) + 329 dalla scheda (griglia/icone_schede.py,
+  forme in icone.py, disegni unici in icone_uniche.py). Niente seed: stessi file, stessi PNG. Si ferma sui doppioni.
+- Tolto il vecchio sistema: data/ui/icone.json, build_icone.py, forge3d/icone.py e 260 PNG condivise.
+- Guardate tutte ingrandite in 5 fogli (due giri, circa 30 corrette) e nel gioco (tests/manual/qa_libro.gd: a terra, mondo luminoso e cupo, zaino).
+- Suite: test_mondo si fa a pezzi e i blocchi pesano uguale (tools/run_tests.sh): 54 s invece di 75. Sito: PNG scritte in parallelo, 17 s invece di 66.
+- Testi: 19 nomi e descrizioni di oggetti senza apostrofo o accento corretti in it.json.
+- PR #12 unita in main (risposta 7 dell'utente); il lavoro continua sullo stesso ramo, PR nuova.

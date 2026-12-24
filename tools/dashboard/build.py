@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 import numpy as np
@@ -67,6 +68,14 @@ SCHEDA_RIFATTA = {"prova:" + k: "2026-12-23" for k in (
     "edificio_bottega", "edificio_casa_antica", "lupo_stagger")}
 
 
+SCRITTURE = ThreadPoolExecutor(4)         # comprimere le PNG e' quasi tutto il tempo: si fa in parallelo, main aspetta la fine
+IN_CORSO = []
+
+
+def _salva(im, path):
+    IN_CORSO.append(SCRITTURE.submit(im.save, path, optimize=True))
+
+
 def _sha(*blobs):
     import hashlib
     h = hashlib.sha256()
@@ -96,6 +105,8 @@ def _file_prova():
     out["prova:stretta_ferrea"] = ["assets/vfx/vfx_stretta_ferrea.png"]
     for k, (_, _, fonti) in fogli_citta().items():                                       # US-8C12/13/14: i fogli della citta'
         out["prova:" + k] = fonti
+    for k, ids in _icone_di().items():                                                    # US-8C32: le icone per famiglia
+        out["prova:icone_" + k] = [f"assets/icone/oggetti/propri/{i}.png" for i in ids]
     for k in NOTTE:
         out["prova:notte_" + k] = ["data/world/luce.json", "scripts/world/luci_notte.gd"]
     for f in glob.glob(os.path.join(ROOT, "arte", "prova", "edificio_*.png")):          # edifici a griglia
@@ -334,6 +345,56 @@ def fogli_citta():
     return out
 
 
+FAMIGLIE_ICONE = {"pozioni": ("Pozioni, inchiostri e lacrime", ("fiala", "goccia", "miele", "pozzo", "calice")),
+                  "polveri": ("Polveri, sali e ceneri", ("polvere", "meteora", "saliera", "terra_tomba", "due_sabbie", "distrutto", "piano_chiuso", "pagine", "disegno_porte", "omino")),
+                  "pietre": ("Pietre, cristalli e metalli", ("cristallo", "lingotto", "luna", "impossibile", "lega", "pietra_soglia", "tavoletta", "costante", "moneta", "dado")),
+                  "piante": ("Fiori, erbe, radici e semi", ("fiore", "erba", "radice", "fungo", "seme", "minuti", "quercia", "cesto")),
+                  "creature": ("Da bestie e creature", ("piuma", "osso", "zanna", "corno", "occhio", "cuore", "pelo", "placenta", "montagna", "pianeta", "titano")),
+                  "carte": ("Carte, libri, pergamene e ritratti", ("carta", "pergamena", "libro", "ritratto", "regolamento", "copione", "fumetto", "domanda", "testo_vivo")),
+                  "sigilli": ("Sigilli, chiavi, fili e chiodi", ("sigillo", "chiave", "filo", "chiodo", "due_stanze")),
+                  "strumenti": ("Strumenti, stoffe, specchi e candele", ("corona", "specchio", "ingranaggio", "clessidra", "campana", "maschera", "stoffa", "candela", "spada", "scudo", "ombra")),
+                  "astratti": ("Respiri, voci, porte e cose impossibili", ("sfera", "soffio", "voce", "silenzio", "crepuscolo", "giorno_finito", "porta"))}
+
+
+def _icone_di():
+    """famiglia -> gli oggetti disegnati dalla loro scheda (US-8C32), in ordine alfabetico."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
+    from griglia.icone_schede import SCHEDE
+    di = {f: k for k, (_, fs) in FAMIGLIE_ICONE.items() for f in fs}
+    out = {k: [] for k in FAMIGLIE_ICONE}
+    for oid in sorted(SCHEDE):
+        out[di[SCHEDE[oid].split()[0]]].append(oid)
+    return out
+
+
+def fogli_icone():
+    """Un foglio per famiglia: ogni icona ingrandita tre volte, col suo nome sotto."""
+    from PIL import ImageDraw, ImageFont
+    car = ImageFont.truetype(os.path.join(ROOT, "assets", "ui", "font", "Alegreya.ttf"), 15)
+    nomi = {it["id"]: tr(it.get("name_i18n"), it["id"]) for f in glob.glob(os.path.join(DATA, "items", "*.json")) for it in json.load(open(f, encoding="utf-8")).get("items", [])}
+    out, L, A, col = [], 132, 160, 5
+    for k, ids in _icone_di().items():
+        im = Image.new("RGB", (col * L, (len(ids) + col - 1) // col * A), (233, 216, 180))
+        d = ImageDraw.Draw(im)
+        for i, oid in enumerate(ids):
+            x, y = i % col * L, i // col * A
+            ic = Image.open(os.path.join(ROOT, "assets", "icone", "oggetti", "propri", oid + ".png")).convert("RGBA")
+            im.paste(ic.resize((96, 96), Image.NEAREST), (x + 18, y + 4), ic.resize((96, 96), Image.NEAREST))
+            righe, riga = [], ""
+            for p in nomi[oid].split():
+                if riga and d.textlength(riga + " " + p, car) > L - 8:
+                    righe.append(riga)
+                    riga = p
+                else:
+                    riga = (riga + " " + p).strip()
+            for n, r in enumerate((righe + [riga])[:4]):
+                d.text((x + L / 2, y + 102 + n * 14), r, (40, 28, 24), car, anchor="ma")
+        _salva(im.quantize(128), os.path.join(IMG, f"icone_{k}.png"))
+        out.append({"id": "icone_" + k, "file": f"img/icone_{k}.png", "w": im.width, "h": im.height, "titolo": FAMIGLIE_ICONE[k][0], "quanti": len(ids),
+                    "descrizione": f"{len(ids)} oggetti, ognuno col suo disegno. Se uno non ti piace scrivi il suo nome nella nota. Rari e leggendari hanno la stellina. La scheda completa di ogni oggetto (dove si trova, a cosa serve) è nella pagina Oggetti."})
+    return out
+
+
 NOTTE = {"porto": "Il porto", "quartiere_operaio": "Il quartiere operaio", "piazza_mercato": "La piazza del mercato", "bassifondi": "I bassifondi", "citta_nuova": "La città nuova", "isola_pirati": "L'isola dei pirati"}
 
 
@@ -363,7 +424,7 @@ def fogli():
                 foglio.paste(i, (x, y + h - 6 - i.height))
                 x += i.width + 10
             y += h
-        foglio.save(os.path.join(IMG, k + ".png"), optimize=True)
+        _salva(foglio, os.path.join(IMG, k + ".png"))
         out.append({"id": k, "file": f"img/{k}.png", "w": W, "h": sum(alte), "titolo": titolo, "descrizione": d, "quanti": len(fs)})
     return out
 
@@ -391,7 +452,7 @@ def varianti_schivata():
             continue
         im = Image.open(src)
         nome_file = f"img/fig_dash_{vid}.png"
-        im.save(os.path.join(OUT, nome_file), optimize=True)
+        _salva(im, os.path.join(OUT, nome_file))
         n = int(a["frames"])
         FIGURE["dash_" + vid] = {"file": nome_file, "nome": v["nome"], "anims": [{
             "nome": "dash", "y": 0, "righe": 4, "frames": n, "w": im.width // n, "h": im.height // 4,
@@ -427,7 +488,7 @@ def figura(fid, categoria, aspetto="", spec_cat=None, cartella=None):
         foglio.paste(im, (0, yy))
         yy += im.height
     nome_file = f"img/fig_{fid}.png"
-    foglio.save(os.path.join(OUT, nome_file), optimize=True)
+    _salva(foglio, os.path.join(OUT, nome_file))
     FIGURE[fid] = {"file": nome_file, "anims": meta}
     return fid
 
@@ -452,7 +513,7 @@ def atlante(nome, files, lato=None):
         out.paste(im, (x + (cw - im.width) // 2, y + (ch - im.height) // 2))
         indice[k] = n
     f = f"img/atl_{nome}.png"
-    out.save(os.path.join(OUT, f), optimize=True)
+    _salva(out, os.path.join(OUT, f))
     ATLANTI[nome] = {"file": f, "w": cw, "h": ch, "cols": cols, "indice": indice}
 
 
@@ -531,7 +592,7 @@ def mappa_dettaglio(mondo, tema="luminoso", sotto=False):
         x += im.width
         riga = max(riga, im.height)
     for i, f in enumerate(fogli):
-        f.save(os.path.join(dest, f"oggetti_{i}.png"), optimize=True)
+        _salva(f, os.path.join(dest, f"oggetti_{i}.png"))
         atlanti.append(f"img/{cartella}/oggetti_{i}.png")
     nomi_ok = [n for n in nomi if n in sprite]
     idx = {n: i for i, n in enumerate(nomi_ok)}
@@ -741,17 +802,14 @@ def tecniche():
 
 # --- oggetti ------------------------------------------------------------------------------------------------------
 def oggetti():
-    ic = j("data", "ui", "icone.json")["oggetti"]
     out, files = [], {}
     for f in sorted(glob.glob(os.path.join(DATA, "items", "*.json"))):
         for it in json.load(open(f, encoding="utf-8")).get("items", []):
-            icona = ic.get(it["id"])
-            if icona:
-                files[icona] = os.path.join(ROOT, "assets", "icone", "oggetti", icona + ".png")
+            files[it["id"]] = os.path.join(ROOT, "assets", "icone", "oggetti", "propri", it["id"] + ".png")
             out.append({"id": it["id"], "nome": tr(it.get("name_i18n"), it.get("name", it["id"])),
                         "descrizione": tr(it.get("descrizione_i18n"), it.get("descrizione", "")),
                         "categoria": it.get("categoria"), "rarita": it.get("rarita"), "valore": it.get("valore"),
-                        "tag": it.get("tag", []), "icona": icona, "file": os.path.basename(f)[:-5]})
+                        "tag": it.get("tag", []), "file": os.path.basename(f)[:-5]})
     atlante("oggetti", files)
     stati = {os.path.basename(f)[:-4]: f for f in glob.glob(os.path.join(ROOT, "assets", "icone", "stati", "*.png"))}
     atlante("stati", stati)
@@ -832,6 +890,7 @@ def main():
     CASA_DI.update({f"edificio_{n['id']}": "Casa di " + tr(f"lore.npc.{n['id'][4:]}.nome", n["id"]) for n in j("data", "npc", "roster.json")["npcs"]})
     dati["edifici_prova"] = edifici_prova()
     dati["fogli_citta"] = fogli()
+    dati["fogli_icone"] = fogli_icone()
     dati["notti"] = notti()
     dati["giro2"] = giro2()
     dati["versioni"] = versioni()
@@ -858,6 +917,8 @@ def main():
     with open(os.path.join(OUT, "dati.json"), "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, separators=(",", ":"))
     shutil.copy(os.path.join(ROOT, "tools", "dashboard", "pagina.html"), os.path.join(OUT, "index.html"))
+    for f in IN_CORSO:
+        f.result()
     n = sum(len(fs) for _, _, fs in os.walk(OUT))
     print(f"build/dashboard: {len(FIGURE)} figure, {len(ATLANTI)} atlanti, {n} file, "
           f"dati.json {os.path.getsize(os.path.join(OUT, 'dati.json')) // 1024} KB")

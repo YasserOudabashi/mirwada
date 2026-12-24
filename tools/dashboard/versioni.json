@@ -1607,6 +1607,42 @@
   "dal": "2026-12-23T11:31:31Z",
   "v": "00d9ab545b6b"
  },
+ "prova:icone_astratti": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "83d1af8d1f36"
+ },
+ "prova:icone_carte": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "4d679bb7d385"
+ },
+ "prova:icone_creature": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "b6ed65d6f38b"
+ },
+ "prova:icone_piante": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "ae6ebeca19b6"
+ },
+ "prova:icone_pietre": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "1c8adb0dfabf"
+ },
+ "prova:icone_polveri": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "e76aebd0a014"
+ },
+ "prova:icone_pozioni": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "898f6707e3cd"
+ },
+ "prova:icone_sigilli": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "71630be190e2"
+ },
+ "prova:icone_strumenti": {
+  "dal": "2026-12-24T16:05:33Z",
+  "v": "d60ea03f6d14"
+ },
  "prova:il_doppio": {
   "dal": "2026-12-24T00:48:23Z",
   "v": "ef4fa56fd380"

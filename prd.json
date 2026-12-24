@@ -2383,8 +2383,8 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": "INIZIATA: tools/art/griglia/icone.py ha gia' 41 forme (FORME) e 57 segni (SEGNI) nello stile di oggetti.py, mai guardate a schermo. Mancano: il dizionario SCHEDE ('<forma> <tinta> [tinta2] [vN] [segno]' per ogni id), la funzione disegna(id), il brillio delle rare, il collegamento in build_griglia.py --oggetti e il controllo dei doppioni."
+      "passes": true,
+      "notes": "Fatta (2026-12-24): 359 icone, una per oggetto, dalla scheda in griglia/icone_schede.py; nessuna uguale (controllo nel generatore e nel validator); rari e leggendari con la stellina; serie cupa; vecchie icone 3D condivise tolte. Guardate ingrandite e nel gioco; sul sito in nove fogli per famiglia."
     },
     {
       "id": "US-8C18",
@@ -2784,6 +2784,66 @@
       "fase": "8c",
       "passes": true,
       "notes": "Celle: gigante 128, gli altri 64. python tools/art/build_griglia.py --only <id>."
+    },
+    {
+      "id": "US-8C33",
+      "title": "Enel senza armi se non le ha equipaggiate",
+      "description": "Risposta dell'utente del 2026-12-24 (d6): Enel non ha niente addosso finche' non lo equipaggia; arma, armatura, ciondolo e il resto si vedono solo da equipaggiati.",
+      "acceptanceCriteria": [
+        "senza arma equipaggiata il foglio e' a mani nude e si combatte coi pugni",
+        "il ciondolo, l'anello e la reliquia equipaggiati si vedono sulla figura",
+        "i fogli con lo spadone restano identici (approvati.sha)",
+        "verifica a schermo",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 4,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-8C34",
+      "title": "Il Disinnesco fa esplodere i mali tolti",
+      "description": "Risposta dell'utente del 2026-12-24 (d5): gli effetti negativi tolti colpiscono i nemici vicini con un danno ad area piccolo.",
+      "acceptanceCriteria": [
+        "solo dati, nessuna primitiva nuova",
+        "il danno e' ai nemici, mai a chi lancia",
+        "la scheda sul sito lo dice",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 1,
+      "fase": "8c",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1507b",
+      "title": "Quanti nemici: piu' fitti, zone libere, nemici soli",
+      "description": "Risposta dell'utente del 2026-12-24 (d7): un po' meno di troppi e poco piu' di giusti, aree senza nemici per esplorare, nemici singoli a caso.",
+      "acceptanceCriteria": [
+        "densita', zone libere e nemici soli in data/world/nemici_sparsi.json",
+        "le zone libere si trovano (test)",
+        "verifica a schermo",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-1606",
+      "title": "Prompt per la skill della musica",
+      "description": "Risposta dell'utente del 2026-12-24 (d8): prima di comporre serve una skill; Claude scrive il prompt, l'utente la fa creare e la conferma.",
+      "acceptanceCriteria": [
+        "prompt completo in docs/, pronto da incollare",
+        "dice zone, momenti e stile del gioco dalla storia",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 3,
+      "fase": "16",
+      "passes": false,
+      "notes": ""
     }
   ]
 }

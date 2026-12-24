@@ -54,7 +54,7 @@ func test_le_base_sono_sempre_visibili_le_altre_offuscate() -> void:
 func test_una_avanzata_scoperta_compare_col_nome() -> void:
 	_n("/root/KnowledgeStore").call("impara", "ricetta:ric_elisir_ombra")
 	var res: Array = _pagina_ricettario()
-	assert_true(_testo(res[1]).contains("Elisir d ombra"), "l'avanzata scoperta ora si legge")
+	assert_true(_testo(res[1]).contains("Elisir d'ombra"), "l'avanzata scoperta ora si legge")
 	res[0].free()
 
 

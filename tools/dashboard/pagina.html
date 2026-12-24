@@ -1016,9 +1016,11 @@ function elementiProva() {
   if ((D.edifici_prova || []).length) gruppo("Edifici (stile delle case)", "Lo stile nuovo delle case: ogni edificio ha il suo disegno. 64 pixel per casella, come i personaggi.",
     D.edifici_prova.map(e => ({k: "prova:" + e.id, titolo: e.nome || ({edificio_casa_antica: "Casa del centro antico (1)", edificio_casa_antica_pergola: "Casa del centro antico (2): pergola", edificio_casa_antica_loggia: "Casa del centro antico (3): loggia", edificio_museo: "Museo", edificio_cattedrale: "Cattedrale", edificio_faro: "Faro", edificio_bottega: "Bottega del fornaio (mercato)", edificio_dogana: "Dogana del porto", edificio_casa_pescatore: "Casa del pescatore", edificio_bottega_pesce: "Bottega del pescivendolo", edificio_bottega_speziale: "Bottega dello speziale (pozioni)", edificio_bottega_armaiolo: "Bottega dell'armaiolo", edificio_bottega_sarta: "Bottega della sarta", edificio_taverna: "Taverna del porto", edificio_casa_operaia: "Casa del quartiere operaio", edificio_cantiere_navale: "Cantiere navale", edificio_mulino: "Mulino a vento", edificio_capanna_paglia: "Capanna di paglia (Valle)", edificio_torre_guardia: "Torre di guardia (Marche)"})[e.id] || bello(e.id.replace("edificio_", "")), breve: SPIEGA_EDIFICI[e.id] || (D.giro2 && D.giro2.descr["prova:" + e.id]) || "",
       anteprima: () => imgEdificio(e, 0.5), media: () => [h("p", {text: SPIEGA_EDIFICI[e.id] || (D.giro2 && D.giro2.descr["prova:" + e.id]) || ""}), h("div", {style: "overflow:auto;max-height:70vh"}, imgEdificio(e, 2))]})));
+  const foglio = f => { const im = sc => { const i = h("img", {src: f.file, alt: f.titolo, class: "px"}); i.style.width = f.w * sc + "px"; i.style.imageRendering = "pixelated"; return i; };
+    return {k: "prova:" + f.id, titolo: f.titolo, breve: f.descrizione, anteprima: () => im(Math.min(0.5, 300 / f.w)), media: () => [h("p", {text: f.descrizione}), h("div", {style: "overflow:auto;max-height:75vh"}, im(1))]}; };
   if ((D.fogli_citta || []).length) gruppo("La città rifatta", "La città e il mondo rifatti: ogni edificio ha il suo disegno (qui un campione per tipo), poi le scene dei luoghi, gli arredi, gli alberi e il trono. Le foto dal gioco sono nelle pagine Mondo e Paesi e case.",
-    D.fogli_citta.map(f => { const im = sc => { const i = h("img", {src: f.file, alt: f.titolo, class: "px"}); i.style.width = f.w * sc + "px"; i.style.imageRendering = "pixelated"; return i; };
-      return {k: "prova:" + f.id, titolo: f.titolo, breve: f.descrizione, anteprima: () => im(Math.min(0.5, 300 / f.w)), media: () => [h("p", {text: f.descrizione}), h("div", {style: "overflow:auto;max-height:75vh"}, im(1))]}; }));
+    D.fogli_citta.map(foglio));
+  if ((D.fogli_icone || []).length) gruppo("Le icone degli oggetti", "Tutti gli oggetti del gioco hanno ora il loro disegno: nessuno è uguale a un altro. Nove fogli, uno per famiglia.", D.fogli_icone.map(foglio));
   if ((D.notti || []).length) gruppo("Il mondo di notte", "Le luci della notte, foto vere dal gioco. Niente luci senza una fonte.",
     D.notti.map(f => ({k: "prova:" + f.id, titolo: f.titolo, breve: f.descrizione, anteprima: () => h("img", {src: f.file, alt: f.titolo, style: "width:100%"}), media: () => [h("p", {text: f.descrizione}), h("img", {src: f.file, alt: f.titolo, style: "width:100%"})]})));
   for (const [fid, chiave, titolo, breve] of [["npc_mercante", "mercante", "Mercante", "Tarchiato con la pancia, turbante viola con la gemma, baffi a manubrio, panciotto verde, grembiule con la borsa delle monete, pantaloni a sbuffo, babbucce gialle. Da fermo si sfrega le mani; cammina dondolando."],
@@ -1101,7 +1103,7 @@ VISTE.provare = () => {
 // ---------- Note e testate: cartelle per argomento, dentro le note mandate e le approvate ----------
 const CARTELLE_F = () => [["prova:enel", "Enel"], ["prova:schivata", "Schivate"], ["prova:lupo", "Lupo della luna"], ["prova:edificio", "Edifici"], ["prova:mercante", "Mercante"], ["prova:cervo", "Cervo"], ["prova:rivale", "Aldo"], ["prova:investigatore", "Doran"], ["prova:guaritrice", "Vesna"], ["prova:oggetto", "Oggetti"],
   ...((D.giro2 || {}).boss || []).map(n => ["prova:" + n.id, "Boss"]), ...((D.giro2 || {}).nemici || []).map(n => ["prova:" + n.id, "Nemici"]),
-  ["prova:ritratti", "Ritratti"], ["prova:citta_", "La città rifatta"], ["prova:scena_", "La città rifatta"], ["prova:arredi_", "La città rifatta"], ["prova:natura_", "La città rifatta"], ["prova:trono_", "La città rifatta"], ["prova:notte_", "Il mondo di notte"], ...((D.giro2 || {}).soglie || []).slice().reverse().map(n => ["prova:" + n.id, "Chi sedeva sulle Sedie"]), ...((D.giro2 || {}).abitanti || []).slice().sort((a, b) => b.id.length - a.id.length).map(n => ["prova:" + n.id, "Abitanti"]),
+  ["prova:ritratti", "Ritratti"], ["prova:citta_", "La città rifatta"], ["prova:scena_", "La città rifatta"], ["prova:arredi_", "La città rifatta"], ["prova:natura_", "La città rifatta"], ["prova:trono_", "La città rifatta"], ["prova:notte_", "Il mondo di notte"], ["prova:icone_", "Oggetti"], ...((D.giro2 || {}).soglie || []).slice().reverse().map(n => ["prova:" + n.id, "Chi sedeva sulle Sedie"]), ...((D.giro2 || {}).abitanti || []).slice().sort((a, b) => b.id.length - a.id.length).map(n => ["prova:" + n.id, "Abitanti"]),
   ...((D.giro2 || {}).animali || []).map(n => ["prova:" + n.id, "Animali"]), ["prova:", "Effetti e combattimento"],
   ["boss:", "Boss"], ["nemico:", "Nemici"], ["personaggio:", "Personaggi"], ["luogo:", "Luoghi"], ["villaggio:", "Paesi e case"], ["interno:", "Interni"],
   ["libro:", "Libro e HUD"], ["oggetto:", "Oggetti"], ["", "Altro"]];
@@ -1322,7 +1324,6 @@ VISTE.oggetti = () => {
   const st = stato("oggetti"), g = h("div", {class: "griglia"});
   const cat = [...new Set(D.oggetti.map(o => o.categoria).filter(Boolean))].sort(), rar = ORDINE_RARITA.filter(r => D.oggetti.some(o => o.rarita === r));
   const senzaFonti = new Set(D.oggetti.filter(o => (((D.info || {})["oggetto:" + o.id] || []).find(x => x[0] === "Dove si trova") || [, [""]])[1][0].startsWith("in nessun posto")).map(o => o.id));
-  const uso = {}; for (const o of D.oggetti) uso[o.icona] = (uso[o.icona] || 0) + 1;
   ELENCO = [];
   const sg = h("div", {class: "griglia"}, Object.entries(D.stati).map(([id, s]) => carta({k: "stato:" + id, titolo: s.nome, media: () => icona(() => daAtlante("stati", id, 12)), dati: () => [["Tipo", s.negativo ? "negativo" : "vantaggio"]]},
     h("div", {class: "vetrina", style: "min-height:64px"}, daAtlante("stati", id, 3)), h("div", {class: "nome", text: s.nome}), h("div", {class: "chips"}, chip(s.negativo ? "negativo" : "vantaggio", s.negativo ? "no" : "ok")))));
@@ -1330,20 +1331,18 @@ VISTE.oggetti = () => {
   const pop = () => { ELENCO = ELENCO.slice(0, quanti);
     const ord = {nome: (a, b) => a.nome.localeCompare(b.nome), "prezzo-su": (a, b) => (a.valore || 0) - (b.valore || 0), "prezzo-giu": (a, b) => (b.valore || 0) - (a.valore || 0),
       rarita: (a, b) => ORDINE_RARITA.indexOf(a.rarita) - ORDINE_RARITA.indexOf(b.rarita)}[st.ordina || "rarita"];
-    riempi(g, st, D.oggetti.filter(o => cerca(st, o.nome, o.id) && (!st.categoria || o.categoria === st.categoria) && (!st.rarita || o.rarita === st.rarita) && (!st.doppie || uso[o.icona] > 1) && filtroG(st, "oggetto:" + o.id)
+    riempi(g, st, D.oggetti.filter(o => cerca(st, o.nome, o.id) && (!st.categoria || o.categoria === st.categoria) && (!st.rarita || o.rarita === st.rarita) && filtroG(st, "oggetto:" + o.id)
       && (o.valore || 0) >= (st.min || 0) && (o.valore || 0) <= (st.max ?? 1e9)).sort(ord)
-      .map(o => carta({k: "oggetto:" + o.id, titolo: o.nome, media: () => icona(() => daAtlante("oggetti", o.icona, 8)), inc: senzaFonti.has(o.id) ? "Non si trova ancora da nessuna parte nel gioco." : null,
+      .map(o => carta({k: "oggetto:" + o.id, titolo: o.nome, media: () => icona(() => daAtlante("oggetti", o.id, 8)), inc: senzaFonti.has(o.id) ? "Non si trova ancora da nessuna parte nel gioco." : null,
         dati: () => [["Id", o.id], ["Categoria", bello(o.categoria)], ["Rarità", o.rarita], ["Valore", o.valore], ["Tag", o.tag.join(", ")], ["File", "data/items/" + o.file + ".json"]]},
-        h("div", {class: "vetrina", style: "min-height:80px"}, daAtlante("oggetti", o.icona, 2)), h("div", {class: "nome", text: o.nome}),
-        h("div", {class: "chips"}, chipR(o.rarita), chip(bello(o.categoria)), chip(nf.format(o.valore || 0) + " monete"), uso[o.icona] > 1 ? chip("icona uguale ad altri " + (uso[o.icona] - 1), "no") : null, senzaFonti.has(o.id) ? INC() : null)))); };
-  const cb = h("input", {type: "checkbox", id: "f-doppie"}); cb.checked = !!st.doppie; cb.addEventListener("change", () => { st.doppie = cb.checked; pop(); });
+        h("div", {class: "vetrina", style: "min-height:80px"}, daAtlante("oggetti", o.id, 2)), h("div", {class: "nome", text: o.nome}),
+        h("div", {class: "chips"}, chipR(o.rarita), chip(bello(o.categoria)), chip(nf.format(o.valore || 0) + " monete"), senzaFonti.has(o.id) ? INC() : null)))); };
   const f = barraFiltri(st, [["categoria", "Categoria", cat], ["rarita", "Rarità", rar]], pop);
   const num = (id, ph, chiave) => { const i = h("input", {type: "number", id, min: "0", placeholder: ph, style: "width:96px", value: st[chiave] ?? ""}); i.addEventListener("input", () => { st[chiave] = i.value === "" ? undefined : +i.value; pop(); }); return i; };
   const ordina = h("select", {id: "f-ordina", "aria-label": "Ordina"}, [["rarita", "Ordina: rarità"], ["prezzo-giu", "Prezzo: dal più caro"], ["prezzo-su", "Prezzo: dal meno caro"], ["nome", "Nome"]].map(([v, t]) => h("option", {value: v, text: t})));
   ordina.value = st.ordina || "rarita"; ordina.addEventListener("change", () => { st.ordina = ordina.value; pop(); });
-  f.append(h("label", {class: "sotto", style: "display:inline-flex;gap:4px;align-items:center"}, "Prezzo da", num("f-min", "0", "min"), "a", num("f-max", "600", "max")), ordina,
-    h("label", {for: "f-doppie", class: "sotto", style: "display:inline-flex;gap:4px;align-items:center"}, cb, "solo icone uguali ad altre")); pop();
-  return [h("h2", {text: "Oggetti"}), h("p", {class: "intro", text: `${D.oggetti.length} oggetti. In rosso le icone uguali per oggetti diversi: da distinguere. Ogni dettaglio dice dove si trova l'oggetto e a cosa serve.`}), f, h("div", {class: "scorri"}, g),
+  f.append(h("label", {class: "sotto", style: "display:inline-flex;gap:4px;align-items:center"}, "Prezzo da", num("f-min", "0", "min"), "a", num("f-max", "600", "max")), ordina); pop();
+  return [h("h2", {text: "Oggetti"}), h("p", {class: "intro", text: `${D.oggetti.length} oggetti, ognuno col suo disegno. Ogni dettaglio dice dove si trova l'oggetto e a cosa serve.`}), f, h("div", {class: "scorri"}, g),
     h("h3", {text: "Stati"}), h("div", {class: "scorri basso"}, sg)];
 };
 

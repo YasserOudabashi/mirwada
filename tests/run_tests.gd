@@ -25,7 +25,11 @@ func _init() -> void:
 	var files: PackedStringArray = _discover()
 	var solo: PackedStringArray = OS.get_cmdline_user_args()
 	if not solo.is_empty():                       # -- test_boss_mosse test_boss : solo questi file
-		files = PackedStringArray(Array(files).filter(func(f: String) -> bool: return solo.has(f.get_file().get_basename())))
+		files = PackedStringArray()               # "test_mondo#2/3" = il secondo dei tre pezzi di quel file
+		for a in solo:
+			for f in _discover():
+				if f.get_file().get_basename() == a.get_slice("#", 0):
+					files.append(f + ("#" + a.get_slice("#", 1) if "#" in a else ""))
 	if files.is_empty():
 		print("NESSUN file di test trovato in %s — la discovery e' rotta." % TESTS_DIR)
 		quit(1)
@@ -35,7 +39,9 @@ func _init() -> void:
 	var failed := 0
 	var all_failures: PackedStringArray = []
 
-	for path in files:
+	for voce in files:
+		var path: String = voce.get_slice("#", 0)
+		var pezzo: PackedStringArray = voce.get_slice("#", 1).split("/") if "#" in voce else PackedStringArray(["1", "1"])
 		# Un errore di PARSE in un file di test: load() non restituisce null ma
 		# uno script non istanziabile; senza questo controllo, script.new() piu'
 		# sotto solleva un errore che esce da _init() e la SceneTree headless
@@ -54,10 +60,10 @@ func _init() -> void:
 			continue
 		var suite_name: String = path.get_file().get_basename()
 
-		for m in suite.get_method_list():
-			var mname: String = m["name"]
-			if not mname.begins_with("test_"):
-				continue
+		var prove: Array = suite.get_method_list().map(func(m: Dictionary) -> String: return m["name"]).filter(
+			func(n: String) -> bool: return n.begins_with("test_"))
+		var quanti: int = ceili(prove.size() / float(pezzo[1]))
+		for mname: String in prove.slice((int(pezzo[0]) - 1) * quanti, int(pezzo[0]) * quanti):
 			total += 1
 			suite.failures = PackedStringArray()
 			# Un test che apre il libro (US-221) mette in pausa l'albero: non
