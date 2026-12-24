@@ -1981,3 +1981,8 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   vanno a mezzogiorno prima del pugno. Glifo: si riscrive da solo e diventa un'ascia. Bibliotecario: il libro parla e morde.
   Custode: una porta con le gambe, si spalanca e ti sbatte l'anta in faccia.
 - Imparato: una forma liscia e tonda che si allunga puo' sembrare altro; le forme che colpiscono hanno angoli e una lama.
+
+## 2026-12-23 — US-8C26: i nemici della Frontiera nello stile a griglia
+- Maschera: si prova una faccia dopo l'altra, colpisce con quella che urla. Viandante: il pugno passa da un varco all'altro, e
+  quando muore finalmente esce da una porta. Marionetta: coi fili. Ladro di tempo: la clessidra, e la sabbia col cilindro.
+  Il Doppio: Enel a colori rovesciati con la mano di cristallo; cadendo per un attimo e' proprio Enel, poi va in pezzi.
