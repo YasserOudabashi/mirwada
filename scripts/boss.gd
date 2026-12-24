@@ -6,6 +6,7 @@ extends Node2D
 ## - l'arena: quando il boss ti affronta si chiude un cerchio (raggio nei dati) che non si puo' lasciare; si riapre
 ##   quando il boss muore, quando muori tu o se finisci lontano (una porta, un teletrasporto);
 ## - la barra del boss nell'HUD col suo nome (gruppo "hud": mostra_boss / nascondi_boss).
+## - le mosse sue (US-1508, scripts/boss_mosse.gd) e la sua figura (animations.json, categoria boss_<id>).
 ## Nessun boss ha codice suo: tutto quello che cambia sta nei dati.
 ##
 ## NIENTE class_name: coerente col progetto.
@@ -18,6 +19,7 @@ var dati: Dictionary = {}
 var fase: int = -1                  # -1: l'arena non si e' ancora chiusa
 var arena_chiusa: bool = false
 var centro: Vector2 = Vector2.ZERO
+var mosse: Node2D = null            # US-1508, solo se il boss ha mosse e figura
 
 var _nemico: Node2D = null
 var _stats: Node = null
@@ -32,7 +34,25 @@ static func monta(e: Node, spec: Dictionary) -> void:
 	var b: Node2D = load("res://scripts/boss.gd").new()
 	b.name = "Boss"
 	b.set("boss_id", str(spec["boss"]))
+	_vesti(e, str(spec["boss"]))
 	e.add_child(b)
+
+
+## US-1508: la figura del boss, se ha i suoi fogli. Sono gia' grandi: la scala del layout non serve piu', crescono il corpo
+## e la zona che si colpisce (dati: "corpo", quante volte quelli di un nemico comune).
+static func _vesti(e: Node, id: String) -> void:
+	var gd: Node = Engine.get_main_loop().root.get_node_or_null("GameData")
+	var categoria: String = "boss_" + id
+	if gd == null or (gd.call("animation_names", categoria) as Array).is_empty():
+		return
+	e.set("figura", categoria)
+	(e as Node2D).scale = Vector2.ONE
+	var k: float = float(((gd.call("get_balance", "boss") as Dictionary).get(id, {}) as Dictionary).get("corpo", 2.2))
+	for n in ["CollisionShape2D", "Hurtbox/CollisionShape2D"]:
+		(e.get_node(n) as Node2D).scale = Vector2.ONE * k
+		(e.get_node(n) as Node2D).position *= k
+	if e.is_node_ready():                                 # il mondo lo mette nell'albero prima di sapere che e' un boss
+		e.get_node("AnimationMachine").call("configura", categoria)
 
 
 ## Un boss battuto non torna (bestiario dell'utente): WorldState lo ricorda, anche nel salvataggio.
@@ -57,6 +77,14 @@ func _ready() -> void:
 	_stats.call("set_base", "hp_max", _stats.call("get_base", "hp_max") * float(dati.get("vita_x", 1.0)))
 	_stats.set("hp", _stats.get_stat("hp_max"))
 	_stats.hp_changed.connect(_su_vita)
+	if not _fasi().is_empty():                            # gia' seduto prima che cominci
+		_nemico.get_node("AnimationMachine").set("alias", (_fasi()[0] as Dictionary).get("anim", {}))
+	if not (dati.get("mosse", []) as Array).is_empty() and not str(_nemico.get("figura")).is_empty():
+		mosse = preload("res://scripts/boss_mosse.gd").new()
+		mosse.name = "Mosse"
+		mosse.set("boss", self)
+		mosse.set("nemico", _nemico)
+		add_child(mosse)
 	_stats.died.connect(_apri)
 	_stats.died.connect(func() -> void:
 		var ws: Node = get_node_or_null("/root/WorldState")
@@ -89,6 +117,11 @@ func _entra(i: int) -> void:
 	fase = i
 	var f: Dictionary = _fasi()[i]
 	(_nemico.get("_cfg") as Dictionary).merge((f.get("cfg", {}) as Dictionary).duplicate(true), true)
+	_nemico.get_node("AnimationMachine").set("alias", f.get("anim", {}))     # US-1513: seduto, poi in piedi
+	if f.has("lascia"):
+		_lascia(str(f["lascia"]))
+	if mosse != null and f.has("mossa"):                  # la fase si apre con la sua mossa, appena puo'
+		mosse.set("prossima", str(f["mossa"]))
 	var g: Dictionary = f.get("gregari", {})
 	for k in int(g.get("quanti", 0)):
 		_gregario(str(g.get("tipo", "")), k, int(g.get("quanti", 0)))
@@ -96,6 +129,20 @@ func _entra(i: int) -> void:
 	if vfx != null:
 		vfx.call("evento_combat", "posture_break", _nemico)
 	fase_cambiata.emit(i)
+
+
+## Qualcosa che resta al suo posto quando il boss se ne va (il trono): un disegno fermo, coi piedi dov'era lui.
+func _lascia(foglio: String) -> void:
+	var p := "res://assets/vfx/%s.png" % foglio
+	if not ResourceLoader.exists(p):
+		return
+	var s := Sprite2D.new()
+	s.texture = load(p)
+	s.scale = Vector2(0.5, 0.5)
+	s.offset = Vector2(0, -float(s.texture.get_height()) / 2.0)
+	_nemico.get_parent().add_child(s)
+	s.global_position = _nemico.global_position + Vector2(0, -1)      # dietro di lui
+	s.add_to_group("lasciti")
 
 
 ## I gregari escono in cerchio attorno al boss, della sua Sequenza, e si accorgono subito del giocatore.
@@ -115,10 +162,16 @@ func _gregario(tipo: String, k: int, n: int) -> void:
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(_player):                   # il mondo si popola prima che arrivi il giocatore
 		_player = get_tree().get_first_node_in_group("player") as Node2D
+	if mosse != null:
+		mosse.set("bersaglio", _player)
 	if dati.is_empty() or not is_instance_valid(_player):
 		return
 	var a: Dictionary = dati.get("arena", {})
 	var raggio: float = float(a.get("raggio", 160.0))
+	if not arena_chiusa and dati.has("quando"):
+		_mostra(compare())
+		if not _presente:
+			return
 	if not arena_chiusa:
 		if bool(_nemico.call("_ingaggiato")) and not bool(_stats.call("is_dead")):
 			_chiudi()
@@ -129,6 +182,26 @@ func _physics_process(_delta: float) -> void:
 		_apri()                                           # morto, o portato lontano (porta, teletrasporto)
 	elif d.length() > raggio:                             # il bordo non si passa
 		_player.global_position = centro + d.normalized() * raggio
+
+
+var _presente: bool = true
+
+
+## US-1515: certi boss ci sono solo in certe ore e con certe lune (balance.json boss.<id>.quando; data/schema/time.json).
+func compare() -> bool:
+	var q: Dictionary = dati.get("quando", {})
+	var ts: Node = get_node_or_null("/root/TimeSystem")
+	return ts == null or ((not q.has("momenti") or (q["momenti"] as Array).has(str(ts.call("momento")))) \
+			and (not q.has("lune") or (q["lune"] as Array).has(str(ts.call("fase_lunare")))))
+
+
+func _mostra(si: bool) -> void:
+	if si == _presente:
+		return
+	_presente = si
+	_nemico.set_physics_process(si)                       # chi non c'e' non insegue e non si colpisce
+	_nemico.get_node("Hurtbox").set_deferred("monitorable", si)
+	create_tween().tween_property(_nemico, "modulate:a", 1.0 if si else 0.0, 0.8 if si else 0.01)
 
 
 func _chiudi() -> void:

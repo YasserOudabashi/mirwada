@@ -23,6 +23,9 @@ func _init() -> void:
 	TranslationServer.set_locale("it")
 
 	var files: PackedStringArray = _discover()
+	var solo: PackedStringArray = OS.get_cmdline_user_args()
+	if not solo.is_empty():                       # -- test_boss_mosse test_boss : solo questi file
+		files = PackedStringArray(Array(files).filter(func(f: String) -> bool: return solo.has(f.get_file().get_basename())))
 	if files.is_empty():
 		print("NESSUN file di test trovato in %s — la discovery e' rotta." % TESTS_DIR)
 		quit(1)

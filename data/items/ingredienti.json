@@ -4486,7 +4486,7 @@
       "name_i18n": "item.cesto_di_vimini_intrecciato",
       "descrizione_i18n": "item.cesto_di_vimini_intrecciato.desc",
       "name": "Cesto di vimini intrecciato",
-      "descrizione": "Ancora pieno di bacche a meta' raccolte. Chi lo teneva non e' tornato a finire.",
+      "descrizione": "Ancora pieno di bacche a metà raccolte. Chi lo teneva non è tornato a finire.",
       "tag": [
         "crescita"
       ],
@@ -4500,7 +4500,7 @@
       "name_i18n": "item.campanaccio_di_capra_smarrita",
       "descrizione_i18n": "item.campanaccio_di_capra_smarrita.desc",
       "name": "Campanaccio di capra smarrita",
-      "descrizione": "Il battaglio e' fermo. In fondo alla valle nessuno lo sente piu' suonare.",
+      "descrizione": "Il battaglio è fermo. In fondo alla valle nessuno lo sente più suonare.",
       "tag": [
         "bestia"
       ],
@@ -4514,7 +4514,7 @@
       "name_i18n": "item.quaderno_di_appunti_sulle_maree",
       "descrizione_i18n": "item.quaderno_di_appunti_sulle_maree.desc",
       "name": "Quaderno di appunti sulle maree",
-      "descrizione": "Righe ordinate per anni, poi una sola frase scritta in fretta e mai piu' seguita da altro.",
+      "descrizione": "Righe ordinate per anni, poi una sola frase scritta in fretta e mai più seguita da altro.",
       "tag": [
         "luna"
       ],
@@ -4528,7 +4528,7 @@
       "name_i18n": "item.corno_da_richiamo_intagliato",
       "descrizione_i18n": "item.corno_da_richiamo_intagliato.desc",
       "name": "Corno da richiamo intagliato",
-      "descrizione": "Il segnale per rientrare prima del buio. Appeso accanto al focolare, non e' mai piu' servito.",
+      "descrizione": "Il segnale per rientrare prima del buio. Appeso accanto al focolare, non è mai più servito.",
       "tag": [
         "bestia"
       ],

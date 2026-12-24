@@ -327,7 +327,14 @@ def arredi(t):
     cart = os.path.join(OUT, t, "arredi")
     os.makedirs(cart, exist_ok=True)
     ancore = {}
+    from edifici_mondo import cupo                              # US-8C14: gli arredi a griglia, a 64 px per casella ("scala" 0.5)
+    from griglia.arredi import ARREDI
     for aid, a in sorted(vocab.items()):
+        if aid in ARREDI:
+            im = ARREDI[aid][0]()
+            (cupo(im) if t == "cupo" else im).save(os.path.join(cart, aid + ".png"))
+            ancore[aid] = [im.width // 2, im.height - 26, 0.5]
+            continue
         img, ax, ay = object_sprite({"type": "arredo", "kind": aid, "w": a["misura"][0], "h": a["misura"][1],
                                      "seed": 1}, T)
         Image.fromarray(img).save(os.path.join(cart, aid + ".png"))
@@ -339,14 +346,18 @@ def arredi(t):
 
 def main():
     temi = ("luminoso", "cupo")
+    solo = sys.argv[1:]                                   # python build_interni.py marche_cripta ...: solo quelle stanze
     for t in temi:
         tema.imposta(t)
-        arredi(t)
+        if not solo or solo == ["arredi"]:                 # python build_interni.py arredi: solo gli arredi
+            arredi(t)
         C = tavolozza()
         consentiti = {tuple(int(c) for c in v) for v in C.values()}
         os.makedirs(os.path.join(OUT, t), exist_ok=True)
         for path in sorted(glob.glob(os.path.join(DATI, "*.json"))):
             doc = json.load(open(path))
+            if solo and doc["interno_id"] not in solo:
+                continue
             rng = np.random.RandomState(SEED)
             img = interno(doc, rng, C)
             usati = {tuple(int(c) for c in p) for p in img.reshape(-1, 3)}

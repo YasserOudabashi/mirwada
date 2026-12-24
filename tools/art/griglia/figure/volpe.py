@@ -1,5 +1,6 @@
 """La volpe (fauna, specie `volpe`), a griglia: arancio vivo, petto e punta della coda bianchi, zampe e punte delle
-orecchie nere, muso lungo e appuntito, coda folta. Da ferma annusa e drizza le orecchie; in fuga corre bassa."""
+orecchie nere, muso lungo e appuntito, coda folta. Annusa la traccia, poi si ferma di colpo con la zampa alzata; in
+fuga galoppa bassa con la coda tesa."""
 import sys
 
 from . import _bestia
@@ -21,7 +22,12 @@ TESTA = {
              "..wwwk....."],
 }
 B = dict(zampa=(2.0, 2.4, 0.9), corpo=(3.0, 3.2), coda="folta", pancia=True, collo=1.8, muso=3)
-ANIM = _bestia.anim_fauna(giu=45, coda_su=20, balzo=3.0)
+CACCIA = dict(ant_l=(46, 2, -92), testa=(-4, 0), coda=(4, 0), piega=-3)
+ANIM = _bestia.fauna(
+    # annusa la traccia, poi si ferma di colpo con la zampa alzata e la coda dritta
+    idle=[dict(bruca=0.85, bruca_z=3.6, piega=7, coda=(-16, 0)), dict(bruca=0.85, bruca_z=4.6, piega=7, avanti=1.2, coda=(-10, 10)),
+          dict(CACCIA), dict(CACCIA, testa=(-8, 26), coda=(8, 0))],
+    fuga=_bestia.andatura("galoppo", ampia=48, dietro=54, alza=86, alto=4.0, becco=8, arco=1.0, coda=(8, 0), testa=6))
 
 
 def disegna(tela, v, g, posa):

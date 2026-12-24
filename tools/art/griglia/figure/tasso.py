@@ -1,5 +1,6 @@
-"""Il tasso (fauna, specie `tasso`), a griglia: basso e largo, pelo grigio argento, testa bianca con le due
-strisce nere dal naso alle orecchie, zampe corte nere con gli unghioni. Scava; in fuga corre a testa bassa."""
+"""Il tasso (fauna, specie `tasso`), a griglia: basso e largo, pelo grigio argento, testa bianca con le due strisce
+nere dal naso alle orecchie, zampe corte nere con gli unghioni. Scava a zampate e la terra vola dietro; in fuga trotta
+a testa bassa."""
 import sys
 
 import numpy as np
@@ -20,7 +21,12 @@ TESTA = {
 B = dict(zampa=(1.8, 2.0, 0.9), corpo=(3.6, 4.0), coda="corta", muso=2)
 EXTRA = ()
 
-ANIM = _bestia.anim_fauna(giu=40, coda_su=10, balzo=1.5)
+SCAVA = dict(piega=12, bruca=0.6, bruca_z=4.0, coda=(20, 0), post_l=(-10, 4, 6), post_r=(8, 4, 6))
+ANIM = _bestia.fauna(
+    # scava a zampate, una e poi l'altra, la terra vola dietro
+    idle=[dict(SCAVA, ant_l=(58, 2, -30), ant_r=(-34, 2, 0), zolle=(-6, -1, 0.4)), dict(SCAVA, ant_l=(10, 2, -10), ant_r=(10, 2, -70), zolle=(-7, -1, 0.75), avanti=0.6),
+          dict(SCAVA, ant_l=(-34, 2, 0), ant_r=(58, 2, -30), zolle=(-6, -1, 0.4)), dict(SCAVA, ant_l=(10, 2, -70), ant_r=(10, 2, -10), zolle=(-7, -1, 0.75), avanti=0.6)],
+    fuga=_bestia.andatura("trotto", ampia=44, alza=80, alto=1.4, becco=8, coda=(10, 0), testa=22, dondola=8))
 
 
 def disegna(tela, v, g, posa):

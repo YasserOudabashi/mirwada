@@ -229,6 +229,15 @@ func test_sblocca_ricetta_impara_e_resta_nota() -> void:
 
 func test_modifica_primitiva_altera_il_parametro_prima_dell_handler() -> void:
 	var ae: Node = Engine.get_main_loop().root.get_node_or_null("AbilityEngine")
+	# tg_crepuscolo indebolisce un nemico: senza un bersaglio davanti non parte
+	var n := Node2D.new()
+	n.add_to_group("nemici")
+	n.position = Vector2(20, 0)
+	var sn: Node = StatsComponent.new()
+	sn.name = "StatsComponent"
+	sn.call("configure_from_balance", 9)
+	n.add_child(sn)
+	Engine.get_main_loop().root.add_child(n)
 	# execute_stored: esegue le primitive senza il controllo di possesso, e
 	# passa comunque da _esegui_primitive (dove vive l'hook US-405).
 	var senza: Dictionary = ae.call("execute_stored", "tg_crepuscolo", _p)
@@ -252,6 +261,7 @@ func test_modifica_primitiva_altera_il_parametro_prima_dell_handler() -> void:
 	_se().call("rivaluta")
 	assert_true(float(_gd().call("get_ability", "tg_crepuscolo").get("primitive", [{}])[0].get("raggio", 0)) == 7.0,
 		"i DATI dell'abilita' non sono stati toccati (la copia)")
+	n.free()
 	_fine()
 
 

@@ -6,7 +6,7 @@
   "nodes": {
     "n1": {
       "speaker": "npc_generic_01",
-      "text": "Si'? Cosa vuoi?",
+      "text": "Sì? Cosa vuoi?",
       "text_i18n": "dialogue.generic.n1",
       "choices": [
         {
@@ -23,7 +23,7 @@
           "goto": null
         },
         {
-          "text": "Credimi, e' cosi'.",
+          "text": "Credimi, è così.",
           "text_i18n": "dialogue.generic.n1.inganna",
           "condizioni": [],
           "effetti": [

@@ -91,7 +91,7 @@ func configura(categoria: String, aspetto: String = "") -> void:
 	# piedi sull'origine del nodo: offset in pixel della cella, prima della scala
 	var piedi = gd.call("animation_convention", "piedi_px")
 	_configura_ombra(gd.call("get_vfx", "ombra_terra"))
-	# US-8B50: un aspetto puo' avere celle piu' grandi (una forma piu' grande, build_forme.py): la cella si legge dal
+	# US-8B50: un aspetto puo' avere celle piu' grandi (una forma piu' grande, build_griglia.py --only gigante, arma_luce): la cella si legge dal
 	# foglio. La scala resta quella dei dati, cosi' i pixel hanno la stessa grana degli altri sprite.
 	var cella: int = dim
 
@@ -126,7 +126,9 @@ func configura(categoria: String, aspetto: String = "") -> void:
 
 	sprite_frames = sf
 	var k: float = float(cella) / float(dim)          # piedi e ombra crescono con la cella
-	offset = Vector2(0, cella / 2.0 - float(piedi) * k) if piedi != null else Vector2.ZERO
+	# US-1508: una categoria con la sua cella (i boss: "_cella": {"piedi": riga dei piedi nella cella}) la dice lei
+	var sua: float = float(_dict(gd.call("get_animation", categoria, "_cella")).get("piedi", float(piedi) * k if piedi != null else 0.0))
+	offset = Vector2(0, cella / 2.0 - sua) if piedi != null else Vector2.ZERO
 	alto_in_piu = float(piedi) * (k - 1.0) * scale.y if piedi != null else 0.0
 	_ombra_raggi *= k
 	if _ombra != null:
@@ -135,18 +137,23 @@ func configura(categoria: String, aspetto: String = "") -> void:
 
 ## Riproduce lo stato nella direzione data (gia' ridotta a 4: le diagonali
 ## riusano l'orizzontale). Se lo stato non esiste nei dati, non fa nulla.
+## Un boss puo' fare le stesse cose con altri fogli (US-1513: seduto sul trono, "idle" e' "siede"): stato -> animazione.
+var alias: Dictionary = {}
+
+
 func riproduci(stato: String, direzione: String = "down") -> void:
 	var gd: Node = _game_data()
 	if gd == null:
 		return
-	var anim_dict: Dictionary = gd.call("get_animation", _categoria, stato)
+	var foglio: String = str(alias.get(stato, stato))
+	var anim_dict: Dictionary = gd.call("get_animation", _categoria, foglio)
 	if anim_dict.is_empty():
 		return
 	var spec: RefCounted = AnimationSpec.new(anim_dict)
 
-	var chiave: String = stato
+	var chiave: String = foglio
 	if spec.is_directional():
-		chiave = "%s_%s" % [stato, direzione]
+		chiave = "%s_%s" % [foglio, direzione]
 	if sprite_frames == null or not sprite_frames.has_animation(chiave):
 		return
 
@@ -192,6 +199,10 @@ func spec_corrente() -> RefCounted:
 
 func stato_corrente() -> String:
 	return _stato
+
+
+func aspetto_corrente() -> String:
+	return _aspetto
 
 
 func _su_frame_cambiato() -> void:

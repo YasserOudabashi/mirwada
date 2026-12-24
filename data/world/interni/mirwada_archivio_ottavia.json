@@ -1,6 +1,8 @@
 {
   "schema_version": 1,
-  "interno_id": "mirwada_archivio_ottavia", "stile": "archivio", "zona": "archivio",
+  "interno_id": "mirwada_archivio_ottavia",
+  "stile": "archivio",
+  "zona": "archivio",
   "mappa": [
     "##########",
     "#........#",
@@ -10,18 +12,17 @@
     "#........#",
     "##########"
   ],
-  "spawn": [
-    5,
-    5
+  "spawn": [5, 5],
+  "arredi": [
+    {"id": "scaffale", "x": 1, "y": 1},
+    {"id": "scrittoio", "x": 4, "y": 1},
+    {"id": "scaffale", "x": 7, "y": 1},
+    {"id": "tappeto", "x": 4, "y": 3},
+    {"id": "cassa", "x": 8, "y": 5},
+    {"id": "vaso", "x": 1, "y": 5},
+    {"id": "leggio_registro", "x": 2, "y": 3}
   ],
-  "arredi": [{"id": "scaffale", "x": 1, "y": 1}, {"id": "scrittoio", "x": 4, "y": 1}, {"id": "scaffale", "x": 7, "y": 1}, {"id": "tappeto", "x": 4, "y": 3}, {"id": "cassa", "x": 8, "y": 5}, {"id": "vaso", "x": 1, "y": 5}],
   "nemici": [],
-  "oggetti": [
-    {
-      "x": 5,
-      "y": 3,
-      "item_id": "libro_ordine_minore",
-      "quantita": 1
-    }
-  ]
+  "oggetti": [{"x": 5, "y": 3, "item_id": "libro_ordine_minore", "quantita": 1}],
+  "npcs": [{"x": 6, "y": 2, "npc_id": "npc_ottavia", "momenti": ["notte_fonda"]}]
 }

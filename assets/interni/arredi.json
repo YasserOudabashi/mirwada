@@ -7,6 +7,16 @@
   40,
   70
  ],
+ "amaca": [
+  90,
+  124,
+  0.5
+ ],
+ "bacheca_indagine": [
+  90,
+  138,
+  0.5
+ ],
  "bancone": [
   56,
   78
@@ -35,9 +45,24 @@
   24,
   90
  ],
+ "culla": [
+  58,
+  104,
+  0.5
+ ],
  "deposito": [
   40,
   70
+ ],
+ "distilleria": [
+  90,
+  136,
+  0.5
+ ],
+ "elmi_nomi": [
+  90,
+  142,
+  0.5
  ],
  "forgia": [
   40,
@@ -55,9 +80,39 @@
   24,
   70
  ],
+ "lampioni_scorta": [
+  90,
+  134,
+  0.5
+ ],
+ "lavagna_giorni": [
+  90,
+  124,
+  0.5
+ ],
+ "leggio_registro": [
+  58,
+  120,
+  0.5
+ ],
  "letto": [
   24,
   94
+ ],
+ "manichino": [
+  58,
+  124,
+  0.5
+ ],
+ "mano_colosso": [
+  90,
+  120,
+  0.5
+ ],
+ "mensola_voci": [
+  90,
+  140,
+  0.5
  ],
  "orto_germoglio": [
   24,
@@ -83,6 +138,16 @@
   40,
   70
  ],
+ "porta_incatenata": [
+  90,
+  142,
+  0.5
+ ],
+ "rastrelliera": [
+  90,
+  130,
+  0.5
+ ],
  "roccia": [
   24,
   70
@@ -103,6 +168,16 @@
   40,
   70
  ],
+ "scudi_vecchi": [
+  90,
+  138,
+  0.5
+ ],
+ "serra": [
+  90,
+  124,
+  0.5
+ ],
  "sgabello": [
   24,
   70
@@ -118,6 +193,11 @@
  "tavolo": [
   40,
   70
+ ],
+ "tavolo_cure": [
+  90,
+  114,
+  0.5
  ],
  "tavolo_rotondo": [
   24,

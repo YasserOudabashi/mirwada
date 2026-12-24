@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "_comment": "US-1508: vocabolario CHIUSO delle mosse dei boss (balance.json boss.<id>.mosse, scripts/boss_mosse.gd). Una mossa = un'animazione della sua categoria boss_<id> con l'evento 'colpo', piu' le zone che si vedono a terra per tutto il segnale e colpiscono all'evento (o 'ritardo_ms' dopo). Una forma nuova e' codice: va discussa.",
+  "forme": {
+    "cerchio": {"obbligatori": ["raggio"], "descrizione": "un cerchio pieno"},
+    "linea": {"obbligatori": ["lunga", "larga"], "descrizione": "una striscia che parte dal punto e va nel verso della zona"},
+    "cono": {"obbligatori": ["raggio", "gradi"], "descrizione": "uno spicchio nel verso della zona"},
+    "anello": {"obbligatori": ["raggio", "spesso"], "descrizione": "un'onda circolare: da 'raggio_da' (0) a 'raggio' in dura_ms; se raggio_da e' piu' grande si stringe. Si passa con la schivata"}
+  },
+  "dove": {
+    "boss": "sul boss, verso il giocatore; con piu' copie a ventaglio di 'giro' gradi l'una ('sfasa': gradi in piu' per tutte)",
+    "giocatore": "dove sta il giocatore quando si accende il segnale",
+    "davanti": "a 'distanza' unita' davanti al boss, verso il giocatore",
+    "fila": "'n' punti dal boss verso il giocatore, uno ogni 'passo' unita'",
+    "attorno": "'n' punti in cerchio attorno al giocatore a 'distanza' unita'",
+    "a_caso": "'n' punti a caso dentro l'arena",
+    "arena": "dal centro dell'arena: 'n' strisce parallele ogni 'passo' unita', o un anello sul bordo"
+  },
+  "campi_zona": ["forma", "dove", "raggio", "raggio_da", "spesso", "lunga", "larga", "gradi", "n", "passo", "passo_ms", "distanza", "giro", "sfasa", "ritardo_ms", "avviso_ms", "dura_ms", "danno_x", "effetto", "colore"],
+  "campi_mossa": ["_comment", "id", "name_i18n", "descrizione_i18n", "anim", "dalla_fase", "fino_fase", "peso", "distanza", "ricarica_s", "recupero_s", "danno", "stagger", "tag_danno", "tell", "zone", "salto", "carica", "tira", "status", "cura", "evoca"],
+  "salti": ["giocatore", "dietro", "centro", "gregario"]
+}

@@ -3,68 +3,57 @@
   "interno_id": "frontiera_teatro",
   "stile": "torre",
   "zona": "teatro",
-  "_comment": "US-1305c: il teatro abbandonato della Frontiera. In fondo il palco (i tappeti), davanti le panche vuote. Luogo dei rituali 'teatro' e 'palco'.",
+  "_comment": "US-1305c, US-1514: il teatro abbandonato della Frontiera, la sala del Burattinaio. In fondo il palco (i tappeti) fra due quinte, le panche vuote lungo i muri: in mezzo si combatte. Luogo dei rituali 'teatro' e 'palco'.",
   "mappa": [
-    "############",
-    "#..........#",
-    "#..........#",
-    "#..........#",
-    "#..........#",
-    "#..........#",
-    "#..........#",
-    "#..........#",
-    "############"
+    "##########################",
+    "#........................#",
+    "#........................#",
+    "#.##..................##.#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "#........................#",
+    "##########################"
   ],
-  "spawn": [
-    6,
-    7
-  ],
+  "spawn": [13, 16],
   "arredi": [
-    {
-      "id": "tappeto",
-      "x": 4,
-      "y": 1
-    },
-    {
-      "id": "tappeto",
-      "x": 6,
-      "y": 1
-    },
-    {
-      "id": "vaso",
-      "x": 1,
-      "y": 1
-    },
-    {
-      "id": "vaso",
-      "x": 10,
-      "y": 1
-    },
-    {
-      "id": "panca",
-      "x": 2,
-      "y": 4
-    },
-    {
-      "id": "panca",
-      "x": 5,
-      "y": 4
-    },
-    {
-      "id": "panca",
-      "x": 8,
-      "y": 4
-    },
-    {
-      "id": "panca",
-      "x": 2,
-      "y": 6
-    },
-    {
-      "id": "panca",
-      "x": 8,
-      "y": 6
-    }
+    {"id": "tappeto", "x": 5, "y": 1},
+    {"id": "tappeto", "x": 7, "y": 1},
+    {"id": "tappeto", "x": 9, "y": 1},
+    {"id": "tappeto", "x": 11, "y": 1},
+    {"id": "tappeto", "x": 13, "y": 1},
+    {"id": "tappeto", "x": 15, "y": 1},
+    {"id": "tappeto", "x": 17, "y": 1},
+    {"id": "tappeto", "x": 19, "y": 1},
+    {"id": "tappeto", "x": 5, "y": 2},
+    {"id": "tappeto", "x": 7, "y": 2},
+    {"id": "tappeto", "x": 9, "y": 2},
+    {"id": "tappeto", "x": 11, "y": 2},
+    {"id": "tappeto", "x": 13, "y": 2},
+    {"id": "tappeto", "x": 15, "y": 2},
+    {"id": "tappeto", "x": 17, "y": 2},
+    {"id": "tappeto", "x": 19, "y": 2},
+    {"id": "vaso", "x": 1, "y": 1},
+    {"id": "vaso", "x": 24, "y": 1},
+    {"id": "panca", "x": 1, "y": 6},
+    {"id": "panca", "x": 23, "y": 6},
+    {"id": "panca", "x": 1, "y": 8},
+    {"id": "panca", "x": 23, "y": 8},
+    {"id": "panca", "x": 1, "y": 10},
+    {"id": "panca", "x": 23, "y": 10},
+    {"id": "panca", "x": 1, "y": 12},
+    {"id": "panca", "x": 23, "y": 12},
+    {"id": "panca", "x": 1, "y": 14},
+    {"id": "panca", "x": 23, "y": 14}
   ],
   "nemici": [],
   "oggetti": []

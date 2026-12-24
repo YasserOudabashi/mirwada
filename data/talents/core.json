@@ -5,7 +5,7 @@
     {
       "id": "costituzione_robusta",
       "name": "Costituzione robusta",
-      "descrizione": "Sei sempre stato piu' solido degli altri.",
+      "descrizione": "Sei sempre stato più solido degli altri.",
       "name_i18n": "talent.costituzione_robusta",
       "descrizione_i18n": "talent.costituzione_robusta.desc",
       "tipo": "innato",
@@ -23,7 +23,7 @@
     {
       "id": "spirito_vivace",
       "name": "Spirito vivace",
-      "descrizione": "La tua spiritualita' si ricarica in fretta.",
+      "descrizione": "La tua spiritualità si ricarica in fretta.",
       "name_i18n": "talent.spirito_vivace",
       "descrizione_i18n": "talent.spirito_vivace.desc",
       "tipo": "innato",
@@ -42,7 +42,7 @@
     {
       "id": "figlio_della_notte",
       "name": "Figlio della notte",
-      "descrizione": "Le ore piccole non ti pesano piu': ci vedi meglio al buio.",
+      "descrizione": "Le ore piccole non ti pesano più: ci vedi meglio al buio.",
       "name_i18n": "talent.figlio_della_notte",
       "descrizione_i18n": "talent.figlio_della_notte.desc",
       "tipo": "acquisito",
@@ -51,7 +51,7 @@
     },
     {
       "id": "frugalita",
-      "name": "Frugalita'",
+      "name": "Frugalità",
       "descrizione": "Sei avanzato di Sequenza a denti stretti, senza pozioni.",
       "name_i18n": "talent.frugalita",
       "descrizione_i18n": "talent.frugalita.desc",
@@ -72,7 +72,7 @@
     {
       "id": "passo_lungo",
       "name": "Passo lungo",
-      "descrizione": "Hai camminato tanto: le gambe non ti tradiscono piu'.",
+      "descrizione": "Hai camminato tanto: le gambe non ti tradiscono più.",
       "name_i18n": "talent.passo_lungo",
       "descrizione_i18n": "talent.passo_lungo.desc",
       "tipo": "acquisito",
@@ -82,7 +82,7 @@
     {
       "id": "pollice_verde",
       "name": "Pollice verde",
-      "descrizione": "Il giardino ti rende: raccogli di piu' di quanto pianti.",
+      "descrizione": "Il giardino ti rende: raccogli di più di quanto pianti.",
       "name_i18n": "talent.pollice_verde",
       "descrizione_i18n": "talent.pollice_verde.desc",
       "tipo": "acquisito",
@@ -102,7 +102,7 @@
     {
       "id": "rito_spezzato",
       "name": "Rito spezzato",
-      "descrizione": "Hai lasciato a meta' abbastanza rituali da non temerne piu' il richiamo.",
+      "descrizione": "Hai lasciato a metà abbastanza rituali da non temerne più il richiamo.",
       "name_i18n": "talent.rito_spezzato",
       "descrizione_i18n": "talent.rito_spezzato.desc",
       "tipo": "acquisito",

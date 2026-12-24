@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interno_id": "mirwada_casa_mirco",
+  "stile": "casa",
+  "oggetti_casuali": "casa",
+  "mappa": [
+    "#########",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#########"
+  ],
+  "spawn": [4, 5],
+  "arredi": [
+    {"id": "camino", "x": 1, "y": 1},
+    {"id": "lampioni_scorta", "x": 4, "y": 1},
+    {"id": "letto", "x": 7, "y": 1},
+    {"id": "culla", "x": 6, "y": 3},
+    {"id": "tavolo", "x": 1, "y": 4},
+    {"id": "sgabello", "x": 3, "y": 4},
+    {"id": "tappeto", "x": 4, "y": 3}
+  ],
+  "nemici": [],
+  "oggetti": [],
+  "npcs": [{"x": 5, "y": 2, "npc_id": "npc_mirco", "momenti": ["notte_fonda"]}]
+}

@@ -62,38 +62,58 @@ func _process(delta: float) -> void:
 		_fascio.rotation += delta * TAU * float((_dati().get("faro", {}) as Dictionary).get("giri_al_minuto", 4.0)) / 60.0
 
 
-## Le case del blocco appena costruito: una su `probabilita` ha le finestre accese, sempre la stessa.
+## Le luci del blocco appena costruito: solo le finestre e le lanterne accese che si vedono nel disegno dell'edificio (mondo.json
+## sprite "luci"). Senza una fonte disegnata non c'e' luce (nota dell'utente del 2026-12-24).
 func _su_blocco(b: Vector2i) -> void:
 	var cfg: Dictionary = _dati().get("finestre", {})
 	if cfg.is_empty() or _per_blocco.has(b):
 		return
-	var lato: int = int(_mondo.get("BLOCCO"))
 	var tile: float = float(_mondo.get("tile"))
 	var luci: Array = []
-	for e in (_mondo.get("dati") as Dictionary).get("edifici", []):
-		var x: int = int(e[0])
-		var y: int = int(e[1])
-		if Vector2i(x / lato, y / lato) != b or not accesa(x, y):
+	var sprite: Dictionary = (_mondo.get("dati") as Dictionary).get("sprite", {})
+	for o in (_mondo.get("_oggetti_per_blocco") as Dictionary).get(b, []):
+		if not str(o[0]).begins_with("edificio_"):
 			continue
-		var s := _alone(str(cfg.get("colore", "#ffc46b")), float(cfg.get("raggio", 1.4)) * tile)
-		# davanti alla facciata: in mezzo alla casa, sulla riga piu' a sud del sedime
-		s.position = Vector2((x + float(e[2]) / 2.0) * tile, (y + float(e[3]) - 0.6) * tile)
-		s.modulate.a = _forza
-		_strato.add_child(s)
-		luci.append(s)
+		var base := Vector2(float(o[1]) * tile, float(o[2]) * tile)
+		var meta: Dictionary = sprite.get(str(o[0]), {})
+		for q in meta.get("luci", []):
+			if _mondo.call("coperto", base + Vector2(float(q[0]), -float(q[1])), base.y):      # la finestra e' dietro a qualcosa
+				continue
+			var s := _alone(str(cfg.get("colore", "#ffc46b")), float(cfg.get("raggio", 0.8)) * tile)
+			s.position = base + Vector2(float(q[0]), -float(q[1]))
+			s.modulate.a = _forza
+			_strato.add_child(s)
+			luci.append(s)
+	luci.append_array(_luci_di_scena(b, tile))
 	_per_blocco[b] = luci
+
+
+## I lampioni, i falo', i bracieri... del blocco (luce.json luci.scene: quali cose di data/world/scene.json fanno luce).
+func _luci_di_scena(b: Vector2i, tile: float) -> Array:
+	var scene: Dictionary = _dati().get("scene", {})
+	var out: Array = []
+	for o in (_mondo.get("_oggetti_per_blocco") as Dictionary).get(b, []):
+		var nome: String = str(o[0]).trim_prefix("scena_")
+		var cfg: Variant = scene.get(nome)
+		if not str(o[0]).begins_with("scena_") or not cfg is Dictionary:
+			continue
+		var base := Vector2(float(o[1]) * tile, float(o[2]) * tile)
+		for q in cfg.get("dove", []):
+			var p: Vector2 = base + Vector2(float(q[0]), -float(q[1]))
+			if _mondo.call("coperto", p, base.y):                 # la fiamma e' dietro a un tetto o a una chioma
+				continue
+			var s := _alone(str(cfg.get("colore", "#ffd98a")), float(cfg.get("raggio", 2.0)) * tile)
+			s.position = p
+			s.modulate.a = _forza
+			_strato.add_child(s)
+			out.append(s)
+	return out
 
 
 func _via_blocco(b: Vector2i) -> void:
 	for s in _per_blocco.get(b, []):
 		(s as Node).queue_free()
 	_per_blocco.erase(b)
-
-
-## La casa in (x, y) ha le finestre accese? Dipende solo dalla sua casella: stesse case a ogni partita.
-func accesa(x: int, y: int) -> bool:
-	var p: float = float((_dati().get("finestre", {}) as Dictionary).get("probabilita", 0.0))
-	return float(posmod(hash(Vector2i(x, y)), 1000)) / 1000.0 < p
 
 
 func luci_del_blocco(b: Vector2i) -> Array:

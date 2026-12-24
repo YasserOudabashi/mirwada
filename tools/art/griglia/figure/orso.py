@@ -1,5 +1,5 @@
 """L'orso bruno (fauna, specie `orso`), a griglia: grosso e pesante, gobba sulle spalle, orecchie tonde, muso chiaro
-col naso nero, zampe larghe. Da fermo annusa l'aria alzando il muso; in fuga corre goffo e dondolante."""
+col naso nero, zampe larghe. Si drizza in piedi e fiuta l'aria di qua e di la'; in fuga trotta goffo e dondolante."""
 import sys
 
 from . import _bestia
@@ -19,7 +19,12 @@ TESTA = {
              "Kttttbbbbb..", ".ttttbbbb...", "..bbbbbb...."],
 }
 B = dict(zampa=(3.0, 3.4, 1.5), corpo=(5.4, 6.6), coda="corta", muso=3, testa_dy=1)
-ANIM = _bestia.anim_fauna(giu=30, coda_su=30, balzo=1.5, raccolto=0.7, testa_alta=-20)
+SU = dict(_bestia.ritto(-74, zampe=(30, 20, -26), post=(8, 10, 14)), coda=(0, 0), testa_off=(0, 3.0, 6.5))
+ANIM = _bestia.fauna(
+    # si drizza in piedi e fiuta l'aria di qua e di la', le zampe che penzolano
+    idle=[dict(SU, testa=(-10, -26)), dict(SU, testa=(-24, 0), piega=-76, ant_l=(46, 20, -20)),
+          dict(SU, testa=(-10, 26), piega=-72), dict(SU, testa=(4, 0), piega=-68, ant_r=(46, 20, -20))],
+    fuga=_bestia.andatura("trotto", ampia=34, alza=60, alto=1.4, becco=12, coda=(20, 0), testa=12, dondola=26))
 
 
 def disegna(tela, v, g, posa):

@@ -361,7 +361,10 @@ def costruisci(dati, tr):
 
 # Le cose da testare (chiavi prova:<id>) mostrano la stessa scheda della cosa vera, piu' i dettagli dell'animazione:
 # richiesta dell'utente del 2026-11-23, "scrivi tutti i dettagli: oggetto, personaggio, animazione, animale".
-NPC_DI = {"rivale": "npc_aldo", "investigatore": "npc_doran", "guaritrice": "npc_vesna", "mercante": "npc_sidon"}
+NPC_DI = {"rivale": "npc_aldo", "investigatore": "npc_doran", "guaritrice": "npc_vesna", "mercante": "npc_sidon",
+          "amico": "npc_mirco", "archivista": "npc_ottavia", "contrabbandiere": "npc_bruno", "bambina": "npc_lena", "erborista": "npc_rosalba",
+          "fabbro": "npc_bram", "fabbro_b": "npc_fenwick", "mercante_b": "npc_greta", "scavatore": "npc_dario", "alchimista": "npc_orsolya",
+          "popolano_a": "npc_generic_01", "popolano_b": "npc_generic_02", "popolano_c": "npc_generic_03", "soglia": "npc_antagonista"}
 LUOGO_DI = {"cattedrale": "cattedrale", "faro": "faro", "dogana": "dogana", "museo": "museo", "cantiere_navale": "cantiere_navale",
             "casa_antica": "centro_antico", "casa_antica_pergola": "centro_antico", "casa_antica_loggia": "centro_antico",
             "bottega": "piazza_mercato", "bottega_pesce": "piazza_mercato", "bottega_speziale": "piazza_mercato",
@@ -373,7 +376,9 @@ QUANDO = {"idle": "quando sta fermo", "walk": "quando cammina", "dash": "quando 
           "death": "quando muore: l'ultimo fotogramma resta a terra", "cast": "quando lancia un'abilita'", "meditate": "quando medita",
           "interact": "quando tocca porte, leve o persone", "pickup": "quando raccoglie da terra", "drink": "quando beve", "ritual": "durante un rituale",
           "fly": "in volo", "sail": "in barca", "anticipo": "il segnale: subito prima di attaccare", "attack": "il colpo, dopo il segnale",
-          "stagger": "quando la sua postura si rompe o viene parato", "fuga": "quando scappa"}
+          "stagger": "quando la sua postura si rompe o viene parato", "fuga": "quando scappa",
+          "siede": "nelle prime fasi: sta seduto e non si muove", "siede_anticipo": "da seduto: il segnale se gli vai vicino", "siede_colpo": "da seduto: il colpo da vicino",
+          "siede_stagger": "da seduto: quando gli si rompe la postura"}
 
 
 def schede_prova(dati, INFO, add, abil):
@@ -401,6 +406,30 @@ def schede_prova(dati, INFO, add, abil):
     for asp in g2["personaggi"] + [{"id": "mercante"}]:
         copia("npc:" + NPC_DI[asp["id"]], "prova:" + asp["id"])
         animazioni(asp["id"], "personaggio")
+    for c in g2["compagni"] + g2["vestiti"]:             # US-8C31 e US-8C08: compagni, forme, equipaggiamento
+        k, cat = "prova:" + c["id"], c["cat"]
+        if c["id"].startswith("veste_"):
+            add(k, "Quando si vede", ["Appena lo equipaggi dal libro (zaino, Indosso), in tutte le sedici mosse. Una forma (gigante, arma di luce) lo copre finche' dura."])
+            animazioni(c["id"], cat)
+            continue
+        if cat == "pet":
+            p = next(x for x in j("data", "pets", "core.json")["pets"] if x["id"] == c["id"])
+            add(k, "Dove si trova", [f"{p['selvatico']['luogo'].replace('_', ' ')}: si doma con la pastura spirituale ({p['domabilita']:.0%} di riuscita)"])
+            add(k, "Cosa fa", [f"vita {p['hp_max']}, sale di Sequenza con l'affetto (soglia {p['avanzamento']['soglia_bond']})", *[f"dal legame {q['bond']}: {q['id'].replace('_', ' ')}" for q in p["comportamenti"]]])
+        else:
+            add(k, "Quando si vede", ["Finche' dura la forma, al posto di Enel, in tutte le sue mosse."])
+        animazioni(c["id"], cat)
+    for asp in g2["abitanti"] + g2["soglie"]:            # US-8C28: chi ha solo fermo e cammina
+        k = "prova:" + asp["id"]
+        copia("npc:" + NPC_DI.get(asp["id"], "npc_antagonista"), k)
+        if asp["id"].startswith("soglia_"):
+            a = next(x for x in j("data", "lore", "antagonisti.json")["antagonisti"] if x["aspetto"] == asp["id"])
+            add(k, "Cosa si dice di lui", [i["text"] for i in a["indizi"]])
+            add(k, "Quando si incontra", ["E' chi teneva la Sedia prima di te: compare nell'Atto III, uno solo per partita, quello del tuo Pathway."])
+        for nome in ("idle", "walk"):
+            a = anim["personaggio"][nome]
+            add(f"{k}_{nome}", "Quando si vede", [QUANDO.get(nome)])
+            add(f"{k}_{nome}", "Tempi", [f"{a['frames']} fotogrammi, {sum(a['durate_ms']) / 1000:.2f} secondi in tutto", "si ripete", "4 direzioni"])
     fauna = j("data", "world", "fauna.json")["specie"]
     fugge = {"vola": "vola via", "corre": "scappa correndo", "resta": "non scappa"}
     for asp in g2["animali"] + [{"id": "cervo"}]:
@@ -424,7 +453,26 @@ def schede_prova(dati, INFO, add, abil):
             add("boss:" + b["id"], f"Fase {i}", [f"da {fa['da'] * 100:.0f}% di vita", *c, f"arrivano {gr['quanti']} {gr['tipo'].replace('_', ' ')}" if gr else None])
     for asp in g2["boss"]:
         copia("boss:" + asp["id"], "prova:" + asp["id"])
-        animazioni(asp["id"], "nemico_base")
+        animazioni(asp["id"], "boss_" + asp["id"])
+        b = next(x for x in dati["boss"] if x["id"] == asp["id"])
+        q = b.get("quando") or {}
+        add("prova:" + asp["id"], "Dove e quando", [f"si trova a: {b['posato'].get('regione', '?').replace('_', ' ')}", "sempre" if not q else "solo: " + ", ".join(m.replace("_", " ") for m in q.get("momenti", [])) +
+            (" con la luna " + " o in ".join(q["lune"]) if q.get("lune") else "")])
+        for m in b["mosse"]:
+            k = f"prova:{asp['id']}_{m['anim']}"
+            fasi = b["fasi"]
+            da, a = m.get("dalla_fase", 0), m.get("fino_fase")
+            INFO.pop(k, None)
+            quando = "apre la fase: la fa una volta, appena ci entra" if m.get("peso") == 0 else f"dal {fasi[da]['da'] * 100:.0f}% di vita" + (f" fino al {fasi[a + 1]['da'] * 100:.0f}%" if a is not None and a + 1 < len(fasi) else " fino alla fine")
+            add(k, "Come funziona", [m["descrizione"]])
+            an = anim["boss_" + asp["id"]][m["anim"]]
+            fr = next(e["frame"] for e in an["eventi"] if e["evento"] == "colpo")
+            add(k, "Quando la usa", [quando, f"a distanza {m['distanza'][0]}-{m['distanza'][1]} unita' (32 = una casella)" if m.get("distanza") and m["distanza"][1] < 400 else "a qualunque distanza",
+                                     f"non la rifa' prima di {m['ricarica_s']} s, e mai due volte di fila" if m.get("ricarica_s") else None])
+            add(k, "Numeri", [f"danno {m['danno']}, sbilanciamento {m.get('stagger', 0)}" if m.get("danno") else None, f"il segnale dura {sum(an['durate_ms'][:fr]) / 1000:.2f} s prima del colpo",
+                              f"dopo resta scoperto {m.get('recupero_s', 0.9)} s", f"si cura del {m['cura'] * 100:.0f}% della vita, se non lo fermi" if m.get("cura") else None,
+                              f"se ti prende ti lascia: {dati['stati'][m['status']['id']]['nome'].lower()} per {m['status']['durata_s']} s" if m.get("status") else None,
+                              "non si para" if m.get("tell") == "wind_up_unblockable" else None])
     for o in g2["oggetti"]:
         copia("oggetto:" + o["id"], "prova:oggetto_" + o["id"])
     for e in dati["tecniche"]["effetti"]:
@@ -436,12 +484,19 @@ def schede_prova(dati, INFO, add, abil):
         add(k, "Fa danno ai nemici?", colpi or ["No: " + " ".join(spiega(p)[1] for p in prim)])
         copia("abilita:" + a["id"], k)
         add(k, "Come si usa", ["Libro, diagramma dei Pathway, «Abilita' nei tasti»: scegli uno dei quattro tasti (1-4), poi la lanci con quello."])
+    em = j("data", "world", "edifici_mondo.json")
+    dove_mon = {m["disegno"]: m["luogo"] for m in em["monumenti"]}
+    case_npc = {c["npc"]: c["luogo"] for c in em["case"]}
+    porta_di = {e.get("npc"): e["interno_id"] for f in (*glob.glob(os.path.join(DATA, "world", "layouts", "*.json")), os.path.join(DATA, "world", "campagna.json"))
+                for e in json.load(open(f, encoding="utf-8")).get("edifici", []) if e.get("npc")}
     for e in dati["edifici_prova"]:
         ed = e["id"].replace("edificio_", "")
-        lu = LUOGO_DI.get(ed)
-        add("prova:" + e["id"], "Dove andra'", [f"{lu.replace('_', ' ')} (Mirwada)" if lu else {"mulino": "villaggi della Valle", "capanna_paglia": "villaggi della Valle",
-                                                "torre_guardia": "Marche del Crepuscolo"}.get(ed, "da decidere"),
-                                                "Nel gioco c'e' ancora la casa di prima: questa ci va quando la approvi.",
-                                                f"grande {e['w'] / 64:.0f} caselle, alta {e['h'] / 64:.1f} a schermo"])
-        if lu:
+        lu = dove_mon.get(ed) or case_npc.get(ed) or LUOGO_DI.get(ed)
+        nel = ed in dove_mon or ed in case_npc
+        add("prova:" + e["id"], "Dov'e'", [lu.replace("_", " ") if lu else "da decidere", "E' gia' nel gioco." if nel else "Non e' nel gioco: al suo posto ci sono le case nuove della citta'.",
+                                           f"si entra: {porta_di[ed].replace('_', ' ')}" if ed in porta_di else None,
+                                           f"larga {max(1, round((e['w'] - 40) / 64))} caselle, alta {e['h'] / 64:.1f} a schermo"])
+        if ed in case_npc:
+            copia("npc:" + ed, "prova:" + e["id"])
+        if lu and ed not in case_npc:
             copia("luogo:" + lu, "prova:" + e["id"])

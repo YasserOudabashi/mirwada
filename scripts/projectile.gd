@@ -44,7 +44,7 @@ func setup(spec: Dictionary, posizione: Vector2, direzione: Vector2, caster: Nod
 	add_child(shape)
 	var vfx: Node = Engine.get_main_loop().root.get_node_or_null("Vfx")   # US-8B40: il disegno in volo
 	if vfx != null:
-		vfx.call("veste_proiettile", self, caster, _direzione)
+		vfx.call("veste_proiettile", self, caster, _direzione, origine)
 
 
 func _ready() -> void:
@@ -54,13 +54,13 @@ func _ready() -> void:
 func _su_area_entrata(area: Area2D) -> void:
 	if not area.has_method("subisci"):
 		return
-	if _caster != null and area.get_parent() == _caster:
+	if is_instance_valid(_caster) and area.get_parent() == _caster:
 		return  # non colpisce la hurtbox di chi l'ha lanciato
 	if is_instance_valid(_caster) and _caster.is_in_group("nemici") and area.get_parent().is_in_group("nemici"):
 		return  # US-1502: il tiro di un nemico non colpisce gli altri nemici
 	if not registra_colpo(area):
 		return
-	area.call("subisci", danno, 0.0, _caster, {"tag_danno": tag_danno})
+	area.call("subisci", danno, 0.0, _chi(), {"tag_danno": tag_danno})
 
 
 func _physics_process(delta: float) -> void:
@@ -85,9 +85,14 @@ func registra_colpo(bersaglio: Node) -> bool:
 	return true
 
 
+## Chi l'ha lanciato, se c'e' ancora (un nemico puo' essere morto o lontano quando il colpo arriva).
+func _chi() -> Node:
+	return _caster if is_instance_valid(_caster) else null
+
+
 ## Lo scoppio (US-8B40) e via.
 func _finisci() -> void:
 	var vfx: Node = Engine.get_main_loop().root.get_node_or_null("Vfx")
 	if vfx != null and is_inside_tree():
-		vfx.call("scoppio_proiettile", global_position, _caster, get_parent())
+		vfx.call("scoppio_proiettile", global_position, _chi(), get_parent(), origine)
 	queue_free()

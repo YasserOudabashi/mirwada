@@ -1,11 +1,12 @@
 """Lo scaricatore ubriaco del porto (nemico_base, aspetto scaricatore_ubriaco), a griglia: grosso e pesante,
 pelato, naso rosso, barba ispida, occhi lucidi, canottiera bianca macchiata sulla pancia, braccia nude con le
-cinghie, pantaloni di tela blu con le bretelle, una bottiglia verde rotta come arma. Scheletro e pose di Enel."""
+cinghie, pantaloni di tela blu con le bretelle, una bottiglia verde rotta come arma.
+Barcolla da fermo e quando cammina; si carica largo e tira una bottigliata che lo porta via con se'. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -25,7 +26,7 @@ S = dict(P.S, falde=0, sciarpa=False, fiale=False, busto="canotta", braccio="pel
          arma=dict(manico=3.4, guardia=0, lama=7.0, spessa=(2.0, 1.4), punta=1.4, rampa="vetro", elsa="vetro", metallo="vetro"))
 EXTRA = ()
 
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _mosse.SCARICATORE
 
 
 def disegna(tela, v, g, posa):

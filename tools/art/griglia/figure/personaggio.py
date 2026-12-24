@@ -115,11 +115,12 @@ S = {
 }
 
 
-def _due_mani(g, corpo=None):
-    """La mano sinistra sull'elsa, sotto la destra (spadone a due mani): il gomito si trova dalle due lunghezze del
+def _due_mani(g, corpo=None, presa=-2.0):
+    """La mano sinistra sull'arma, a `presa` pixel dalla destra lungo l'arma (-2: sotto, lo spadone; positivo: piu'
+    avanti, la balestra o un'asta): il gomito si trova dalle due lunghezze del
     braccio (due ossa), piegato verso il basso e in fuori."""
     d = g["arma_dir"]
-    meta = g["mano_r"] - d * 2.0
+    meta = g["mano_r"] + d * presa
     s = g["spalla_l"]
     a, b = (corpo or CORPO).m["braccio"], (corpo or CORPO).m["avambraccio"]
     v = meta - s
@@ -140,7 +141,7 @@ def disegna(tela, v, g, posa, st=None):
     st = st or sys.modules[__name__]
     R, M, TESTA, DOLORE, S = st.R, st.M, st.TESTA, getattr(st, "DOLORE", st.TESTA), st.S
     if posa.get("due_mani") and posa.get("arma_su", "mano") != "schiena":
-        _due_mani(g, st.CORPO)
+        _due_mani(g, st.CORPO, posa.get("presa_sx", -2.0))
     parti = []
     vis = v.lato_visibile()
     dietro = v.prof(g["bacino"] - np.array([0, 1.5, 0]))
@@ -177,7 +178,8 @@ def disegna(tela, v, g, posa, st=None):
 
     def busto():
         a, b = v.xy(g["bacino"] + g["su"] * 0.5), v.xy(g["collo"])
-        segmento(tela, a, b, S["larghezza"][0], S["larghezza"][1], R[S["busto"]], "busto", tappi=False, piatto=0.35)
+        q = S.get("profilo", 1.0) if v.dir in ("left", "right") else 1.0      # di profilo un busto largo e' piu' stretto
+        segmento(tela, a, b, S["larghezza"][0] * q, S["larghezza"][1] * q, R[S["busto"]], "busto", tappi=False, piatto=0.35)
         if v.dir == "down":                      # cappotto aperto: camicia scura, cintura con due fiale
             if S["camicia"]:
                 segmento(tela, (a[0], a[1] - 1), (b[0], b[1] + 1), 1.8, 2.0, R[S["camicia"]], "camicia", tappi=False)
@@ -206,6 +208,11 @@ def disegna(tela, v, g, posa, st=None):
             segmento(tela, v.xy(c), v.xy(z), 1.4, 1.2, R["sciarpa"], "sciarpa_coda", uniti=("sciarpa",))
         parti.append((v.prof(g["bacino"]) + 0.3, 1.5, coda))
 
+    if posa.get("testa_via"):                    # la testa staccata dal corpo (lo scheletro che crolla): (destra, avanti, su)
+        g["testa"] = np.array(posa["testa_via"], float) - g["su"] * S.get("testa_su", 4.5)
+    if posa.get("testa_off"):                    # la testa che ciondola, si china o si alza: (destra, avanti, su)
+        g["testa"] = g["testa"] + np.array(posa["testa_off"], float)
+
     def testa():
         x, y = v.xy(g["testa"] + g["su"] * S.get("testa_su", 4.5))
         facce = DOLORE if posa.get("faccia") == "dolore" else TESTA
@@ -223,6 +230,7 @@ def disegna(tela, v, g, posa, st=None):
             righe, gira = TESTA["up"], (2 if q == 2 else 0)
         elif v.dir == "down" and posa.get("piega", 0) >= 48:
             righe, gira = TESTA["up"], 0
+        gira = posa["testa_quarti"] if posa.get("testa_quarti") is not None else gira      # quarti di giro decisi a mano
         w, h = len(righe[0]), len(righe)
         if gira:
             w, h = h, w
@@ -232,7 +240,7 @@ def disegna(tela, v, g, posa, st=None):
     schiena = posa.get("arma_su", "mano") == "schiena"
     if schiena and S.get("fodero") == "fianco":  # al fianco sinistro, punta in giu' e indietro (stocco, sciabola)
         avanti = np.cross(g["su"], g["destra"])
-        d = -g["su"] * 0.7 - avanti * 0.75
+        d = -g["su"] * posa.get("fodero_giu", S.get("fodero_giu", 0.7)) - avanti * 0.75
         if posa.get("cade", 0) > 0:              # chi cade all'indietro: il fodero si stende a terra, non ci entra
             d[2] = max(d[2], -0.1)
         d /= np.linalg.norm(d)
@@ -244,7 +252,7 @@ def disegna(tela, v, g, posa, st=None):
         pomo = g["spalle_c"] + g["destra"] * 8.5 + g["su"] * 6.0 - avanti * 1.6
     elif posa.get("arma_a_terra"):               # caduta di mano (morte dei nemici): stesa a terra accanto al corpo
         d = np.array([0.25, -1.0, 0.0]) / np.hypot(0.25, 1.0)
-        pomo = np.array([8.0, S["arma"]["lama"] / 2, 0.6])
+        pomo = np.array([S["arma"].get("terra_x", 8.0), S["arma"]["lama"] / 2, 0.6])
     else:
         d = g["arma_dir"]
         pomo = g["mano_r"] - d * posa.get("presa", S["arma"].get("presa", 2.6))      # quanto manico sporge sotto la mano
@@ -331,6 +339,9 @@ def disegna(tela, v, g, posa, st=None):
 
     sangue = posa.get("sangue", 0)               # gocce che schizzano dal petto (hurt, death)
     if sangue:
+        rs = R["sangue"].toni                    # il colore del suo sangue (rosso, o l'azzurro delle anime)
+        SANGUE = {"r": rs[2], "R": rs[0], "p": colore("pink") if (rs[2] == colore("red")).all() else rs[2]}
+
         def gocce():
             c = g["spalle_c"] - g["su"] * 2.5
             for i, (dx, dz) in enumerate(((1.0, 0.6), (1.6, -0.2), (0.6, 1.2), (2.0, 0.4), (1.3, -0.8))):

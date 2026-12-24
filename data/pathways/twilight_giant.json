@@ -41,7 +41,7 @@
           "progresso": 0.35,
           "ripetibile": false,
           "descrizione_i18n": "acting.twilight_giant.tg_9_duello_puro",
-          "descrizione": "Sconfiggi 3 nemici senza usare abilita' Beyonder"
+          "descrizione": "Sconfiggi 3 nemici senza usare abilità Beyonder"
         },
         {
           "id": "tg_9_allenamento",
@@ -383,7 +383,7 @@
           "progresso": 0.35,
           "ripetibile": true,
           "descrizione_i18n": "acting.twilight_giant.tg_4_concoction",
-          "descrizione": "Prepara 10 concoction di qualita' alta"
+          "descrizione": "Prepara 10 concoction di qualità alta"
         },
         {
           "id": "tg_4_caccia",

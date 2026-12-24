@@ -11,6 +11,7 @@ una libreria jsonschema, cosi' che il comando giri ovunque senza pip install.
 Gli schema in data/schema/ restano la documentazione formale del formato.
 """
 
+import glob
 import json
 import os
 import re
@@ -905,7 +906,7 @@ def main():
                     err(f"data/forms.json [{fid}]: stat_modifiers['{k}'] non e' un numero")
             if all((v if isinstance(v, (int, float)) else 0) >= 0 for v in sm.values()):
                 err(f"data/forms.json [{fid}]: nessun trade-off negativo. Una forma non e' solo vantaggi.")
-        # US-8B50: l'aspetto di una forma e' un set di fogli del personaggio (tools/art/build_forme.py)
+        # US-8B50: l'aspetto di una forma e' un set di fogli del personaggio (tools/art/build_griglia.py --only gigante, arma_luce)
         asp = f.get("aspetto")
         if asp is not None:
             spec_anim = (load_json(os.path.join(DATA, "animations.json")) or {}).get("personaggio", {})
@@ -914,7 +915,7 @@ def main():
                     continue
                 if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_{asp}_{nome}.png")):
                     err(f"data/forms.json [{fid}]: aspetto '{asp}' senza assets/placeholder/personaggio_{asp}_{nome}.png "
-                        f"(python tools/art/build_forme.py)")
+                        f"(python tools/art/build_griglia.py --only gigante, arma_luce)")
     for rel, aid, fid in transform_forms:
         if fid not in forms:
             err(f"{rel} [{aid}]: transform punta a forma_id '{fid}' inesistente in data/forms.json")
@@ -1089,7 +1090,7 @@ def main():
     # --- animazioni ---
     anim_doc = load_json(os.path.join(DATA, "animations.json"))
     if anim_doc:
-        for cat in ("personaggio", "nemico_base", "pet"):
+        for cat in ["personaggio", "nemico_base", "pet"] + [c for c in anim_doc if c.startswith("boss_")]:
             for name, an in anim_doc.get(cat, {}).items():
                 if name.startswith("_"):
                     continue
@@ -1322,6 +1323,25 @@ def main():
     _mondo = os.path.join(ROOT, "assets", "world", "mondo.json")
     _mondo_doc = (load_json(_mondo) or {}) if os.path.isfile(_mondo) else None
     villaggi_mondo = (set(_mondo_doc.get("villaggi", {})) | set(_mondo_doc.get("luoghi", {}))) if _mondo_doc is not None else None
+    # US-8C14: la casa di ogni personaggio: un luogo o villaggio del mondo, e il disegno posato (tools/art/edifici_mondo.py)
+    case_npc = {}
+    for i, c in enumerate((load_json(os.path.join(DATA, "world", "edifici_mondo.json")) or {}).get("case", [])):
+        ctx = f"data/world/edifici_mondo.json case[{i}] '{c.get('npc')}'"
+        case_npc[c.get("npc")] = c
+        if villaggi_mondo is not None and c.get("luogo") not in villaggi_mondo:
+            err(f"{ctx}: luogo '{c.get('luogo')}' non e' un villaggio ne' un luogo di assets/world/mondo.json")
+        if _mondo_doc is not None and c.get("npc") not in _mondo_doc.get("case_npc", {}):
+            err(f"{ctx}: non e' posata in mondo.json: lancia tools/art/edifici_mondo.py")
+        for t in ("luminoso", "cupo"):
+            if _mondo_doc is not None and not os.path.isfile(os.path.join(ROOT, "assets", "world", t, "oggetti", f"edificio_{c.get('npc')}.png")):
+                err(f"{ctx}: manca il disegno {t}: lancia tools/art/edifici_mondo.py")
+    # US-8C13: le scene (data/world/scene.json): luoghi veri e disegni posati (tools/art/edifici_mondo.py)
+    for v in (load_json(os.path.join(DATA, "world", "scene.json")) or {}).get("luoghi", []):
+        if villaggi_mondo is not None and v.get("luogo") not in villaggi_mondo:
+            err(f"data/world/scene.json: luogo '{v.get('luogo')}' non e' un luogo di assets/world/mondo.json")
+        for nome in [c[0] for c in v.get("cose", [])] + list(v.get("sparsi", {}).get("quanti", {})):
+            if _mondo_doc is not None and f"scena_{nome}" not in _mondo_doc.get("sprite", {}):
+                err(f"data/world/scene.json: il disegno '{nome}' non c'e': tools/art/griglia/scena.py, poi tools/art/edifici_mondo.py")
     interni_npc_refs = []   # [(rel, iid, npc_id)] - risolti dopo il roster NPC, sotto
     interni_basi = set()    # gli interni con le stanze della base (US-8B20)
     if os.path.isdir(interni_dir):
@@ -1505,6 +1525,12 @@ def main():
                         f"(python tools/art/build_icone.py)")
         if _sez == "oggetti" and _k not in _items_tutti:
             err(f"data/ui/icone.json oggetti.{_k}: non e' un oggetto di data/items/")
+    for _iid in _ic.get("propri", []):                # US-8C17: gli oggetti col disegno loro
+        if _iid not in _items_tutti:
+            err(f"data/ui/icone.json propri: '{_iid}' non e' un oggetto di data/items/")
+        for _cart in ("", "cupo/"):
+            if not os.path.isfile(os.path.join(ROOT, "assets", "icone", "oggetti", "propri", f"{_cart}{_iid}.png")):
+                err(f"data/ui/icone.json propri: manca assets/icone/oggetti/propri/{_cart}{_iid}.png (python tools/art/build_griglia.py --oggetti)")
     for _iid in sorted(set(_items_tutti) - set(_ic.get("oggetti", {}))):
         err(f"data/ui/icone.json: l'oggetto '{_iid}' non ha l'icona (python tools/art/build_icone.py)")
 
@@ -1575,6 +1601,8 @@ def main():
                 if not iid or iid not in interni_ids:
                     err(f"{rel} [{rid}]: edifici[{i}].interno_id '{iid}' non esiste in "
                         f"data/world/interni/")
+                if "npc" in ed and ed["npc"] not in case_npc:
+                    err(f"{rel} [{rid}]: edifici[{i}].npc '{ed['npc']}' non ha una casa in data/world/edifici_mondo.json")
                 if "villaggio" in ed and villaggi_mondo is not None and ed["villaggio"] not in villaggi_mondo:
                     err(f"{rel} [{rid}]: edifici[{i}].villaggio '{ed['villaggio']}' non e' un villaggio ne' un luogo di "
                         f"assets/world/mondo.json")
@@ -1683,6 +1711,8 @@ def main():
             if not iid or iid not in interni_ids:
                 err(f"{rel}: edifici[{i}].interno_id '{iid}' non esiste in "
                     f"data/world/interni/")
+            if "npc" in ed and ed["npc"] not in case_npc:
+                err(f"{rel}: edifici[{i}].npc '{ed['npc']}' non ha una casa in data/world/edifici_mondo.json")
             if "villaggio" in ed and villaggi_mondo is not None and ed["villaggio"] not in villaggi_mondo:
                 err(f"{rel}: edifici[{i}].villaggio '{ed['villaggio']}' non e' un villaggio ne' un luogo di "
                     f"assets/world/mondo.json")
@@ -1811,6 +1841,11 @@ def main():
     item_rarities = set(l.get("id") for l in (rarity_doc or {}).get("livelli", []))
     es_doc = load_json(os.path.join(DATA, "schema", "equip_slots.json"))
     equip_tipi = set((es_doc or {}).get("tipi", []))
+    dis = (es_doc or {}).get("disegni", {})
+    for a in dis.get("arma", []):
+        for b in dis.get("armatura", []):
+            if (a, b) != (dis["arma"][0], dis["armatura"][0]) and not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_{a}_{b}_idle.png")):
+                err(f"data/schema/equip_slots.json: mancano i fogli di '{a}' + '{b}': python tools/art/build_equip.py")
     sig_doc = load_json(os.path.join(DATA, "schema", "sigillato_effect_types.json"))
     sigillato_tick_tipi = set((sig_doc or {}).get("tick", []))
     sigillato_tag_tipi = set((sig_doc or {}).get("tag", []))
@@ -1859,6 +1894,9 @@ def main():
                     if it.get("slot") not in equip_tipi:
                         err(f"{rel} [{iid}]: slot '{it.get('slot')}' non in equip_slots.tipi "
                             f"({sorted(equip_tipi)})")
+                    disegni = (es_doc or {}).get("disegni", {}).get(it.get("slot"))      # US-8C08: arma e armatura si vedono addosso
+                    if disegni is not None and it.get("disegno") not in disegni[1:]:
+                        err(f"{rel} [{iid}]: disegno '{it.get('disegno')}' non in equip_slots.disegni ({disegni[1:]})")
                     for k, v in (it.get("stat_modifiers") or {}).items():
                         if k not in known_item_stats:
                             err(f"{rel} [{iid}]: stat_modifiers ha una stat ignota '{k}'")
@@ -1957,6 +1995,106 @@ def main():
         if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", _foglio_t)):
             err(f"{_ctx}: aspetto '{_asp_t}' senza foglio assets/placeholder/{_foglio_t} (tools/art/build_nemici.py)")
 
+    # US-1508: le mosse dei boss (balance.json boss.<id>.mosse; vocabolario chiuso in data/schema/boss_moves.json)
+    _voc = load_json(os.path.join(DATA, "schema", "boss_moves.json")) or {}
+    _anim_boss = load_json(os.path.join(DATA, "animations.json")) or {}
+    _status_noti = (load_json(os.path.join(DATA, "status_effects.json")) or {}).get("statuses", {})
+    _status_noti = set(_status_noti) if isinstance(_status_noti, dict) else {s.get("id") for s in _status_noti}
+    _tag_danno = set((load_json(os.path.join(DATA, "tags.json")) or {}).get("tags", [])) | {"fisico", "veleno"}
+    _tell_noti = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("telegraph", {}))
+
+    # US-1507: i nemici sparsi (data/world/nemici_sparsi.json): tipi, zone, luoghi, momenti veri; e ogni tipo si incontra da qualche parte
+    _ns_rel = "data/world/nemici_sparsi.json"
+    _ns = load_json(os.path.join(DATA, "world", "nemici_sparsi.json")) or {}
+    _tipi = {k for k in ((load_json(os.path.join(DATA, "balance.json")) or {}).get("nemici_tipi") or {}) if not k.startswith("_")}
+    _md = (load_json(_mondo_path) if os.path.isfile(_mondo_path := os.path.join(ROOT, "assets", "world", "mondo.json")) else None) or {}
+    _mom = set((load_json(os.path.join(DATA, "schema", "time.json")) or {}).get("momenti", []))
+    _regioni = set(_md.get("regioni", []))
+    _sotto = {v[2] for v in _md.get("sottosuolo", {}).get("ingressi", {}).values()}
+    _posti = set(_md.get("luoghi", {})) | set(_md.get("villaggi", {})) | set(_md.get("sottosuolo", {}).get("ingressi", {}))
+    _visti = set()
+    _gruppi = [(g, f"zona {z.get('zona')}") for k in ("zone", "sottosuolo") for z in _ns.get(k, []) for g in z.get("gruppi", [])] + [(g, f"luogo {g.get('luogo')}") for g in _ns.get("luoghi", [])]
+    for k, ok in (("zone", _regioni), ("sottosuolo", _sotto)):
+        for z in _ns.get(k, []):
+            if _md and z.get("zona") not in ok:
+                err(f"{_ns_rel}: zona '{z.get('zona')}' non e' in {k}")
+            if not 0 < z.get("probabilita", 0) <= 1:
+                err(f"{_ns_rel} [{z.get('zona')}]: probabilita deve essere in (0, 1]")
+    for g, ctx in _gruppi:
+        if ctx.startswith("luogo") and _md and g.get("luogo") not in _posti:
+            err(f"{_ns_rel}: {ctx} non e' in assets/world/mondo.json")
+        if not isinstance(g.get("sequenza"), int) or not 0 <= g["sequenza"] <= 9:
+            err(f"{_ns_rel} [{ctx}]: sequenza 0-9")
+        for m in g.get("momenti", []):
+            if m not in _mom:
+                err(f"{_ns_rel} [{ctx}]: momento '{m}' non e' in data/schema/time.json")
+        for c in g.get("chi", []) or [None]:
+            if not (isinstance(c, list) and len(c) == 3 and c[0] in _tipi and 1 <= c[1] <= c[2]):
+                err(f"{_ns_rel} [{ctx}]: chi deve essere [[tipo di balance.json, da, a], ...]: {c}")
+            else:
+                _visti.add(c[0])
+    for f in glob.glob(os.path.join(DATA, "world", "layouts", "*.json")) + glob.glob(os.path.join(DATA, "world", "interni", "*.json")) + [os.path.join(DATA, "world", "campagna.json")]:
+        _visti |= {n.get("tipo") for n in (load_json(f) or {}).get("nemici", [])}
+    _visti |= {n.get("tipo") for n in (load_json(os.path.join(DATA, "world", "boss_sparsi.json")) or {}).get("boss", [])}
+    for t in sorted(_tipi - _visti):
+        err(f"{_ns_rel}: il tipo di nemico '{t}' non si incontra da nessuna parte")
+    # US-1515: i boss sparsi nel mondo (data/world/boss_sparsi.json) e quando compaiono (balance.json boss.<id>.quando)
+    _tempo = load_json(os.path.join(DATA, "schema", "time.json")) or {}
+    _luoghi_m = (load_json(os.path.join(ROOT, "assets", "world", "mondo.json")) or {}).get("luoghi", {})
+    for n in (load_json(os.path.join(DATA, "world", "boss_sparsi.json")) or {}).get("boss", []):
+        if n.get("luogo") not in _luoghi_m or n.get("tipo") not in nemici_tipi or n.get("boss") not in (balance.get("boss") or {}):
+            err(f"data/world/boss_sparsi.json [{n.get('boss')}]: luogo, tipo o boss che non esiste")
+
+    def _valida_mosse(ctx, bid, bd):
+        q = bd.get("quando", {})
+        if any(m not in _tempo.get("momenti", []) for m in q.get("momenti", [])) or any(f not in _tempo.get("fasi_lunari", []) for f in q.get("lune", [])):
+            err(f"{ctx}: 'quando' fuori da data/schema/time.json")
+        anims = _anim_boss.get(f"boss_{bid}", {})
+        if bd.get("mosse") and not anims:
+            err(f"{ctx}: ha mosse ma non la sua figura (data/animations.json, categoria boss_{bid})")
+        ids = [m.get("id") for m in bd.get("mosse", [])]
+        for f in bd.get("fasi", []):
+            for v in (f.get("anim") or {}).values():
+                if v not in anims:
+                    err(f"{ctx}: la fase usa l'animazione '{v}' che boss_{bid} non ha")
+            if f.get("mossa") is not None and f["mossa"] not in ids:
+                err(f"{ctx}: la fase si apre con la mossa '{f['mossa']}' che non c'e'")
+            if f.get("lascia") and not os.path.isfile(os.path.join(ROOT, "assets", "vfx", f"{f['lascia']}.png")):
+                err(f"{ctx}: la fase lascia '{f['lascia']}' che non ha il foglio in assets/vfx")
+        if len(ids) != len(set(ids)):
+            err(f"{ctx}: due mosse con lo stesso id")
+        for m in bd.get("mosse", []):
+            c = f"{ctx} mossa [{m.get('id')}]"
+            if set(m) - set(_voc.get("campi_mossa", [])):
+                err(f"{c}: campi fuori vocabolario {sorted(set(m) - set(_voc.get('campi_mossa', [])))}")
+            an = anims.get(m.get("anim"), {})
+            if not an or not any(e.get("evento") == "colpo" for e in an.get("eventi", [])):
+                err(f"{c}: l'animazione '{m.get('anim')}' non c'e' in boss_{bid} o non ha l'evento 'colpo'")
+            if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"boss_{bid}_{m.get('anim')}.png")):
+                err(f"{c}: manca il foglio assets/placeholder/boss_{bid}_{m.get('anim')}.png (tools/art/build_griglia.py)")
+            if m.get("tag_danno") and m["tag_danno"] not in _tag_danno:
+                err(f"{c}: tag_danno '{m['tag_danno']}' fuori da data/tags.json")
+            if m.get("tell") not in _tell_noti:
+                err(f"{c}: tell '{m.get('tell')}' fuori da audio.json telegraph")
+            if m.get("salto") not in (None, *_voc.get("salti", [])):
+                err(f"{c}: salto '{m.get('salto')}' fuori vocabolario")
+            if m.get("status") and m["status"].get("id") not in _status_noti:
+                err(f"{c}: status '{m['status'].get('id')}' fuori da status_effects.json")
+            if m.get("evoca") and m["evoca"].get("tipo") not in nemici_tipi:
+                err(f"{c}: evoca '{m['evoca'].get('tipo')}' fuori da nemici_tipi")
+            if not m.get("zone") and not any(m.get(k) for k in ("cura", "evoca", "salto")):
+                err(f"{c}: non fa niente (nessuna zona, cura, evocazione o salto)")
+            for z in m.get("zone", []):
+                forma = _voc.get("forme", {}).get(z.get("forma"))
+                if forma is None or z.get("dove") not in _voc.get("dove", {}):
+                    err(f"{c}: zona con forma '{z.get('forma')}' o posto '{z.get('dove')}' fuori vocabolario")
+                    continue
+                if set(z) - set(_voc.get("campi_zona", [])) or any(k not in z for k in forma["obbligatori"]):
+                    err(f"{c}: zona {z.get('forma')} con campi sconosciuti o senza {forma['obbligatori']}")
+                ef = z.get("effetto")
+                if ef and not os.path.isfile(os.path.join(ROOT, "assets", "vfx", f"{ef.get('sprite')}.png")):
+                    err(f"{c}: manca il foglio assets/vfx/{ef.get('sprite')}.png (build_griglia.py --mosse)")
+
     # US-1505: i boss (balance.json boss; il nome lo controlla R-12): fasi a soglie che scendono da 1.0, cfg con chiavi di nemico_base
     # (piu' comportamento, mai volo), gregari di un tipo vero, arena con raggio e colore
     boss_dati = {k: v for k, v in (_bal_nemici.get("boss", {}) or {}).items() if not k.startswith("_")}
@@ -1977,6 +2115,8 @@ def main():
         _ar = _bd.get("arena", {})
         if float(_ar.get("raggio", 0)) <= 0 or not re.fullmatch(r"#[0-9a-fA-F]{6}", str(_ar.get("colore", ""))):
             err(f"{_ctx}: arena senza raggio o colore #rrggbb")
+
+        _valida_mosse(_ctx, _bid, _bd)
 
     def _controlla_tipo(rel, nm):
         if nm.get("boss") is not None and nm["boss"] not in boss_dati:
@@ -2118,8 +2258,14 @@ def main():
     for _k in ("finestre", "faro"):
         if not _colore_ok((_luci.get(_k) or {}).get("colore")):
             err(f"{_luce_rel}: luci.{_k}.colore deve essere un colore #rrggbb")
-    if not (0 <= (_luci.get("finestre") or {}).get("probabilita", -1) <= 1):
-        err(f"{_luce_rel}: luci.finestre.probabilita deve essere fra 0 e 1")
+    _scene_note = set((load_json(os.path.join(ROOT, "assets", "world", "mondo.json")) or {}).get("sprite", {})) if os.path.isfile(os.path.join(ROOT, "assets", "world", "mondo.json")) else None
+    for _k, _v in (_luci.get("scene") or {}).items():
+        if _k.startswith("_"):
+            continue
+        if _scene_note is not None and f"scena_{_k}" not in _scene_note:
+            err(f"{_luce_rel}: luci.scene.{_k} non e' una cosa di data/world/scene.json")
+        if not _colore_ok(_v.get("colore")) or not isinstance(_v.get("raggio"), (int, float)) or not _v.get("dove") or any(len(_q) != 2 for _q in _v["dove"]):
+            err(f"{_luce_rel}: luci.scene.{_k} vuole colore, raggio e dove [[x, su], ...]")
     for _tema in ("luminoso", "cupo"):
         _per = (_luce.get("momenti", {}) or {}).get(_tema, {})
         for _m in sorted(_momenti_luce):
@@ -3198,6 +3344,24 @@ def main():
                         if _larg % _fr:
                             err(f"data/vfx.json [primitive_vfx.{name}]: assets/vfx/{_sp}.png non e' fatto di {_fr} "
                                 f"frame (python tools/art/build_vfx.py)")
+        # US-8C17: il disegno unico di un'abilita' vera, col suo foglio
+        _abil = {a.get("id") for _f in glob.glob(os.path.join(DATA, "abilities", "*.json")) for a in (load_json(_f) or {}).get("abilities", [])}
+        for _aid, _e in vfx.get("abilita_vfx", {}).items():
+            if _aid.startswith("_"):
+                continue
+            if _aid != "attacco_pesante" and _aid not in _abil:
+                err(f"data/vfx.json [abilita_vfx.{_aid}]: non e' un'abilita' di data/abilities/")
+            if "sprite" in _e and _e.get("dove") not in ("corpo", "davanti", "verso", "nemico"):
+                err(f"data/vfx.json [abilita_vfx.{_aid}]: dove dev'essere corpo, davanti, verso o nemico")
+            _pr = _e.get("proiettile") or {}
+            for _sp, _fr in ((_e.get("sprite"), _e.get("frames")), (_pr.get("sprite"), _pr.get("frames")), ((_pr.get("scoppio") or {}).get("sprite"), (_pr.get("scoppio") or {}).get("frames"))):
+                _png = os.path.join(ROOT, "assets", "vfx", f"{_sp}.png")
+                if _sp and not os.path.isfile(_png):
+                    err(f"data/vfx.json [abilita_vfx.{_aid}]: manca assets/vfx/{_sp}.png (python tools/art/build_griglia.py --effetti)")
+                elif _sp:
+                    with open(_png, "rb") as _fh:
+                        if not isinstance(_fr, int) or _fr <= 0 or struct.unpack(">I", _fh.read(24)[16:20])[0] % _fr:
+                            err(f"data/vfx.json [abilita_vfx.{_aid}]: {_sp}.png non e' fatto di {_fr} frame")
         # US-8B40b: il feedback del colpo usa i momenti di audio.json combat_feedback e ha il suo foglio
         _cf = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("combat_feedback", {}))
         for _nome, _fb in vfx.get("feedback_colpo", {}).items():

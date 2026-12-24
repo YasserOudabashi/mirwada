@@ -13,7 +13,7 @@
   "steps": [
     {
       "id": "s1",
-      "desc": "Dai una mano al porto di notte: li' qualcuno sa dove finiscono le carte.",
+      "desc": "Dai una mano al porto di notte: lì qualcuno sa dove finiscono le carte.",
       "desc_i18n": "quest.q_ottavia_02.s1",
       "completamento": {
         "tipo": "evento",

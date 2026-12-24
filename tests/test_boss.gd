@@ -88,6 +88,8 @@ func test_ogni_boss_sta_in_un_layout_e_ha_tre_o_quattro_fasi() -> void:
 		for n in (_gd().call("get_layout", str((reg as Dictionary)["id"])) as Dictionary).get("nemici", []):
 			if (n as Dictionary).has("boss"):
 				posati[str(n["boss"])] = int(posati.get(str(n["boss"]), 0)) + 1
+	for n in _gd().call("get_boss_sparsi"):                       # US-1515: quelli che stanno in un luogo del mondo
+		posati[str(n["boss"])] = int(posati.get(str(n["boss"]), 0)) + 1
 	var n_boss := 0
 	for id in boss:
 		if str(id).begins_with("_"):
@@ -96,7 +98,7 @@ func test_ogni_boss_sta_in_un_layout_e_ha_tre_o_quattro_fasi() -> void:
 		assert_eq(int(posati.get(id, 0)), 1, "%s e' posato una volta" % id)
 		var nf: int = ((boss[id] as Dictionary)["fasi"] as Array).size()
 		assert_true(nf == 3 or nf == 4, "%s ha 3 o 4 fasi (%d)" % [id, nf])
-	assert_eq(n_boss, 6, "i sei boss decisi dall'utente")
+	assert_eq(n_boss - (_gd().call("get_boss_sparsi") as Array).size(), 6, "i sei boss decisi dall'utente, piu' quelli sparsi")
 
 
 func test_un_boss_battuto_non_torna() -> void:
@@ -111,3 +113,24 @@ func test_un_boss_battuto_non_torna() -> void:
 	if not prima:
 		(ws.get("_presi") as Array).erase("boss:burattinaio")
 	_fine()
+
+
+func test_un_boss_di_notte_c_e_solo_di_notte_e_con_la_sua_luna() -> void:
+	var ts: Node = _root().get_node("TimeSystem")
+	var luna: String = str(ts.get("_fase_corrente"))
+	var e: Node2D = preload("res://scenes/enemy.tscn").instantiate()
+	e.set("tipo", "alfiere_spettrale")
+	preload("res://scripts/boss.gd").monta(e, {"boss": "figura_nera"})
+	_root().add_child(e)
+	var b: Node = e.get_node("Boss")
+	ts.call("forza_momento", "notte_fonda")
+	ts.set("_fase_corrente", "nuova")
+	assert_true(bool(b.call("compare")), "notte senza luna: c'e'")
+	ts.set("_fase_corrente", "piena")
+	assert_false(bool(b.call("compare")), "con la luna piena no")
+	ts.set("_fase_corrente", "nuova")
+	ts.call("forza_momento", "mezzogiorno")
+	assert_false(bool(b.call("compare")), "e di giorno nemmeno")
+	ts.call("libera_momento")
+	ts.set("_fase_corrente", luna)
+	e.free()

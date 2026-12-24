@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "_comment": "La storia di Mirwada (2026-12-23). Un'idea sola tiene insieme tutto: dieci persone si sedettero su dieci Sedie per tenere chiusa una porta, e lasciarono indietro le loro Ancore. I boss SONO quelle Ancore: da qui vengono il loro aspetto, le loro mosse e quello che lasciano. I testi stanno in data/i18n/it.json (lore.*). Regola: nessun testo nomina una Sequenza (fog of war); la storia di un boss o di un nemico si legge dopo averlo battuto.",
+  "capitoli": [
+    {
+      "id": "nebbia",
+      "titolo_i18n": "lore.capitolo.nebbia.titolo",
+      "testo_i18n": "lore.capitolo.nebbia.testo"
+    },
+    {
+      "id": "dieci",
+      "titolo_i18n": "lore.capitolo.dieci.titolo",
+      "testo_i18n": "lore.capitolo.dieci.testo"
+    },
+    {
+      "id": "ancore",
+      "titolo_i18n": "lore.capitolo.ancore.titolo",
+      "testo_i18n": "lore.capitolo.ancore.testo"
+    },
+    {
+      "id": "abbandono",
+      "titolo_i18n": "lore.capitolo.abbandono.titolo",
+      "testo_i18n": "lore.capitolo.abbandono.testo"
+    },
+    {
+      "id": "regola",
+      "titolo_i18n": "lore.capitolo.regola.titolo",
+      "testo_i18n": "lore.capitolo.regola.testo"
+    },
+    {
+      "id": "enel",
+      "titolo_i18n": "lore.capitolo.enel.titolo",
+      "testo_i18n": "lore.capitolo.enel.testo"
+    },
+    {
+      "id": "libro",
+      "titolo_i18n": "lore.capitolo.libro.titolo",
+      "testo_i18n": "lore.capitolo.libro.testo"
+    },
+    {
+      "id": "atto1",
+      "titolo_i18n": "lore.capitolo.atto1.titolo",
+      "testo_i18n": "lore.capitolo.atto1.testo"
+    },
+    {
+      "id": "atto2",
+      "titolo_i18n": "lore.capitolo.atto2.titolo",
+      "testo_i18n": "lore.capitolo.atto2.testo"
+    },
+    {
+      "id": "atto3",
+      "titolo_i18n": "lore.capitolo.atto3.titolo",
+      "testo_i18n": "lore.capitolo.atto3.testo"
+    },
+    {
+      "id": "verita",
+      "titolo_i18n": "lore.capitolo.verita.titolo",
+      "testo_i18n": "lore.capitolo.verita.testo"
+    },
+    {
+      "id": "finali",
+      "titolo_i18n": "lore.capitolo.finali.titolo",
+      "testo_i18n": "lore.capitolo.finali.testo"
+    }
+  ],
+  "sedie": [
+    {
+      "pathway_id": "twilight_giant",
+      "dovere_i18n": "lore.sedia.twilight_giant.dovere",
+      "ancora": "gigante_sul_trono",
+      "testo_i18n": "lore.sedia.twilight_giant.testo"
+    },
+    {
+      "pathway_id": "death",
+      "dovere_i18n": "lore.sedia.death.dovere",
+      "ancora": "custode_senza_nome",
+      "testo_i18n": "lore.sedia.death.testo"
+    },
+    {
+      "pathway_id": "darkness",
+      "dovere_i18n": "lore.sedia.darkness.dovere",
+      "ancora": "figura_nera",
+      "testo_i18n": "lore.sedia.darkness.testo"
+    },
+    {
+      "pathway_id": "moon",
+      "dovere_i18n": "lore.sedia.moon.dovere",
+      "ancora": "ammiraglia_vuota",
+      "testo_i18n": "lore.sedia.moon.testo"
+    },
+    {
+      "pathway_id": "mother",
+      "dovere_i18n": "lore.sedia.mother.dovere",
+      "ancora": "madre_delle_radici",
+      "testo_i18n": "lore.sedia.mother.testo"
+    },
+    {
+      "pathway_id": "hermit",
+      "dovere_i18n": "lore.sedia.hermit.dovere",
+      "ancora": "archivista_capo",
+      "testo_i18n": "lore.sedia.hermit.testo"
+    },
+    {
+      "pathway_id": "paragon",
+      "dovere_i18n": "lore.sedia.paragon.dovere",
+      "ancora": "re_dei_ratti",
+      "testo_i18n": "lore.sedia.paragon.testo"
+    },
+    {
+      "pathway_id": "door",
+      "dovere_i18n": "lore.sedia.door.dovere",
+      "ancora": "belva_dei_moli",
+      "testo_i18n": "lore.sedia.door.testo"
+    },
+    {
+      "pathway_id": "error",
+      "dovere_i18n": "lore.sedia.error.dovere",
+      "ancora": "coccodrillo_rapper",
+      "testo_i18n": "lore.sedia.error.testo"
+    },
+    {
+      "pathway_id": "fool",
+      "dovere_i18n": "lore.sedia.fool.dovere",
+      "ancora": "burattinaio",
+      "testo_i18n": "lore.sedia.fool.testo"
+    }
+  ],
+  "ancore": {
+    "re_dei_ratti": {
+      "titolo_i18n": "lore.ancora.re_dei_ratti.titolo",
+      "chi_era_i18n": "lore.ancora.re_dei_ratti.chi_era",
+      "aspetta_i18n": "lore.ancora.re_dei_ratti.aspetta",
+      "lascia_i18n": "lore.ancora.re_dei_ratti.lascia",
+      "frase_i18n": "lore.ancora.re_dei_ratti.frase"
+    },
+    "madre_delle_radici": {
+      "titolo_i18n": "lore.ancora.madre_delle_radici.titolo",
+      "chi_era_i18n": "lore.ancora.madre_delle_radici.chi_era",
+      "aspetta_i18n": "lore.ancora.madre_delle_radici.aspetta",
+      "lascia_i18n": "lore.ancora.madre_delle_radici.lascia",
+      "frase_i18n": "lore.ancora.madre_delle_radici.frase"
+    },
+    "archivista_capo": {
+      "titolo_i18n": "lore.ancora.archivista_capo.titolo",
+      "chi_era_i18n": "lore.ancora.archivista_capo.chi_era",
+      "aspetta_i18n": "lore.ancora.archivista_capo.aspetta",
+      "lascia_i18n": "lore.ancora.archivista_capo.lascia",
+      "frase_i18n": "lore.ancora.archivista_capo.frase"
+    },
+    "custode_senza_nome": {
+      "titolo_i18n": "lore.ancora.custode_senza_nome.titolo",
+      "chi_era_i18n": "lore.ancora.custode_senza_nome.chi_era",
+      "aspetta_i18n": "lore.ancora.custode_senza_nome.aspetta",
+      "lascia_i18n": "lore.ancora.custode_senza_nome.lascia",
+      "frase_i18n": "lore.ancora.custode_senza_nome.frase"
+    },
+    "gigante_sul_trono": {
+      "titolo_i18n": "lore.ancora.gigante_sul_trono.titolo",
+      "chi_era_i18n": "lore.ancora.gigante_sul_trono.chi_era",
+      "aspetta_i18n": "lore.ancora.gigante_sul_trono.aspetta",
+      "lascia_i18n": "lore.ancora.gigante_sul_trono.lascia",
+      "frase_i18n": "lore.ancora.gigante_sul_trono.frase"
+    },
+    "burattinaio": {
+      "titolo_i18n": "lore.ancora.burattinaio.titolo",
+      "chi_era_i18n": "lore.ancora.burattinaio.chi_era",
+      "aspetta_i18n": "lore.ancora.burattinaio.aspetta",
+      "lascia_i18n": "lore.ancora.burattinaio.lascia",
+      "frase_i18n": "lore.ancora.burattinaio.frase"
+    },
+    "figura_nera": {
+      "titolo_i18n": "lore.ancora.figura_nera.titolo",
+      "chi_era_i18n": "lore.ancora.figura_nera.chi_era",
+      "aspetta_i18n": "lore.ancora.figura_nera.aspetta",
+      "lascia_i18n": "lore.ancora.figura_nera.lascia",
+      "frase_i18n": "lore.ancora.figura_nera.frase"
+    },
+    "ammiraglia_vuota": {
+      "titolo_i18n": "lore.ancora.ammiraglia_vuota.titolo",
+      "chi_era_i18n": "lore.ancora.ammiraglia_vuota.chi_era",
+      "aspetta_i18n": "lore.ancora.ammiraglia_vuota.aspetta",
+      "lascia_i18n": "lore.ancora.ammiraglia_vuota.lascia",
+      "frase_i18n": "lore.ancora.ammiraglia_vuota.frase"
+    },
+    "belva_dei_moli": {
+      "titolo_i18n": "lore.ancora.belva_dei_moli.titolo",
+      "chi_era_i18n": "lore.ancora.belva_dei_moli.chi_era",
+      "aspetta_i18n": "lore.ancora.belva_dei_moli.aspetta",
+      "lascia_i18n": "lore.ancora.belva_dei_moli.lascia",
+      "frase_i18n": "lore.ancora.belva_dei_moli.frase"
+    },
+    "coccodrillo_rapper": {
+      "titolo_i18n": "lore.ancora.coccodrillo_rapper.titolo",
+      "chi_era_i18n": "lore.ancora.coccodrillo_rapper.chi_era",
+      "aspetta_i18n": "lore.ancora.coccodrillo_rapper.aspetta",
+      "lascia_i18n": "lore.ancora.coccodrillo_rapper.lascia",
+      "frase_i18n": "lore.ancora.coccodrillo_rapper.frase"
+    }
+  },
+  "nemici": {
+    "tagliaborse": "lore.nemico.tagliaborse",
+    "scaricatore_ubriaco": "lore.nemico.scaricatore_ubriaco",
+    "guardia_corrotta": "lore.nemico.guardia_corrotta",
+    "devoto_fuori_controllo": "lore.nemico.devoto_fuori_controllo",
+    "contrabbandiere_balestra": "lore.nemico.contrabbandiere_balestra",
+    "belva_dei_moli": "lore.nemico.belva_dei_moli",
+    "soldato_caduto": "lore.nemico.soldato_caduto",
+    "alfiere_spettrale": "lore.nemico.alfiere_spettrale",
+    "corvo_della_battaglia": "lore.nemico.corvo_della_battaglia",
+    "ombra_strisciante": "lore.nemico.ombra_strisciante",
+    "colosso_arrugginito": "lore.nemico.colosso_arrugginito",
+    "capitano_senza_riposo": "lore.nemico.capitano_senza_riposo",
+    "lupo_della_luna": "lore.nemico.lupo_della_luna",
+    "germoglio_spinoso": "lore.nemico.germoglio_spinoso",
+    "guardiana_delle_radici": "lore.nemico.guardiana_delle_radici",
+    "sciame_di_spore": "lore.nemico.sciame_di_spore",
+    "cervo_corna_rosse": "lore.nemico.cervo_corna_rosse",
+    "madre_dei_lupi": "lore.nemico.madre_dei_lupi",
+    "scrivano_di_carta": "lore.nemico.scrivano_di_carta",
+    "automa_custode": "lore.nemico.automa_custode",
+    "lettore_proibito": "lore.nemico.lettore_proibito",
+    "glifo_vivente": "lore.nemico.glifo_vivente",
+    "bibliotecario_muto": "lore.nemico.bibliotecario_muto",
+    "custode_del_sapere": "lore.nemico.custode_del_sapere",
+    "maschera_senza_volto": "lore.nemico.maschera_senza_volto",
+    "viandante_delle_porte": "lore.nemico.viandante_delle_porte",
+    "marionetta_del_teatro": "lore.nemico.marionetta_del_teatro",
+    "ladro_di_tempo": "lore.nemico.ladro_di_tempo",
+    "il_doppio": "lore.nemico.il_doppio",
+    "ratto_delle_fogne": "lore.nemico.ratto_delle_fogne",
+    "melma": "lore.nemico.melma",
+    "scheletro_catacombe": "lore.nemico.scheletro_catacombe",
+    "pipistrello_cieco": "lore.nemico.pipistrello_cieco",
+    "custode_della_cripta": "lore.nemico.custode_della_cripta",
+    "granchio_corazzato": "lore.nemico.granchio_corazzato",
+    "pirata_naufrago": "lore.nemico.pirata_naufrago",
+    "gabbiano_ladro": "lore.nemico.gabbiano_ladro",
+    "voce_dell_acqua": "lore.nemico.voce_dell_acqua",
+    "barca_fantasma": "lore.nemico.barca_fantasma",
+    "coccodrillo_rapper": "lore.nemico.coccodrillo_rapper",
+    "brigante": "lore.nemico.brigante"
+  },
+  "npc": {
+    "npc_mirco": {
+      "nome_i18n": "lore.npc.mirco.nome",
+      "storia_i18n": "lore.npc.mirco.storia",
+      "casa_i18n": "lore.npc.mirco.casa"
+    },
+    "npc_sidon": {
+      "nome_i18n": "lore.npc.sidon.nome",
+      "storia_i18n": "lore.npc.sidon.storia",
+      "casa_i18n": "lore.npc.sidon.casa"
+    },
+    "npc_vesna": {
+      "nome_i18n": "lore.npc.vesna.nome",
+      "storia_i18n": "lore.npc.vesna.storia",
+      "casa_i18n": "lore.npc.vesna.casa"
+    },
+    "npc_aldo": {
+      "nome_i18n": "lore.npc.aldo.nome",
+      "storia_i18n": "lore.npc.aldo.storia",
+      "casa_i18n": "lore.npc.aldo.casa"
+    },
+    "npc_ottavia": {
+      "nome_i18n": "lore.npc.ottavia.nome",
+      "storia_i18n": "lore.npc.ottavia.storia",
+      "casa_i18n": "lore.npc.ottavia.casa"
+    },
+    "npc_bruno": {
+      "nome_i18n": "lore.npc.bruno.nome",
+      "storia_i18n": "lore.npc.bruno.storia",
+      "casa_i18n": "lore.npc.bruno.casa"
+    },
+    "npc_lena": {
+      "nome_i18n": "lore.npc.lena.nome",
+      "storia_i18n": "lore.npc.lena.storia",
+      "casa_i18n": "lore.npc.lena.casa"
+    },
+    "npc_doran": {
+      "nome_i18n": "lore.npc.doran.nome",
+      "storia_i18n": "lore.npc.doran.storia",
+      "casa_i18n": "lore.npc.doran.casa"
+    },
+    "npc_rosalba": {
+      "nome_i18n": "lore.npc.rosalba.nome",
+      "storia_i18n": "lore.npc.rosalba.storia",
+      "casa_i18n": "lore.npc.rosalba.casa"
+    },
+    "npc_bram": {
+      "nome_i18n": "lore.npc.bram.nome",
+      "storia_i18n": "lore.npc.bram.storia",
+      "casa_i18n": "lore.npc.bram.casa"
+    },
+    "npc_fenwick": {
+      "nome_i18n": "lore.npc.fenwick.nome",
+      "storia_i18n": "lore.npc.fenwick.storia",
+      "casa_i18n": "lore.npc.fenwick.casa"
+    },
+    "npc_greta": {
+      "nome_i18n": "lore.npc.greta.nome",
+      "storia_i18n": "lore.npc.greta.storia",
+      "casa_i18n": "lore.npc.greta.casa"
+    },
+    "npc_orsolya": {
+      "nome_i18n": "lore.npc.orsolya.nome",
+      "storia_i18n": "lore.npc.orsolya.storia",
+      "casa_i18n": "lore.npc.orsolya.casa"
+    },
+    "npc_dario": {
+      "nome_i18n": "lore.npc.dario.nome",
+      "storia_i18n": "lore.npc.dario.storia",
+      "casa_i18n": "lore.npc.dario.casa"
+    },
+    "npc_antagonista": {
+      "nome_i18n": "lore.npc.antagonista.nome",
+      "storia_i18n": "lore.npc.antagonista.storia"
+    }
+  }
+}

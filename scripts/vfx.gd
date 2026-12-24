@@ -28,6 +28,30 @@ func _ready() -> void:
 		eng.ability_executed.connect(_su_abilita)
 
 
+## US-1508: l'effetto di una mossa di boss dove cade la sua zona. e: {sprite, frames, fps, gira, a_terra} dalla zona dei
+## dati. I fogli mossa_* (tools/art/griglia/effetti_boss.py) hanno gia' i loro colori: niente rampa del Pathway.
+func effetto_mossa(e: Dictionary, dove: Vector2, verso: float, madre: Node) -> void:
+	var tex: Texture2D = _foglio(str(e.get("sprite", "")))
+	if tex == null or madre == null:
+		return
+	var s := Sprite2D.new()
+	s.texture = tex
+	s.hframes = maxi(1, int(e.get("frames", 1)))
+	s.scale = Vector2(0.5, 0.5)
+	s.rotation = verso
+	s.flip_v = absf(angle_difference(0.0, verso)) > PI / 2.0 + 0.01      # verso sinistra non sta a testa in giu'
+	var h: float = float(tex.get_height())
+	if bool(e.get("gira", false)):                        # una striscia: comincia dal punto e va nel suo verso
+		s.offset = Vector2(float(tex.get_width()) / s.hframes / 2.0, 0)
+	elif not bool(e.get("a_terra", false)):               # in piedi: la base del disegno sta sul punto
+		s.offset = Vector2(0, -h / 2.0 + 12.0)
+	if bool(e.get("sotto", false)):                       # sta per terra: sotto chi ci cammina
+		s.z_index = -3
+	madre.add_child(s)
+	s.global_position = dove + Vector2(0, -0.5 if bool(e.get("a_terra", false)) else 0.5)
+	_anima(s, false, 1.0 / maxf(1.0, float(e.get("fps", 12.0))))
+
+
 func _su_abilita(ability_id: String, caster: Node, result: Dictionary) -> void:
 	var gd: Node = get_node_or_null("/root/GameData")
 	if gd == null or caster == null:
@@ -36,6 +60,17 @@ func _su_abilita(ability_id: String, caster: Node, result: Dictionary) -> void:
 	if ability.is_empty():
 		return
 	var pal: Dictionary = gd.call("get_vfx_palette", _pathway_di(caster))
+
+	var proprio: Dictionary = gd.call("get_ability_vfx", ability_id)      # US-8C17: il disegno unico dell'abilita'
+	if proprio.has("sprite"):
+		var chi: Variant = result.get("bersaglio")
+		for entry in result.get("effects", []):
+			if typeof(entry) == TYPE_DICTIONARY and bool((entry as Dictionary).get("su_bersaglio", false)):
+				chi = (entry as Dictionary).get("nodo", chi)
+		gioca_propria(proprio, caster, pal, chi if is_instance_valid(chi) and chi is Node2D else null)
+		_overlay_call("impatto")
+		_nero_se_serve(gd, ability)
+		return
 
 	# Un effetto per primitiva eseguita (result.effects, nell'ordine dei dati). US-8B44b: con su "bersaglio" nei dati
 	# e la primitiva caduta sul nemico (su_bersaglio), il foglio va su di lui.
@@ -56,17 +91,63 @@ func _su_abilita(ability_id: String, caster: Node, result: Dictionary) -> void:
 		if bool(pv.get("impact_frame", false)):
 			_overlay_call("impatto")
 
-	# nero di scena per le abilita' di Sequenza bassa
+	_nero_se_serve(gd, ability)
+
+
+## Nero di scena per le abilita' di Sequenza bassa.
+func _nero_se_serve(gd: Node, ability: Dictionary) -> void:
 	var trigger: Array = gd.call("get_vfx", "nero_di_scena").get("trigger", [])
 	if trigger.has("abilita_sequenza_max_4") and _sequenza_di(ability) <= 4:
 		_nero(gd)
 
 
+## US-8C17: il disegno unico di un'abilita' (data/vfx.json abilita_vfx): cella di 64 a mezza grandezza, col colore del
+## Pathway. dove: corpo, davanti (in piedi, specchiato a sinistra), verso (girato con lo sguardo), nemico.
+func gioca_propria(pv: Dictionary, caster: Node, pal: Dictionary, bersaglio: Node2D = null) -> void:
+	if not (caster is Node2D) or (caster as Node2D).get_parent() == null:
+		return
+	var tex: Texture2D = _foglio(str(pv.get("sprite", "")))
+	if tex == null:
+		return
+	var facing: Vector2 = caster.call("get_facing") if caster.has_method("get_facing") else Vector2.DOWN
+	var e := _effetto(tex, int(pv.get("frames", 1)), pal, true)
+	e.set_meta("proprio", true)
+	var dove: String = str(pv.get("dove", "corpo"))
+	if dove == "nemico" and bersaglio == null:                # l'abilita' non dice su chi e' caduta: il nemico che ha davanti
+		var eng: Node = get_node_or_null("/root/AbilityEngine")
+		bersaglio = eng.call("bersaglio_di", caster) as Node2D if eng != null else null
+	if dove == "nemico" and bersaglio != null:
+		bersaglio.add_child(e)
+		e.offset = Vector2(0, -24.0)
+		_anima(e, false, 1.0 / maxf(1.0, float(pv.get("fps", FPS_PROPRIO))))
+		return
+	var spinta := Vector2.ZERO
+	match dove:
+		"verso":
+			e.rotation = facing.angle()
+			e.flip_v = facing.x < -0.1                      # verso sinistra non sta a testa in giu'
+			spinta = facing * 10.0
+		"davanti", "nemico":
+			e.flip_h = facing.x < -0.1
+			spinta = facing * (22.0 if absf(facing.x) > 0.5 else 16.0)
+	e.offset = Vector2(0, 0.0 if dove == "verso" else -20.0)
+	(caster as Node2D).get_parent().add_child(e)
+	e.global_position = (caster as Node2D).global_position + spinta + Vector2(0, -12.0 if dove == "verso" else 0.5)
+	_anima(e, false, 1.0 / maxf(1.0, float(pv.get("fps", FPS_PROPRIO))))
+
+
+const FPS_PROPRIO := 11.0                   # gli effetti unici hanno 6-8 frame: circa 0.7 secondi
+
+
 ## Il VFX di una primitiva per un caster con la sua palette, anche fuori dalle abilita' (l'attacco base del
 ## giocatore usa il fendente di melee_arc).
-func gioca_per(tipo: String, caster: Node) -> void:
+func gioca_per(tipo: String, caster: Node, propria: String = "") -> void:
 	var gd: Node = get_node_or_null("/root/GameData")
 	if gd == null or caster == null:
+		return
+	var suo: Dictionary = gd.call("get_ability_vfx", propria) if not propria.is_empty() else {}
+	if suo.has("sprite"):
+		gioca_propria(suo, caster, gd.call("get_vfx_palette", _pathway_di(caster)))
 		return
 	var pv: Dictionary = gd.call("get_primitive_vfx", tipo)
 	if not pv.is_empty():
@@ -125,9 +206,9 @@ func gioca_primitiva(_tipo: String, caster: Node, pv: Dictionary, pal: Dictionar
 
 
 ## US-8B40: il proiettile in volo porta il suo foglio (ciclo), girato nella direzione di tiro.
-func veste_proiettile(proiettile: Node2D, caster: Node, direzione: Vector2) -> void:
+func veste_proiettile(proiettile: Node2D, caster: Node, direzione: Vector2, ability_id: String = "") -> void:
 	var gd: Node = get_node_or_null("/root/GameData")
-	var pv: Dictionary = gd.call("get_primitive_vfx", "projectile") if gd != null else {}
+	var pv: Dictionary = _proiettile_di(gd, ability_id)
 	var tex: Texture2D = _foglio(str(pv.get("sprite", "")))
 	if tex == null:
 		return
@@ -137,10 +218,18 @@ func veste_proiettile(proiettile: Node2D, caster: Node, direzione: Vector2) -> v
 	_anima(e, true)
 
 
+## Il foglio del proiettile: quello dell'abilita' (abilita_vfx.<id>.proiettile, US-8C17) o quello comune.
+func _proiettile_di(gd: Node, ability_id: String) -> Dictionary:
+	if gd == null:
+		return {}
+	var suo: Variant = (gd.call("get_ability_vfx", ability_id) as Dictionary).get("proiettile")
+	return suo if suo is Dictionary else gd.call("get_primitive_vfx", "projectile")
+
+
 ## Lo scoppio quando il proiettile colpisce o finisce la gittata (primitive_vfx.projectile.scoppio).
-func scoppio_proiettile(posizione: Vector2, caster: Node, madre: Node) -> void:
+func scoppio_proiettile(posizione: Vector2, caster: Node, madre: Node, ability_id: String = "") -> void:
 	var gd: Node = get_node_or_null("/root/GameData")
-	var pv: Dictionary = gd.call("get_primitive_vfx", "projectile") if gd != null else {}
+	var pv: Dictionary = _proiettile_di(gd, ability_id)
 	var sc: Dictionary = pv.get("scoppio", {}) if pv.get("scoppio") is Dictionary else {}
 	var tex: Texture2D = _foglio(str(sc.get("sprite", "")))
 	if tex == null or madre == null:
@@ -238,7 +327,7 @@ func _anima(e: Sprite2D, ciclo: bool, passo: float = VITA_FRAME) -> void:
 	for k in range(1, e.hframes):
 		t.tween_interval(passo)
 		t.tween_callback(e.set.bind("frame", k))
-		if k == 1 and not ciclo:
+		if k == 1 and not ciclo and e.material != null:
 			t.tween_callback((e.material as ShaderMaterial).set_shader_parameter.bind("lampo", 0.0))
 	t.tween_interval(passo)
 	t.tween_callback(e.set.bind("frame", 0) if ciclo else e.queue_free)

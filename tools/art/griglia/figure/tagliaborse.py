@@ -1,11 +1,12 @@
 """Il tagliaborse dei bassifondi (nemico_base, aspetto tagliaborse), a griglia: magro e svelto, cappuccio grigio
 scuro calato sulla fronte, fazzoletto nero sul naso, occhi gialli furbi, giubba di cuoio rattoppata, pantaloni scuri,
-piedi fasciati, coltello corto curvo. Scheletro e pose di Enel, pezzi suoi."""
+piedi fasciati, coltello corto curvo. Sta accucciato
+e fa roteare il coltello; colpisce con un affondo basso, in allungo. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -25,7 +26,7 @@ S = dict(P.S, falde=0, sciarpa=False, fiale=False, busto="giubba", braccio="giub
          arma=dict(manico=2.4, guardia=1.0, lama=7.5, spessa=(1.2, 0.8), punta=1.6, rampa="lama", elsa="cuoio", metallo="lama"))
 EXTRA = ()
 
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _mosse.TAGLIABORSE
 
 
 def disegna(tela, v, g, posa):

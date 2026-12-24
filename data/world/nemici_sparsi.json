@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "_comment": "US-1507: ogni tipo di nemico dove dice la sua storia (data/lore/storia.json). 'zone': per ogni blocco di mondo (16 caselle) che si costruisce attorno al giocatore si tira se metterci un gruppo (probabilita, seme = il blocco: tornando ci sono gli stessi) e quale (peso). zona = una regione, oppure in 'sottosuolo' il tipo dell'ingresso piu' vicino. chi = [[tipo, da, a], ...]. 'luoghi': gruppi fissi attorno a un luogo o villaggio di mondo.json (o un ingresso del sottosuolo). momenti = quando ci sono (senza: sempre). bottino_di = la regione che da' le sue tabelle di oggetti alla morte. Chi muore torna dopo torna_dopo_giorni giorni. Niente a meno di lontano_dai_villaggi caselle da un villaggio. Lo legge scripts/world/nemici_sparsi.gd.",
+  "torna_dopo_giorni": 1,
+  "lontano_dai_villaggi": 13,
+  "zone": [
+    {"zona": "terra_di_mezzo", "probabilita": 0.16, "bottino_di": "mirwada", "gruppi": [
+      {"chi": [["brigante", 2, 3]], "sequenza": 9, "peso": 4},
+      {"chi": [["lupo_della_luna", 2, 3]], "sequenza": 9, "peso": 3, "momenti": ["crepuscolo", "notte_fonda"]},
+      {"chi": [["contrabbandiere_balestra", 1, 2]], "sequenza": 9, "peso": 1},
+      {"chi": [["corvo_della_battaglia", 1, 2]], "sequenza": 9, "peso": 1}
+    ]},
+    {"zona": "valle_madre", "probabilita": 0.24, "bottino_di": "valle_madre", "gruppi": [
+      {"chi": [["germoglio_spinoso", 2, 3]], "sequenza": 9, "peso": 4},
+      {"chi": [["sciame_di_spore", 1, 2]], "sequenza": 9, "peso": 3},
+      {"chi": [["lupo_della_luna", 2, 4]], "sequenza": 9, "peso": 3, "momenti": ["crepuscolo", "notte_fonda"]},
+      {"chi": [["cervo_corna_rosse", 1, 1]], "sequenza": 8, "peso": 2},
+      {"chi": [["guardiana_delle_radici", 1, 1], ["germoglio_spinoso", 1, 2]], "sequenza": 8, "peso": 1},
+      {"chi": [["madre_dei_lupi", 1, 1], ["lupo_della_luna", 2, 2]], "sequenza": 7, "peso": 1, "momenti": ["notte_fonda"]}
+    ]},
+    {"zona": "marche_crepuscolo", "probabilita": 0.26, "bottino_di": "marche_crepuscolo", "gruppi": [
+      {"chi": [["soldato_caduto", 2, 4]], "sequenza": 8, "peso": 4},
+      {"chi": [["corvo_della_battaglia", 2, 3]], "sequenza": 8, "peso": 3},
+      {"chi": [["alfiere_spettrale", 1, 1], ["soldato_caduto", 2, 3]], "sequenza": 7, "peso": 2},
+      {"chi": [["ombra_strisciante", 1, 2]], "sequenza": 7, "peso": 2, "momenti": ["crepuscolo", "notte_fonda"]},
+      {"chi": [["colosso_arrugginito", 1, 1]], "sequenza": 6, "peso": 1},
+      {"chi": [["capitano_senza_riposo", 1, 1], ["soldato_caduto", 1, 2]], "sequenza": 6, "peso": 1}
+    ]},
+    {"zona": "archivio_sepolto", "probabilita": 0.24, "bottino_di": "archivio_sepolto", "gruppi": [
+      {"chi": [["scrivano_di_carta", 2, 3]], "sequenza": 8, "peso": 4},
+      {"chi": [["glifo_vivente", 2, 3]], "sequenza": 7, "peso": 3},
+      {"chi": [["automa_custode", 1, 2]], "sequenza": 7, "peso": 2},
+      {"chi": [["lettore_proibito", 1, 1], ["glifo_vivente", 1, 1]], "sequenza": 7, "peso": 2},
+      {"chi": [["bibliotecario_muto", 1, 1]], "sequenza": 6, "peso": 2},
+      {"chi": [["custode_del_sapere", 1, 1]], "sequenza": 6, "peso": 1}
+    ]},
+    {"zona": "frontiera_porte", "probabilita": 0.3, "bottino_di": "frontiera_porte", "gruppi": [
+      {"chi": [["marionetta_del_teatro", 2, 4]], "sequenza": 6, "peso": 4},
+      {"chi": [["maschera_senza_volto", 2, 3]], "sequenza": 6, "peso": 3},
+      {"chi": [["viandante_delle_porte", 1, 2]], "sequenza": 5, "peso": 3},
+      {"chi": [["ladro_di_tempo", 1, 1]], "sequenza": 5, "peso": 2},
+      {"chi": [["il_doppio", 1, 1]], "sequenza": 5, "peso": 1}
+    ]}
+  ],
+  "sottosuolo": [
+    {"zona": "fogne", "probabilita": 0.5, "bottino_di": "mirwada", "gruppi": [
+      {"chi": [["ratto_delle_fogne", 3, 5]], "sequenza": 9, "peso": 5},
+      {"chi": [["melma", 1, 3]], "sequenza": 9, "peso": 4},
+      {"chi": [["tagliaborse", 1, 2]], "sequenza": 9, "peso": 1}
+    ]},
+    {"zona": "catacombe", "probabilita": 0.45, "bottino_di": "marche_crepuscolo", "gruppi": [
+      {"chi": [["scheletro_catacombe", 2, 4]], "sequenza": 8, "peso": 4},
+      {"chi": [["pipistrello_cieco", 2, 4]], "sequenza": 8, "peso": 3},
+      {"chi": [["custode_della_cripta", 1, 1], ["scheletro_catacombe", 1, 2]], "sequenza": 7, "peso": 2},
+      {"chi": [["ombra_strisciante", 1, 2]], "sequenza": 7, "peso": 1}
+    ]},
+    {"zona": "grotte", "probabilita": 0.42, "bottino_di": "valle_madre", "gruppi": [
+      {"chi": [["pipistrello_cieco", 3, 4]], "sequenza": 8, "peso": 3},
+      {"chi": [["sciame_di_spore", 1, 2], ["germoglio_spinoso", 1, 2]], "sequenza": 8, "peso": 3},
+      {"chi": [["melma", 2, 3]], "sequenza": 8, "peso": 2},
+      {"chi": [["granchio_corazzato", 1, 2]], "sequenza": 8, "peso": 2}
+    ]},
+    {"zona": "miniere", "probabilita": 0.42, "bottino_di": "mirwada", "gruppi": [
+      {"chi": [["brigante", 2, 3]], "sequenza": 8, "peso": 3},
+      {"chi": [["pipistrello_cieco", 2, 3]], "sequenza": 8, "peso": 3},
+      {"chi": [["scaricatore_ubriaco", 1, 2]], "sequenza": 8, "peso": 1},
+      {"chi": [["colosso_arrugginito", 1, 1]], "sequenza": 7, "peso": 1}
+    ]},
+    {"zona": "citta_sotterranea", "probabilita": 0.5, "bottino_di": "archivio_sepolto", "gruppi": [
+      {"chi": [["glifo_vivente", 2, 3]], "sequenza": 6, "peso": 3},
+      {"chi": [["automa_custode", 1, 2]], "sequenza": 6, "peso": 3},
+      {"chi": [["bibliotecario_muto", 1, 2]], "sequenza": 6, "peso": 2}
+    ]}
+  ],
+  "luoghi": [
+    {"luogo": "bassifondi", "chi": [["tagliaborse", 2, 3]], "sequenza": 9, "scostamento": [5, 3], "momenti": ["notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "quartiere_operaio", "chi": [["tagliaborse", 2, 2]], "sequenza": 9, "scostamento": [-6, 6], "momenti": ["notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "cantiere_navale", "chi": [["scaricatore_ubriaco", 2, 2]], "sequenza": 9, "scostamento": [2, -4], "momenti": ["crepuscolo", "notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "dogana", "chi": [["guardia_corrotta", 2, 2]], "sequenza": 9, "scostamento": [-6, 3], "momenti": ["notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "cattedrale", "chi": [["devoto_fuori_controllo", 1, 2]], "sequenza": 8, "scostamento": [-8, 1], "momenti": ["notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "diga_foranea", "chi": [["contrabbandiere_balestra", 2, 3]], "sequenza": 9, "scostamento": [-8, 1], "momenti": ["crepuscolo", "notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "diga_foranea", "chi": [["gabbiano_ladro", 2, 3]], "sequenza": 9, "scostamento": [6, 0], "momenti": ["alba", "mezzogiorno"], "bottino_di": "mirwada"},
+    {"luogo": "cimitero", "chi": [["scheletro_catacombe", 2, 3]], "sequenza": 9, "scostamento": [-12, 6], "momenti": ["notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "cimitero", "chi": [["ombra_strisciante", 1, 2]], "sequenza": 8, "scostamento": [12, 6], "momenti": ["notte_fonda"], "bottino_di": "mirwada"},
+    {"luogo": "campo_di_battaglia", "chi": [["soldato_caduto", 3, 4], ["alfiere_spettrale", 1, 1]], "sequenza": 8, "scostamento": [-9, -5], "bottino_di": "marche_crepuscolo"},
+    {"luogo": "campo_di_battaglia", "chi": [["corvo_della_battaglia", 3, 3]], "sequenza": 8, "scostamento": [10, 6], "bottino_di": "marche_crepuscolo"},
+    {"luogo": "soglia_del_crepuscolo", "chi": [["soldato_caduto", 2, 3]], "sequenza": 8, "scostamento": [9, 2], "bottino_di": "marche_crepuscolo"},
+    {"luogo": "grotte_di_marea", "chi": [["granchio_corazzato", 2, 3]], "sequenza": 8, "scostamento": [-9, -7], "bottino_di": "valle_madre"},
+    {"luogo": "rovine_del_boss", "chi": [["glifo_vivente", 2, 3]], "sequenza": 7, "scostamento": [8, 6], "bottino_di": "archivio_sepolto"},
+    {"luogo": "villaggio_pirati", "chi": [["pirata_naufrago", 2, 3]], "sequenza": 8, "scostamento": [10, 12], "bottino_di": "mirwada"},
+    {"luogo": "isola_pirati", "chi": [["pirata_naufrago", 3, 4]], "sequenza": 8, "scostamento": [2, 4], "bottino_di": "mirwada"},
+    {"luogo": "isola_pirati", "chi": [["gabbiano_ladro", 2, 3]], "sequenza": 8, "scostamento": [-12, -7], "bottino_di": "mirwada"},
+    {"luogo": "isola_relitto", "chi": [["voce_dell_acqua", 2, 2]], "sequenza": 7, "scostamento": [12, 6], "bottino_di": "mirwada"},
+    {"luogo": "isola_relitto", "chi": [["barca_fantasma", 1, 1]], "sequenza": 6, "scostamento": [-13, 9], "bottino_di": "mirwada"},
+    {"luogo": "isola_rovine", "chi": [["automa_custode", 1, 2], ["glifo_vivente", 2, 2]], "sequenza": 6, "scostamento": [6, 5], "bottino_di": "archivio_sepolto"},
+    {"luogo": "isola_ghiacciata", "chi": [["ombra_strisciante", 2, 2]], "sequenza": 7, "scostamento": [8, 6], "bottino_di": "marche_crepuscolo"},
+    {"luogo": "isola_ghiacciata", "chi": [["pirata_naufrago", 2, 3]], "sequenza": 7, "scostamento": [-10, 5], "bottino_di": "mirwada"},
+    {"luogo": "isola_mostro", "chi": [["melma", 3, 4]], "sequenza": 7, "scostamento": [7, 6], "bottino_di": "valle_madre"},
+    {"luogo": "isola_mostro", "chi": [["cervo_corna_rosse", 1, 2]], "sequenza": 6, "scostamento": [-9, 3], "bottino_di": "valle_madre"},
+    {"luogo": "isola_vulcanica", "chi": [["colosso_arrugginito", 1, 2]], "sequenza": 6, "scostamento": [7, -4], "bottino_di": "marche_crepuscolo"},
+    {"luogo": "isola_tropicale", "chi": [["granchio_corazzato", 3, 3]], "sequenza": 8, "scostamento": [10, 8], "bottino_di": "valle_madre"},
+    {"luogo": "isola_boss", "chi": [["il_doppio", 1, 1]], "sequenza": 5, "scostamento": [0, 5], "bottino_di": "frontiera_porte"},
+    {"luogo": "scoglio_faro", "chi": [["gabbiano_ladro", 3, 4]], "sequenza": 8, "scostamento": [3, 3], "bottino_di": "mirwada"},
+    {"luogo": "isolotto_1", "chi": [["pirata_naufrago", 1, 2]], "sequenza": 8, "scostamento": [5, 3], "bottino_di": "mirwada"},
+    {"luogo": "isolotto_2", "chi": [["voce_dell_acqua", 1, 2]], "sequenza": 7, "scostamento": [4, 1], "bottino_di": "mirwada"},
+    {"luogo": "isolotto_3", "chi": [["lettore_proibito", 1, 1]], "sequenza": 7, "scostamento": [4, 0], "bottino_di": "archivio_sepolto"},
+    {"luogo": "isolotto_4", "chi": [["granchio_corazzato", 2, 2]], "sequenza": 7, "scostamento": [5, 4], "bottino_di": "valle_madre"},
+    {"luogo": "isolotto_5", "chi": [["ladro_di_tempo", 1, 1]], "sequenza": 6, "scostamento": [4, 4], "bottino_di": "frontiera_porte"},
+    {"luogo": "isolotto_6", "chi": [["cervo_corna_rosse", 1, 1]], "sequenza": 7, "scostamento": [4, -4], "bottino_di": "valle_madre"},
+    {"luogo": "isola_nuova_20", "chi": [["sciame_di_spore", 2, 2], ["germoglio_spinoso", 2, 2]], "sequenza": 7, "scostamento": [5, 4], "bottino_di": "valle_madre"}
+  ]
+}

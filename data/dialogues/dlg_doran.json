@@ -46,7 +46,7 @@
           "goto": "n3"
         },
         {
-          "text": "Sai gia' tutto, Doran. Diciamolo ad alta voce.",
+          "text": "Sai già tutto, Doran. Diciamolo ad alta voce.",
           "text_i18n": "dialogue.doran.n1.affronta",
           "condizioni": [
             {
@@ -111,11 +111,11 @@
     },
     "n4": {
       "speaker": "npc_doran",
-      "text": "Lo so da mesi. Ho un fascicolo col tuo nome e dentro non c'e' un reato, solo cose che un uomo non dovrebbe saper fare. Non l'ho consegnato. Dimmi una cosa sola: il giorno che di te non resta niente, devo venire io a fermarti?",
+      "text": "Lo so da mesi. Ho un fascicolo col tuo nome e dentro non c'è un reato, solo cose che un uomo non dovrebbe saper fare. Non l'ho consegnato. Dimmi una cosa sola: il giorno che di te non resta niente, devo venire io a fermarti?",
       "text_i18n": "dialogue.doran.n4",
       "choices": [
         {
-          "text": "Si'. Se arrivo a quel punto, vieni tu.",
+          "text": "Sì. Se arrivo a quel punto, vieni tu.",
           "text_i18n": "dialogue.doran.n4.patto",
           "condizioni": [],
           "effetti": [
@@ -188,7 +188,7 @@
     },
     "n6": {
       "speaker": "npc_doran",
-      "text": "Forse no. Ma qualcuno deve provarci, e il mio nome e' il primo della lista.",
+      "text": "Forse no. Ma qualcuno deve provarci, e il mio nome è il primo della lista.",
       "text_i18n": "dialogue.doran.n6",
       "choices": [
         {

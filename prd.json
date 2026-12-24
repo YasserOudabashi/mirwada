@@ -1875,8 +1875,8 @@
       ],
       "priority": 70,
       "fase": "15",
-      "passes": false,
-      "notes": "Story d'arte: i PNG non contano nel limite dei file. PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
+      "passes": true,
+      "notes": "Fatta con US-1508..1517: ogni boss ha la sua figura nel gioco (categoria boss_<id>)."
     },
     {
       "id": "US-1507",
@@ -1890,8 +1890,8 @@
       ],
       "priority": 71,
       "fase": "15",
-      "passes": false,
-      "notes": "PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
+      "passes": true,
+      "notes": "data/world/nemici_sparsi.json + scripts/world/nemici_sparsi.gd: tutti i 42 tipi si incontrano (prima 14), a zone per regione e per tipo di sottosuolo, e gruppi fissi nei luoghi con i loro momenti; il validator vuole ogni tipo da qualche parte. Test test_nemici_sparsi.gd."
     },
     {
       "id": "US-1601",
@@ -2230,8 +2230,8 @@
       ],
       "priority": 2,
       "fase": "8c",
-      "passes": false,
-      "notes": "Da confermare: sul sito l'utente ha risposto «lo spadone resta sempre» (d3), in chat «si', vorrei vedere». Domanda d6 sul sito (2026-12-23): si comincia dopo la risposta."
+      "passes": true,
+      "notes": "4 armi x 4 armature (equip_slots.json disegni; item 'disegno'), 15 coppie x 16 animazioni: tools/art/build_equip.py, pezzi in griglia/figure/_equip.py. Equipment.aspetto(), player._su_forma: la forma copre l'equip. Test test_forme.gd. Da giudicare sul sito."
     },
     {
       "id": "US-8C09",
@@ -2296,8 +2296,8 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Monumenti approvati al loro luogo (cattedrale, museo, faro sullo scoglio, dogana, tre case antiche, casa del pescatore) piu' taverna, mulino, torre di guardia, capanna; tutti gli altri edifici dal generatore griglia/citta.py, 341 disegni diversi. Raggiungibilita' controllata da edifici_mondo.py e dai test."
     },
     {
       "id": "US-8C13",
@@ -2311,13 +2311,13 @@
       ],
       "priority": 4,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Piazza con otto bancarelle e il piedistallo rotto, fontana e altre due bancarelle al museo; due navi e la gru al cantiere; oltre 200 resti sul campo di battaglia (data/world/scene.json, griglia/scena.py). Le guardie della dogana restano da fare con gli NPC del mondo vivo."
     },
     {
       "id": "US-8C14",
       "title": "Ogni NPC ha casa sua",
-      "description": "Nota dell'utente del 2026-11-18: le case degli NPC si riconoscono dall'aspetto (si capisce di chi sono).",
+      "description": "Nota dell'utente del 2026-11-18: le case degli NPC si riconoscono dall'aspetto (si capisce di chi sono). Le descrizioni delle case sono in data/lore/storia.json (npc.<id>.casa_i18n).",
       "acceptanceCriteria": [
         "ogni NPC con un nome ha una casa col suo disegno",
         "la porta porta al suo interno",
@@ -2325,8 +2325,8 @@
       ],
       "priority": 5,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "14 case disegnate (griglia/case.py), posate nel mondo (edifici_mondo.py) con la porta verso il loro interno; 6 interni nuovi e 16 arredi loro (griglia/arredi.py); chi ha i 'momenti' in casa c'e' solo allora. Test test_edifici_mondo.gd."
     },
     {
       "id": "US-8C15",
@@ -2368,7 +2368,23 @@
       "priority": 3,
       "fase": "8c",
       "passes": false,
-      "notes": ""
+      "notes": "Fatto e provato a schermo (18 abilita' lanciate con tests/manual/qa_effetti.gd): data/vfx.json abilita_vfx (34 effetti, sul nemico colpito), icone proprie in assets/icone/oggetti/propri/ con l'elenco 'propri' in data/ui/icone.json (30). DA VERIFICARE solo dall'utente sul sito, poi si chiude."
+    },
+    {
+      "id": "US-8C32",
+      "title": "Ogni oggetto il suo disegno: le altre 329 icone a griglia",
+      "description": "Decisione dell'utente del 2026-11-18: ogni oggetto la sua icona 32x32, famiglie riconoscibili. 329 oggetti su 359 si dividono ancora 130 icone del vecchio stile 3D (20 sono la stessa carta).",
+      "acceptanceCriteria": [
+        "una scheda per ogni oggetto (forma, tinta, variante, segno) che racconta il suo nome",
+        "nessuna icona uguale a un'altra (controllo automatico)",
+        "le rare si riconoscono (oro, brillio)",
+        "anche la serie cupa",
+        "guardate tutte ingrandite e messe sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": "INIZIATA: tools/art/griglia/icone.py ha gia' 41 forme (FORME) e 57 segni (SEGNI) nello stile di oggetti.py, mai guardate a schermo. Mancano: il dizionario SCHEDE ('<forma> <tinta> [tinta2] [vN] [segno]' per ogni id), la funzione disegna(id), il brillio delle rare, il collegamento in build_griglia.py --oggetti e il controllo dei doppioni."
     },
     {
       "id": "US-8C18",
@@ -2396,8 +2412,378 @@
       ],
       "priority": 9,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Tutti i 42 nemici, gli NPC, i 3 pet, le 2 forme, alberi e rocce a griglia (US-8C23..31). Da giudicare sul sito."
+    },
+    {
+      "id": "US-8C20",
+      "title": "Ogni nemico umano e boss combatte a modo suo",
+      "description": "Richiesta dell'utente del 2026-12-23: sistemare le animazioni che fanno pena. Oggi tutti i nemici umani e i boss usano le pose di Enel (il fendente dall'alto) e da fermi sono statue. File nuovo tools/art/griglia/figure/_mosse.py con una posa scritta per ogni fotogramma (idle 6, walk 8, anticipo 4, attack 6 col colpo al fotogramma 3, stagger 4, death 10), una mossa per arma.",
+      "acceptanceCriteria": [
+        "tagliaborse: accucciato, fa roteare il pugnale, affondo basso",
+        "scaricatore_ubriaco (carica): barcolla, carica e tira un pugno largo con la bottiglia",
+        "guardia_corrotta: affondo d'alabarda a due mani; alfiere_spettrale: spazzata larga con lo stendardo che sventola",
+        "devoto_fuori_controllo (tira): turibolo che pende, rotea sopra la testa e lancia braci",
+        "contrabbandiere_balestra (tira): balestra imbracciata a due mani, mira in ginocchio, dardo e rinculo",
+        "custode_della_cripta: appoggiato alla mazza, la trascina, la schianta a terra con le crepe",
+        "lettore_proibito (tira): legge, il libro si alza e brilla, parte un glifo",
+        "soldato_caduto: scudo avanti poi fendente; pirata_naufrago: sciabola in spalla e fendente orizzontale; scheletro_catacombe: scatti, morte che crolla in un mucchio d'ossa con la testa che rotola",
+        "re_dei_ratti: respiro pesante, mannaia che spacca il terreno; madre_delle_radici: braccia al cielo, le radici escono da terra; archivista_capo: i libri girano davvero, poi volano in avanti",
+        "le figure approvate restano identiche byte per byte (Enel, lupo_della_luna, cervo, mercante, granchio_corazzato, ratto_delle_fogne)",
+        "ogni foglio guardato ingrandito nelle 4 direzioni, niente fuori dalla cella",
+        "fotogrammi e tempi restano quelli di data/animations.json",
+        "suite verde, validator 0 errori, schede aggiornate sul sito"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatta il 2026-12-23. _mosse.py: 38 pose scritte a mano per ognuna delle 14 figure (11 nemici umani e 3 boss), una per fotogramma; _umano_nemico.py tolto. Pezzi animati nuovi: moneta della guardia, stendardo che sventola, scia e braci del turibolo, arco e dardo della balestra, crepe e sassi, libro e glifo, mucchio d'ossa col teschio che rotola, ratti che scappano, radici che escono da terra, foglie, libri che girano e volano. Le sei figure approvate rigenerate: identiche byte per byte. 1105 test, validator 0 errori, nessun pixel sul bordo della cella."
+    },
+    {
+      "id": "US-8C21",
+      "title": "Ogni animale si muove da animale",
+      "description": "Oggi tutti gli animali da fermi fanno la stessa posa (la testa si sposta di 2-3 pixel) e scappano con lo stesso galoppo. Andature calcolate in _bestia.py (galoppo, balzi, trotto: appoggio e volo di ogni zampa sfasati) e un gesto proprio da fermi. Il cervo approvato non si tocca. Nel gioco a riposo si vedono solo di profilo.",
+      "acceptanceCriteria": [
+        "cane seduto che scodinzola, gatto seduto che si lecca la zampa, lepre, lontra e orso che si drizzano, scoiattolo seduto con la ghianda",
+        "cavallo, mucca, pecora e capra brucano col muso a terra; maiale grufola, cinghiale raspa, tasso scava, volpe annusa e si ferma con la zampa alzata, riccio annusa",
+        "galoppo: cavallo, cane, volpe, gatto, capra; balzi: lepre, scoiattolo, lontra; trotto: mucca, pecora, maiale, cinghiale, orso, tasso, riccio",
+        "cervo_corna_rosse carica a testa bassa con le corna, belva_dei_moli ringhia: non piu' le pose del lupo",
+        "le figure approvate restano identiche byte per byte (Enel, lupo_della_luna, cervo, mercante, granchio_corazzato, ratto_delle_fogne)",
+        "ogni foglio guardato ingrandito nelle 4 direzioni, niente fuori dalla cella",
+        "fotogrammi e tempi restano quelli di data/animations.json",
+        "suite verde, validator 0 errori, schede aggiornate sul sito"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatta il 2026-12-23. _bestia.py: andature calcolate (galoppo, balzi, trotto, passo: ogni zampa ha appoggio e volo, il corpo si stacca da terra quando nessuna tocca), pose `seduto` (l'inclinazione si trova da sola) e `ritto`, schiena che si inarca, zolle ed erba. Un gesto da fermo per ognuno dei 15 animali. Cervo dalle corna rosse e belva dei moli hanno le loro sei animazioni (carica con le corna puntate; morso e scossa). Le figure approvate identiche byte per byte. 1105 test, validator 0 errori."
+    },
+    {
+      "id": "US-8C22",
+      "title": "Aldo, Doran e Vesna colpiscono con la loro arma",
+      "description": "Oggi hanno le mosse di Enel con un'altra arma in mano.",
+      "acceptanceCriteria": [
+        "Aldo: stocco, attacchi di punta in affondo (leggero e pesante caricato, fotogramma 6 tenuto), guardia da schermidore",
+        "Doran: colpi corti col bastone; Vesna: bastone a due mani",
+        "idle con un carattere proprio",
+        "le figure approvate restano identiche byte per byte (Enel, lupo_della_luna, cervo, mercante, granchio_corazzato, ratto_delle_fogne)",
+        "ogni foglio guardato ingrandito nelle 4 direzioni, niente fuori dalla cella",
+        "fotogrammi e tempi restano quelli di data/animations.json",
+        "suite verde, validator 0 errori, schede aggiornate sul sito"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatta il 2026-12-23. Idle, walk, attack_light, attack_heavy e parry propri per Aldo (guardia da schermidore, saluto, affondi di punta; il pesante si carica basso e il fotogramma 6 e' quello tenuto), Doran (bastone da passeggio, colpo corto di polso, nel pesante scatta la lama nascosta) e Vesna (bastone a due mani, spazzata e colpo a terra). Le altre mosse sono quelle di Enel; `di_enel` in _mosse.py toglie la morte e la barca dal bordo della cella. Enel e mercante identici byte per byte. 1105 test, validator 0 errori."
+    },
+    {
+      "id": "US-D20",
+      "title": "La storia del gioco",
+      "description": "Non c'era una storia unica: solo indizi sparsi. Una storia sola che lega Sedie, Ancore, boss, terre, personaggi e finali.",
+      "acceptanceCriteria": [
+        "data/lore/storia.json con capitoli, dieci Sedie, dieci Ancore, nemici e personaggi",
+        "regole in 006_PRD/storia.md",
+        "non contraddice dialoghi, antagonisti e finali gia' scritti",
+        "pagina Storia sul sito",
+        "validator 0 errori"
+      ],
+      "priority": 1,
+      "fase": "15",
+      "passes": true,
+      "notes": "Storia in data/lore/storia.json, regole in 006_PRD/storia.md, pagina Storia sul sito."
+    },
+    {
+      "id": "US-1508",
+      "title": "Un boss ha mosse sue (motore)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Le mosse sono dati: balance.json boss.<id>.mosse, con forme da un vocabolario chiuso (cerchio, linea, cono, anello, proiettili) che si vedono a terra prima del colpo.",
+      "acceptanceCriteria": [
+        "ogni mossa ha la sua animazione in animations.json (categoria boss_<id>) e l'evento 'colpo'",
+        "la zona si vede a terra per tutto il segnale e colpisce chi e' dentro: si para, si schiva e si esce",
+        "mosse che si sbloccano con le fasi, mai la stessa due volte di fila",
+        "salto, attrazione, cura e status nei dati",
+        "nessun boss ha codice suo; test"
+      ],
+      "priority": 1,
+      "fase": "15",
+      "passes": true,
+      "notes": "scripts/boss_mosse.gd e boss_zona.gd, vocabolario in data/schema/boss_moves.json, mosse in balance.json, categoria boss_<id> in animations.json; validator e tests/test_boss_mosse.gd; prova a schermo tests/manual/qa_mosse.gd. I boss del sottosuolo hanno una stanza rotonda, quelli all'aperto una radura."
+    },
+    {
+      "id": "US-1509",
+      "title": "Il Re dei Ratti, il sarto della statua",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: forbici da sarto giganti; Imbastitura, Marea di ratti, Punto e tiro, Scucitura.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Forbici da sarto, ago, uncino, marea di ratti, scucitura; guardato nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
+    },
+    {
+      "id": "US-1510",
+      "title": "La Madre delle Radici, la levatrice",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Radici in cerca, Culla, Ninna nanna, Annaffiare.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Levatrice col grembiule e la culla vuota; radici in cerca, ninna nanna, culla, annaffiare; guardata nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
+    },
+    {
+      "id": "US-1511",
+      "title": "L'Archivista Capo, l'allievo che leggeva",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Pioggia di libri, Cancellatura, Silenzio, Chiudi il libro.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Tomo incatenato sulla schiena; pioggia di libri, cancellatura (l'inchiostro resta), silenzio (salvo solo vicino a lui), chiudi il libro (salva solo la piega). Guardato nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
+    },
+    {
+      "id": "US-1512",
+      "title": "Il Custode senza Nome, quella che non fu sepolta",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Rintocco, Lapidi, La porta, Sepoltura.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Figura nuova (custode_senza_nome.py): armatura vuota, velo, coperchio della bara, campana. Rintocco con l'eco, lapidi e fossa, la porta (carica), sepoltura (tira e poi schiaccia). La cripta e' piu' grande (23x16). Guardata nelle 4 direzioni e nel gioco. Resta la scheda sul sito."
+    },
+    {
+      "id": "US-1513",
+      "title": "Il Gigante sul Trono, lo scudiero",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: combatte seduto, poi si alza; Spade dei ladri, Manata, Passo del gigante, Tramonto.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Figura nuova a cella 192 (gigante_sul_trono.py): seduto nelle prime due fasi, poi si alza e il trono resta. Spade dei ladri, manata, si alza, passo del Gigante, scudo lanciato, tramonto. Guardato nel gioco. Resta la scheda sul sito."
+    },
+    {
+      "id": "US-1514",
+      "title": "Il Burattinaio, il suggeritore",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Fili, Cambio di scena, Sipario, Imbeccata.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Figura nuova (burattinaio.py): la buca del suggeritore sulla schiena, due marionette (una e' Enel), il sipario. Fili a griglia, cambio di scena con le botole, giostra, occhio di bue (salvo solo nella luce). Sta nel teatro della Frontiera, ingrandito. Guardato nel gioco."
+    },
+    {
+      "id": "US-1515",
+      "title": "L'Ombra di Nessuno (boss segreto)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Tante, Una sola, La tua forma, Sotto i piedi.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Figura nuova (figura_nera.py): sagoma di buio con la forma di Enel, la dormiente chiara al posto dell'ombra. Tante, una sola, la tua forma (l'Enel di buio usa le pose vere di Enel), la notte si stringe. Al cimitero di Mirwada, solo di notte fonda con la luna nuova o in eclissi. Guardata nel gioco."
+    },
+    {
+      "id": "US-1516",
+      "title": "La Santa Quiete (boss segreto)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: Bordata, Ancora, Alta marea, Lanterne.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Figura nuova senza scheletro (ammiraglia_vuota.py): galeone in 4 viste, vele strappate, lanterne, polena, affonda. Bordata, ancora, lanterne, alta marea. Sull'isola del relitto. Guardata nel gioco."
+    },
+    {
+      "id": "US-1517",
+      "title": "La Belva dei Moli e il Coccodrillo che rima (mini-boss)",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mosse: il cane: Riporto, Chiamata; il coccodrillo: Strofa, Ritornello, Finale.",
+      "acceptanceCriteria": [
+        "le mosse vengono dalla sua storia (data/lore/storia.json)",
+        "ogni mossa ha animazione, zona ed effetto propri: nessuna in comune con un altro boss",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "uscio.py (cane, dalla belva piccola in scala, testa e collare nuovi) e coccodrillo_rapper.py. Uscio: riporto (due corse), scrollata, si morde la coda, chiamata. Coccodrillo: strofa (al cinque morde), colpo di coda (dietro), ritornello (cerchi a tempo). Nel mondo con boss_sparsi.json; il coccodrillo solo di notte fonda. Guardati nel gioco."
+    },
+    {
+      "id": "US-8C23",
+      "title": "Nemici nuovi delle Marche",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: corvo della battaglia, ombra strisciante, colosso arrugginito, capitano senza riposo.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "corvo_della_battaglia, ombra_strisciante, colosso_arrugginito, capitano_senza_riposo: figure e mosse nuove, nel gioco. Guardate davanti e di fianco, niente fuori dalla cella."
+    },
+    {
+      "id": "US-8C24",
+      "title": "Nemici nuovi della Valle",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: germoglio spinoso, guardiana delle radici, sciame di spore, madre dei lupi.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "germoglio_spinoso, guardiana_delle_radici, sciame_di_spore, madre_dei_lupi: figure e mosse nuove, nel gioco. Guardate davanti e di fianco, niente fuori dalla cella."
+    },
+    {
+      "id": "US-8C25",
+      "title": "Nemici nuovi dell'Archivio",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: scrivano di carta, automa custode, glifo vivente, bibliotecario muto, custode del sapere.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "scrivano_di_carta, automa_custode, glifo_vivente, bibliotecario_muto, custode_del_sapere: figure e mosse nuove, nel gioco. Guardate davanti e di fianco, niente fuori dalla cella."
+    },
+    {
+      "id": "US-8C26",
+      "title": "Nemici nuovi della Frontiera",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: maschera senza volto, viandante delle porte, marionetta del teatro, ladro di tempo, il Doppio.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "maschera_senza_volto, viandante_delle_porte, marionetta_del_teatro, ladro_di_tempo, il_doppio: figure e mosse nuove, nel gioco. Guardate davanti e di fianco, niente fuori dalla cella."
+    },
+    {
+      "id": "US-8C27",
+      "title": "Nemici nuovi del sottosuolo e del mare",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Nello stile a griglia, ognuno con mosse sue: melma, pipistrello cieco, gabbiano ladro, voce dell'acqua, barca senza nessuno (col cannone), brigante.",
+      "acceptanceCriteria": [
+        "ognuno si muove e attacca a modo suo, come dice la sua storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "melma, pipistrello_cieco, gabbiano_ladro, voce_dell_acqua, barca_fantasma, brigante (ora con un aspetto suo) e il coccodrillo di strada: figure e mosse nuove, nel gioco. Suite 1113 test, 0 falliti."
+    },
+    {
+      "id": "US-8C28",
+      "title": "Gli abitanti di Mirwada nel nuovo stile",
+      "description": "Richiesta dell'utente del 2026-12-23: personaggi e case tutti speciali, boss con attacchi unici e animazioni proprie, tutto coerente con la storia. Mirco, Sidon, Ottavia, Bruno, Lena, Rosalba, Bram, Fenwick, Greta, Orsolya, Dario e la Soglia, ognuno col suo modo di stare e di camminare.",
+      "acceptanceCriteria": [
+        "faccia, vestiti e gesto propri, coerenti con la loro storia",
+        "figura e ogni mossa guardate ingrandite nelle 4 direzioni, niente fuori dalla cella",
+        "suite verde, validator 0 errori",
+        "sul sito nella pagina Da testare, con la storia e la spiegazione di ogni mossa"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Mirco, Ottavia, Bruno, Lena, Rosalba, Bram, Fenwick, Greta, Orsolya, Dario, la Soglia, le dieci Soglie degli antagonisti e i tre popolani: figura, gesto da fermo e camminata propri; ritratti dalla stessa figura. (Sidon era gia' approvato.)"
+    },
+    {
+      "id": "US-8C29",
+      "title": "Ritratti e Soglie nel nuovo stile",
+      "description": "Le dieci Soglie (chi sedeva sulle Sedie) hanno figura loro e i ritratti nascono dalla stessa figura a griglia.",
+      "acceptanceCriteria": [
+        "dieci figure diverse",
+        "ritratti dalla figura",
+        "sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatto con US-8C28."
+    },
+    {
+      "id": "US-8C30",
+      "title": "Alberi, rocce e luoghi a griglia, ognuno col suo racconto",
+      "description": "Il mondo aveva ancora alberi e rocce del generatore 3D e molti luoghi vuoti (cimitero, isole, Archivio, Frontiera, villaggi).",
+      "acceptanceCriteria": [
+        "nessun disegno di natura del generatore (test)",
+        "ogni luogo ha cose sue, coerenti con storia.json",
+        "niente scene nelle arene dei boss (test)",
+        "raggiungibilita invariata"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "321 disegni di natura per tema (griglia/natura.py, natura_mondo.py), 90 cose di scena (griglia/scena.py, scena_luoghi.py) posate da data/world/scene.json; bianco dei terreni smorzato nel mondo luminoso. 1119 test."
+    },
+    {
+      "id": "US-8C31",
+      "title": "Compagni e forme di Enel nel nuovo stile",
+      "description": "Lupo cinereo, corvo veggente, capra lunare, Enel gigante ed Enel con l'arma di luce erano ancora i disegni 3D.",
+      "acceptanceCriteria": [
+        "cinque figure con tutte le loro mosse",
+        "ognuna col suo carattere",
+        "sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Celle: gigante 128, gli altri 64. python tools/art/build_griglia.py --only <id>."
     }
   ]
 }

@@ -86,7 +86,7 @@ func _arte() -> void:
 	spr.name = "Arte"
 	spr.texture = preload("res://scripts/world/mondo.gd")._texture(path)
 	spr.centered = false
-	spr.z_index = -2                               # sotto tutto, anche sotto i tappeti (-1)
+	spr.z_index = -10                              # sotto tutto: tappeti (-9) e segnali delle mosse a terra (-4)
 	add_child(spr)
 	self_modulate = Color(1, 1, 1, 0)
 
@@ -118,9 +118,10 @@ func _crea_arredi(layout: Dictionary, stanza: String = "") -> void:
 		spr.centered = false
 		var an: Array = ancore.get(id, [0, 0])
 		spr.offset = -Vector2(float(an[0]), float(an[1]))
+		spr.scale = Vector2.ONE * (float(an[2]) if an.size() > 2 else 1.0)     # gli arredi a griglia sono a 64 px per casella
 		spr.position = Vector2((c.x + float(m[0]) / 2.0) * TILE, (c.y + int(m[1])) * TILE)
 		if bool(voce.get("a_terra", false)):
-			spr.z_index = -1                          # i tappeti stanno sotto chi ci passa
+			spr.z_index = -9                          # i tappeti stanno sotto chi ci passa
 		if not stanza.is_empty():
 			spr.set_meta("stanza", stanza)            # US-8B20b: si rifanno quando la stanza cambia livello
 		add_child(spr)
@@ -444,9 +445,15 @@ func _crea_npc(layout: Dictionary) -> void:
 	for spec in (layout.get("npcs", []) as Array):
 		var s: Dictionary = spec as Dictionary
 		var id: String = str(s.get("npc_id", ""))
-		if id.is_empty():
+		if id.is_empty() or not _in_casa(s):
 			continue
 		_crea_un_npc(id, gd, map_to_local(Vector2i(int(s.get("x", 0)), int(s.get("y", 0)))))
+
+
+## US-8C14: un NPC con "momenti" sta in casa solo in quei momenti del giorno (gli altri li passa fuori, coi suoi orari).
+func _in_casa(spec: Dictionary) -> bool:
+	var ts: Node = get_node_or_null("/root/TimeSystem")
+	return not spec.has("momenti") or ts == null or (spec["momenti"] as Array).has(str(ts.call("momento")))
 
 
 func _crea_un_npc(id: String, gd: Node, posizione: Vector2) -> void:
@@ -486,6 +493,9 @@ func _crea_un_npc(id: String, gd: Node, posizione: Vector2) -> void:
 	nome.text = str(gd.call("tr_data", npc_dati.get("name_i18n", id)))
 	nome.add_theme_font_size_override("font_size", 10)
 	nome.position = Vector2(-TILE, -TILE * 0.95)
+	nome.z_index = 5                                    # sopra gli arredi alti accanto
+	nome.add_theme_constant_override("outline_size", 4)
+	nome.add_theme_color_override("font_outline_color", Color("#181425"))
 	area.add_child(nome)
 
 	if not str(npc_dati.get("dialogue_id", "")).is_empty():

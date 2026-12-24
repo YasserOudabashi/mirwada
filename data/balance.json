@@ -219,50 +219,211 @@
   },
   "boss": {
     "_comment": "US-1505: un boss e' un dato. Nel layout un nemico con 'boss': <id> prende questo (scripts/boss.gd): vita_x moltiplica la sua vita; 'fasi' a soglie di vita ('da' = frazione da cui comincia, la prima 1.0): entrando in una fase la sua 'cfg' (chiavi di nemico_base, piu' 'comportamento' tranne volo) si somma al nemico e arrivano i 'gregari' (un tipo di nemici_tipi, quanti) in cerchio a gregari_distanza unita'. 'arena': quando il boss ti affronta si chiude un cerchio di 'raggio' unita' (colore Endesga 32) che non si lascia; si riapre alla sua morte, alla tua, o se finisci piu' lontano di raggio x fuga_x (una porta, un teletrasporto). Tre fasi i primi boss, quattro i finali (bestiario dell'utente). La figura propria e' US-1506: per ora quella del tipo del layout. Numeri plausibili, non bilanciati.",
-    "re_dei_ratti": {"name_i18n": "boss.re_dei_ratti", "vita_x": 5, "gregari_distanza": 40,
+    "re_dei_ratti": {
+      "name_i18n": "boss.re_dei_ratti",
+      "vita_x": 5,
+      "gregari_distanza": 40,
       "arena": {"raggio": 150, "colore": "#b86f50"},
       "fasi": [
         {"da": 1.0},
         {"da": 0.66, "cfg": {"recupero_s": 0.45}, "gregari": {"tipo": "ratto_delle_fogne", "quanti": 3}},
         {"da": 0.33, "cfg": {"danno_attacco": 18, "telegraph": "wind_up_light", "recupero_s": 0.3}, "gregari": {"tipo": "ratto_delle_fogne", "quanti": 4}}
-      ]},
-    "madre_delle_radici": {"name_i18n": "boss.madre_delle_radici", "vita_x": 6, "gregari_distanza": 48,
+      ],
+      "corpo": 2.3,
+      "ogni_s": [1.6, 3.0],
+      "colore_zone": "#e43b44",
+      "mosse": [
+        {"id": "imbastitura", "name_i18n": "boss.re_dei_ratti.mossa.imbastitura", "descrizione_i18n": "boss.re_dei_ratti.mossa.imbastitura.descrizione", "anim": "imbastitura", "dalla_fase": 0, "peso": 3, "distanza": [0, 130], "ricarica_s": 3, "recupero_s": 0.9, "danno": 14, "stagger": 10, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 17, "dove": "fila", "n": 3, "passo": 34, "passo_ms": 220, "dura_ms": 120, "effetto": {"sprite": "mossa_imbastitura", "frames": 7, "fps": 14}}]},
+        {"id": "punto_e_tiro", "name_i18n": "boss.re_dei_ratti.mossa.punto_e_tiro", "descrizione_i18n": "boss.re_dei_ratti.mossa.punto_e_tiro.descrizione", "anim": "punto_e_tiro", "dalla_fase": 0, "peso": 2, "distanza": [60, 230], "ricarica_s": 6, "recupero_s": 1.1, "danno": 8, "stagger": 4, "tag_danno": "fisico", "tell": "wind_up_ranged", "tira": 130, "zone": [{"forma": "linea", "lunga": 160, "larga": 13, "dove": "boss", "dura_ms": 160, "effetto": {"sprite": "mossa_punto_e_tiro", "frames": 7, "fps": 14, "gira": true}}]},
+        {"id": "marea_di_ratti", "name_i18n": "boss.re_dei_ratti.mossa.marea_di_ratti", "descrizione_i18n": "boss.re_dei_ratti.mossa.marea_di_ratti.descrizione", "anim": "marea_di_ratti", "dalla_fase": 1, "peso": 2, "distanza": [0, 260], "ricarica_s": 8, "recupero_s": 1.0, "danno": 16, "stagger": 14, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 190, "larga": 42, "dove": "boss", "dura_ms": 480, "effetto": {"sprite": "mossa_marea_di_ratti", "frames": 8, "fps": 12, "gira": true}}]},
+        {"id": "scucitura", "name_i18n": "boss.re_dei_ratti.mossa.scucitura", "descrizione_i18n": "boss.re_dei_ratti.mossa.scucitura.descrizione", "anim": "scucitura", "dalla_fase": 2, "peso": 3, "distanza": [30, 400], "ricarica_s": 7, "recupero_s": 1.3, "danno": 20, "stagger": 18, "tag_danno": "fisico", "tell": "wind_up_unblockable", "salto": "giocatore", "zone": [{"forma": "cerchio", "raggio": 36, "dove": "giocatore", "avviso_ms": 620, "dura_ms": 120, "effetto": {"sprite": "mossa_scucitura", "frames": 8, "fps": 13}}]}
+      ]
+    },
+    "madre_delle_radici": {
+      "name_i18n": "boss.madre_delle_radici",
+      "vita_x": 6,
+      "gregari_distanza": 48,
       "arena": {"raggio": 170, "colore": "#fee761"},
       "fasi": [
         {"da": 1.0},
         {"da": 0.66, "cfg": {"danno_attacco": 11}, "gregari": {"tipo": "germoglio_spinoso", "quanti": 2}},
         {"da": 0.33, "cfg": {"comportamento": "mischia", "danno_attacco": 16, "recupero_s": 0.4}, "gregari": {"tipo": "germoglio_spinoso", "quanti": 3}}
-      ]},
-    "archivista_capo": {"name_i18n": "boss.archivista_capo", "vita_x": 6, "gregari_distanza": 44,
+      ],
+      "corpo": 2.4,
+      "ogni_s": [1.8, 3.2],
+      "colore_zone": "#feae34",
+      "mosse": [
+        {"id": "radici_in_cerca", "name_i18n": "boss.madre_delle_radici.mossa.radici_in_cerca", "descrizione_i18n": "boss.madre_delle_radici.mossa.radici_in_cerca.descrizione", "anim": "radici_in_cerca", "dalla_fase": 0, "peso": 3, "distanza": [0, 400], "ricarica_s": 4, "recupero_s": 0.9, "danno": 13, "stagger": 10, "tag_danno": "terra", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 19, "dove": "giocatore", "n": 4, "passo_ms": 380, "avviso_ms": 560, "dura_ms": 140, "effetto": {"sprite": "mossa_radici_in_cerca", "frames": 7, "fps": 13}}]},
+        {"id": "ninna_nanna", "name_i18n": "boss.madre_delle_radici.mossa.ninna_nanna", "descrizione_i18n": "boss.madre_delle_radici.mossa.ninna_nanna.descrizione", "anim": "ninna_nanna", "dalla_fase": 0, "peso": 2, "distanza": [0, 150], "ricarica_s": 9, "recupero_s": 0.8, "danno": 6, "stagger": 4, "tag_danno": "mente", "tell": "wind_up_ranged", "status": {"id": "affascinato", "durata_s": 5}, "zone": [{"forma": "anello", "raggio": 116, "raggio_da": 6, "spesso": 10, "dove": "boss", "n": 3, "passo_ms": 440, "dura_ms": 880, "effetto": {"sprite": "mossa_ninna_nanna", "frames": 8, "fps": 9, "a_terra": true}}]},
+        {"id": "culla", "name_i18n": "boss.madre_delle_radici.mossa.culla", "descrizione_i18n": "boss.madre_delle_radici.mossa.culla.descrizione", "anim": "culla", "dalla_fase": 1, "peso": 2, "distanza": [0, 400], "ricarica_s": 8, "recupero_s": 1.1, "danno": 18, "stagger": 16, "tag_danno": "terra", "tell": "wind_up_unblockable", "zone": [{"forma": "anello", "raggio_da": 72, "raggio": 4, "spesso": 12, "dove": "giocatore", "dura_ms": 950, "effetto": {"sprite": "mossa_culla", "frames": 9, "fps": 9.5, "a_terra": true}}]},
+        {"id": "annaffiare", "name_i18n": "boss.madre_delle_radici.mossa.annaffiare", "descrizione_i18n": "boss.madre_delle_radici.mossa.annaffiare.descrizione", "anim": "annaffiare", "dalla_fase": 2, "peso": 2, "distanza": [70, 400], "ricarica_s": 16, "recupero_s": 0.5, "tell": "wind_up_light", "cura": 0.14}
+      ]
+    },
+    "archivista_capo": {
+      "name_i18n": "boss.archivista_capo",
+      "vita_x": 6,
+      "gregari_distanza": 44,
       "arena": {"raggio": 160, "colore": "#b55088"},
       "fasi": [
         {"da": 1.0},
         {"da": 0.66, "cfg": {"comportamento": "distanza"}, "gregari": {"tipo": "scrivano_di_carta", "quanti": 2}},
         {"da": 0.33, "cfg": {"comportamento": "mischia", "danno_attacco": 20, "recupero_s": 0.35}, "gregari": {"tipo": "glifo_vivente", "quanti": 2}}
-      ]},
-    "custode_senza_nome": {"name_i18n": "boss.custode_senza_nome", "vita_x": 7, "gregari_distanza": 44,
+      ],
+      "corpo": 2.0,
+      "ogni_s": [1.6, 3.0],
+      "colore_zone": "#f6757a",
+      "mosse": [
+        {"id": "pioggia_di_libri", "name_i18n": "boss.archivista_capo.mossa.pioggia_di_libri", "descrizione_i18n": "boss.archivista_capo.mossa.pioggia_di_libri.descrizione", "anim": "pioggia_di_libri", "dalla_fase": 0, "peso": 3, "distanza": [0, 400], "ricarica_s": 5, "recupero_s": 0.9, "danno": 15, "stagger": 12, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 21, "dove": "a_caso", "n": 8, "passo_ms": 90, "dura_ms": 120, "effetto": {"sprite": "mossa_pioggia_di_libri", "frames": 8, "fps": 13}}, {"forma": "cerchio", "raggio": 21, "dove": "giocatore", "n": 2, "passo_ms": 380, "avviso_ms": 620, "dura_ms": 120, "effetto": {"sprite": "mossa_pioggia_di_libri", "frames": 8, "fps": 13}}]},
+        {"id": "cancellatura", "name_i18n": "boss.archivista_capo.mossa.cancellatura", "descrizione_i18n": "boss.archivista_capo.mossa.cancellatura.descrizione", "anim": "cancellatura", "dalla_fase": 0, "peso": 2, "distanza": [0, 190], "ricarica_s": 7, "recupero_s": 1.1, "danno": 18, "stagger": 12, "tag_danno": "occulto", "tell": "wind_up_heavy", "status": {"id": "decadimento", "durata_s": 6}, "zone": [{"forma": "linea", "lunga": 185, "larga": 36, "dove": "boss", "dura_ms": 2300, "effetto": {"sprite": "mossa_cancellatura", "frames": 12, "fps": 5, "gira": true, "sotto": true}}]},
+        {"id": "silenzio", "name_i18n": "boss.archivista_capo.mossa.silenzio", "descrizione_i18n": "boss.archivista_capo.mossa.silenzio.descrizione", "anim": "silenzio", "dalla_fase": 1, "peso": 2, "distanza": [0, 140], "ricarica_s": 9, "recupero_s": 1.0, "danno": 16, "stagger": 18, "tag_danno": "mente", "tell": "wind_up_unblockable", "status": {"id": "varco_sigillato", "durata_s": 4}, "zone": [{"forma": "anello", "raggio_da": 79, "raggio": 79, "spesso": 82, "dove": "boss", "dura_ms": 260, "effetto": {"sprite": "mossa_silenzio", "frames": 8, "fps": 11, "a_terra": true}}]},
+        {"id": "chiudi_il_libro", "name_i18n": "boss.archivista_capo.mossa.chiudi_il_libro", "descrizione_i18n": "boss.archivista_capo.mossa.chiudi_il_libro.descrizione", "anim": "chiudi_il_libro", "dalla_fase": 2, "peso": 3, "distanza": [0, 400], "ricarica_s": 12, "recupero_s": 1.5, "danno": 30, "stagger": 30, "tag_danno": "occulto", "tell": "wind_up_unblockable", "zone": [{"forma": "linea", "lunga": 330, "larga": 146, "dove": "arena", "n": 2, "passo": 176, "giro": 90, "dura_ms": 160, "effetto": {"sprite": "mossa_chiudi_il_libro", "frames": 8, "fps": 10, "gira": true}}]}
+      ]
+    },
+    "custode_senza_nome": {
+      "name_i18n": "boss.custode_senza_nome",
+      "vita_x": 7,
+      "gregari_distanza": 44,
       "arena": {"raggio": 150, "colore": "#8b9bb4"},
       "fasi": [
         {"da": 1.0, "cfg": {"postura_massimo": 260}},
         {"da": 0.66, "cfg": {"postura_massimo": 200}, "gregari": {"tipo": "scheletro_catacombe", "quanti": 3}},
         {"da": 0.33, "cfg": {"postura_massimo": 140, "danno_attacco": 24, "recupero_s": 0.5}, "gregari": {"tipo": "scheletro_catacombe", "quanti": 2}}
-      ]},
-    "gigante_sul_trono": {"name_i18n": "boss.gigante_sul_trono", "vita_x": 9, "gregari_distanza": 56,
+      ],
+      "corpo": 2.4,
+      "ogni_s": [1.8, 3.2],
+      "colore_zone": "#2ce8f5",
+      "mosse": [
+        {"id": "rintocco", "name_i18n": "boss.custode_senza_nome.mossa.rintocco", "descrizione_i18n": "boss.custode_senza_nome.mossa.rintocco.descrizione", "anim": "rintocco", "dalla_fase": 0, "peso": 3, "distanza": [0, 160], "ricarica_s": 6, "recupero_s": 0.8, "danno": 14, "stagger": 12, "tag_danno": "spirito", "tell": "wind_up_heavy", "zone": [{"forma": "anello", "raggio_da": 12, "raggio": 138, "spesso": 11, "dove": "boss", "dura_ms": 950, "effetto": {"sprite": "mossa_rintocco", "frames": 8, "fps": 8.4, "a_terra": true}}, {"forma": "anello", "raggio_da": 138, "raggio": 12, "spesso": 13, "dove": "boss", "ritardo_ms": 1150, "avviso_ms": 700, "dura_ms": 950, "effetto": {"sprite": "mossa_rintocco_eco", "frames": 8, "fps": 8.4, "a_terra": true}}]},
+        {"id": "lapidi", "name_i18n": "boss.custode_senza_nome.mossa.lapidi", "descrizione_i18n": "boss.custode_senza_nome.mossa.lapidi.descrizione", "anim": "lapidi", "dalla_fase": 0, "peso": 2, "distanza": [0, 400], "ricarica_s": 8, "recupero_s": 0.9, "danno": 16, "stagger": 14, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 15, "dove": "attorno", "n": 6, "distanza": 48, "dura_ms": 120, "danno_x": 0.7, "effetto": {"sprite": "mossa_lapidi", "frames": 8, "fps": 8}}, {"forma": "cerchio", "raggio": 31, "dove": "giocatore", "ritardo_ms": 620, "dura_ms": 420, "danno_x": 1.3, "effetto": {"sprite": "mossa_fossa", "frames": 9, "fps": 10, "a_terra": true}}]},
+        {"id": "la_porta", "name_i18n": "boss.custode_senza_nome.mossa.la_porta", "descrizione_i18n": "boss.custode_senza_nome.mossa.la_porta.descrizione", "anim": "la_porta", "dalla_fase": 1, "peso": 2, "distanza": [50, 240], "ricarica_s": 7, "recupero_s": 1.2, "danno": 20, "stagger": 26, "tag_danno": "fisico", "tell": "wind_up_unblockable", "carica": {"velocita": 380, "durata_s": 0.42}, "zone": [{"forma": "linea", "lunga": 185, "larga": 38, "dove": "boss", "dura_ms": 380, "effetto": {"sprite": "mossa_la_porta", "frames": 8, "fps": 12, "gira": true, "sotto": true}}]},
+        {"id": "sepoltura", "name_i18n": "boss.custode_senza_nome.mossa.sepoltura", "descrizione_i18n": "boss.custode_senza_nome.mossa.sepoltura.descrizione", "anim": "sepoltura", "dalla_fase": 2, "peso": 3, "distanza": [0, 190], "ricarica_s": 10, "recupero_s": 1.6, "danno": 12, "stagger": 8, "tag_danno": "spirito", "tell": "wind_up_unblockable", "tira": 140, "status": {"id": "paura", "durata_s": 4}, "zone": [{"forma": "cono", "raggio": 150, "gradi": 62, "dove": "boss", "dura_ms": 420, "effetto": {"sprite": "mossa_sepoltura", "frames": 9, "fps": 11, "gira": true}}, {"forma": "cerchio", "raggio": 36, "dove": "boss", "ritardo_ms": 780, "dura_ms": 120, "danno_x": 2.4, "effetto": {"sprite": "mossa_chiusura", "frames": 7, "fps": 13, "a_terra": true}}]}
+      ]
+    },
+    "gigante_sul_trono": {
+      "name_i18n": "boss.gigante_sul_trono",
+      "vita_x": 9,
+      "gregari_distanza": 56,
       "arena": {"raggio": 200, "colore": "#feae34"},
       "fasi": [
-        {"da": 1.0, "cfg": {"comportamento": "mischia"}},
-        {"da": 0.75, "cfg": {"comportamento": "carica"}, "gregari": {"tipo": "soldato_caduto", "quanti": 2}},
-        {"da": 0.5, "cfg": {"comportamento": "mischia", "danno_attacco": 26}, "gregari": {"tipo": "alfiere_spettrale", "quanti": 2}},
-        {"da": 0.25, "cfg": {"comportamento": "carica", "danno_attacco": 30, "recupero_s": 0.35}}
-      ]},
-    "burattinaio": {"name_i18n": "boss.burattinaio", "vita_x": 9, "gregari_distanza": 52,
+        {"da": 1.0, "anim": {"idle": "siede", "walk": "siede", "anticipo": "siede_anticipo", "attack": "siede_colpo", "stagger": "siede_stagger"}, "cfg": {"comportamento": "mischia", "fermo": true, "raggio_attacco": 52}},
+        {"da": 0.75, "anim": {"idle": "siede", "walk": "siede", "anticipo": "siede_anticipo", "attack": "siede_colpo", "stagger": "siede_stagger"}, "cfg": {"recupero_s": 0.4}, "gregari": {"tipo": "soldato_caduto", "quanti": 2}},
+        {"da": 0.5, "mossa": "si_alza", "lascia": "mossa_trono_vuoto", "cfg": {"fermo": false, "raggio_attacco": 40, "danno_attacco": 26}, "gregari": {"tipo": "alfiere_spettrale", "quanti": 2}},
+        {"da": 0.25, "cfg": {"danno_attacco": 30, "recupero_s": 0.35}}
+      ],
+      "corpo": 3.4,
+      "ogni_s": [1.4, 2.8],
+      "colore_zone": "#fee761",
+      "mosse": [
+        {"id": "spade_dei_ladri", "name_i18n": "boss.gigante_sul_trono.mossa.spade_dei_ladri", "descrizione_i18n": "boss.gigante_sul_trono.mossa.spade_dei_ladri.descrizione", "anim": "spade_dei_ladri", "dalla_fase": 0, "fino_fase": 1, "peso": 3, "distanza": [0, 500], "ricarica_s": 4, "recupero_s": 0.8, "danno": 16, "stagger": 12, "tag_danno": "fisico", "tell": "wind_up_ranged", "zone": [{"forma": "linea", "lunga": 240, "larga": 16, "dove": "boss", "n": 5, "giro": 14, "dura_ms": 180, "effetto": {"sprite": "mossa_spade_dei_ladri", "frames": 8, "fps": 14, "gira": true}}]},
+        {"id": "manata", "name_i18n": "boss.gigante_sul_trono.mossa.manata", "descrizione_i18n": "boss.gigante_sul_trono.mossa.manata.descrizione", "anim": "manata", "dalla_fase": 0, "fino_fase": 1, "peso": 3, "distanza": [0, 500], "ricarica_s": 4, "recupero_s": 0.9, "danno": 22, "stagger": 20, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "cerchio", "raggio": 38, "dove": "giocatore", "n": 2, "passo_ms": 490, "avviso_ms": 620, "dura_ms": 130, "effetto": {"sprite": "mossa_manata", "frames": 9, "fps": 12, "a_terra": true}}]},
+        {"id": "si_alza", "name_i18n": "boss.gigante_sul_trono.mossa.si_alza", "descrizione_i18n": "boss.gigante_sul_trono.mossa.si_alza.descrizione", "anim": "si_alza", "dalla_fase": 2, "peso": 0, "danno": 14, "stagger": 30, "tag_danno": "fisico", "tell": "wind_up_unblockable", "recupero_s": 0.6, "zone": [{"forma": "cerchio", "raggio": 74, "dove": "boss", "dura_ms": 160}]},
+        {"id": "passo_del_gigante", "name_i18n": "boss.gigante_sul_trono.mossa.passo_del_gigante", "descrizione_i18n": "boss.gigante_sul_trono.mossa.passo_del_gigante.descrizione", "anim": "passo_del_gigante", "dalla_fase": 2, "peso": 3, "distanza": [0, 220], "ricarica_s": 6, "recupero_s": 1.0, "danno": 20, "stagger": 18, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 192, "larga": 22, "dove": "boss", "n": 8, "giro": 45, "dura_ms": 180, "effetto": {"sprite": "mossa_passo_del_gigante", "frames": 8, "fps": 12, "gira": true, "sotto": true}}, {"forma": "linea", "lunga": 192, "larga": 22, "dove": "boss", "n": 9, "giro": 40, "ritardo_ms": 560, "avviso_ms": 540, "dura_ms": 180, "effetto": {"sprite": "mossa_passo_del_gigante", "frames": 8, "fps": 12, "gira": true, "sotto": true}}]},
+        {"id": "scudo_lanciato", "name_i18n": "boss.gigante_sul_trono.mossa.scudo_lanciato", "descrizione_i18n": "boss.gigante_sul_trono.mossa.scudo_lanciato.descrizione", "anim": "scudo_lanciato", "dalla_fase": 2, "peso": 2, "distanza": [60, 500], "ricarica_s": 7, "recupero_s": 0.9, "danno": 20, "stagger": 18, "tag_danno": "fisico", "tell": "wind_up_ranged", "zone": [{"forma": "linea", "lunga": 260, "larga": 36, "dove": "boss", "dura_ms": 420, "effetto": {"sprite": "mossa_scudo_va", "frames": 8, "fps": 15, "gira": true}}, {"forma": "linea", "lunga": 260, "larga": 36, "dove": "boss", "ritardo_ms": 950, "dura_ms": 420, "effetto": {"sprite": "mossa_scudo_torna", "frames": 8, "fps": 15, "gira": true}}]},
+        {"id": "tramonto", "name_i18n": "boss.gigante_sul_trono.mossa.tramonto", "descrizione_i18n": "boss.gigante_sul_trono.mossa.tramonto.descrizione", "anim": "tramonto", "dalla_fase": 3, "peso": 3, "distanza": [0, 500], "ricarica_s": 11, "recupero_s": 1.4, "danno": 24, "stagger": 16, "tag_danno": "luce", "tell": "wind_up_unblockable", "zone": [{"forma": "cono", "raggio": 200, "gradi": 40, "dove": "boss", "n": 7, "giro": 40, "passo_ms": 290, "dura_ms": 180, "effetto": {"sprite": "mossa_tramonto", "frames": 6, "fps": 13, "gira": true, "sotto": true}}]}
+      ]
+    },
+    "burattinaio": {
+      "name_i18n": "boss.burattinaio",
+      "vita_x": 9,
+      "gregari_distanza": 52,
       "arena": {"raggio": 190, "colore": "#68386c"},
       "fasi": [
         {"da": 1.0, "gregari": {"tipo": "marionetta_del_teatro", "quanti": 2}},
         {"da": 0.75, "gregari": {"tipo": "maschera_senza_volto", "quanti": 2}},
         {"da": 0.5, "cfg": {"danno_attacco": 20}, "gregari": {"tipo": "il_doppio", "quanti": 1}},
         {"da": 0.25, "cfg": {"comportamento": "mischia", "danno_attacco": 24, "recupero_s": 0.3}, "gregari": {"tipo": "marionetta_del_teatro", "quanti": 3}}
-      ]}
+      ],
+      "corpo": 2.2,
+      "ogni_s": [1.4, 2.6],
+      "colore_zone": "#b55088",
+      "mosse": [
+        {"id": "fili", "name_i18n": "boss.burattinaio.mossa.fili", "descrizione_i18n": "boss.burattinaio.mossa.fili.descrizione", "anim": "fili", "dalla_fase": 0, "peso": 3, "distanza": [0, 500], "ricarica_s": 6, "recupero_s": 0.8, "danno": 16, "stagger": 12, "tag_danno": "spirito", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 380, "larga": 24, "dove": "arena", "n": 6, "passo": 64, "giro": 90, "dura_ms": 320, "effetto": {"sprite": "mossa_fili", "frames": 8, "fps": 13, "gira": true, "sotto": true}}, {"forma": "linea", "lunga": 380, "larga": 24, "dove": "arena", "n": 6, "passo": 64, "giro": 0, "ritardo_ms": 750, "avviso_ms": 700, "dura_ms": 320, "effetto": {"sprite": "mossa_fili", "frames": 8, "fps": 13, "gira": true, "sotto": true}}]},
+        {"id": "cambio_di_scena", "name_i18n": "boss.burattinaio.mossa.cambio_di_scena", "descrizione_i18n": "boss.burattinaio.mossa.cambio_di_scena.descrizione", "anim": "cambio_di_scena", "dalla_fase": 0, "peso": 2, "distanza": [40, 500], "ricarica_s": 8, "recupero_s": 1.0, "danno": 18, "stagger": 16, "tag_danno": "fisico", "tell": "wind_up_ranged", "salto": "dietro", "zone": [{"forma": "cerchio", "raggio": 26, "dove": "attorno", "n": 3, "distanza": 50, "giro": 30, "avviso_ms": 800, "dura_ms": 160, "effetto": {"sprite": "mossa_botola", "frames": 9, "fps": 12}}]},
+        {"id": "giostra", "name_i18n": "boss.burattinaio.mossa.giostra", "descrizione_i18n": "boss.burattinaio.mossa.giostra.descrizione", "anim": "giostra", "dalla_fase": 1, "peso": 3, "distanza": [0, 150], "ricarica_s": 7, "recupero_s": 1.2, "danno": 15, "stagger": 12, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 130, "larga": 26, "dove": "boss", "n": 4, "giro": 90, "sfasa": 0, "ritardo_ms": 0, "avviso_ms": 9999, "dura_ms": 150, "effetto": {"sprite": "mossa_giostra", "frames": 7, "fps": 16, "gira": true}}, {"forma": "linea", "lunga": 130, "larga": 26, "dove": "boss", "n": 4, "giro": 90, "sfasa": 30, "ritardo_ms": 300, "avviso_ms": 480, "dura_ms": 150, "effetto": {"sprite": "mossa_giostra", "frames": 7, "fps": 16, "gira": true}}, {"forma": "linea", "lunga": 130, "larga": 26, "dove": "boss", "n": 4, "giro": 90, "sfasa": 60, "ritardo_ms": 600, "avviso_ms": 480, "dura_ms": 150, "effetto": {"sprite": "mossa_giostra", "frames": 7, "fps": 16, "gira": true}}, {"forma": "linea", "lunga": 130, "larga": 26, "dove": "boss", "n": 4, "giro": 90, "sfasa": 90, "ritardo_ms": 900, "avviso_ms": 480, "dura_ms": 150, "effetto": {"sprite": "mossa_giostra", "frames": 7, "fps": 16, "gira": true}}]},
+        {"id": "occhio_di_bue", "name_i18n": "boss.burattinaio.mossa.occhio_di_bue", "descrizione_i18n": "boss.burattinaio.mossa.occhio_di_bue.descrizione", "anim": "occhio_di_bue", "dalla_fase": 2, "peso": 3, "distanza": [0, 500], "ricarica_s": 13, "recupero_s": 1.3, "danno": 22, "stagger": 14, "tag_danno": "ombra", "tell": "wind_up_unblockable", "status": {"id": "paura", "durata_s": 4}, "zone": [{"forma": "anello", "raggio_da": 170, "raggio": 170, "spesso": 288, "dove": "attorno", "n": 1, "distanza": 72, "giro": 20, "ritardo_ms": 0, "avviso_ms": 860, "colore": "#181425", "dura_ms": 180, "effetto": {"sprite": "mossa_occhio_di_bue", "frames": 8, "fps": 9, "a_terra": true, "sotto": true}}, {"forma": "anello", "raggio_da": 170, "raggio": 170, "spesso": 288, "dove": "attorno", "n": 1, "distanza": 72, "giro": 150, "ritardo_ms": 1000, "avviso_ms": 980, "colore": "#181425", "dura_ms": 180, "effetto": {"sprite": "mossa_occhio_di_bue", "frames": 8, "fps": 9, "a_terra": true, "sotto": true}}, {"forma": "anello", "raggio_da": 170, "raggio": 170, "spesso": 288, "dove": "attorno", "n": 1, "distanza": 72, "giro": 265, "ritardo_ms": 2000, "avviso_ms": 980, "colore": "#181425", "dura_ms": 180, "effetto": {"sprite": "mossa_occhio_di_bue", "frames": 8, "fps": 9, "a_terra": true, "sotto": true}}]}
+      ]
+    },
+    "figura_nera": {
+      "name_i18n": "boss.figura_nera",
+      "vita_x": 8,
+      "gregari_distanza": 60,
+      "quando": {"momenti": ["notte_fonda"], "lune": ["nuova", "eclissi"]},
+      "arena": {"raggio": 170, "colore": "#68386c"},
+      "corpo": 2.0,
+      "ogni_s": [1.2, 2.4],
+      "colore_zone": "#f6757a",
+      "fasi": [
+        {"da": 1.0, "cfg": {"comportamento": "mischia", "raggio_attacco": 44, "danno_attacco": 18}},
+        {"da": 0.66, "mossa": "notte_si_stringe", "cfg": {"recupero_s": 0.45}},
+        {"da": 0.33, "cfg": {"danno_attacco": 24, "recupero_s": 0.3}}
+      ],
+      "mosse": [
+        {"id": "tante", "name_i18n": "boss.figura_nera.mossa.tante", "descrizione_i18n": "boss.figura_nera.mossa.tante.descrizione", "anim": "tante", "dalla_fase": 0, "peso": 3, "distanza": [0, 500], "ricarica_s": 6, "recupero_s": 0.9, "danno": 14, "stagger": 10, "tag_danno": "ombra", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 145, "larga": 20, "dove": "attorno", "n": 6, "distanza": 84, "passo_ms": 230, "avviso_ms": 700, "dura_ms": 220, "effetto": {"sprite": "mossa_tante", "frames": 7, "fps": 16, "gira": true}}]},
+        {"id": "una_sola", "name_i18n": "boss.figura_nera.mossa.una_sola", "descrizione_i18n": "boss.figura_nera.mossa.una_sola.descrizione", "anim": "una_sola", "dalla_fase": 0, "peso": 2, "distanza": [0, 130], "ricarica_s": 7, "recupero_s": 1.1, "danno": 26, "stagger": 24, "tag_danno": "ombra", "tell": "wind_up_unblockable", "zone": [{"forma": "cono", "raggio": 84, "gradi": 150, "dove": "boss", "dura_ms": 140, "effetto": {"sprite": "mossa_una_sola", "frames": 7, "fps": 16, "gira": true}}]},
+        {"id": "la_tua_forma", "name_i18n": "boss.figura_nera.mossa.la_tua_forma", "descrizione_i18n": "boss.figura_nera.mossa.la_tua_forma.descrizione", "anim": "la_tua_forma", "dalla_fase": 0, "peso": 2, "distanza": [0, 120], "ricarica_s": 9, "recupero_s": 1.0, "danno": 13, "stagger": 10, "tag_danno": "ombra", "tell": "wind_up_light", "carica": {"velocita": 150, "durata_s": 0.9}, "zone": [{"forma": "cono", "raggio": 46, "gradi": 110, "dove": "boss", "dura_ms": 120, "effetto": {"sprite": "mossa_tua_forma", "frames": 6, "fps": 18, "gira": true}}, {"forma": "cono", "raggio": 46, "gradi": 110, "dove": "boss", "ritardo_ms": 320, "avviso_ms": 300, "dura_ms": 120, "effetto": {"sprite": "mossa_tua_forma", "frames": 6, "fps": 18, "gira": true}}, {"forma": "cono", "raggio": 56, "gradi": 110, "dove": "boss", "ritardo_ms": 680, "avviso_ms": 340, "dura_ms": 120, "danno_x": 1.4, "effetto": {"sprite": "mossa_tua_forma", "frames": 6, "fps": 18, "gira": true}}]},
+        {"id": "notte_si_stringe", "name_i18n": "boss.figura_nera.mossa.notte_si_stringe", "descrizione_i18n": "boss.figura_nera.mossa.notte_si_stringe.descrizione", "anim": "notte_si_stringe", "dalla_fase": 1, "peso": 2, "distanza": [0, 500], "ricarica_s": 16, "recupero_s": 1.4, "danno": 20, "stagger": 16, "tag_danno": "notte", "tell": "wind_up_unblockable", "status": {"id": "paura", "durata_s": 5}, "zone": [{"forma": "anello", "raggio_da": 196, "raggio": 84, "spesso": 100, "dove": "boss", "dura_ms": 2100, "colore": "#181425"}]}
+      ]
+    },
+    "ammiraglia_vuota": {
+      "name_i18n": "boss.ammiraglia_vuota",
+      "vita_x": 9,
+      "gregari_distanza": 80,
+      "arena": {"raggio": 190, "colore": "#2ce8f5"},
+      "corpo": 4.0,
+      "ogni_s": [1.4, 2.8],
+      "colore_zone": "#feae34",
+      "fasi": [
+        {"da": 1.0, "cfg": {"comportamento": "mischia", "raggio_attacco": 60, "danno_attacco": 18}},
+        {"da": 0.7, "cfg": {"danno_attacco": 20}, "gregari": {"tipo": "pirata_naufrago", "quanti": 2}},
+        {"da": 0.35, "mossa": "alta_marea", "cfg": {"recupero_s": 0.4, "danno_attacco": 24}}
+      ],
+      "mosse": [
+        {"id": "bordata", "name_i18n": "boss.ammiraglia_vuota.mossa.bordata", "descrizione_i18n": "boss.ammiraglia_vuota.mossa.bordata.descrizione", "anim": "bordata", "dalla_fase": 0, "peso": 3, "distanza": [0, 600], "ricarica_s": 7, "recupero_s": 1.0, "danno": 18, "stagger": 16, "tag_danno": "fisico", "tell": "wind_up_heavy", "zone": [{"forma": "linea", "lunga": 380, "larga": 30, "dove": "arena", "n": 6, "passo": 62, "giro": 0, "passo_ms": 260, "dura_ms": 260, "effetto": {"sprite": "mossa_bordata", "frames": 9, "fps": 13, "gira": true}}]},
+        {"id": "ancora", "name_i18n": "boss.ammiraglia_vuota.mossa.ancora", "descrizione_i18n": "boss.ammiraglia_vuota.mossa.ancora.descrizione", "anim": "ancora", "dalla_fase": 0, "peso": 3, "distanza": [50, 230], "ricarica_s": 7, "recupero_s": 1.1, "danno": 16, "stagger": 18, "tag_danno": "fisico", "tell": "wind_up_ranged", "tira": 120, "zone": [{"forma": "linea", "lunga": 190, "larga": 26, "dove": "boss", "dura_ms": 200, "effetto": {"sprite": "mossa_ancora_gettata", "frames": 9, "fps": 12, "gira": true}}]},
+        {"id": "lanterne", "name_i18n": "boss.ammiraglia_vuota.mossa.lanterne", "descrizione_i18n": "boss.ammiraglia_vuota.mossa.lanterne.descrizione", "anim": "lanterne", "dalla_fase": 1, "peso": 2, "distanza": [0, 600], "ricarica_s": 12, "recupero_s": 0.8, "danno": 14, "stagger": 12, "tag_danno": "luce", "tell": "wind_up_light", "zone": [{"forma": "cerchio", "raggio": 17, "dove": "a_caso", "n": 10, "passo_ms": 80, "dura_ms": 3600, "effetto": {"sprite": "mossa_lanterna_mina", "frames": 12, "fps": 3.3}}]},
+        {"id": "alta_marea", "name_i18n": "boss.ammiraglia_vuota.mossa.alta_marea", "descrizione_i18n": "boss.ammiraglia_vuota.mossa.alta_marea.descrizione", "anim": "alta_marea", "dalla_fase": 2, "peso": 3, "distanza": [0, 600], "ricarica_s": 14, "recupero_s": 1.4, "danno": 24, "stagger": 26, "tag_danno": "acqua", "tell": "wind_up_unblockable", "zone": [{"forma": "linea", "lunga": 380, "larga": 40, "dove": "arena", "n": 10, "passo": 40, "giro": 0, "passo_ms": 170, "avviso_ms": 900, "dura_ms": 170, "effetto": {"sprite": "mossa_alta_marea", "frames": 7, "fps": 16, "gira": true}}]}
+      ]
+    },
+    "belva_dei_moli": {
+      "name_i18n": "boss.belva_dei_moli",
+      "vita_x": 3.5,
+      "gregari_distanza": 60,
+      "arena": {"raggio": 135, "colore": "#b86f50"},
+      "corpo": 2.6,
+      "ogni_s": [1.4, 2.6],
+      "colore_zone": "#e43b44",
+      "fasi": [
+        {"da": 1.0, "cfg": {"comportamento": "mischia", "raggio_attacco": 42, "danno_attacco": 13}},
+        {"da": 0.6, "mossa": "chiamata", "cfg": {"recupero_s": 0.5}},
+        {"da": 0.3, "cfg": {"danno_attacco": 17, "recupero_s": 0.35}}
+      ],
+      "mosse": [
+        {"id": "riporto", "name_i18n": "boss.belva_dei_moli.mossa.riporto", "descrizione_i18n": "boss.belva_dei_moli.mossa.riporto.descrizione", "anim": "riporto", "dalla_fase": 0, "peso": 3, "distanza": [50, 260], "ricarica_s": 6, "recupero_s": 1.1, "danno": 14, "stagger": 16, "tag_danno": "fisico", "tell": "wind_up_heavy", "carica": {"velocita": 430, "durata_s": 0.36, "volte": 2, "ogni_s": 0.76}, "zone": [{"forma": "linea", "lunga": 205, "larga": 34, "dove": "boss", "dura_ms": 340, "effetto": {"sprite": "mossa_riporto", "frames": 8, "fps": 16, "gira": true, "sotto": true}}, {"forma": "linea", "lunga": 205, "larga": 34, "dove": "boss", "ritardo_ms": 760, "avviso_ms": 390, "dura_ms": 340, "effetto": {"sprite": "mossa_riporto", "frames": 8, "fps": 16, "gira": true, "sotto": true}}]},
+        {"id": "scrollata", "name_i18n": "boss.belva_dei_moli.mossa.scrollata", "descrizione_i18n": "boss.belva_dei_moli.mossa.scrollata.descrizione", "anim": "scrollata", "dalla_fase": 0, "peso": 2, "distanza": [0, 110], "ricarica_s": 6, "recupero_s": 0.8, "danno": 9, "stagger": 6, "tag_danno": "acqua", "tell": "wind_up_light", "zone": [{"forma": "linea", "lunga": 94, "larga": 13, "dove": "boss", "n": 10, "giro": 36, "dura_ms": 200, "effetto": {"sprite": "mossa_scrollata", "frames": 7, "fps": 17, "gira": true}}, {"forma": "linea", "lunga": 94, "larga": 13, "dove": "boss", "n": 10, "giro": 36, "sfasa": 18, "ritardo_ms": 330, "avviso_ms": 330, "dura_ms": 200, "effetto": {"sprite": "mossa_scrollata", "frames": 7, "fps": 17, "gira": true}}]},
+        {"id": "si_morde_la_coda", "name_i18n": "boss.belva_dei_moli.mossa.si_morde_la_coda", "descrizione_i18n": "boss.belva_dei_moli.mossa.si_morde_la_coda.descrizione", "anim": "si_morde_la_coda", "dalla_fase": 1, "peso": 2, "distanza": [0, 170], "ricarica_s": 9, "recupero_s": 1.8, "danno": 10, "stagger": 10, "tag_danno": "fisico", "tell": "wind_up_heavy", "carica": {"velocita": 95, "durata_s": 0.95}, "zone": [{"forma": "cerchio", "raggio": 34, "dove": "boss", "n": 4, "passo_ms": 240, "avviso_ms": 300, "dura_ms": 230}]},
+        {"id": "chiamata", "name_i18n": "boss.belva_dei_moli.mossa.chiamata", "descrizione_i18n": "boss.belva_dei_moli.mossa.chiamata.descrizione", "anim": "chiamata", "dalla_fase": 1, "peso": 1, "distanza": [0, 400], "ricarica_s": 18, "recupero_s": 2.2, "danno": 8, "stagger": 8, "tag_danno": "spirito", "tell": "wind_up_ranged", "status": {"id": "paura", "durata_s": 4}, "zone": [{"forma": "anello", "raggio_da": 10, "raggio": 112, "spesso": 12, "dove": "boss", "dura_ms": 900, "effetto": {"sprite": "mossa_chiamata", "frames": 9, "fps": 10, "a_terra": true}}]}
+      ]
+    },
+    "coccodrillo_rapper": {
+      "name_i18n": "boss.coccodrillo_rapper",
+      "vita_x": 4,
+      "gregari_distanza": 60,
+      "quando": {"momenti": ["notte_fonda"]},
+      "arena": {"raggio": 150, "colore": "#b55088"},
+      "corpo": 2.3,
+      "ogni_s": [1.2, 2.2],
+      "colore_zone": "#feae34",
+      "fasi": [
+        {"da": 1.0, "cfg": {"comportamento": "mischia", "raggio_attacco": 44, "danno_attacco": 14}},
+        {"da": 0.6, "mossa": "ritornello", "cfg": {"recupero_s": 0.5}},
+        {"da": 0.3, "cfg": {"danno_attacco": 19, "recupero_s": 0.35}}
+      ],
+      "mosse": [
+        {"id": "strofa", "name_i18n": "boss.coccodrillo_rapper.mossa.strofa", "descrizione_i18n": "boss.coccodrillo_rapper.mossa.strofa.descrizione", "anim": "strofa", "dalla_fase": 0, "peso": 3, "distanza": [0, 200], "ricarica_s": 5, "recupero_s": 1.0, "danno": 12, "stagger": 8, "tag_danno": "fisico", "tell": "wind_up_ranged", "zone": [{"forma": "cerchio", "raggio": 19, "dove": "giocatore", "n": 4, "passo_ms": 300, "avviso_ms": 460, "dura_ms": 110, "effetto": {"sprite": "mossa_strofa", "frames": 7, "fps": 14}}, {"forma": "cono", "raggio": 70, "gradi": 84, "dove": "boss", "ritardo_ms": 1590, "avviso_ms": 420, "dura_ms": 130, "danno_x": 2.0, "effetto": {"sprite": "mossa_morso", "frames": 6, "fps": 14, "gira": true}}]},
+        {"id": "colpo_di_coda", "name_i18n": "boss.coccodrillo_rapper.mossa.colpo_di_coda", "descrizione_i18n": "boss.coccodrillo_rapper.mossa.colpo_di_coda.descrizione", "anim": "colpo_di_coda", "dalla_fase": 0, "peso": 2, "distanza": [0, 80], "ricarica_s": 5, "recupero_s": 0.7, "danno": 15, "stagger": 18, "tag_danno": "fisico", "tell": "wind_up_light", "zone": [{"forma": "cono", "raggio": 66, "gradi": 190, "giro": 180, "dove": "boss", "dura_ms": 150, "effetto": {"sprite": "mossa_colpo_di_coda", "frames": 6, "fps": 16, "gira": true}}]},
+        {"id": "ritornello", "name_i18n": "boss.coccodrillo_rapper.mossa.ritornello", "descrizione_i18n": "boss.coccodrillo_rapper.mossa.ritornello.descrizione", "anim": "ritornello", "dalla_fase": 1, "peso": 2, "distanza": [0, 400], "ricarica_s": 13, "recupero_s": 1.5, "danno": 13, "stagger": 10, "tag_danno": "terra", "tell": "wind_up_heavy", "zone": [{"forma": "anello", "raggio_da": 26, "raggio": 26, "spesso": 28, "dove": "boss", "ritardo_ms": 0, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_26", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 56, "raggio": 56, "spesso": 28, "dove": "boss", "ritardo_ms": 300, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_56", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 86, "raggio": 86, "spesso": 28, "dove": "boss", "ritardo_ms": 600, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_86", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 116, "raggio": 116, "spesso": 28, "dove": "boss", "ritardo_ms": 900, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_116", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 86, "raggio": 86, "spesso": 28, "dove": "boss", "ritardo_ms": 1200, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_86", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 56, "raggio": 56, "spesso": 28, "dove": "boss", "ritardo_ms": 1500, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_56", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 26, "raggio": 26, "spesso": 28, "dove": "boss", "ritardo_ms": 1800, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_26", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 56, "raggio": 56, "spesso": 28, "dove": "boss", "ritardo_ms": 2100, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_56", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 86, "raggio": 86, "spesso": 28, "dove": "boss", "ritardo_ms": 2400, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_86", "frames": 6, "fps": 16, "a_terra": true}}, {"forma": "anello", "raggio_da": 116, "raggio": 116, "spesso": 28, "dove": "boss", "ritardo_ms": 2700, "avviso_ms": 560, "dura_ms": 130, "effetto": {"sprite": "mossa_battuta_116", "frames": 6, "fps": 16, "a_terra": true}}]}
+      ]
+    }
   },
   "nemici_tipi": {
     "_comment": "US-1501: un tipo di nemico e' un dato. enemy.gd parte da nemico_base, ci mette sopra il tipo e poi l'override dell'istanza (posto del layout). 'rarita': comune (tell lungo, leggibile: wind_up_heavy), raro ed elite (tell corto, teso: wind_up_light), come ha deciso l'utente nel bestiario. 'comportamento' (vocabolario chiuso: mischia, distanza, carica, volo): fino a US-1502/1503 tutti combattono in mischia. 'aspetto': i fogli nemico_base_<aspetto>_<anim> di tools/art/build_nemici.py (US-1504), 'nemico_base' = il foglio di base. Numeri plausibili, non bilanciati.",
@@ -700,7 +861,7 @@
       "name_i18n": "enemy.brigante",
       "rarita": "comune",
       "comportamento": "mischia",
-      "aspetto": "nemico_base",
+      "aspetto": "brigante",
       "telegraph": "wind_up_heavy",
       "tag": "",
       "danno_attacco": 9
@@ -713,6 +874,7 @@
     "volo": {"_comment": "US-1503: il comportamento 'volo': passa sopra i dislivelli ma non sopra l'acqua profonda (maschera delle collisioni: solo lo strato 1), la figura sta 'quota' unita' piu' in alto e ondeggia.", "maschera": 1, "quota": 8, "ondeggio": 1.5},
     "distanza": {"_comment": "US-1502: il comportamento 'distanza' (tipi con comportamento distanza): si tiene a 'tiene' unita' dal giocatore, tira da 'tiro' in giu' un proiettile (danno = danno_attacco) dopo il suo tell; se resta troppo vicino per 'ritirata_s' secondi tira lo stesso.", "tiene": 80, "tiro": 170, "ritirata_s": 1.2, "velocita_proiettile": 170, "gittata": 240, "tag_danno": "fisico"},
     "telegraph": "wind_up_light",
+    "fermo": false,
     "raggio_aggro": 140,
     "raggio_attacco": 26,
     "danno_attacco": 10,

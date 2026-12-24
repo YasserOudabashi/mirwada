@@ -21,8 +21,13 @@ func test_ogni_oggetto_ha_la_sua_icona_32() -> void:
 
 func test_la_stessa_icona_si_legge_una_volta() -> void:
 	var gd: Node = _gd()
-	assert_true(gd.call("icona_oggetto", "pozione_cura_minore") == gd.call("icona_oggetto", "pozione_cura_maggiore"),
-		"due oggetti con la stessa icona (fiala rossa) condividono la texture")
+	assert_true(gd.call("icona_oggetto", "pozione_cura_minore") == gd.call("icona_oggetto", "pozione_cura_minore"), "la texture si legge una volta sola")
+
+
+## US-8C17: ogni oggetto col disegno suo; la cura minore e la maggiore sono la stessa famiglia ma non la stessa icona.
+func test_la_minore_e_la_maggiore_non_sono_uguali() -> void:
+	var gd: Node = _gd()
+	assert_true(gd.call("icona_oggetto", "pozione_cura_minore") != gd.call("icona_oggetto", "pozione_cura_maggiore"), "due disegni")
 
 
 func test_a_terra_l_icona_e_a_mezza_grandezza() -> void:

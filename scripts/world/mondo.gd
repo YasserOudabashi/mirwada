@@ -94,6 +94,9 @@ func _ready() -> void:
 	crea_forzieri()
 	crea_cannocchiali()
 	add_child(preload("res://scripts/world/fauna.gd").new())
+	var sparsi: Node = preload("res://scripts/world/nemici_sparsi.gd").new()   # US-1507: ogni nemico dove dice la sua storia
+	sparsi.name = "NemiciSparsi"
+	add_child(sparsi)
 	add_child(preload("res://scripts/world/base_fuori.gd").new())   # US-8B20c: l'orto fuori dalla sede della base
 	add_child(preload("res://scripts/world/luce.gd").new())
 	add_child(preload("res://scripts/world/luci_notte.gd").new())    # US-8B27: finestre e faro accesi di notte
@@ -397,6 +400,10 @@ func popola() -> void:
 	var campagna: Dictionary = gd.call("get_campagna")
 	if not campagna.is_empty():
 		_popola_da("campagna", REGIONE_CAMPAGNA, campagna, occupate, vietate)
+	_popola_da(SPARSI, "", {"nemici": gd.call("get_boss_sparsi")}, occupate, vietate)
+
+
+const SPARSI := "sparsi"                    # US-1515: data/world/boss_sparsi.json
 
 
 ## rid_eventi: la chiave dell'evento area_cleared (la regione, o "campagna").
@@ -410,29 +417,25 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 	_senza_abilita[rid_eventi] = true
 	for n in nemici:
 		var spec: Dictionary = n
-		var posto: Dictionary = posto_dal_layout(rid, layout, int(spec.get("x", 0)), int(spec.get("y", 0)), vietate)
+		var so: Array = spec.get("scostamento", [0, 0])
+		var posto: Dictionary = {"cella": _luogo_varco(str(spec["luogo"])) + Vector2i(int(so[0]), int(so[1])), "livello": "superficie"} if spec.has("luogo") \
+				else posto_dal_layout(rid, layout, int(spec.get("x", 0)), int(spec.get("y", 0)), vietate)
 		var c: Vector2i = posto["cella"]
 		if spec.has("boss") and posto["livello"] == "superficie":   # US-1505: il boss si vede, mai sotto le chiome
 			c = _radura(c)
+			_radura_del_boss(c, str(spec["boss"]))
+		elif spec.has("boss"):                           # sotto terra: al centro della sua stanza (US-1508)
+			c = _stanza_del_boss(c)
 		occupate[c] = true
 		vietate[c] = true
 		var sequenza: int = int(spec.get("sequenza", 9))
 		var override: Dictionary = (spec.get("override", {}) as Dictionary).duplicate(true)
 		if drop.has(str(sequenza)):
 			override["oggetti_a_morte"] = drop[str(sequenza)]
-		var e: Node2D = preload("res://scenes/enemy.tscn").instantiate()
-		e.set("override", override)
-		e.set("tipo", str(spec.get("tipo", "")))          # US-1501
-		e.scale = Vector2.ONE * float(spec.get("scala", 1.0))
-		e.position = Vector2((c.x + 0.5) * tile, (c.y + 0.5) * tile)
-		e.set_meta("regione_layout", rid_eventi)
-		e.set_meta("livello", posto["livello"])
-		add_child(e)
-		_mostra(e, posto["livello"] == livello)
-		e.set("sequenza", sequenza)
-		e.get_node("StatsComponent").call("configure_from_balance", sequenza)
+		var e: Node2D = crea_nemico(spec, c, posto["livello"], override, rid_eventi)
 		Boss.monta(e, spec)                              # US-1505: fasi, gregari, arena e barra (balance.json boss)
-		e.connect("morto", _su_nemico_morto.bind(rid_eventi))
+		if rid_eventi != SPARSI:                         # un boss sparso non e' di un'area da ripulire
+			e.connect("morto", _su_nemico_morto.bind(rid_eventi))
 	var ws: Node = Engine.get_main_loop().root.get_node_or_null("WorldState")
 	var oggetti: Array = layout.get("oggetti", [])
 	for i in oggetti.size():
@@ -455,6 +458,22 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 			if bool(pickup.get("_raccolta")) and ws != null:
 				ws.call("prendi", chiave))
 		_mostra(pickup, posto_o["livello"] == livello)
+
+
+## Un nemico in una casella: spec = {tipo, sequenza, scala} di un layout, di boss_sparsi.json o di nemici_sparsi.json (US-1507).
+func crea_nemico(spec: Dictionary, c: Vector2i, liv: String, override: Dictionary, rid_eventi: String) -> Node2D:
+	var e: Node2D = preload("res://scenes/enemy.tscn").instantiate()
+	e.set("override", override)
+	e.set("tipo", str(spec.get("tipo", "")))              # US-1501
+	e.scale = Vector2.ONE * float(spec.get("scala", 1.0))
+	e.position = Vector2((c.x + 0.5) * tile, (c.y + 0.5) * tile)
+	e.set_meta("regione_layout", rid_eventi)
+	e.set_meta("livello", liv)
+	add_child(e)
+	_mostra(e, liv == livello)
+	e.set("sequenza", int(spec.get("sequenza", 9)))
+	e.get_node("StatsComponent").call("configure_from_balance", int(spec.get("sequenza", 9)))
+	return e
 
 
 ## La casella del mondo generato per (x, y) di un layout (vedi sopra), con il suo
@@ -558,6 +577,9 @@ func crea_porte() -> void:
 	if gd == null:
 		return
 	var prese: Dictionary = {}
+	for k in ["case_npc", "monumenti"]:               # US-8C14, US-8C12: le case dei personaggi e i monumenti sono solo loro
+		for r in (dati.get(k, {}) as Dictionary).values():
+			prese[int((r as Dictionary)["i"])] = true
 	for reg in gd.call("get_regions"):
 		var rid: String = str((reg as Dictionary).get("id", ""))
 		_porte_da(rid, gd.call("get_layout", rid), prese)
@@ -576,7 +598,10 @@ func _porte_da(rid: String, layout: Dictionary, prese: Dictionary) -> void:
 				if vil.is_empty() else {"cella": Vector2i(int(vil[0]), int(vil[1])), "livello": "superficie"}
 		var c: Vector2i = posto["cella"]
 		if posto["livello"] == "superficie":
-			var i: int = _casa_piu_vicina(c, rid if vil.is_empty() else "", prese)   # un villaggio puo' stare sul confine
+			var sua: Dictionary = (dati.get("case_npc", {}) as Dictionary).get(str(spec.get("npc", "")),
+					(dati.get("monumenti", {}) as Dictionary).get(str(spec.get("monumento", "")), {}))
+			var i: int = int(sua["i"]) if not sua.is_empty() \
+					else _casa_piu_vicina(c, rid if vil.is_empty() else "", prese)   # un villaggio puo' stare sul confine
 			if i < 0:
 				continue
 			prese[i] = true
@@ -767,7 +792,7 @@ func stato_barca() -> Dictionary:
 # (roccia, acqua) se c'e', altrimenti sta in piedi da solo, con la sua collisione.
 
 const RAGGIO_PARETE := 12
-var _spiazzi: Array = []                    # Rect2i attorno ai varchi: niente alberi o rocce davanti
+var _spiazzi: Array = []                    # Rect2i attorno ai varchi e nelle arene dei boss: niente alberi o rocce davanti
 
 func crea_varchi() -> void:
 	var gd: Node = Engine.get_main_loop().root.get_node_or_null("GameData")
@@ -888,7 +913,8 @@ func _varco_sta(q: Vector2i, rid: String, parete: bool) -> bool:
 
 ## Un punto coperto da un oggetto di scena che gli sta davanti (un albero piu' a sud, con la chioma sopra il punto):
 ## il disegno dell'oggetto non e' trasparente li'. La fauna (US-8B23b) e l'orto della base (US-8B20c) non ci si mettono.
-func coperto(punto: Vector2) -> bool:
+## davanti_a: conta solo chi sta piu' a sud di questa riga (una luce coperta dal suo stesso edificio non e' coperta).
+func coperto(punto: Vector2, davanti_a: float = -1.0) -> bool:
 	var lato: int = BLOCCO
 	var meta: Dictionary = dati.get("sprite", {})
 	var per_blocco: Dictionary = _oggetti_per_blocco
@@ -897,11 +923,11 @@ func coperto(punto: Vector2) -> bool:
 		for dx in range(-1, 2):
 			for o in per_blocco.get(c + Vector2i(dx, dy), []):
 				var base := Vector2(float(o[1]) * tile, float(o[2]) * tile)
-				if base.y <= punto.y:
+				if base.y <= maxf(punto.y, davanti_a):
 					continue
 				var img: Image = _immagine_oggetto(str(o[0]))
 				var m: Dictionary = meta.get(str(o[0]), {})
-				var t: Vector2i = Vector2i(punto - base + Vector2(float(m.get("ax", 0)), float(m.get("ay", 0))))
+				var t: Vector2i = Vector2i((punto - base) / float(m.get("scala", 1.0)) + Vector2(float(m.get("ax", 0)), float(m.get("ay", 0))))
 				if img != null and t.x >= 0 and t.y >= 0 and t.x < img.get_width() and t.y < img.get_height() \
 						and img.get_pixel(t.x, t.y).a > 0.5:
 					return true
@@ -923,6 +949,27 @@ func _in_una_casa(x: int, y: int) -> bool:
 		if x >= int(e[0]) and y >= int(e[1]) and x < int(e[0]) + int(e[2]) and y < int(e[1]) + int(e[3]):
 			return true
 	return false
+
+
+## L'arena di un boss all'aperto e' una radura: niente alberi dentro, ne' subito sotto (le chiome coprirebbero i segnali
+## a terra). Due rettangoli a croce, cosi' il bordo non e' un quadrato.
+func _radura_del_boss(c: Vector2i, boss_id: String) -> void:
+	var gd: Node = Engine.get_main_loop().root.get_node_or_null("GameData")
+	var d: Dictionary = (gd.call("get_balance", "boss") as Dictionary).get(boss_id, {}) if gd != null else {}
+	var r: int = ceili(float((d.get("arena", {}) as Dictionary).get("raggio", 0.0)) / tile)
+	if r > 0:
+		_spiazzi.append(Rect2i(c.x - r - 1, c.y - r / 2 - 1, 2 * r + 3, r + 5))
+		_spiazzi.append(Rect2i(c.x - r / 2 - 2, c.y - r, r + 5, 2 * r + 4))
+
+
+## Il punto di mondo.json sottosuolo.boss piu' vicino a c (il centro della stanza scavata attorno), o c.
+func _stanza_del_boss(c: Vector2i) -> Vector2i:
+	var out: Vector2i = c
+	for p in ((dati.get("sottosuolo", {}) as Dictionary).get("boss", {}) as Dictionary).values():
+		var q := Vector2i(int(p[0]), int(p[1]))
+		if c.distance_to(q) < 60.0 and (out == c or c.distance_to(q) < c.distance_to(out)):
+			out = q
+	return out
 
 
 ## Un luogo della mappa (mondo.json luoghi) o un punto del sottosuolo (sottosuolo.boss).
@@ -1846,6 +1893,7 @@ func _costruisci(b: Vector2i) -> void:
 		s.texture = _texture_oggetto(chiave)
 		s.centered = false
 		s.offset = Vector2(-float(meta.get("ax", 0)), -float(meta.get("ay", 0)))
+		s.scale = Vector2.ONE * float(meta.get("scala", 1.0))       # le case a griglia sono a 64 px per casella (US-8C14)
 		s.position = Vector2(float(o[1]) * tile, float(o[2]) * tile)
 		add_child(s)
 		sprite.append(s)

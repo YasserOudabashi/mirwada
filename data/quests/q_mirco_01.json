@@ -11,7 +11,7 @@
   "steps": [
     {
       "id": "s1",
-      "desc": "Sconfiggi 3 nemici senza usare abilita'.",
+      "desc": "Sconfiggi 3 nemici senza usare abilità.",
       "desc_i18n": "quest.q_mirco_01.s1",
       "completamento": {
         "tipo": "evento",

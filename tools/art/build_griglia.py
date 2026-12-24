@@ -4,6 +4,7 @@
     python tools/art/build_griglia.py                       # tutte le figure a griglia
     python tools/art/build_griglia.py --only personaggio
     python tools/art/build_griglia.py --effetti             # effetti unici -> assets/vfx/
+    python tools/art/build_griglia.py --mosse               # effetti delle mosse dei boss -> assets/vfx/mossa_*.png
     python tools/art/build_griglia.py --edifici             # edifici a griglia -> arte/prova/ (da giudicare)
     python tools/art/build_griglia.py --oggetti             # icone degli oggetti a griglia -> arte/prova/
     python tools/art/generate_all.py --only personaggio     # poi in assets/ (con il tell del nemico)
@@ -15,6 +16,7 @@ le pose dalle chiavi della figura. Niente caso: stessi file, stessi PNG.
 import argparse
 import importlib
 import json
+import multiprocessing
 import os
 import sys
 
@@ -48,7 +50,7 @@ FIGURE = {
     "soldato_caduto": ("soldato_caduto", "nemico_base", "soldato_caduto"),
     "ratto_delle_fogne": ("ratto_delle_fogne", "nemico_base", "ratto_delle_fogne"),
     "granchio_corazzato": ("granchio_corazzato", "nemico_base", "granchio_corazzato"),
-    "re_dei_ratti": ("re_dei_ratti", "nemico_base", "re_dei_ratti"),
+    "re_dei_ratti": ("re_dei_ratti", "boss_re_dei_ratti", ""),
     "doran": ("doran", "personaggio", "investigatore"),
     "vesna": ("vesna", "personaggio", "guaritrice"),
     "tagliaborse": ("tagliaborse", "nemico_base", "tagliaborse"),
@@ -61,6 +63,55 @@ FIGURE = {
     "lettore_proibito": ("lettore_proibito", "nemico_base", "lettore_proibito"),
     "cervo_corna_rosse": ("cervo_corna_rosse", "nemico_base", "cervo_corna_rosse"),
     "belva_dei_moli": ("belva_dei_moli", "nemico_base", "belva_dei_moli"),
+    "corvo_della_battaglia": ("corvo_della_battaglia", "nemico_base", "corvo_della_battaglia"),
+    "ombra_strisciante": ("ombra_strisciante", "nemico_base", "ombra_strisciante"),
+    "colosso_arrugginito": ("colosso_arrugginito", "nemico_base", "colosso_arrugginito"),
+    "capitano_senza_riposo": ("capitano_senza_riposo", "nemico_base", "capitano_senza_riposo"),
+    "germoglio_spinoso": ("germoglio_spinoso", "nemico_base", "germoglio_spinoso"),
+    "guardiana_delle_radici": ("guardiana_delle_radici", "nemico_base", "guardiana_delle_radici"),
+    "sciame_di_spore": ("sciame_di_spore", "nemico_base", "sciame_di_spore"),
+    "madre_dei_lupi": ("madre_dei_lupi", "nemico_base", "madre_dei_lupi"),
+    "scrivano_di_carta": ("scrivano_di_carta", "nemico_base", "scrivano_di_carta"),
+    "automa_custode": ("automa_custode", "nemico_base", "automa_custode"),
+    "glifo_vivente": ("glifo_vivente", "nemico_base", "glifo_vivente"),
+    "bibliotecario_muto": ("bibliotecario_muto", "nemico_base", "bibliotecario_muto"),
+    "custode_del_sapere": ("custode_del_sapere", "nemico_base", "custode_del_sapere"),
+    "maschera_senza_volto": ("maschera_senza_volto", "nemico_base", "maschera_senza_volto"),
+    "viandante_delle_porte": ("viandante_delle_porte", "nemico_base", "viandante_delle_porte"),
+    "marionetta_del_teatro": ("marionetta_del_teatro", "nemico_base", "marionetta_del_teatro"),
+    "ladro_di_tempo": ("ladro_di_tempo", "nemico_base", "ladro_di_tempo"),
+    "il_doppio": ("il_doppio", "nemico_base", "il_doppio"),
+    "melma": ("melma", "nemico_base", "melma"),
+    "pipistrello_cieco": ("pipistrello_cieco", "nemico_base", "pipistrello_cieco"),
+    "gabbiano_ladro": ("gabbiano_ladro", "nemico_base", "gabbiano_ladro"),
+    "voce_dell_acqua": ("voce_dell_acqua", "nemico_base", "voce_dell_acqua"),
+    "barca_fantasma": ("barca_fantasma", "nemico_base", "barca_fantasma"),
+    "brigante": ("brigante", "nemico_base", "brigante"),
+    "coccodrillo_di_strada": ("coccodrillo_di_strada", "nemico_base", "coccodrillo_rapper"),
+    "mirco": ("mirco", "personaggio", "amico"),
+    "ottavia": ("ottavia", "personaggio", "archivista"),
+    "bruno": ("bruno", "personaggio", "contrabbandiere"),
+    "lena": ("lena", "personaggio", "bambina"),
+    "rosalba": ("rosalba", "personaggio", "erborista"),
+    "bram": ("bram", "personaggio", "fabbro"),
+    "fenwick": ("fenwick", "personaggio", "fabbro_b"),
+    "greta": ("greta", "personaggio", "mercante_b"),
+    "dario": ("dario", "personaggio", "scavatore"),
+    "orsolya": ("orsolya", "personaggio", "alchimista"),
+    "soglia_01": ("soglia_01", "personaggio", "soglia_01"),
+    "soglia_02": ("soglia_02", "personaggio", "soglia_02"),
+    "soglia_03": ("soglia_03", "personaggio", "soglia_03"),
+    "soglia_04": ("soglia_04", "personaggio", "soglia_04"),
+    "soglia_05": ("soglia_05", "personaggio", "soglia_05"),
+    "soglia_06": ("soglia_06", "personaggio", "soglia_06"),
+    "soglia_07": ("soglia_07", "personaggio", "soglia_07"),
+    "soglia_08": ("soglia_08", "personaggio", "soglia_08"),
+    "soglia_09": ("soglia_09", "personaggio", "soglia_09"),
+    "soglia_10": ("soglia_10", "personaggio", "soglia_10"),
+    "popolano_a": ("popolano_a", "personaggio", "popolano_a"),
+    "popolano_b": ("popolano_b", "personaggio", "popolano_b"),
+    "popolano_c": ("popolano_c", "personaggio", "popolano_c"),
+    "soglia": ("soglia", "personaggio", "soglia"),
     "cavallo": ("cavallo", "fauna", "cavallo"),
     "mucca": ("mucca", "fauna", "mucca"),
     "pecora": ("pecora", "fauna", "pecora"),
@@ -71,8 +122,20 @@ FIGURE = {
     "riccio": ("riccio", "fauna", "riccio"),
     "scoiattolo": ("scoiattolo", "fauna", "scoiattolo"),
     "lontra": ("lontra", "fauna", "lontra"),
-    "madre_delle_radici": ("madre_delle_radici", "nemico_base", "madre_delle_radici"),
-    "archivista_capo": ("archivista_capo", "nemico_base", "archivista_capo"),
+    "lupo_cinereo": ("lupo_cinereo", "pet", "lupo_cinereo"),
+    "corvo_veggente": ("corvo_veggente", "pet", "corvo_veggente"),
+    "capra_lunare": ("capra_lunare", "pet", "capra_lunare"),
+    "arma_luce": ("arma_luce", "personaggio", "arma_luce"),
+    "gigante": ("gigante", "personaggio", "gigante"),
+    "madre_delle_radici": ("madre_delle_radici", "boss_madre_delle_radici", ""),
+    "archivista_capo": ("archivista_capo", "boss_archivista_capo", ""),
+    "custode_senza_nome": ("custode_senza_nome", "boss_custode_senza_nome", ""),
+    "gigante_sul_trono": ("gigante_sul_trono", "boss_gigante_sul_trono", ""),
+    "burattinaio": ("burattinaio", "boss_burattinaio", ""),
+    "figura_nera": ("figura_nera", "boss_figura_nera", ""),
+    "ammiraglia_vuota": ("ammiraglia_vuota", "boss_ammiraglia_vuota", ""),
+    "uscio": ("uscio", "boss_belva_dei_moli", ""),
+    "coccodrillo_rapper": ("coccodrillo_rapper", "boss_coccodrillo_rapper", ""),
 }
 
 
@@ -97,6 +160,23 @@ def rendi(mod, posa, direzione, lato):
     return im
 
 
+def _riga(lavoro):
+    """Una riga di un foglio (un'animazione in una direzione), in un processo a parte."""
+    nome_mod, pose, d, lato = lavoro
+    mod = importlib.import_module(f"griglia.figure.{nome_mod}")
+    return [rendi(mod, p, d, lato) for p in pose]
+
+
+def righe_di(nome_mod, pose, direzioni, lato):
+    global _POOL
+    if _POOL is None:
+        _POOL = multiprocessing.Pool()
+    return _POOL.map(_riga, [(nome_mod, pose[i:i + 3], d, lato) for d in direzioni for i in range(0, len(pose), 3)], chunksize=1)
+
+
+_POOL = None
+
+
 def costruisci(fid, spec):
     nome_mod, cat, asp = FIGURE[fid]
     mod = importlib.import_module(f"griglia.figure.{nome_mod}")
@@ -115,7 +195,8 @@ def costruisci(fid, spec):
         n = int(a["frames"])
         pose = frame(an["chiavi"], n, bool(a.get("loop")), base)
         righe = DIREZIONI if a.get("direzionale") else (an.get("vista", "down"),)
-        im = foglio([[rendi(mod, p, d, lato) for p in pose] for d in righe], n)
+        pezzi = [im for r in righe_di(nome_mod, pose, righe, lato) for im in r]
+        im = foglio([pezzi[i * n:(i + 1) * n] for i in range(len(righe))], n)
         dove = PROVA if getattr(mod, "PROVA", False) else OUT      # i boss (celle grandi) restano in prova
         os.makedirs(dove, exist_ok=True)
         im.save(os.path.join(dove, f"{pre}{nome}.png"))
@@ -129,7 +210,8 @@ def costruisci(fid, spec):
         for vid, an in vv.items():
             pose = frame(an["chiavi"], n, bool(a.get("loop")), {})
             righe = DIREZIONI if a.get("direzionale") else (an.get("vista", "down"),)
-            im = foglio([[rendi(mod, p, d, lato) for p in pose] for d in righe], n)
+            pezzi = [im for r in righe_di(nome_mod, pose, righe, lato) for im in r]
+            im = foglio([pezzi[i * n:(i + 1) * n] for i in range(len(righe))], n)
             os.makedirs(PROVA, exist_ok=True)
             im.save(os.path.join(PROVA, f"{pre}{anim}_{vid}.png"))
             fogli.append((f"{anim} ({vid})", im))
@@ -167,10 +249,25 @@ def effetti():
         print(f"  {nome}.png  {n} frame {fr[0].width}x{fr[0].height}")
 
 
+def mosse(solo=None):
+    """Gli effetti delle mosse dei boss -> assets/vfx/mossa_<nome>.png (colori veri, frame in colonne)."""
+    from griglia.effetti_boss import EFFETTI
+    dest = os.path.join(ROOT, "assets", "vfx")
+    for nome, (f, n) in EFFETTI.items():
+        if solo and nome not in solo:
+            continue
+        fr = f(n)
+        im = foglio([fr], n)
+        im.save(os.path.join(dest, f"mossa_{nome}.png"))
+        print(f"  mossa_{nome}.png  {n} frame {fr[0].width}x{fr[0].height}")
+
+
 def edifici():
     """Gli edifici a griglia (griglia/edifici.py) -> arte/prova/edificio_<id>.png (da giudicare prima di andare nel
     mondo) e un controllo x2 su prato in arte/revisione/griglia_edifici.png."""
     from griglia.edifici import EDIFICI
+    from griglia.case import CASE
+    EDIFICI = {**EDIFICI, **{"npc_" + n: f for n, f in CASE.items()}}      # US-8C14: le case dei personaggi
     os.makedirs(PROVA, exist_ok=True)
     ims = []
     for nome, f in EDIFICI.items():
@@ -188,13 +285,25 @@ def edifici():
 
 
 def oggetti():
-    """Le icone degli oggetti a griglia (griglia/oggetti.py) -> arte/prova/oggetto_<id>.png (32x32)."""
+    """Le icone degli oggetti a griglia (griglia/oggetti.py), 32x32: nel gioco in assets/icone/oggetti/propri/ (e propri/cupo/,
+    coi colori della modalita' cupa) con l'elenco in data/ui/icone.json "propri"; per il sito in arte/prova/oggetto_<id>.png."""
+    from edifici_mondo import cupo
     from griglia.oggetti import OGGETTI, disegna
     os.makedirs(PROVA, exist_ok=True)
+    dest = os.path.join(ROOT, "assets", "icone", "oggetti", "propri")
+    os.makedirs(os.path.join(dest, "cupo"), exist_ok=True)
+    path = os.path.join(ROOT, "data", "ui", "icone.json")
+    dati = json.load(open(path, encoding="utf-8"))
+    dati["propri"] = sorted(OGGETTI)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(dati, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     ims = []
     for nome in OGGETTI:
         im = disegna(nome)
         im.save(os.path.join(PROVA, f"oggetto_{nome}.png"))
+        im.save(os.path.join(dest, nome + ".png"))
+        cupo(im).save(os.path.join(dest, "cupo", nome + ".png"))
         ims.append(im)
         print(f"  prova: oggetto_{nome}.png")
     out = Image.new("RGBA", (len(ims) * 36, 36), (200, 208, 186, 255))
@@ -207,11 +316,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--only", choices=sorted(FIGURE))
     ap.add_argument("--effetti", action="store_true", help="solo gli effetti (griglia/effetti.py)")
+    ap.add_argument("--mosse", nargs="*", help="gli effetti delle mosse dei boss (griglia/effetti_boss.py), tutti o i nomi dati")
     ap.add_argument("--edifici", action="store_true", help="solo gli edifici (griglia/edifici.py) -> arte/prova/")
     ap.add_argument("--oggetti", action="store_true", help="solo le icone (griglia/oggetti.py) -> arte/prova/")
     a = ap.parse_args()
     if a.effetti:
         effetti()
+        return
+    if a.mosse is not None:
+        mosse(a.mosse)
         return
     if a.edifici:
         edifici()

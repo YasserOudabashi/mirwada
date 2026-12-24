@@ -449,5 +449,1943 @@
     "nemico_completo": 98,
     "pet_completo": 56,
     "nota": "Ridurre a 4 direzioni invece di 8 dimezza questi numeri. E' gia' fatto nelle convenzioni."
+  },
+  "boss_re_dei_ratti": {
+    "_comment": "US-1509: il Re dei Ratti, il sarto della statua (tools/art/griglia/figure/re_dei_ratti.py). Oltre alle sei animazioni di ogni nemico, una per mossa (balance.json boss.re_dei_ratti.mosse) con l'evento 'colpo'.",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "imbastitura": {
+      "frames": 11,
+      "durate_ms": [
+        130,
+        150,
+        170,
+        200,
+        90,
+        130,
+        90,
+        130,
+        90,
+        220,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "marea_di_ratti": {
+      "frames": 9,
+      "durate_ms": [
+        140,
+        140,
+        180,
+        220,
+        140,
+        110,
+        200,
+        240,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "punto_e_tiro": {
+      "frames": 10,
+      "durate_ms": [
+        130,
+        110,
+        110,
+        110,
+        170,
+        70,
+        140,
+        130,
+        220,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "scucitura": {
+      "frames": 12,
+      "durate_ms": [
+        160,
+        160,
+        110,
+        110,
+        140,
+        150,
+        150,
+        90,
+        90,
+        90,
+        240,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 7,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_madre_delle_radici": {
+    "_comment": "US-1510: la Madre delle Radici, la levatrice della Valle (tools/art/griglia/figure/madre_delle_radici.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "radici_in_cerca": {
+      "frames": 11,
+      "durate_ms": [
+        150,
+        170,
+        150,
+        180,
+        190,
+        190,
+        190,
+        190,
+        190,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "culla": {
+      "frames": 10,
+      "durate_ms": [
+        150,
+        170,
+        260,
+        110,
+        110,
+        110,
+        120,
+        240,
+        160,
+        130
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "ninna_nanna": {
+      "frames": 11,
+      "durate_ms": [
+        180,
+        200,
+        180,
+        200,
+        220,
+        200,
+        220,
+        200,
+        220,
+        200,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "annaffiare": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        200,
+        220,
+        260,
+        260,
+        260,
+        260,
+        260,
+        240,
+        180,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_archivista_capo": {
+    "_comment": "US-1511: l'Archivista Capo, l'allievo che leggeva ad alta voce (tools/art/griglia/figure/archivista_capo.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "pioggia_di_libri": {
+      "frames": 10,
+      "durate_ms": [
+        130,
+        150,
+        150,
+        170,
+        200,
+        70,
+        200,
+        220,
+        170,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "cancellatura": {
+      "frames": 9,
+      "durate_ms": [
+        140,
+        150,
+        170,
+        220,
+        60,
+        170,
+        220,
+        150,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "silenzio": {
+      "frames": 9,
+      "durate_ms": [
+        130,
+        170,
+        190,
+        210,
+        240,
+        220,
+        240,
+        190,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "chiudi_il_libro": {
+      "frames": 10,
+      "durate_ms": [
+        140,
+        170,
+        200,
+        230,
+        260,
+        70,
+        230,
+        220,
+        160,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_custode_senza_nome": {
+    "_comment": "US-1512: il Custode senza Nome, la moglie non sepolta del Primo Necroforo (tools/art/griglia/figure/custode_senza_nome.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "rintocco": {
+      "frames": 11,
+      "durate_ms": [
+        140,
+        150,
+        180,
+        220,
+        60,
+        150,
+        260,
+        260,
+        260,
+        240,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "lapidi": {
+      "frames": 9,
+      "durate_ms": [
+        140,
+        170,
+        260,
+        70,
+        180,
+        200,
+        200,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "la_porta": {
+      "frames": 10,
+      "durate_ms": [
+        150,
+        160,
+        190,
+        230,
+        110,
+        110,
+        110,
+        240,
+        190,
+        130
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "sepoltura": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        190,
+        210,
+        220,
+        120,
+        200,
+        220,
+        200,
+        70,
+        260,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_gigante_sul_trono": {
+    "_comment": "US-1513: il Gigante sul Trono, lo scudiero che tenne il posto (tools/art/griglia/figure/gigante_sul_trono.py). Le animazioni 'siede*' e le mosse da seduto non hanno direzioni: il trono guarda sempre a sud.",
+    "_cella": {
+      "lato": 192,
+      "piedi": 150
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        420,
+        300,
+        340,
+        420,
+        300,
+        340
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        170,
+        170,
+        170,
+        170,
+        170,
+        170,
+        170,
+        170
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "siede": {
+      "frames": 6,
+      "durate_ms": [
+        420,
+        300,
+        340,
+        420,
+        300,
+        340
+      ],
+      "loop": true,
+      "direzionale": false
+    },
+    "siede_anticipo": {
+      "frames": 4,
+      "durate_ms": [
+        140,
+        160,
+        180,
+        200
+      ],
+      "loop": false,
+      "direzionale": false
+    },
+    "siede_colpo": {
+      "frames": 6,
+      "durate_ms": [
+        60,
+        70,
+        170,
+        160,
+        140,
+        120
+      ],
+      "loop": false,
+      "direzionale": false,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo",
+      "_comment": "L'anticipo e' uno stato di animazione separato (nemico_base.anticipo), non frame interni: cosi' la durata del tell si tara indipendentemente dalla velocita' del colpo."
+    },
+    "siede_stagger": {
+      "frames": 4,
+      "durate_ms": [
+        160,
+        260,
+        300,
+        220
+      ],
+      "loop": false,
+      "direzionale": false
+    },
+    "spade_dei_ladri": {
+      "frames": 10,
+      "durate_ms": [
+        160,
+        200,
+        220,
+        180,
+        230,
+        60,
+        180,
+        220,
+        170,
+        150
+      ],
+      "loop": false,
+      "direzionale": false,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "manata": {
+      "frames": 10,
+      "durate_ms": [
+        150,
+        170,
+        190,
+        230,
+        60,
+        240,
+        190,
+        60,
+        260,
+        180
+      ],
+      "loop": false,
+      "direzionale": false,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "si_alza": {
+      "frames": 10,
+      "durate_ms": [
+        260,
+        300,
+        240,
+        200,
+        180,
+        160,
+        260,
+        300,
+        220,
+        180
+      ],
+      "loop": false,
+      "direzionale": false,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "passo_del_gigante": {
+      "frames": 10,
+      "durate_ms": [
+        170,
+        190,
+        210,
+        230,
+        60,
+        260,
+        240,
+        60,
+        260,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "scudo_lanciato": {
+      "frames": 11,
+      "durate_ms": [
+        150,
+        180,
+        200,
+        230,
+        60,
+        220,
+        260,
+        260,
+        240,
+        180,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "tramonto": {
+      "frames": 11,
+      "durate_ms": [
+        170,
+        200,
+        240,
+        280,
+        260,
+        260,
+        260,
+        260,
+        260,
+        240,
+        180
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_burattinaio": {
+    "_comment": "US-1514: il Burattinaio, il suggeritore del teatro (tools/art/griglia/figure/burattinaio.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "fili": {
+      "frames": 11,
+      "durate_ms": [
+        140,
+        170,
+        190,
+        230,
+        70,
+        200,
+        180,
+        230,
+        70,
+        230,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "cambio_di_scena": {
+      "frames": 11,
+      "durate_ms": [
+        140,
+        220,
+        130,
+        120,
+        160,
+        160,
+        160,
+        110,
+        200,
+        240,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 6,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "occhio_di_bue": {
+      "frames": 12,
+      "durate_ms": [
+        200,
+        260,
+        420,
+        240,
+        380,
+        380,
+        240,
+        380,
+        380,
+        260,
+        220,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "giostra": {
+      "frames": 13,
+      "durate_ms": [
+        150,
+        180,
+        200,
+        230,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        240,
+        220,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_figura_nera": {
+    "_comment": "US-1515: l'Ombra di Nessuno (tools/art/griglia/figure/figura_nera.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "tante": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        190,
+        210,
+        240,
+        70,
+        200,
+        260,
+        300,
+        300,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "una_sola": {
+      "frames": 10,
+      "durate_ms": [
+        160,
+        180,
+        190,
+        200,
+        260,
+        50,
+        90,
+        230,
+        190,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 5,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "la_tua_forma": {
+      "frames": 15,
+      "durate_ms": [
+        220,
+        160,
+        60,
+        80,
+        60,
+        60,
+        110,
+        130,
+        80,
+        60,
+        150,
+        80,
+        120,
+        160,
+        240
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "notte_si_stringe": {
+      "frames": 12,
+      "durate_ms": [
+        180,
+        220,
+        280,
+        70,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        220,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_ammiraglia_vuota": {
+    "_comment": "US-1516: la Santa Quiete, la nave che seguiva la luna (tools/art/griglia/figure/ammiraglia_vuota.py).",
+    "_cella": {
+      "lato": 192,
+      "piedi": 150
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        420,
+        340,
+        360,
+        420,
+        340,
+        360
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "bordata": {
+      "frames": 11,
+      "durate_ms": [
+        160,
+        170,
+        190,
+        230,
+        110,
+        130,
+        130,
+        130,
+        150,
+        200,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "ancora": {
+      "frames": 11,
+      "durate_ms": [
+        170,
+        190,
+        190,
+        230,
+        80,
+        170,
+        260,
+        240,
+        200,
+        170,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "alta_marea": {
+      "frames": 11,
+      "durate_ms": [
+        200,
+        220,
+        230,
+        250,
+        260,
+        260,
+        260,
+        260,
+        260,
+        220,
+        180
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "lanterne": {
+      "frames": 9,
+      "durate_ms": [
+        220,
+        240,
+        200,
+        210,
+        120,
+        220,
+        240,
+        200,
+        170
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_belva_dei_moli": {
+    "_comment": "US-1517: Uscio, la Belva dei Moli (tools/art/griglia/figure/uscio.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "riporto": {
+      "frames": 12,
+      "durate_ms": [
+        140,
+        150,
+        170,
+        220,
+        110,
+        110,
+        120,
+        200,
+        220,
+        110,
+        110,
+        200
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "scrollata": {
+      "frames": 9,
+      "durate_ms": [
+        150,
+        190,
+        230,
+        110,
+        110,
+        110,
+        120,
+        190,
+        150
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "si_morde_la_coda": {
+      "frames": 14,
+      "durate_ms": [
+        220,
+        240,
+        240,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        110,
+        120,
+        240,
+        240
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "chiamata": {
+      "frames": 12,
+      "durate_ms": [
+        200,
+        200,
+        220,
+        240,
+        240,
+        260,
+        260,
+        300,
+        420,
+        420,
+        240,
+        160
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 4,
+          "evento": "colpo"
+        }
+      ]
+    }
+  },
+  "boss_coccodrillo_rapper": {
+    "_comment": "US-1517: il Coccodrillo che rima, la barzelletta a meta' (tools/art/griglia/figure/coccodrillo_rapper.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "strofa": {
+      "frames": 11,
+      "durate_ms": [
+        240,
+        260,
+        300,
+        300,
+        300,
+        300,
+        300,
+        90,
+        120,
+        240,
+        180
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "ritornello": {
+      "frames": 13,
+      "durate_ms": [
+        260,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        200
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "colpo_di_coda": {
+      "frames": 8,
+      "durate_ms": [
+        150,
+        170,
+        200,
+        70,
+        90,
+        220,
+        180,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    }
   }
 }

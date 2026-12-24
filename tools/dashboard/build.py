@@ -2,7 +2,7 @@
 """Dashboard del progetto: raccoglie dai dati e dalle immagini del gioco tutto quello che la pagina mostra.
 
     python tools/dashboard/build.py            # -> build/dashboard/ (dati.json, img/, foto/ gia' fatte)
-    python tools/dashboard/build.py --foto     # rifa anche le foto dal gioco (Godot + Xvfb, ~5 minuti)
+    python tools/dashboard/build.py --foto     # rifa anche le foto dal gioco (Godot + Xvfb, ~2 minuti)
 
 La pagina e' tools/dashboard/pagina.html (copiata come index.html). Si pubblica come pagina privata su claude.ai
 (vedi CLAUDE.md, "Dashboard"). Niente qui cambia il gioco: legge soltanto.
@@ -94,17 +94,33 @@ def _file_prova():
         out[f"prova:{k}"] = [f"assets/vfx/{sp}.png"]
     out["prova:carica"] = ["assets/placeholder/personaggio_attack_heavy.png", "scripts/player.gd"]
     out["prova:stretta_ferrea"] = ["assets/vfx/vfx_stretta_ferrea.png"]
+    for k, (_, _, fonti) in fogli_citta().items():                                       # US-8C12/13/14: i fogli della citta'
+        out["prova:" + k] = fonti
+    for k in NOTTE:
+        out["prova:notte_" + k] = ["data/world/luce.json", "scripts/world/luci_notte.gd"]
     for f in glob.glob(os.path.join(ROOT, "arte", "prova", "edificio_*.png")):          # edifici a griglia
         out["prova:" + os.path.basename(f)[:-4]] = [os.path.relpath(f, ROOT)]
     giro = [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["personaggi"]]
     giro += [(sp, "fauna", ("idle", "fuga"), "assets/placeholder") for sp in GIRO2["animali"]]
     giro += [(asp, "nemico_base", tuple(lupo), "assets/placeholder") for asp in GIRO2["nemici"]]
-    giro += [(b, "nemico_base", tuple(lupo), "arte/prova") for b in GIRO2["boss"]]
+    giro += [(asp, cat, tuple(_anims(cat)), "assets/placeholder") for asp, (cat, _) in GIRO2["compagni"].items()]
+    giro += [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["vestiti"]]
     for asp, cat, anims, cart in giro:
         fs = [f"{cart}/{cat}_{asp}_{n}.png" for n in anims]
         out[f"prova:{asp}"] = fs
         for n, f in zip(anims, fs):
             out[f"prova:{asp}_{n}"] = [f]
+    for asp in (*GIRO2["abitanti"], *GIRO2["soglie"]):
+        fs = [f"assets/placeholder/personaggio_{asp}_{n}.png" for n in ("idle", "walk")]
+        out[f"prova:{asp}"] = [*fs, f"assets/ritratti/{asp}.png"]
+        for n, f in zip(("idle", "walk"), fs):
+            out[f"prova:{asp}_{n}"] = [f]
+    out["prova:ritratti"] = sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "assets", "ritratti", "*.png")))
+    for b in BOSS:                                       # US-1508: la figura del boss e, per ogni mossa, anche i suoi effetti
+        fs = [f"assets/placeholder/boss_{b}_{n}.png" for n in _anims("boss_" + b)]
+        out[f"prova:{b}"] = fs
+        for n, f in zip(_anims("boss_" + b), fs):
+            out[f"prova:{b}_{n}"] = [f] + [f"assets/vfx/{e}.png" for m in _mosse_di(b) if m["anim"] == n for e in _effetti_di(m)]
     for nome in GIRO2["abilita"]:
         out[f"prova:{nome}"] = [f"assets/vfx/vfx_{nome}.png"]
     for f in glob.glob(os.path.join(ROOT, "arte", "prova", "oggetto_*.png")):
@@ -126,34 +142,42 @@ GIRO2 = {
     "nemici": ("scheletro_catacombe", "pirata_naufrago", "soldato_caduto", "ratto_delle_fogne", "granchio_corazzato",
                "tagliaborse", "scaricatore_ubriaco", "guardia_corrotta", "devoto_fuori_controllo",
                "contrabbandiere_balestra", "alfiere_spettrale", "custode_della_cripta", "lettore_proibito",
-               "cervo_corna_rosse", "belva_dei_moli"),
-    "boss": ("re_dei_ratti", "madre_delle_radici", "archivista_capo"),
-    # effetto -> (abilita', frame, dove: chi_lancia | corpo | nemico)
-    "abilita": {"incubo": ("darkness_incubo", 8, "nemico"), "tocco_gelido": ("death_tocco_gelido", 7, "chi_lancia"),
-                "passo_breve": ("door_passo_breve", 7, "corpo"),
-                "pugnalata_furtiva": ("error_pugnalata_furtiva", 6, "chi_lancia"),
-                "velo_illusorio": ("fool_velo_illusorio", 8, "corpo"),
-                "sigillo_su_arma": ("hermit_sigillo_su_arma", 8, "corpo"),
-                "richiamo_compagno": ("moon_richiamo_compagno", 8, "chi_lancia"),
-                "germoglio_rapido": ("mother_germoglio_rapido", 8, "chi_lancia"),
-                "analisi": ("paragon_analisi", 7, "nemico"), "contrattacco": ("tg_contrattacco", 7, "chi_lancia"),
-                "terrore_notturno": ("darkness_terrore_notturno", 8, "nemico"),
-                "poesia_amara": ("darkness_poesia_amara", 8, "nemico"),
-                "rianima_servo": ("death_rianima_servo", 8, "chi_lancia"),
-                "lamento_funebre": ("death_lamento_funebre", 8, "chi_lancia"),
-                "scambio_di_posto": ("door_scambio_di_posto", 7, "corpo"),
-                "occhio_nell_ombra": ("door_occhio_nell_ombra", 8, "chi_lancia"),
-                "scasso": ("error_scasso", 7, "chi_lancia"), "lettura_rubata": ("error_lettura_rubata", 7, "nemico"),
-                "acrobazia": ("fool_acrobazia", 7, "corpo"), "oggetto_dal_nulla": ("fool_oggetto_dal_nulla", 8, "chi_lancia"),
-                "percezione_mistica": ("hermit_percezione_mistica", 8, "corpo"),
-                "evocazione_minore": ("hermit_evocazione_minore", 8, "chi_lancia"),
-                "distillato_curativo": ("moon_distillato_curativo", 8, "corpo"),
-                "legame_bestiale": ("moon_legame_bestiale", 7, "corpo"), "sutura": ("mother_sutura", 8, "corpo"),
-                "mano_verde": ("mother_mano_verde", 8, "chi_lancia"), "scavo": ("paragon_scavo", 7, "chi_lancia"),
-                "disinnesco": ("paragon_disinnesco", 8, "corpo"),
-                "carica_spalla": ("tg_carica_spalla", 7, "chi_lancia"), "turbine": ("tg_turbine", 8, "corpo")},
+               "cervo_corna_rosse", "corvo_della_battaglia", "ombra_strisciante", "colosso_arrugginito", "capitano_senza_riposo",
+               "germoglio_spinoso", "guardiana_delle_radici", "sciame_di_spore", "madre_dei_lupi",
+               "scrivano_di_carta", "automa_custode", "glifo_vivente", "bibliotecario_muto", "custode_del_sapere",
+               "maschera_senza_volto", "viandante_delle_porte", "marionetta_del_teatro", "ladro_di_tempo", "il_doppio",
+               "melma", "pipistrello_cieco", "gabbiano_ladro", "voce_dell_acqua", "barca_fantasma", "brigante", "coccodrillo_rapper"),
+    # US-8C28/29: aspetto -> modulo del disegno (solo fermo e cammina, piu' il ritratto)
+    "abitanti": {"amico": "mirco", "archivista": "ottavia", "contrabbandiere": "bruno", "bambina": "lena", "erborista": "rosalba",
+                 "fabbro": "bram", "fabbro_b": "fenwick", "mercante_b": "greta", "scavatore": "dario", "alchimista": "orsolya",
+                 "popolano_a": "popolano_a", "popolano_b": "popolano_b", "popolano_c": "popolano_c"},
+    "soglie": {"soglia": "soglia", **{f"soglia_{i:02d}": f"soglia_{i:02d}" for i in range(1, 11)}},
+    # US-8C31: i compagni e le forme di Enel: aspetto -> (categoria di animations.json, titolo)
+    "compagni": {"lupo_cinereo": ("pet", "Lupo cinereo"), "corvo_veggente": ("pet", "Corvo veggente"), "capra_lunare": ("pet", "Capra lunare"),
+                 "gigante": ("personaggio", "Enel gigante"), "arma_luce": ("personaggio", "Enel con l'arma di luce")},
+    # US-8C08: coppia arma + armatura -> (titolo, descrizione)
+    "vestiti": {"veste_spada_cappotto": ("Con la spada ferrea", "Lama corta di ferro grezzo, al fianco invece che sulla schiena."),
+                "veste_lama_rossa_cappotto": ("Con la lama del pentimento", "Rossa, ricurva e seghettata: gocciola anche quando è pulita."),
+                "veste_ascia_cappotto": ("Con l'ascia da guerra", "Manico lungo e due tagli diversi: uno per la legna, uno no."),
+                "veste_spadone_cuoio": ("Con la corazza di cuoio", "Scaglie cucite, fibbie d'ottone, una cinghia di traverso e uno spallaccio solo."),
+                "veste_spadone_espiazione": ("Con la corazza dell'espiazione", "Piastre scure con le punte sulle spalle, una crepa rossa sul petto e il drappo alla cintura."),
+                "veste_spadone_scudo": ("Con lo scudo rinforzato", "Doghe di legno e bordo di ferro sul braccio sinistro: copre davvero quando si gira."),
+                "veste_ascia_espiazione": ("Ascia e corazza dell'espiazione", "Un esempio di coppia: ogni arma sta con ogni armatura, quindici in tutto.")},
 }
+GIRO2["abilita"] = {v["sprite"][4:]: (a, v["frames"], {"davanti": "chi_lancia", "verso": "chi_lancia"}.get(v["dove"], v["dove"]))       # effetto -> (abilita', frame, dove), dai dati del gioco
+                    for a, v in json.load(open(os.path.join(ROOT, "data", "vfx.json"), encoding="utf-8"))["abilita_vfx"].items()
+                    if not a.startswith("_") and "sprite" in v and a not in ("attacco_pesante", "tg_stretta_ferrea")}
 PROVA_DIR = os.path.join(ROOT, "arte", "prova")
+CASA_DI = {}                                                          # edificio_<npc> -> "Casa di ..."
+BOSS = [k[5:] for k in ANIM if k.startswith("boss_")]                 # i boss con la figura loro (animations.json)
+
+
+def _mosse_di(bid):
+    return j("data", "balance.json")["boss"].get(bid, {}).get("mosse", [])
+
+
+def _effetti_di(m):
+    return [z["effetto"]["sprite"] for z in m.get("zone", []) if z.get("effetto")]
 
 
 def _anims(cat):
@@ -189,14 +213,28 @@ def _descrizioni():
     sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
     out = {}
     pulisci = lambda d: " ".join((d or "").split("\n\n")[0].split())
+    def senza_sigle(d):                              # tutta la docstring, senza gli id e i nomi dei file
+        d = " ".join((d or "").split())
+        d = re.sub(r" \((?:nemico_base, aspetto|personaggio, aspetto|fauna, specie|pet, specie|aspetto) [^)]*\)", "", d)
+        d = re.sub(r" \([\w/]+\.py\)|,? a griglia(?=[,:])|, cella \d+| Pose sue(?= \(_mosse\.py\)|\.)|: `balance\.json boss`", "", d)
+        for brutto, bello in (("che'", "ché"), ("cosi'", "così"), ("li'", "lì"), ("iu'", "iù"), ("se'", "sé"), ("la'", "là"), ("meta'", "metà"), ("giu'", "giù"), ("e'", "è")):
+            d = re.sub(r"\b(\w*)" + brutto + r"(?=[ .,;:])", lambda m, b=bello: m.group(1) + b, d)
+        return re.sub(r"(?<=\.)\.+", "", re.sub(r"\s+([.,:;])", r"\1", d)).strip()
     for mod in os.listdir(os.path.join(ROOT, "tools", "art", "griglia", "figure")):
         if mod.endswith(".py") and not mod.startswith("_"):
             m = importlib.import_module("griglia.figure." + mod[:-3])
-            out["prova:" + getattr(m, "ASPETTO", mod[:-3])] = pulisci(m.__doc__)
+            out["prova:" + getattr(m, "ASPETTO", mod[:-3])] = senza_sigle(m.__doc__)
+    for asp, mod in {**GIRO2["abitanti"], **GIRO2["soglie"]}.items():
+        out["prova:" + asp] = out["prova:" + mod]
+    out["prova:coccodrillo_rapper"] = senza_sigle(importlib.import_module("griglia.figure.coccodrillo_rapper").__doc__)
+    from griglia.figure import uscio
+    out["prova:belva_dei_moli"] = senza_sigle(uscio.__doc__)        # il boss, non il cane piccolo
     from griglia.edifici import EDIFICI
     from griglia.effetti import EFFETTI
     from griglia.oggetti import OGGETTI
+    from griglia.case import CASE
     out.update({"prova:edificio_" + k: pulisci(f.__doc__) for k, f in EDIFICI.items()})
+    out.update({"prova:edificio_npc_" + k: senza_sigle(f.__doc__) for k, f in CASE.items()})
     senza_id = lambda t: (lambda x: x[:1].upper() + x[1:])(re.sub(r"^\w+ \([^)]*\): ", "", t))      # via l'id tecnico davanti
     out.update({"prova:" + k[4:]: senza_id(pulisci(f.__doc__)) for k, (f, _) in EFFETTI.items()})
     out.update({"prova:oggetto_" + k: pulisci(f.__doc__) for k, f in OGGETTI.items()})
@@ -205,19 +243,41 @@ def _descrizioni():
 
 def giro2():
     """Le figure e le icone dei giri di disegni da testare per la pagina Da testare."""
-    out = {"personaggi": [], "animali": [], "nemici": [], "boss": [], "oggetti": [], "descr": _descrizioni()}
+    out = {"vestiti": [], "compagni": [], "abitanti": [], "soglie": [], "personaggi": [], "animali": [], "nemici": [], "boss": [], "oggetti": [], "descr": _descrizioni()}
     for asp in GIRO2["personaggi"]:
         if figura("npc_" + asp, "personaggio", asp):
             out["personaggi"].append({"id": asp, "figura": "npc_" + asp})
+    chi = {}
+    for n in j("data", "npc", "roster.json")["npcs"]:
+        chi.setdefault((n.get("aspetto") or {}).get("sprite"), tr(f"lore.npc.{n['id'][4:]}.nome", tr(n.get("name_i18n"), n["id"])))
+    for a in j("data", "lore", "antagonisti.json")["antagonisti"]:
+        chi[a["aspetto"]] = tr(a.get("name_i18n"), a["name"])
+    chi.update(popolano_a="Il facchino", popolano_b="La lavandaia", popolano_c="Il vecchio marinaio", soglia="La Soglia")
+    for asp, (nome, d) in GIRO2["vestiti"].items():
+        if figura("forma_" + asp, "personaggio", asp):
+            out["vestiti"].append({"id": asp, "figura": "forma_" + asp, "nome": nome, "cat": "personaggio"})
+            out["descr"]["prova:" + asp] = d
+    for asp, (cat, nome) in GIRO2["compagni"].items():
+        fid = figura(("pet_" if cat == "pet" else "forma_") + asp, cat, asp)
+        if fid:
+            out["compagni"].append({"id": asp, "figura": fid, "nome": nome, "cat": cat})
+    for gr in ("abitanti", "soglie"):
+        for asp in GIRO2[gr]:
+            if figura("npc_" + asp, "personaggio", asp):
+                out[gr].append({"id": asp, "figura": "npc_" + asp, "nome": chi.get(asp, asp)})
     for sp in GIRO2["animali"]:
         if figura("fauna_" + sp, "fauna", sp):
             out["animali"].append({"id": sp, "figura": "fauna_" + sp})
     for asp in GIRO2["nemici"]:
         if figura("nem_" + asp, "nemico_base", asp):
             out["nemici"].append({"id": asp, "figura": "nem_" + asp})
-    for b in GIRO2["boss"]:
-        if figura("boss_" + b, "nemico_base", b, cartella=PROVA_DIR):
+    for b in BOSS:
+        if figura("boss_" + b, "boss_" + b):
+            FIGURE["boss_" + b]["piedi"] = ANIM["boss_" + b]["_cella"]["piedi"]
             out["boss"].append({"id": b, "figura": "boss_" + b})
+            for m in _mosse_di(b):
+                for e in _effetti_di(m):
+                    shutil.copy(os.path.join(ROOT, "assets", "vfx", e + ".png"), os.path.join(IMG, e + ".png"))
     nomi = {}
     for f in glob.glob(os.path.join(DATA, "items", "*.json")):
         for it in json.load(open(f, encoding="utf-8")).get("items", []):
@@ -231,6 +291,83 @@ def giro2():
     return out
 
 
+TIPI_CITTA = {"antica": ("Centro antico", "Arenaria, terrazze rotte, archi, mosaici e un fregio di glifi: una città più vecchia della città."),
+              "casa": ("Case del porto e del quartiere operaio", "Tetti, muri, finestre, balconi e roba davanti alla porta cambiano in ogni casa."),
+              "palazzo": ("Palazzi", "Mansarde, terrazze con le piante, cupole, lesene, bugnato, stendardi."),
+              "bottega": ("Botteghe", "Quattordici mestieri: l'insegna e la merce sul banco dicono cosa si vende, senza scritte."),
+              "magazzino": ("Magazzini", "Portoni a due battenti, la carrucola col carico, casse e barili."),
+              "villa": ("Ville della città nuova", "Portichetto con le colonne, siepe fiorita e staccionata bianca."),
+              "baracca": ("Baracche dei bassifondi", "Assi di recupero, toppe, tetti storti tenuti dai sassi, panni stesi."),
+              "capanna": ("Capanne dei villaggi", "Paglia, tronchi, erbe appese, qualche trofeo di corna."),
+              "casale": ("Casali", "La stalla col cavallo affacciato, le balle di fieno."), "fienile": ("Fienili", "Il portone con le croci bianche, il fieno, la banderuola.")}
+SCENE_CITTA = {"mercato": ("Il mercato", "Dieci bancarelle, ognuna con la sua merce; in mezzo alla piazza il piedistallo della statua che si ruppe: sono rimasti i piedi.", ("bancarella_", "piedistallo", "fontana", "carretto", "lampione")),
+               "cantiere": ("Il cantiere navale", "Una nave appena impostata, una quasi pronta (manca il nome), la gru a ruota con l'uomo che ci cammina dentro.", ("nave_", "gru", "catasta")),
+               "battaglia": ("Il campo di battaglia", "Carri fermati dalle frecce, cannoni nell'erba, soldati seduti contro lo scudo. I tumuli col fiore fresco li cura Greta.", ("spada_", "lance", "stendardo_", "scheletro_", "carro_", "cannone_", "tomba_", "sangue", "cratere", "armi_", "ossa_")),
+               "cimitero": ("Il cimitero", "Il letto di chi si addormentò per far riposare il mondo; la fossa scavata che nessuno sa per chi è; l'angelo a cui qualcuno ha messo la sciarpa.", ("lapide_", "fossa_", "angelo", "letto_", "cripta", "inferriata")),
+               "sapere": ("Archivio e cattedrale", "Gli scaffali che escono da terra, i lettori di pietra con gli occhi consumati, la campana caduta la notte dell'eclissi.", ("lettore_", "pila_", "scaffale_", "pagine_", "sfera_", "campana_", "banco_")),
+               "frontiera": ("Rovine e Frontiera", "Porte in piedi da sole, orologi che non segnano adesso, la prima fila di un teatro, una Sedia vuota.", ("porta_sola", "orologio_", "fila_di", "sedia_", "colonna_", "arco_", "testa_", "braciere", "guardia_")),
+               "isole": ("Le isole", "Gli stivali di chi scese dalla nave a cercare la corrente, l'esploratore nel ghiaccio che indica ancora la rotta, il faro di prima del faro.", ("relitto_", "stivali_", "falo", "tenda", "bandiera_", "scavo_", "ics_", "totem", "nido", "costole_", "cristallo_", "esploratore_", "fumarola", "ossidiana", "capanna_naufrago", "faro_")),
+               "campagna": ("Porto, villaggi e campagna", "La bitta dove Uscio doveva aspettare, la tavola apparecchiata per uno di più, lo spaventapasseri coi corvi amici.", ("reti_", "casse_", "ancora_", "bitta_", "ometto_", "cartello", "panchina", "aiuola", "bidone_", "panni_", "spaventa", "covone", "pozzo", "orto_", "tavolata"))}
+NATURA = ("tree_oak_leaf_0_1p0", "tree_oak_leaf_1_1p0", "tree_oak_leaf_3_1p0", "tree_oak_leaf_dark_4_1p0", "tree_gigante_leaf_1_1p0", "tree_gigante_leaf_dark_0_1p0", "tree_pine_leaf_dark_0_1p0", "tree_pine_leaf_dark_5_1p0", "tree_cipresso_leaf_dark_1_1p0",
+          "tree_ulivo_leaf_olive_1_1p0", "tree_palm_leaf_light_0_1p0", "tree_palm_leaf_light_1_1p0", "tree_felce_leaf_1_1p0", "tree_felce_leaf_2_1p0", "tree_dead_leaf_0_1p0", "tree_dead_leaf_1_1p0", "tree_dead_leaf_5_1p0", "rock_stone_light_2", "rock_stone_light_3",
+          "ossa_0", "ossa_2", "spada_1", "stendardo_3")
+
+
+def fogli_citta():
+    """chiave -> (titolo, descrizione, file veri che ci stanno): un foglio di prova per tipo di edificio, per scena e per gli arredi."""
+    og = os.path.join(ROOT, "assets", "world", "luminoso", "oggetti")
+    rel = lambda fs: [os.path.relpath(f, ROOT) for f in fs]
+    out = {}
+    for t, (titolo, d) in TIPI_CITTA.items():
+        fs = sorted(glob.glob(os.path.join(og, f"edificio_{t}_*.png")))
+        out["citta_" + t] = (titolo, d, rel(fs[:: max(1, len(fs) // 9)][:9]))
+    for t, (titolo, d, pre) in SCENE_CITTA.items():
+        out["scena_" + t] = (titolo, d, rel(f for f in sorted(glob.glob(os.path.join(og, "scena_*.png"))) if os.path.basename(f)[6:].startswith(pre) and not f.endswith("_b.png")))
+    for t, titolo, d in (("luminoso", "Alberi e rocce", "Sei piante diverse per specie, ognuna con la sua sorpresa: un nido, il cuore inciso, il gufo, il corvo che aspetta, gli occhi nel tronco."),
+                         ("cupo", "Alberi e rocce, modalità cupa", "Non solo altri colori: chiome rade, rami spogli, licheni e funghi che fanno luce.")):
+        out["natura_" + t] = (titolo, d, [f"assets/world/{t}/oggetti/{k}.png" for k in NATURA if os.path.isfile(os.path.join(ROOT, "assets", "world", t, "oggetti", k + ".png"))])
+        out["trono_" + t] = ("Il trono del Gigante" + (", modalità cupa" if t == "cupo" else ""), "Sulla vetta, alle spalle di Ostro che ci si sedette al posto del Gigante. Dalla crepa della spalliera si vede il tramonto che non finisce.", [f"assets/world/{t}/oggetti/trono_1.png"])
+    sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
+    from griglia.arredi import ARREDI
+    out["arredi_case"] = ("Le cose dentro le case", "Un arredo che racconta chi ci abita: la culla rifatta di Mirco, la rastrelliera di Aldo col gancio vuoto, la bacheca di Doran col filo che esce dal bordo, la porta incatenata di Dario.",
+                          [f"assets/interni/luminoso/arredi/{a}.png" for a in ARREDI])
+    return out
+
+
+NOTTE = {"porto": "Il porto", "quartiere_operaio": "Il quartiere operaio", "piazza_mercato": "La piazza del mercato", "bassifondi": "I bassifondi", "citta_nuova": "La città nuova", "isola_pirati": "L'isola dei pirati"}
+
+
+def notti():
+    """Le foto di notte (tests/manual/qa_case.gd -- <cartella> notte <luoghi>, copiate in foto/notte_<luogo>.jpg)."""
+    return [{"id": "notte_" + k, "file": f"foto/notte_{k}.jpg", "titolo": t + " di notte", "descrizione": "Ogni luce nasce da qualcosa che si vede: una finestra accesa, una lanterna, un lampione, un fuoco. Chi non ha una fonte disegnata resta al buio."}
+            for k, t in NOTTE.items() if os.path.isfile(os.path.join(OUT, "foto", f"notte_{k}.jpg"))]
+
+
+def fogli():
+    out = []
+    for k, (titolo, d, fs) in fogli_citta().items():
+        ims = [Image.open(os.path.join(ROOT, f)).convert("RGBA") for f in fs]
+        righe, x = [[]], 0
+        for im in ims:
+            if x + im.width > 560 and righe[-1]:
+                righe.append([])
+                x = 0
+            righe[-1].append(im)
+            x += im.width + 10
+        W, alte = max(sum(i.width + 10 for i in r) for r in righe), [max(i.height for i in r) + 12 for r in righe]
+        foglio = Image.new("RGBA", (W, sum(alte)))
+        y = 0
+        for r, h in zip(righe, alte):
+            x = 0
+            for i in r:
+                foglio.paste(i, (x, y + h - 6 - i.height))
+                x += i.width + 10
+            y += h
+        foglio.save(os.path.join(IMG, k + ".png"), optimize=True)
+        out.append({"id": k, "file": f"img/{k}.png", "w": W, "h": sum(alte), "titolo": titolo, "descrizione": d, "quanti": len(fs)})
+    return out
+
+
 def edifici_prova():
     """Gli edifici a griglia da giudicare (arte/prova/edificio_<id>.png, tools/art/build_griglia.py --edifici)."""
     out = []
@@ -238,7 +375,7 @@ def edifici_prova():
         nome = os.path.basename(f)[:-4]
         shutil.copy(f, os.path.join(IMG, nome + ".png"))
         im = Image.open(f)
-        out.append({"id": nome, "file": f"img/{nome}.png", "w": im.width, "h": im.height})
+        out.append({"id": nome, "file": f"img/{nome}.png", "w": im.width, "h": im.height, "nome": CASA_DI.get(nome)})
     return out
 
 
@@ -466,13 +603,36 @@ def nemici():
         for n in lay.get("nemici", []):
             if n.get("boss"):
                 posati[n["boss"]] = {"regione": lay["region_id"], "tipo": n.get("tipo"), "sequenza": n.get("sequenza")}
+    for n in j("data", "world", "boss_sparsi.json")["boss"]:
+        posati[n["boss"]] = {"regione": n["luogo"], "tipo": n["tipo"], "sequenza": n["sequenza"]}
     for bid, b in senza_commenti(bal.get("boss", {})).items():
         p = posati.get(bid, {})
         asp = tipi.get(p.get("tipo"), {}).get("aspetto", "nemico_base")
         boss.append({"id": bid, "nome": tr(b.get("name_i18n"), bid), "vita_x": b.get("vita_x"), "arena": b.get("arena"),
                      "fasi": b.get("fasi"), "posato": p,
-                     "figura": "nemico_base" if asp == "nemico_base" else "nem_" + asp})
+                     "figura": "boss_" + bid if bid in BOSS else "nemico_base" if asp == "nemico_base" else "nem_" + asp,
+                     "colore_zone": b.get("colore_zone"), "quando": b.get("quando"), "storia": _ancora(bid),
+                     "mosse": [{**m, "nome": tr(m["name_i18n"]), "descrizione": tr(m["descrizione_i18n"]),
+                                "colpo_frame": next(e["frame"] for e in ANIM["boss_" + bid][m["anim"]]["eventi"] if e["evento"] == "colpo")} for m in b.get("mosse", [])]})
     return out, boss
+
+
+def _ancora(bid):
+    a = j("data", "lore", "storia.json")["ancore"].get(bid, {})
+    return {k[:-5]: tr(v) for k, v in a.items()}
+
+
+def storia():
+    """data/lore/storia.json per la pagina Storia."""
+    s = j("data", "lore", "storia.json")
+    nomi = {p["id"]: tr(p.get("name_i18n"), p["id"]) for p in (json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(DATA, "pathways", "*.json")))}
+    tipi = j("data", "balance.json")["nemici_tipi"]
+    return {"capitoli": [{"titolo": tr(c["titolo_i18n"]), "testo": tr(c["testo_i18n"])} for c in s["capitoli"]],
+            "sedie": [{"pathway": nomi.get(x["pathway_id"], x["pathway_id"]), "dovere": tr(x["dovere_i18n"]), "testo": tr(x["testo_i18n"]),
+                       "ancora": x["ancora"], "nome_ancora": tr("boss." + x["ancora"]), "boss": _ancora(x["ancora"])} for x in s["sedie"]],
+            "nemici": [{"id": k, "nome": tr(tipi.get(k, {}).get("name_i18n"), k.replace("_", " ")), "testo": tr(v)} for k, v in s["nemici"].items()],
+            "npc": [{"id": k, "nome": tr(v["nome_i18n"]), "storia": tr(v["storia_i18n"]), "casa": tr(v["casa_i18n"]) if v.get("casa_i18n") else ""}
+                    for k, v in s["npc"].items()]}
 
 
 # --- personaggi --------------------------------------------------------------------------------------------------
@@ -647,18 +807,32 @@ def main():
     ap.add_argument("--foto", action="store_true", help="rifa le foto dal gioco (Godot + Xvfb)")
     a = ap.parse_args()
     os.makedirs(IMG, exist_ok=True)
+    open(os.path.join(ROOT, "build", ".gdignore"), "w").close()       # Godot non importa le immagini del sito
     if a.foto:
         os.makedirs(os.path.join(OUT, "foto"), exist_ok=True)
-        subprocess.run(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", os.environ.get("GODOT", "godot"),
-                        "--display-driver", "x11", "--rendering-driver", "opengl3", "--path", ROOT,
-                        "--script", "res://tests/manual/qa_dashboard_foto.gd", "--", os.path.join(OUT, "foto")], check=True)
+        pezzi, corse = ("luoghi", "villaggi", "interni", "libro"), []
+        for p in pezzi:                                              # quattro giochi insieme, ognuno col suo salvataggio
+            casa = dict(os.environ, XDG_DATA_HOME=os.path.join(OUT, "foto_dati_" + p))
+            corse.append(subprocess.Popen(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", os.environ.get("GODOT", "godot"),
+                         "--display-driver", "x11", "--rendering-driver", "opengl3", "--path", ROOT, "--script",
+                         "res://tests/manual/qa_dashboard_foto.gd", "--", os.path.join(OUT, "foto"), p], env=casa))
+        assert all(c.wait() == 0 for c in corse), "una corsa delle foto e' andata male"
+        tutte = [x for p in pezzi for x in json.load(open(os.path.join(OUT, "foto", f"foto_{p}.json"), encoding="utf-8"))]
+        json.dump(tutte, open(os.path.join(OUT, "foto", "foto.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        for p in pezzi:
+            os.remove(os.path.join(OUT, "foto", f"foto_{p}.json"))
+            shutil.rmtree(os.path.join(OUT, "foto_dati_" + p), ignore_errors=True)
     dati = {"generato": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "commit": git("rev-parse", "--short", "HEAD").strip(), "ramo": git("rev-parse", "--abbrev-ref", "HEAD").strip()}
     dati["avanzamento"] = avanzamento()
     dati["nemici"], dati["boss"] = nemici()
     dati["personaggi"] = personaggi()
+    dati["storia"] = storia()
     dati["tecniche"] = tecniche()
+    CASA_DI.update({f"edificio_{n['id']}": "Casa di " + tr(f"lore.npc.{n['id'][4:]}.nome", n["id"]) for n in j("data", "npc", "roster.json")["npcs"]})
     dati["edifici_prova"] = edifici_prova()
+    dati["fogli_citta"] = fogli()
+    dati["notti"] = notti()
     dati["giro2"] = giro2()
     dati["versioni"] = versioni()
     dati["domande"] = json.load(open(os.path.join(ROOT, "tools", "dashboard", "domande.json"), encoding="utf-8"))
@@ -675,6 +849,12 @@ def main():
     dati["previsti"] = json.load(open(os.path.join(ROOT, "tools", "dashboard", "previsti.json"), encoding="utf-8"))["voci"]
     dati["figure"] = FIGURE
     dati["atlanti"] = ATLANTI
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from accenti import correggi
+
+    def accenti(o):                                          # "c'e'" -> "c'è" in tutto quello che si legge sul sito
+        return {k: accenti(v) for k, v in o.items()} if isinstance(o, dict) else [accenti(x) for x in o] if isinstance(o, list) else correggi(o) if isinstance(o, str) else o
+    dati = accenti(dati)
     with open(os.path.join(OUT, "dati.json"), "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, separators=(",", ":"))
     shutil.copy(os.path.join(ROOT, "tools", "dashboard", "pagina.html"), os.path.join(OUT, "index.html"))

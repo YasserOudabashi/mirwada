@@ -69,6 +69,8 @@ const PATH_MEZZI := "res://data/world/mezzi.json"
 const PATH_BOTTINO := "res://data/world/bottino.json"
 const PATH_FAUNA := "res://data/world/fauna.json"
 const PATH_CANNOCCHIALI := "res://data/world/cannocchiali.json"
+const PATH_BOSS_SPARSI := "res://data/world/boss_sparsi.json"
+const PATH_NEMICI_SPARSI := "res://data/world/nemici_sparsi.json"
 const PATH_LUCE := "res://data/world/luce.json"
 const PATH_ICONE := "res://data/ui/icone.json"
 const PATH_ROSTER := "res://data/npc/roster.json"
@@ -140,6 +142,8 @@ var _mezzi: Dictionary = {}
 var _bottino: Dictionary = {}
 var _fauna: Dictionary = {}
 var _cannocchiali: Dictionary = {}
+var _boss_sparsi: Dictionary = {}
+var _nemici_sparsi: Dictionary = {}
 var _luce: Dictionary = {}
 var _icone: Dictionary = {}
 var _icone_tex: Dictionary = {}
@@ -242,6 +246,8 @@ func load_all() -> void:
 	_load_single(PATH_BOTTINO, "tabelle", _bottino, TYPE_DICTIONARY)
 	_load_single(PATH_FAUNA, "specie", _fauna, TYPE_DICTIONARY)
 	_load_single(PATH_CANNOCCHIALI, "cannocchiali", _cannocchiali, TYPE_DICTIONARY)
+	_load_single(PATH_BOSS_SPARSI, "boss", _boss_sparsi, TYPE_ARRAY)
+	_load_single(PATH_NEMICI_SPARSI, "zone", _nemici_sparsi, TYPE_ARRAY)
 	_load_single(PATH_LUCE, "momenti", _luce, TYPE_DICTIONARY)
 	_load_single(PATH_ICONE, "oggetti", _icone, TYPE_DICTIONARY)
 	_icone_tex.clear()
@@ -640,6 +646,11 @@ func equip_slots() -> Array:
 	return _array_or_empty(_equip_slots.get("slots"))
 
 
+## US-8C08: {arma: [...], armatura: [...]}: come si vede l'equip addosso a Enel (il primo e' quello di sempre).
+func equip_disegni() -> Dictionary:
+	return _dict_or_empty(_equip_slots.get("disegni"))
+
+
 func equip_slot_tipi() -> Array:
 	return _array_or_empty(_equip_slots.get("tipi"))
 
@@ -684,6 +695,11 @@ func vfx_palette_ids() -> Array:
 
 func get_primitive_vfx(tipo: String) -> Dictionary:
 	return _dict_or_empty(_dict_or_empty(_vfx.get("primitive_vfx")).get(tipo))
+
+
+## US-8C17: il disegno unico di un'abilita' (data/vfx.json abilita_vfx), {} se usa quelli delle sue primitive.
+func get_ability_vfx(ability_id: String) -> Dictionary:
+	return _dict_or_empty(_dict_or_empty(_vfx.get("abilita_vfx")).get(ability_id))
 
 
 func get_vfx(sezione: String) -> Dictionary:
@@ -735,6 +751,16 @@ func get_luce() -> Dictionary:
 	return _luce
 
 
+## US-1507: data/world/nemici_sparsi.json.
+func get_nemici_sparsi() -> Dictionary:
+	return _nemici_sparsi
+
+
+## US-1515: i boss che stanno in un luogo del mondo e non in un layout [{boss, tipo, luogo, sequenza}].
+func get_boss_sparsi() -> Array:
+	return _boss_sparsi.get("boss", []) as Array
+
+
 ## US-8B24: i cannocchiali fissi {id: {luogo, scostamento, bersaglio, scostamento_bersaglio}} e la vista {volo}.
 func get_cannocchiali() -> Dictionary:
 	return _cannocchiali.get("cannocchiali", {}) as Dictionary
@@ -762,7 +788,13 @@ func get_mezzo(id: String) -> Dictionary:
 
 ## US-8B70: l'icona di un oggetto (data/ui/icone.json, disegni di tools/art/build_icone.py): la sua voce in
 ## "oggetti", altrimenti quella della sua categoria; null se non c'e'.
+## US-8C17: un oggetto col disegno suo (assets/icone/oggetti/propri/<id>.png, elenco "propri") usa quello.
 func icona_oggetto(item_id: String, tema: String = "luminoso") -> Texture2D:
+	if item_id in (_icone.get("propri", []) as Array):
+		var suo: String = "res://assets/icone/oggetti/propri/%s%s.png"
+		if tema != "luminoso" and FileAccess.file_exists(suo % [tema + "/", item_id]):
+			return _icona_png(suo % [tema + "/", item_id])
+		return _icona_png(suo % ["", item_id])
 	var ic: String = str((_icone.get("oggetti", {}) as Dictionary).get(item_id, ""))
 	if ic.is_empty():
 		ic = str((_icone.get("categorie", {}) as Dictionary).get(str(get_item(item_id).get("categoria", "")), ""))

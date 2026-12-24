@@ -41,7 +41,7 @@
           "progresso": 0.4,
           "ripetibile": true,
           "descrizione_i18n": "acting.error.error_9_saccheggio",
-          "descrizione": "Scassina 15 volte: ogni serratura forzata e' bottino"
+          "descrizione": "Scassina 15 volte: ogni serratura forzata è bottino"
         },
         {
           "id": "error_9_agguato",
@@ -108,7 +108,7 @@
           "progresso": 0.45,
           "ripetibile": true,
           "descrizione_i18n": "acting.error.error_8_raggiro",
-          "descrizione": "Inganna 12 NPC: la truffa e' il mestiere dello Swindler"
+          "descrizione": "Inganna 12 NPC: la truffa è il mestiere dello Swindler"
         },
         {
           "id": "error_8_persuasione",
@@ -242,7 +242,7 @@
           "progresso": 0.45,
           "ripetibile": true,
           "descrizione_i18n": "acting.error.error_6_prometeo",
-          "descrizione": "Ruba 12 abilita' Beyonder appena viste"
+          "descrizione": "Ruba 12 abilità Beyonder appena viste"
         },
         {
           "id": "error_6_saccheggio_arcano",
@@ -539,7 +539,7 @@
           "progresso": 0.35,
           "ripetibile": true,
           "descrizione_i18n": "acting.error.error_2_sabotaggio",
-          "descrizione": "Sconfiggi 18 nemici i cui piani sono gia' crollati"
+          "descrizione": "Sconfiggi 18 nemici i cui piani sono già crollati"
         },
         {
           "id": "error_2_rovina",

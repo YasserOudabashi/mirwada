@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "interno_id": "mirwada_sala_aldo",
+  "stile": "casa",
+  "mappa": [
+    "###########",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "#.........#",
+    "###########"
+  ],
+  "spawn": [5, 5],
+  "arredi": [
+    {"id": "rastrelliera", "x": 1, "y": 1},
+    {"id": "rastrelliera", "x": 4, "y": 1},
+    {"id": "manichino", "x": 2, "y": 3},
+    {"id": "manichino", "x": 4, "y": 3},
+    {"id": "manichino", "x": 6, "y": 3},
+    {"id": "cassa", "x": 8, "y": 1},
+    {"id": "letto", "x": 9, "y": 1},
+    {"id": "sgabello", "x": 8, "y": 3}
+  ],
+  "nemici": [],
+  "oggetti": [],
+  "npcs": [{"x": 3, "y": 4, "npc_id": "npc_aldo", "momenti": ["alba", "notte_fonda"]}]
+}

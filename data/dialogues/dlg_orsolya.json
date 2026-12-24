@@ -6,7 +6,7 @@
   "nodes": {
     "n1": {
       "speaker": "npc_orsolya",
-      "text": "Le pagine dell'Archivio hanno insegnato piu' loro a me che io a chiunque altro.",
+      "text": "Le pagine dell'Archivio hanno insegnato più loro a me che io a chiunque altro.",
       "text_i18n": "dialogue.orsolya.n1",
       "choices": [
         {

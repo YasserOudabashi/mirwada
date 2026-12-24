@@ -6,6 +6,8 @@ B: zampa (raggio coscia anteriore, posteriore, stinco), corpo (raggio anche, spa
 ("folta", "corta", "sottile", "fiocco", "nessuna"), pancia (True: pancia chiara sotto), testa_dy (spostamento della
 testa sullo schermo), macchie (n di macchie chiare sul dorso).
 """
+import math
+
 import numpy as np
 
 from ..pixel import colore, griglia, segmento
@@ -54,7 +56,13 @@ def disegna(tela, v, g, posa, st):
     def corpo():
         a, s = v.xy(g["anche"]), v.xy(g["spalle"])
         ra, rs = B.get("corpo", (4.0, 4.6))
-        segmento(tela, a, s, ra, rs, R["manto"], "corpo", piatto=0.2)
+        arco = posa.get("arco", 0)
+        if arco:                                     # la schiena si inarca (in su) o si stende: il corpo in due pezzi
+            m, rm = v.xy((g["anche"] + g["spalle"]) / 2 + g["su"] * arco), (ra + rs) / 2
+            segmento(tela, a, m, ra, rm, R["manto"], "corpo", piatto=0.2)
+            segmento(tela, m, s, rm, rs, R["manto"], "corpo", piatto=0.2)
+        else:
+            segmento(tela, a, s, ra, rs, R["manto"], "corpo", piatto=0.2)
         if B.get("pancia") and v.dir != "up":
             pa, ps = v.xy(g["anche"] - g["su"] * ra * 0.5), v.xy(g["spalle"] - g["su"] * rs * 0.5)
             segmento(tela, pa, ps, ra * 0.45, rs * 0.45, R["pancia"], "pancia", uniti=("corpo",), separa=False)
@@ -76,7 +84,8 @@ def disegna(tela, v, g, posa, st):
             righe, spec = fonte.get("left", st.TESTA["left"]), v.dir == "right"
         else:
             righe, spec = fonte.get(v.dir, st.TESTA[v.dir]), False
-        gira = (1 if v.dir != "right" else 3) if abs(posa.get("cade", 0)) > 50 and v.dir in ("left", "right") else 0
+        gira = (1 if v.dir != "right" else 3) if (abs(posa.get("cade", 0)) > 50 or posa.get("bruca", 0) > 0.6) \
+            and v.dir in ("left", "right") else 0
         x, y = v.xy(g["testa"])
         w, h = len(righe[0]), len(righe)
         if gira:
@@ -93,6 +102,26 @@ def disegna(tela, v, g, posa, st):
 
     for extra in getattr(st, "EXTRA", ()):
         parti.append(extra(tela, v, g, posa))
+
+    if posa.get("erba"):                          # il ciuffo che strappa brucando
+        def ciuffo():
+            x, y = v.xy(np.array([0.0, g["testa"][1] + 1.5, 0.0]))
+            for dx in (-2, 0, 2):
+                segmento(tela, (x + dx, y + 1), (x + dx * 1.5, y - 2.2 - posa["erba"]), 0.6, 0.5, None, "erba", separa=False,
+                         colore_fisso=colore("green_m" if dx else "green"))
+        parti.append((v.prof(g["testa"]) + (2.2 if v.dir != "up" else -1.0), 3.4, ciuffo))
+    zolle = posa.get("zolle", 0)
+    if zolle:                                      # la terra che schizza (scava, raspa, grufola): da dove, verso dove, quanto
+        da, verso, t = zolle
+
+        def terra():
+            for i, (dx, dy, dz) in enumerate(((-3, 3, 4), (2.5, 7, 10), (4, 1, 6), (-2, 11, 7), (0.5, 8, 2))):
+                h = dz * 4 * t * (1 - t) + 0.8
+                x, y = v.xy(np.array([dx * (0.6 + t), da + verso * dy * (0.4 + t), h]))
+                r = 1.4 if i % 2 else 1.0
+                segmento(tela, (x, y), (x, y), r, r, None, f"zolla{i}", separa=False,
+                         colore_fisso=colore("brown_d" if i % 2 else "brown"))
+        parti.append((v.prof(np.array([0.0, da, 0.0])) + 1.0, 4, terra))
 
     if posa.get("lampo_occhi") and v.dir != "up":   # il tell: bagliore attorno agli occhi
         def bagliore():
@@ -124,23 +153,92 @@ def disegna(tela, v, g, posa, st):
         f()
 
 
-# --- pose della fauna: idle 4 (annusa, guarda), fuga 6 (galoppo o balzi) ---------------------------------------------
+# --- Pose (US-8C21): ogni animale ha il suo gesto da fermo e la sua andatura -------------------------------------------
+# Una posa per fotogramma, ai tempi esatti (fauna: idle 4, fuga 6; nemici: come nemico_base). Le andature si calcolano:
+# ogni zampa ha la sua fase, un tratto di appoggio (scorre all'indietro col piede a terra) e uno di volo (torna avanti
+# piegata); quando nessuna zampa tocca terra il corpo e' in aria.
 FERMO = dict(ant_l=(0, 2, 0), ant_r=(0, 2, 0), post_l=(0, 2, 0), post_r=(0, 2, 0), coda=(10, 0))
 
 
-def anim_fauna(giu=50, coda_su=60, balzo=4.0, raccolto=1.0, testa_alta=-5):
-    """idle: muso a terra che annusa, poi alza la testa e guarda; fuga: si raccoglie, si stende in aria, atterra."""
-    return {
-        "idle": {"chiavi": [
-            (0.0, dict(FERMO, testa=(giu, 0), piega=6)),
-            (0.25, dict(FERMO, testa=(giu + 6, 4), piega=6)),
-            (0.5, dict(FERMO, testa=(testa_alta, 0))),
-            (0.75, dict(FERMO, testa=(testa_alta, 14), coda=(20, 0)))]},
-        "fuga": {"chiavi": [
-            (0.0, dict(FERMO, ant_l=(40 * raccolto, 2, 90), ant_r=(35 * raccolto, 2, 90), post_l=(-10, 2, 40),
-                       post_r=(-15, 2, 40), coda=(coda_su, 0), piega=8)),
-            (1 / 3, dict(FERMO, ant_l=(70, 2, 20), ant_r=(65, 2, 20), post_l=(-60, 2, 10), post_r=(-65, 2, 10),
-                         coda=(coda_su + 5, 0), piega=-8, a_terra=False, bob=balzo)),
-            (2 / 3, dict(FERMO, ant_l=(20, 2, 70), ant_r=(10, 2, 70), post_l=(30, 2, 60), post_r=(25, 2, 60),
-                         coda=(coda_su, 0), piega=4, a_terra=False, bob=balzo * 0.5))]},
-    }
+NEUTRO = dict(FERMO, piega=0, testa=(0, 0), avanti=0, bob=0, volo=0, arco=0, bruca=0.0, bruca_z=3.0, cade=0, bocca=0,
+              sangue=0, pozza=0, a_terra=True, lampo_occhi=False, senza_luna=False, erba=0, zolle=None, corna_avanti=0.0, ghianda=0, testa_off=None, per_vista={})
+
+
+def serie(pose, ciclo=True):
+    """Le pose una per fotogramma: ognuna dice tutte le chiavi (niente passa da una all'altra)."""
+    n = len(pose)
+    return {"chiavi": [(i / n if ciclo else i / (n - 1), {**NEUTRO, **p}) for i, p in enumerate(pose)]}
+
+
+# fase di ogni zampa (a che punto del ciclo tocca terra), quanto resta in appoggio, a che punto cade il primo fotogramma
+ANDATURE = {
+    "galoppo": (dict(post_l=0.0, post_r=0.1, ant_l=0.5, ant_r=0.6), 0.30, 0.11),    # dietro, disteso in aria, davanti, raccolto
+    "balzi": (dict(post_l=0.0, post_r=0.03, ant_l=0.55, ant_r=0.62), 0.20, 0.02),   # tutte e due le posteriori insieme, volo lungo
+    "trotto": (dict(ant_l=0.0, post_r=0.0, ant_r=0.5, post_l=0.5), 0.45, 0.13),     # in diagonale, due a due
+    "passo": (dict(post_l=0.0, ant_l=0.25, post_r=0.5, ant_r=0.75), 0.64, 0.05),    # una alla volta, sempre tre a terra
+}
+
+
+def _zampa(fase, appoggio, ampia, alza, davanti):
+    fase %= 1.0
+    if fase < appoggio:
+        return (ampia * (1 - 2 * fase / appoggio), 2, 0 if davanti else 4)
+    s = (fase - appoggio) / (1 - appoggio)
+    su = math.sin(math.pi * s)
+    a = -ampia + 2 * ampia * s * s * (3 - 2 * s)
+    return (a + su * alza * 0.3, 2, -su * alza if davanti else su * alza * 0.8 + 4)
+
+
+def andatura(nome, n=6, ampia=34, dietro=None, alza=70, alto=3.0, becco=8, coda=(40, 0), testa=0, arco=0.0, dondola=0, **resto):
+    """Un ciclo di corsa in `n` fotogrammi. ampia/dietro: quanto oscillano le zampe davanti e dietro; alza: quanto si
+    piegano tornando avanti; alto: il volo in pixel; becco: quanto il corpo beccheggia; arco: la schiena che si inarca
+    raccolta e si stende in volo; dondola: la testa di qua e di la'."""
+    fasi, appoggio, primo = ANDATURE[nome]
+    a_terra = lambda t: any((t - f) % 1.0 < appoggio for f in fasi.values())
+    pose = []
+    for i in range(n):
+        t = (i / n + primo) % 1.0
+        p = {z: _zampa(t - f, appoggio, ampia if z.startswith("ant") else (dietro or ampia), alza, z.startswith("ant"))
+             for z, f in fasi.items()}
+        volo = 0.0
+        if not a_terra(t):                           # a che punto del volo siamo
+            giu = next(d for d in range(1, 101) if a_terra((t - d / 100) % 1.0))
+            su = next(d for d in range(1, 101) if a_terra((t + d / 100) % 1.0))
+            u = giu / (giu + su)
+            volo = alto * (0.45 + 0.55 * 4 * u * (1 - u)) * min(1.0, (giu + su) / 16)
+        onda = math.cos(2 * math.pi * (t - 0.2))      # -1..1: davanti in su quando spingono le posteriori
+        disteso = math.cos(2 * math.pi * (t - 0.44))  # 1 quando e' lungo in aria, -1 raccolto
+        due = math.sin(4 * math.pi * t) if nome in ("trotto", "passo") else onda
+        pose.append(dict(p, volo=volo, piega=-becco * (onda if nome not in ("trotto", "passo") else due * 0.4),
+                         arco=-arco * disteso, coda=(coda[0] + 10 * due, coda[1] + 14 * math.sin(2 * math.pi * t)),
+                         testa=(testa + becco * 0.6 * due, dondola * math.sin(2 * math.pi * t)), **resto))
+    return serie(pose)
+
+
+def seduto(corpo, post=(74, 10, 112), ant=(-8, 2, 0)):
+    """Seduto: le posteriori piegate sotto, le anteriori dritte. L'inclinazione del corpo si trova da sola, cosi' i
+    piedi davanti e dietro toccano terra insieme."""
+    def scarto(piega):
+        g = corpo.giunture(dict(piega=piega, a_terra=False, post_l=post, post_r=post, ant_l=ant, ant_r=ant))
+        return g["ant_l_2"][2] - g["post_l_2"][2]
+    basso, alto = -80.0, 0.0
+    for _ in range(30):
+        m = (basso + alto) / 2
+        basso, alto = (m, alto) if scarto(m) > 0 else (basso, m)
+    return dict(piega=(basso + alto) / 2, post_l=post, post_r=post, ant_l=ant, ant_r=ant)
+
+
+def ritto(piega=-76, zampe=(38, 6, -50), post=(4, 6, 8)):
+    """In piedi sulle zampe di dietro, quelle davanti che penzolano sul petto."""
+    return dict(piega=piega, post_l=post, post_r=post, ant_l=zampe, ant_r=zampe)
+
+
+def steso(**p):
+    """Rovesciato sul fianco. Di profilo si vede sempre la schiena (verso destra cade dall'altra parte: e' lo specchio);
+    da davanti e da dietro le zampe vengono verso chi guarda: sta un poco piu' su, dentro la cella."""
+    return dict(p, per_vista={"down": {"volo": 3.2}, "up": {"volo": 3.2}, "right": {"cade": -p["cade"]}})
+
+
+def fauna(idle, fuga):
+    assert len(idle) == 4 and len(fuga["chiavi"]) == 6
+    return {"idle": serie(idle), "fuga": fuga}

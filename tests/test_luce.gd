@@ -82,14 +82,14 @@ func test_di_notte_finestre_e_faro_sono_accesi() -> void:
 	assert_eq(float(luci.call("forza_voluta")), 0.0, "di giorno le luci sono spente")
 	ts.call("forza_momento", "notte_fonda")
 	assert_eq(float(luci.call("forza_voluta")), 1.0, "di notte piene")
-	var accese := 0
+	var accese := 0                                  # le finestre accese le dice il disegno di ogni edificio (sprite "luci")
 	var tot := 0
-	for e in (m.get("dati") as Dictionary)["edifici"]:
-		tot += 1
-		if luci.call("accesa", int(e[0]), int(e[1])):
-			accese += 1
-		assert_eq(luci.call("accesa", int(e[0]), int(e[1])), luci.call("accesa", int(e[0]), int(e[1])), "sempre la stessa risposta")
-	assert_true(accese > tot / 4 and accese < tot, "una parte delle case e' accesa (%d su %d)" % [accese, tot])
+	var sprite: Dictionary = (m.get("dati") as Dictionary)["sprite"]
+	for k in sprite:
+		if str(k).begins_with("edificio_") and (sprite[k] as Dictionary).has("luci"):
+			tot += 1
+			accese += 0 if (sprite[k]["luci"] as Array).is_empty() else 1
+	assert_true(accese > tot / 4, "molte case hanno una finestra accesa (%d su %d)" % [accese, tot])
 	var p: Vector2 = m.call("partenza")
 	m.call("segui", p)
 	var nel_mondo := 0
@@ -107,3 +107,51 @@ func test_di_notte_finestre_e_faro_sono_accesi() -> void:
 		assert_true((faro.get_node("Fascio") as Node2D).rotation > prima, "il fascio gira")
 	ts.call("libera_momento")
 	main.free()
+
+
+## US-1507/8B27: anche i lampioni, i falo' e i bracieri di data/world/scene.json fanno luce, sopra la loro base.
+func test_i_lampioni_fanno_luce() -> void:
+	var m: Node2D = Mondo.new()
+	_root().add_child(m)
+	var luci: Node = m.get_node("LuciNotte")
+	var c: Array = (m.get("dati") as Dictionary)["luoghi"]["piazza_mercato"]
+	m.call("segui", Vector2(float(c[0]) * 32.0, float(c[1]) * 32.0))
+	var lampioni := 0
+	for b in luci.get("_per_blocco"):
+		lampioni += (luci.call("_luci_di_scena", b, 32.0) as Array).size()
+	assert_true(lampioni >= 2, "i lampioni della piazza: %d" % lampioni)
+	m.free()
+
+
+## Nota dell'utente (2026-12-24): nessuna luce senza una fonte. Ogni alone di un edificio o di una cosa di scena sta su pixel accesi
+## (giallo, ambra, arancio o bianco) del suo disegno.
+func test_ogni_luce_ha_la_sua_fonte() -> void:
+	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/world/mondo.json"))
+	var scene: Dictionary = (_root().get_node("GameData").call("get_luce") as Dictionary)["luci"]["scene"]
+	var accesi: Array = [Color("#fee761"), Color("#feae34"), Color("#f77622"), Color("#ffffff")]
+	var orfane: Array = []
+	var quante: int = 0
+	for k in dati["sprite"]:
+		var meta: Dictionary = dati["sprite"][k]
+		var punti: Array = meta.get("luci", [])
+		var nome: String = str(k).trim_prefix("scena_")
+		if str(k).begins_with("scena_") and scene.has(nome):
+			punti = scene[nome]["dove"]
+		if str(k).begins_with("edificio_"):
+			assert_true(meta.has("luci"), "%s dice dove sono le sue luci" % k)
+		if punti.is_empty():
+			continue
+		var img := Image.load_from_file(ProjectSettings.globalize_path("res://assets/world/luminoso/oggetti/%s.png" % k))
+		for q in punti:
+			quante += 1
+			var c := Vector2i(int(meta["ax"]) + int(q[0]) * 2, int(meta["ay"]) - int(q[1]) * 2)
+			var n: int = 0
+			for y in range(maxi(c.y - 5, 0), mini(c.y + 6, img.get_height())):
+				for x in range(maxi(c.x - 5, 0), mini(c.x + 6, img.get_width())):
+					var p: Color = img.get_pixel(x, y)
+					if p.a > 0.5 and accesi.any(func(a): return p.is_equal_approx(a)):
+						n += 1
+			if n < 8:
+				orfane.append([k, q, n])
+	assert_true(quante > 400, "le luci del mondo: %d" % quante)
+	assert_eq(orfane.size(), 0, "luci senza fonte: %s" % str(orfane.slice(0, 6)))

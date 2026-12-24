@@ -2,5 +2,7 @@
   "schema_version": 1,
   "_comment": "Vocabolario CHIUSO degli slot di equipaggiamento (US-301, usato da US-303). 'slots' = i punti di aggancio sul personaggio; 'tipi' = il valore del campo 'slot' su un item equip. 'accessorio' occupa il primo accessorio_N libero.",
   "slots": ["arma", "armatura", "accessorio_1", "accessorio_2"],
-  "tipi": ["arma", "armatura", "accessorio"]
+  "tipi": ["arma", "armatura", "accessorio"],
+  "_disegni": "US-8C08: come si vede l'equip addosso a Enel. Un item con slot arma o armatura dice il suo 'disegno'; il primo di ogni elenco e' quello di sempre (niente equip). I fogli di ogni coppia: assets/placeholder/personaggio_veste_<arma>_<armatura>_<animazione>.png (tools/art/build_equip.py; i pezzi in griglia/figure/_equip.py).",
+  "disegni": {"arma": ["spadone", "spada", "lama_rossa", "ascia"], "armatura": ["cappotto", "cuoio", "espiazione", "scudo"]}
 }

@@ -68,12 +68,15 @@ func test_le_caselle_bloccate_hanno_la_collisione() -> void:
 
 func test_gli_oggetti_arrivano_col_loro_blocco() -> void:
 	var m: Node2D = _mondo()
-	var t: Array = (m.dati["luoghi"] as Dictionary)["trono_del_gigante"]
+	var t: Array = []                                   # il trono e' uno solo: dove dicono i dati (data/world/scene.json sposta)
+	for o in m.dati["oggetti"]:
+		if str(o[0]).begins_with("trono_"):
+			t = [o[1], o[2]]
 	m.call("segui", Vector2(float(t[0]) * m.tile, float(t[1]) * m.tile))
 	var trono: int = 0
 	for c in m.get_children():
 		if c is Sprite2D and (c as Sprite2D).texture != null and (c as Sprite2D).position.distance_to(
-				Vector2(float(t[0]) + 0.5, float(t[1]) + 0.2) * m.tile) < 1.0:
+				Vector2(float(t[0]), float(t[1])) * m.tile) < 1.0:
 			trono += 1
 	assert_eq(trono, 1, "il trono sulla vetta")
 	m.free()
@@ -472,7 +475,7 @@ func test_nemici_e_oggetti_dei_layout_stanno_nella_loro_regione() -> void:
 	var boss: Dictionary = {}
 	var posti: Dictionary = {}
 	for c in m.get_children():
-		if not c.has_meta("regione_layout"):
+		if not c.has_meta("regione_layout") or str(c.get_meta("regione_layout")) == "sparsi":   # US-1515: in un luogo suo
 			continue
 		trovati += 1
 		var rid: String = str(c.get_meta("regione_layout"))
@@ -485,7 +488,7 @@ func test_nemici_e_oggetti_dei_layout_stanno_nella_loro_regione() -> void:
 		m.call("cambia_livello", "superficie")
 		assert_false(posti.has(cella), "%s non sta sopra un altro" % c.name)
 		posti[cella] = true
-		if c is CharacterBody2D and (c as Node2D).scale.x > 1.0:    # fuori scena: il gruppo arriva in _ready
+		if c.has_node("Boss") or (c is CharacterBody2D and (c as Node2D).scale.x > 1.0):    # fuori scena: il gruppo arriva in _ready
 			boss[rid] = true
 	assert_eq(trovati, attesi, "tutti i nemici e gli oggetti dei layout sono nel mondo")
 	for reg in gd.call("get_regions"):
@@ -570,7 +573,7 @@ func test_ogni_interno_ha_la_sua_porta_su_una_casa() -> void:
 	for reg in gd.call("get_regions"):
 		interni.append_array((gd.call("get_layout", str(reg["id"])) as Dictionary).get("edifici", []))
 	interni.append_array((gd.call("get_campagna") as Dictionary).get("edifici", []))
-	assert_eq(interni.size(), 17, "17 interni nei dati (14 + 3 basi, US-8B20b)")
+	assert_eq(interni.size(), 23, "23 interni nei dati (14 + 3 basi, US-8B20b, + 6 case dei personaggi, US-8C14)")
 	for spec in interni:
 		var iid: String = str(spec["interno_id"])
 		var porta: Area2D = m.get_node_or_null("Porta_%s" % iid)

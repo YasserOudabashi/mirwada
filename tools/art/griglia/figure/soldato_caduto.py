@@ -1,11 +1,12 @@
 """Il soldato caduto delle Marche (nemico_base, aspetto soldato_caduto), a griglia: un'anima in armatura, elmo chiuso
 col cimiero rosso, dalla fessura due occhi azzurri che brillano, il mento di luce spettrale; tabarda blu strappata,
-scudo tondo di legno col bordo di ferro, spada a una mano scheggiata. Scheletro e pose di Enel, pezzi suoi."""
+scudo tondo di legno col bordo di ferro, spada a una mano scheggiata. Sta e cammina dietro lo scudo, ti
+spinge con quello e poi cala il fendente. Pose sue (_mosse.py)."""
 import sys
 
 import numpy as np
 
-from . import _umano_nemico, personaggio as P
+from . import _mosse, personaggio as P
 from ..corpo import Umano
 from ..pixel import Rampa, colore, segmento
 
@@ -45,11 +46,11 @@ def _scudo(tela, v, g, posa):
         segmento(tela, (x, y), (x, y), 3.7, 3.7, R["scudo"], "scudo", uniti=("scudo",), separa=False)
         segmento(tela, (x - 0.4, y - 0.4), (x - 0.4, y - 0.4), 1.2, 1.2, R["ferro"], "scudo", uniti=("scudo",),
                  separa=False)
-    return (v.prof(c) + 0.5, 2.2, f)
+    return (v.prof(c) + (4.0 if v.dir == "left" else 0.5), 2.2, f)     # guardando a sinistra copre il braccio
 
 
 EXTRA = (_scudo,)
-ANIM = _umano_nemico.anim_nemico()
+ANIM = _mosse.SOLDATO
 
 
 def disegna(tela, v, g, posa):

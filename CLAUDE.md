@@ -195,7 +195,7 @@ tabella li ricopia. Dash e parata restano a `fps`: sono finestre di gameplay.
 
 ### Forme
 - Una forma della primitiva transform con `aspetto` in `data/forms.json` ha i suoi fogli del personaggio
-  (`build_forme.py`, `personaggio_<aspetto>_<anim>.png`): stessi tempi, celle anche piu' grandi (il gigante a 96).
+  (`build_griglia.py --only gigante` e `arma_luce`, `personaggio_<aspetto>_<anim>.png`): stessi tempi, celle anche piu' grandi (il gigante a 128).
   L'AnimationMachine legge la cella dal foglio e tiene la scala dei dati: la grana dei pixel non cambia.
 - Nel gioco la forma e' legata al suo modificatore (`StatsComponent.imposta_forma`, segnale `forma_cambiata`): il
   player cambia fogli quando comincia e torna Enel quando il modificatore se ne va, in qualunque modo.
@@ -206,6 +206,19 @@ tabella li ricopia. Dash e parata restano a `fps`: sono finestre di gameplay.
   `"boss": <id>`; `scripts/boss.gd` (`Boss.monta` dal mondo e dagli interni) chiude l'arena all'ingaggio, la riapre
   alla morte di uno dei due o se si finisce lontano, e mostra la barra in alto (`hud.gd mostra_boss`). Battuto non
   torna (`WorldState` "boss:<id>"). Nel mondo il boss va nella radura piu' vicina, mai sotto una chioma.
+- US-1508..1517 (dal 2026-12-23): **ogni boss ha figura e mosse sue** (10 boss). La figura e' la categoria `boss_<id>` di
+  `data/animations.json` (`_cella.piedi`; un'animazione per mossa con l'evento `colpo`), fogli da `build_griglia.py --only`;
+  le mosse sono `balance.json boss.<id>.mosse` col vocabolario chiuso di `data/schema/boss_moves.json` (zone a terra, salto,
+  carica, tira, status, cura), eseguite da `scripts/boss_mosse.gd` e `boss_zona.gd`; gli effetti sono fogli `mossa_<nome>`
+  (`griglia/effetti_boss.py`, `build_griglia.py --mosse`). Una fase puo' cambiare i fogli (`anim`), aprirsi con una mossa
+  (`mossa`), lasciare un disegno (`lascia`). Nessuna mossa e' in comune fra due boss (test) e nessun boss ha codice suo.
+- I boss segreti e i mini-boss stanno in `data/world/boss_sparsi.json` (un luogo della mappa); `quando` in balance.json dice
+  a che ora e con che luna compaiono. Prova a schermo: `tests/manual/qa_mosse.gd -- <cartella> <boss>` (tre foto per mossa).
+
+### Storia
+- La storia unica sta in `data/lore/storia.json` (testi in `it.json`, regole in `006_PRD/storia.md`): dieci Sedie, dieci Ancore
+  (i boss), nemici, abitanti e case. Un personaggio, un nemico o una casa nuovi vengono da li', o ci si aggiungono.
+- I testi per il giocatore hanno gli accenti veri: dopo averne scritti si lancia `python tools/accenti.py`.
 
 ### Cannocchiale
 - US-8B24a: cannocchiali fissi in `data/world/cannocchiali.json` (luogo, bersaglio); `scripts/cannocchiale.gd` fa volare
@@ -378,13 +391,17 @@ python tools/art/build_griglia.py              # NUOVO STILE (2026-11-18): figur
 python tools/art/build_griglia.py --effetti    # effetti unici a 4 grigi (tools/art/griglia/effetti.py) -> assets/vfx/
 python tools/art/build_nemici.py               # figure dei tipi di nemico (nemico_base_<aspetto>_<anim>.png), poi generate_all.py --only nemico_base
 python tools/art/build_fauna.py                # fauna d'atmosfera: fauna_<specie>_{idle,fuga}.png (cervo 64, gli altri 32)
-python tools/art/build_forme.py                # forme di Enel (forms.json "aspetto"): personaggio_<aspetto>_<anim>.png, celle proprie
 python tools/art/build_libro.py                # carta (grande e piccola dell'avvio), segnalibri, caselle e filetto (assets/ui/)
 python tools/art/build_panorami.py             # panorama a 6 strati x 4 momenti dietro il libro all'avvio (assets/ui/panorama/)
 python tools/art/build_icone.py                # icone degli oggetti: abbina i nuovi in data/ui/icone.json, disegna assets/icone/oggetti/
 python tools/art/build_stati.py                # icone degli status (griglie 16x16) -> assets/icone/stati/<status_id>.png
 python tools/art/build_primitive.py            # glifi delle primitive a 4 toni -> assets/icone/primitive/ (colori dallo shader)
 python tools/art/build_vfx.py                  # VFX a 4 toni (attacchi base e primitive, frame da data/vfx.json) -> assets/vfx/
+python tools/art/edifici_mondo.py              # citta', case dei personaggi, monumenti e scene dei luoghi (30 s; --dati solo dati e collisioni)
+python tools/art/natura_mondo.py               # alberi, rocce, trono a griglia nelle due modalita' (13 s)
+python tools/art/build_equip.py                # Enel con addosso arma e armatura: 15 coppie x 16 animazioni (13 s)
+python tools/art/build_interni.py arredi       # solo gli arredi degli interni
+python tools/art/build_griglia.py --oggetti    # icone proprie degli oggetti -> assets/icone/oggetti/propri/ (e cupo/)
 python scripts/forge.py contact FILE.png --scale 4
 
 # Rigenera la spina dorsale dei pathway (idempotente)
@@ -473,20 +490,19 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
   con la loro figura, Diario nel libro, rituali nel mondo (pozione dentro il rituale, luoghi veri, sacrifici pagati,
   sigilli come oggetti). Il gioco si gioca dalla Sequenza 4 alla 0 fino al finale: `tests/manual/qa_atto_2.gd`, `qa_atto_3.gd`.
 - Fase 14 — altri Pathway Non-Standard: facoltativa.
-- Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito.
-  Rifatti: Enel, Aldo, Doran, Vesna, il mercante, 16 tipi di nemico su 42, 3 boss (in prova), 16 animali, 19 edifici e
-  30 icone (in prova), 34 effetti unici. Story aperte US-8C08 e US-8C12..19.
-- Fase 15 — Nemici e boss: 42 tipi nei dati con la loro figura, boss con le fasi (US-1501..1505). Restano le figure dei
-  boss nel gioco, i nemici giusti al posto giusto e le evocazioni (US-1506, US-1507, US-8B60a).
+- Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito. **Tutte le
+  figure** sono fatte e nel gioco (Enel con 15 coppie arma + armatura, 2 forme, personaggi, 42 nemici, 10 boss, 3 compagni, 16
+  animali), piu' la citta' (367 edifici diversi), alberi, rocce, scene dei luoghi, 34 effetti unici e 30 icone. Mancano le icone
+  degli altri 329 oggetti (US-8C32, iniziata), il libro (US-8C15/16), le schivate (US-8C18), interni e terreni.
+- Fase 15 — Nemici e boss: tutti i 42 tipi si incontrano (`data/world/nemici_sparsi.json`), 10 boss con figura, fasi e mosse
+  loro. Restano solo le evocazioni (US-8B60a).
 - Fase 16 — Audio: 27 suoni CC0 veri (`assets/audio/`, fonti in `data/audio_fonti.json`); mancano la musica (tutta), 10
   ambienti di regione e i suoni dei gesti (US-1601..1605).
 - Fase 17 — Rilascio: **PIANIFICATA** (US-1701..1704): nessuno ha ancora giocato a mano una partita intera.
   PRD delle fasi 15-17: `prd-fasi-15-17-gioco-completo.md`.
 
-**Lavoro corrente** (aggiornato il 2026-12-23): tutto il lavoro che manca e' in `prd.json` (55 story aperte, con la
-fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`: prima la fase 8c (note dell'utente e approvati nel gioco),
-poi il resto di nemici e boss, audio, Mondo vivo, fusioni, rilascio (qui il gioco e' finito in italiano), poi rifiniture
-d'arte e inglese.
+**Lavoro corrente** (aggiornato il 2026-12-24): tutto il lavoro che manca e' in `prd.json` (49 story aperte, con la
+fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`. Da riprendere: US-8C32 (icone) a meta'.
 
 ## Decisioni prese
 
@@ -541,6 +557,9 @@ d'arte e inglese.
   gli altri sono una scelta scritta che si conferma nel rituale. I luoghi mancanti si aggiungono senza rigenerare la mappa.
 - **Eclissi** (2026-11-18): resta **rara** (ogni 8 cicli di luna): il rituale finale e gli altri che la chiedono costano
   tempo, per scelta. **Boss** (2026-11-18): confermata la proposta di `prd-fasi-15-17-gioco-completo.md` 2.1 (6 boss + 2 segreti).
+- **Luci della notte** (2026-12-24, nota dell'utente): **nessuna luce senza una fonte che si vede** nel disegno (finestra o
+  lanterna accesa, lampione, fuoco). Niente aloni messi a caso o sopra le porte; una luce coperta da qualcosa davanti non si accende.
+  Gli edifici dicono dove sono le loro luci in `mondo.json` sprite `luci`, le cose di scena in `luce.json` `luci.scene`; un test lo controlla.
 - **Bersaglio delle abilita'** (2026-11-03): le primitive che colpiscono un altro (maledizione, possessione, anima
   recisa, debuff, danno nel tempo, paura) cadono sul **nemico piu' vicino davanti** (`balance.json
   combattimento.bersaglio`); **senza nemico l'abilita' non parte e non costa**. I costi voluti su di se' sono

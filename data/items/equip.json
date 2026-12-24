@@ -15,6 +15,7 @@
       "impilabile": false,
       "valore": 40,
       "slot": "arma",
+      "disegno": "spada",
       "stat_modifiers": {
         "forza": 0.1
       },
@@ -33,6 +34,7 @@
       "impilabile": false,
       "valore": 35,
       "slot": "armatura",
+      "disegno": "cuoio",
       "stat_modifiers": {
         "difesa": 0.15
       },
@@ -70,6 +72,7 @@
       "impilabile": false,
       "valore": 0,
       "slot": "arma",
+      "disegno": "lama_rossa",
       "stat_modifiers": {
         "forza": 0.35,
         "difesa": -0.1
@@ -94,6 +97,7 @@
       "impilabile": false,
       "valore": 0,
       "slot": "armatura",
+      "disegno": "espiazione",
       "stat_modifiers": {
         "difesa": 0.3
       },
@@ -140,6 +144,7 @@
       "valore": 55,
       "rarita": "non_comune",
       "slot": "arma",
+      "disegno": "ascia",
       "stat_modifiers": {
         "forza": 0.15
       }
@@ -156,6 +161,7 @@
       "valore": 50,
       "rarita": "non_comune",
       "slot": "armatura",
+      "disegno": "scudo",
       "stat_modifiers": {
         "difesa": 0.2
       }

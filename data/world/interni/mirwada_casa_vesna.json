@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "interno_id": "mirwada_casa_vesna",
+  "stile": "casa",
+  "oggetti_casuali": "casa",
+  "mappa": [
+    "#########",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#.......#",
+    "#########"
+  ],
+  "spawn": [4, 5],
+  "arredi": [
+    {"id": "scaffale", "x": 1, "y": 1},
+    {"id": "camino", "x": 4, "y": 1},
+    {"id": "letto", "x": 7, "y": 1},
+    {"id": "tavolo_cure", "x": 3, "y": 3},
+    {"id": "sgabello", "x": 2, "y": 3},
+    {"id": "sgabello", "x": 5, "y": 3},
+    {"id": "vaso", "x": 1, "y": 5},
+    {"id": "vaso", "x": 7, "y": 5}
+  ],
+  "nemici": [],
+  "oggetti": [],
+  "npcs": [{"x": 3, "y": 2, "npc_id": "npc_vesna", "momenti": ["notte_fonda"]}]
+}

@@ -206,7 +206,7 @@
     {
       "schema_version": 1,
       "id": "door_registra_abilita",
-      "name": "Registra abilita'",
+      "name": "Registra abilità",
       "name_i18n": "ability.door.door_registra_abilita",
       "sequence_id": "door_6",
       "costo_spiritualita": 22,
@@ -478,7 +478,7 @@
     {
       "schema_version": 1,
       "id": "door_porta_dove_non_ce",
-      "name": "Una porta dove non c'e'",
+      "name": "Una porta dove non c'è",
       "name_i18n": "ability.door.door_porta_dove_non_ce",
       "sequence_id": "door_1",
       "costo_spiritualita": 28,
