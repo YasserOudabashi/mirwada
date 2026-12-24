@@ -1964,3 +1964,9 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - `carica.volte` e `ogni_s`: la seconda corsa riparte da dove e' arrivato. `scostamento` e `override` nei boss sparsi.
 - In balance.json due voci possono avere lo stesso nome (nemici_tipi e boss): chi scrive i dati deve cercare nel blocco giusto.
 - Prima di posare un boss si controlla che nessun edificio copra l'arena (le case coprono verso nord 3-4 caselle).
+
+## 2026-12-23 — US-8C23: i nemici delle Marche nello stile a griglia
+- `_libera.py`: aiuti per le figure senza scheletro (poligoni a tre toni, strappi, punti, lampo del segnale, gocce).
+- Ogni figura viene dalla sua riga di storia (data/lore/storia.json): il corvo ha l'elmetto e la medaglia, il colosso tre elmi
+  saldati e i corvi dentro, il capitano la lanterna e le piastrine dei suoi.
+- Comandi: build_griglia.py --only <id>, poi generate_all.py --only nemico_base.
