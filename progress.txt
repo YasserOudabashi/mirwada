@@ -2103,3 +2103,8 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Negli interni un oggetto sta su un mobile (`alto`, in unita') o i dati dicono perche' e' per terra (`a_terra`): lo spadone e' sopra il camino.
 - `python tools/art/edifici_mondo.py` (33 s; `--dati` 2 s): 7 cose di scena che non trovavano posto ora ce l'hanno (se manca si ferma), 85 alberi
   tolti da davanti a porte e scene. Niente seed nuovi.
+
+## 2026-12-24 (notte) — US-8C36, IN CORSO (fermato dall'utente a meta')
+- Motore nuovo delle stanze `tools/art/griglia/stanze.py` (64 px per casella, stili in STILI, "materiali" per stanza) e mobili `griglia/mobili.py`;
+  `python tools/art/build_interni.py [id|arredi]`, `--anteprima <id> OUT.png`. Fatta solo base_casa; gli altri 30 hanno la pianta vecchia.
+- NON lanciata la suite dopo queste modifiche (test_base_scena forse da aggiornare). I quattro critici di US-8C35 chiusi prima di finire: da rilanciare.

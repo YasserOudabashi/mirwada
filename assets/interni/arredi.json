@@ -1,15 +1,22 @@
 {
  "alambicco": [
-  40,
-  82
+  90,
+  134,
+  0.5
  ],
  "altare": [
-  40,
-  70
+  90,
+  134,
+  0.5
  ],
  "amaca": [
   90,
   124,
+  0.5
+ ],
+ "attaccapanni": [
+  58,
+  144,
   0.5
  ],
  "bacheca_indagine": [
@@ -18,28 +25,89 @@
   0.5
  ],
  "bancone": [
-  56,
-  78
+  122,
+  124,
+  0.5
+ ],
+ "bancone_bilancia": [
+  122,
+  124,
+  0.5
+ ],
+ "bancone_ferri": [
+  122,
+  124,
+  0.5
  ],
  "botte": [
-  24,
-  70
+  58,
+  130,
+  0.5
+ ],
+ "botti_spina": [
+  90,
+  134,
+  0.5
+ ],
+ "branda": [
+  58,
+  194,
+  0.5
  ],
  "camino": [
-  40,
-  94
+  90,
+  180,
+  0.5
+ ],
+ "camino_cotto": [
+  90,
+  180,
+  0.5
+ ],
+ "camino_spento": [
+  90,
+  180,
+  0.5
+ ],
+ "candele": [
+  58,
+  104,
+  0.5
  ],
  "cannocchiale": [
-  24,
-  70
+  58,
+  154,
+  0.5
  ],
  "cantiere": [
-  40,
-  70
+  90,
+  134,
+  0.5
  ],
  "cassa": [
-  24,
-  70
+  58,
+  114,
+  0.5
+ ],
+ "cassa_mittente": [
+  58,
+  114,
+  0.5
+ ],
+ "casse": [
+  58,
+  154,
+  0.5
+ ],
+ "colonna": [
+  58,
+  194,
+  0.5
+ ],
+ "colonna_rotta": [
+  58,
+  194,
+  0.5
  ],
  "cornice_porta": [
   24,
@@ -51,8 +119,9 @@
   0.5
  ],
  "deposito": [
-  40,
-  70
+  90,
+  164,
+  0.5
  ],
  "distilleria": [
   90,
@@ -64,21 +133,45 @@
   142,
   0.5
  ],
+ "finestra": [
+  58,
+  144,
+  0.5
+ ],
+ "finestra_blu": [
+  58,
+  144,
+  0.5
+ ],
+ "finestra_larga": [
+  90,
+  144,
+  0.5
+ ],
+ "finestra_tonda": [
+  58,
+  144,
+  0.5
+ ],
  "forgia": [
-  40,
-  94
+  90,
+  182,
+  0.5
  ],
  "forziere": [
-  24,
-  70
+  58,
+  124,
+  0.5
  ],
  "forziere_aperto": [
-  24,
-  70
+  58,
+  124,
+  0.5
  ],
  "incudine": [
-  24,
-  70
+  58,
+  124,
+  0.5
  ],
  "lampioni_scorta": [
   90,
@@ -96,8 +189,39 @@
   0.5
  ],
  "letto": [
-  24,
-  94
+  58,
+  194,
+  0.5
+ ],
+ "letto_blu": [
+  58,
+  194,
+  0.5
+ ],
+ "letto_grigio": [
+  58,
+  194,
+  0.5
+ ],
+ "letto_sfatto": [
+  58,
+  194,
+  0.5
+ ],
+ "letto_toppe": [
+  58,
+  194,
+  0.5
+ ],
+ "letto_verde": [
+  58,
+  194,
+  0.5
+ ],
+ "lume_parete": [
+  58,
+  144,
+  0.5
  ],
  "manichino": [
   58,
@@ -109,38 +233,94 @@
   120,
   0.5
  ],
+ "mensola_pentole": [
+  58,
+  144,
+  0.5
+ ],
+ "mensola_trofei": [
+  58,
+  144,
+  0.5
+ ],
+ "mensola_vasi": [
+  58,
+  144,
+  0.5
+ ],
  "mensola_voci": [
   90,
   140,
   0.5
  ],
+ "orologio": [
+  58,
+  144,
+  0.5
+ ],
  "orto_germoglio": [
-  24,
-  70
+  58,
+  114,
+  0.5
  ],
  "orto_maturo": [
-  24,
-  70
+  58,
+  114,
+  0.5
  ],
  "orto_pianta": [
-  24,
-  70
+  58,
+  114,
+  0.5
  ],
  "orto_vuoto": [
-  24,
-  70
+  58,
+  114,
+  0.5
  ],
  "palizzata": [
-  40,
-  70
+  90,
+  134,
+  0.5
  ],
  "panca": [
-  40,
-  70
+  90,
+  104,
+  0.5
+ ],
+ "poltrona": [
+  58,
+  120,
+  0.5
+ ],
+ "poltrona_verde": [
+  58,
+  120,
+  0.5
  ],
  "porta_incatenata": [
   90,
   142,
+  0.5
+ ],
+ "quadro_mappa": [
+  58,
+  144,
+  0.5
+ ],
+ "quadro_mare": [
+  58,
+  144,
+  0.5
+ ],
+ "quadro_ritratto": [
+  58,
+  144,
+  0.5
+ ],
+ "quadro_vuoto": [
+  58,
+  144,
   0.5
  ],
  "rastrelliera": [
@@ -149,28 +329,98 @@
   0.5
  ],
  "roccia": [
-  24,
-  70
+  58,
+  124,
+  0.5
  ],
  "sacchi": [
-  24,
-  70
+  58,
+  114,
+  0.5
  ],
  "sarcofago": [
-  40,
-  70
+  90,
+  124,
+  0.5
+ ],
+ "sarcofago_aperto": [
+  90,
+  124,
+  0.5
+ ],
+ "sarcofago_fiori": [
+  90,
+  124,
+  0.5
+ ],
+ "sarcofago_spada": [
+  90,
+  124,
+  0.5
  ],
  "scaffale": [
-  40,
-  94
+  90,
+  168,
+  0.5
+ ],
+ "scaffale_attrezzi": [
+  90,
+  168,
+  0.5
+ ],
+ "scaffale_libri": [
+  90,
+  168,
+  0.5
+ ],
+ "scaffale_merci": [
+  90,
+  168,
+  0.5
+ ],
+ "scaffale_ossa": [
+  90,
+  168,
+  0.5
+ ],
+ "scaffale_pozioni": [
+  90,
+  168,
+  0.5
+ ],
+ "scaffale_registri": [
+  90,
+  168,
+  0.5
  ],
  "scrittoio": [
-  40,
-  70
+  90,
+  124,
+  0.5
+ ],
+ "scrittoio_bianco": [
+  90,
+  124,
+  0.5
+ ],
+ "scrittoio_carte": [
+  90,
+  124,
+  0.5
  ],
  "scudi_vecchi": [
   90,
   138,
+  0.5
+ ],
+ "sedia": [
+  58,
+  114,
+  0.5
+ ],
+ "sedia_schiena": [
+  58,
+  114,
   0.5
  ],
  "serra": [
@@ -179,36 +429,118 @@
   0.5
  ],
  "sgabello": [
-  24,
-  70
+  58,
+  104,
+  0.5
  ],
  "sigillo": [
-  40,
-  102
+  90,
+  128,
+  0.5
+ ],
+ "stufa": [
+  58,
+  184,
+  0.5
  ],
  "tappeto": [
-  40,
-  70
+  90,
+  64,
+  0.5
+ ],
+ "tappeto_blu": [
+  122,
+  128,
+  0.5
+ ],
+ "tappeto_tondo": [
+  90,
+  128,
+  0.5
+ ],
+ "tappeto_verde": [
+  90,
+  128,
+  0.5
+ ],
+ "tappeto_vino": [
+  122,
+  128,
+  0.5
+ ],
+ "tavolino_candela": [
+  58,
+  114,
+  0.5
+ ],
+ "tavolino_dadi": [
+  58,
+  114,
+  0.5
+ ],
+ "tavolino_sfera": [
+  58,
+  114,
+  0.5
+ ],
+ "tavolino_te": [
+  58,
+  114,
+  0.5
  ],
  "tavolo": [
-  40,
-  70
+  90,
+  114,
+  0.5
+ ],
+ "tavolo_attrezzi": [
+  90,
+  114,
+  0.5
+ ],
+ "tavolo_carte": [
+  90,
+  114,
+  0.5
+ ],
+ "tavolo_cena": [
+  90,
+  114,
+  0.5
  ],
  "tavolo_cure": [
   90,
   114,
   0.5
  ],
+ "tavolo_osteria": [
+  90,
+  114,
+  0.5
+ ],
  "tavolo_rotondo": [
-  24,
-  70
+  58,
+  114,
+  0.5
+ ],
+ "tavolo_tovaglia": [
+  90,
+  114,
+  0.5
  ],
  "totem_veglia": [
-  24,
-  70
+  58,
+  164,
+  0.5
  ],
  "vaso": [
-  24,
-  70
+  58,
+  134,
+  0.5
+ ],
+ "vaso_pianta": [
+  58,
+  134,
+  0.5
  ]
 }

@@ -329,9 +329,10 @@ def arredi(t):
     ancore = {}
     from edifici_mondo import cupo                              # US-8C14: gli arredi a griglia, a 64 px per casella ("scala" 0.5)
     from griglia.arredi import ARREDI
+    from griglia.mobili import MOBILI
     for aid, a in sorted(vocab.items()):
-        if aid in ARREDI:
-            im = ARREDI[aid][0]()
+        if aid in ARREDI or aid in MOBILI:                      # MOBILI (US-8C36) ha anche i suoi dati: dati_mobili()
+            im = (ARREDI if aid in ARREDI else MOBILI)[aid][0]()
             (cupo(im) if t == "cupo" else im).save(os.path.join(cart, aid + ".png"))
             ancore[aid] = [im.width // 2, im.height - 26, 0.5]
             continue
@@ -344,7 +345,69 @@ def arredi(t):
     print(f"  {len(ancore)} arredi in assets/interni/{t}/arredi/")
 
 
+def dati_mobili():
+    """Il vocabolario (data/world/arredi.json) prende misura e tipo dai disegni di griglia/mobili.py: si scrive una volta sola."""
+    from griglia.mobili import MOBILI
+    p = os.path.join(ROOT, "data", "world", "arredi.json")
+    doc = json.load(open(p, encoding="utf-8"))
+    doc["arredi"].update({k: v[1] for k, v in MOBILI.items()})
+    righe = ",\n".join(f"    {json.dumps(k)}: {json.dumps(v)}" for k, v in doc["arredi"].items())
+    with open(p, "w", encoding="utf-8") as f:
+        f.write('{\n  "schema_version": 1,\n  "_comment": ' + json.dumps(doc["_comment"], ensure_ascii=False) + ',\n  "arredi": {\n' + righe + "\n  }\n}\n")
+
+
+def disegna_stanza(doc, t, C):
+    """Lo stile a griglia (griglia/stanze.py, 64 px per casella) se l'interno ce l'ha, se no quello di prima."""
+    from griglia.stanze import STILI as NUOVI, stanza
+    if doc["stile"] not in NUOVI:
+        return interno(doc, np.random.RandomState(SEED), C)
+    img = Image.fromarray(stanza(doc))
+    if t == "cupo":
+        from edifici_mondo import cupo
+        img = cupo(img.convert("RGBA")).convert("RGB")
+    return np.array(img)
+
+
+def anteprima(iid, out):
+    """La stanza coi suoi arredi, gli oggetti e chi ci sta (un segno), senza passare da Godot: per comporla in fretta."""
+    doc = json.load(open(os.path.join(DATI, iid + ".json"), encoding="utf-8"))
+    vocab = json.load(open(os.path.join(ROOT, "data", "world", "arredi.json"), encoding="utf-8"))["arredi"]
+    from griglia.arredi import ARREDI
+    from griglia.mobili import MOBILI
+    from PIL import ImageDraw
+    from griglia.stanze import stanza
+    im = Image.fromarray(stanza(doc)).convert("RGBA")
+    pezzi = []
+    arr = list(doc.get("arredi", [])) + [a for st in doc.get("stanze", {}).values() for a in st["livelli"][-1]]
+    for a in arr:
+        w, h = vocab[a["id"]]["misura"]
+        g = (ARREDI if a["id"] in ARREDI else MOBILI)[a["id"]][0]()
+        y = a["y"] + h
+        pezzi.append(((0 if vocab[a["id"]].get("a_terra") else 1, y), g, int((a["x"] + w / 2) * 64 - g.width // 2), y * 64 - (g.height - 26)))
+    for _, g, x, y in sorted(pezzi, key=lambda q: q[0]):
+        im.alpha_composite(g, (max(x, 0), max(y, 0)), (max(-x, 0), max(-y, 0)))
+    for o in doc.get("oggetti", []):
+        ic = Image.open(os.path.join(ROOT, "assets", "icone", "oggetti", "propri", o["item_id"] + ".png")).convert("RGBA")
+        im.alpha_composite(ic, (o["x"] * 64 + 16, o["y"] * 64 + 16 - o.get("alto", 0) * 2))
+    eroe = Image.open(os.path.join(ROOT, "assets", "placeholder", "personaggio_idle.png")).convert("RGBA").crop((0, 0, 64, 64))
+    for n in doc.get("npcs", []) + [{"x": doc["spawn"][0], "y": doc["spawn"][1]}] + doc.get("nemici", []):
+        im.alpha_composite(eroe, (n["x"] * 64, n["y"] * 64 - 22))
+    d = ImageDraw.Draw(im)
+    for f in doc.get("forzieri", []):
+        d.rectangle([f["x"] * 64 + 8, f["y"] * 64 + 8, f["x"] * 64 + 56, f["y"] * 64 + 56], outline="#fee761", width=3)
+    for x in range(im.width // 64):
+        d.text((x * 64 + 2, 2), str(x), fill="#fee761")
+    for y in range(im.height // 64):
+        d.text((2, y * 64 + 2), str(y), fill="#fee761")
+    im.convert("RGB").save(out)
+
+
 def main():
+    if sys.argv[1:2] == ["--anteprima"]:                 # python build_interni.py --anteprima base_casa OUT.png
+        dati_mobili()
+        anteprima(sys.argv[2], sys.argv[3])
+        return
+    dati_mobili()
     temi = ("luminoso", "cupo")
     solo = sys.argv[1:]                                   # python build_interni.py marche_cripta ...: solo quelle stanze
     for t in temi:
@@ -358,8 +421,7 @@ def main():
             doc = json.load(open(path))
             if solo and doc["interno_id"] not in solo:
                 continue
-            rng = np.random.RandomState(SEED)
-            img = interno(doc, rng, C)
+            img = disegna_stanza(doc, t, C)
             usati = {tuple(int(c) for c in p) for p in img.reshape(-1, 3)}
             fuori = usati - consentiti
             assert not fuori, f"{doc['interno_id']}: colori fuori palette {sorted(fuori)[:5]}"

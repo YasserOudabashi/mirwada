@@ -180,6 +180,14 @@ def valida_arredi(doc, rel, vocab, calpestabili):
             err(f"{rel}: arredi[{i}] x/y devono essere interi")
             continue
         aw, ah = vocab[aid]["misura"]
+        if vocab[aid].get("parete"):                         # US-8C36: si appende al muro, col pavimento subito sotto
+            for cx in range(x, x + aw):
+                if not (0 <= cx < w and 0 <= y < h - 1) or mappa[y][cx] != "#" or mappa[y + 1][cx] == "#":
+                    err(f"{rel}: arredi[{i}] '{aid}' vuole una parete col pavimento davanti in ({cx},{y})")
+                elif (cx, y) in occupate:
+                    err(f"{rel}: arredi[{i}] '{aid}' si sovrappone a '{occupate[(cx, y)]}' in ({cx},{y})")
+                occupate[(cx, y)] = aid
+            continue
         for cy in range(y, y + ah):
             for cx in range(x, x + aw):
                 if not (0 <= cx < w and 0 <= cy < h) or mappa[cy][cx] not in calpestabili:
@@ -1311,7 +1319,7 @@ def main():
     # regione; una regione SENZA file qui resta piatta come oggi (fallback
     # esplicito in codice) -> solo un warning, non un errore, finche' US-807
     # non disegna le altre 4.
-    LEGENDA_LAYOUT = set(".,=#ot~+")
+    LEGENDA_LAYOUT = set(".,=#ot~+^")      # ^ = il salto di un soppalco (US-8C36)
     CALPESTABILI_LAYOUT = set(".,=+")
     region_tags_by_id = {}
     if regions_doc is not None:

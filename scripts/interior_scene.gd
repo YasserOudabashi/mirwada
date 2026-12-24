@@ -24,7 +24,7 @@ const TILE := 32
 const Boss := preload("res://scripts/boss.gd")
 const SORGENTE := 0
 const _COLONNA_PER_CARATTERE := {
-	".": 0, "#": 1, "o": 2, "~": 3, ",": 4, "=": 5, "t": 6, "+": 7,
+	".": 0, "#": 1, "^": 1, "o": 2, "~": 3, ",": 4, "=": 5, "t": 6, "+": 7,
 }
 const _COLONNA_PAVIMENTO := 0
 const CALPESTABILI := [".", ",", "=", "+"]
@@ -86,6 +86,7 @@ func _arte() -> void:
 	spr.name = "Arte"
 	spr.texture = preload("res://scripts/world/mondo.gd")._texture(path)
 	spr.centered = false
+	spr.scale = Vector2.ONE * get_used_rect().size.x * TILE / spr.texture.get_width()      # US-8C36: a griglia, 64 px per casella
 	spr.z_index = -10                              # sotto tutto: tappeti (-9) e segnali delle mosse a terra (-4)
 	add_child(spr)
 	self_modulate = Color(1, 1, 1, 0)
