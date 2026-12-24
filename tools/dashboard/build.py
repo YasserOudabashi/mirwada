@@ -693,7 +693,7 @@ def storia():
     return {"capitoli": [{"titolo": tr(c["titolo_i18n"]), "testo": tr(c["testo_i18n"])} for c in s["capitoli"]],
             "sedie": [{"pathway": nomi.get(x["pathway_id"], x["pathway_id"]), "dovere": tr(x["dovere_i18n"]), "testo": tr(x["testo_i18n"]),
                        "ancora": x["ancora"], "nome_ancora": tr("boss." + x["ancora"]), "boss": _ancora(x["ancora"])} for x in s["sedie"]],
-            "nemici": [{"id": k, "nome": tr(tipi.get(k, {}).get("name_i18n"), k.replace("_", " ")), "testo": tr(v)} for k, v in s["nemici"].items()],
+            "nemici": [{"id": k, "nome": tr(tipi.get(k, {}).get("name_i18n"), k.replace("_", " ")), "testo": tr(v["testo_i18n"])} for k, v in s["nemici"].items()],
             "npc": [{"id": k, "nome": tr(v["nome_i18n"]), "storia": tr(v["storia_i18n"]), "casa": tr(v["casa_i18n"]) if v.get("casa_i18n") else ""}
                     for k, v in s["npc"].items()]}
 

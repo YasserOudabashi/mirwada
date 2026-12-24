@@ -77,8 +77,10 @@ L'ordine va dal piu' corto al piu' lungo, senza che una cosa rovini quella dopo 
 - **Una cosa di scena nuova** si mette in `data/world/scene.json` e si posa con `edifici_mondo.py`: niente dentro le arene dei boss
   (`arene`), niente dietro un tetto, e chi chiude un passaggio viene tolto e stampato.
 - **Una luce nuova** ha bisogno di una fonte disegnata: `test_luce.test_ogni_luce_ha_la_sua_fonte`.
-- **Quattro test contano sull'ordine** (test_sigillato, test_vertical_slice, test_synergy_engine): lanciati da soli o in
-  un altro ordine falliscono, nella suite intera no. Da rendere indipendenti quando li si tocca.
+- **L'ordine dei test non conta piu'** (2026-12-24): `tests/run_tests.gd` fra un file e l'altro butta i nodi lasciati in giro e
+  rimette lo stato di gioco di partenza. Si controlla con `MISCHIA=<seme> bash tools/run_tests.sh`.
+- **Una chiave di testo in `it.json` che nessun dato nomina in un campo `*_i18n` viene cancellata** da
+  `tools/generate_i18n_stubs.py`: i 41 testi dei nemici stavano per sparire cosi'.
 - **Un test che chiama la funzione non prova il tasto**: l'attacco pesante e' rimasto un mese senza partire (K faceva anche
   la parata). Per i comandi si prova con un `InputEventKey` vero.
 - **Le pose dei nemici umani e dei boss** (`tools/art/griglia/figure/_mosse.py`) sono una per fotogramma: cambiare `frames` di

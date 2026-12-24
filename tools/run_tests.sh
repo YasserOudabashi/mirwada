@@ -3,6 +3,7 @@
 #
 #   bash tools/run_tests.sh            (GODOT=/percorso/godot per un binario diverso; PARTI=1 per una sola istanza)
 #   bash tools/run_tests.sh test_boss test_boss_mosse     solo questi file
+#   MISCHIA=7 bash tools/run_tests.sh  stessi test in un altro ordine (7 = seme): nessuno deve contare sul file prima
 #
 # I file dei test si dividono in PARTI istanze di Godot insieme (4), ognuna con la sua cartella dei salvataggi: stessi
 # test, un quarto del tempo.
@@ -20,6 +21,7 @@ if [ $# -gt 0 ]; then FILE=("$@"); PARTI=1; else
 	# test_mondo e' il piu' lungo: si fa a pezzi (nome#pezzo/pezzi)
 	mapfile -t FILE < <(cd "$RADICE/tests" && ls test_*.gd | grep -v '^test_case.gd$' | sed 's/\.gd$//' \
 		| sed 's|^test_mondo$|test_mondo#1/3\ntest_mondo#2/3\ntest_mondo#3/3|')
+	[ -z "${MISCHIA:-}" ] || mapfile -t FILE < <(printf '%s\n' "${FILE[@]}" | shuf --random-source=<(yes "$MISCHIA"))
 fi
 # Blocchi contigui (l'ordine fra i file resta quello di sempre) che durano circa uguale: i secondi dei file lunghi, 0.4 gli altri.
 mapfile -t PARTE_DI < <(printf '%s\n' "${FILE[@]}" | awk -v n="$PARTI" '

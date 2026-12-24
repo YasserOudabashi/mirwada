@@ -407,6 +407,7 @@ python tools/generate_pathways.py
 # Test headless: esce 0 se tutto passa (Godot 4.3)
 godot --headless --path . --import          # solo dopo aver cambiato le PNG
 bash tools/run_tests.sh                     # suite + fallisce sugli errori di script nascosti (usare questo)
+MISCHIA=7 bash tools/run_tests.sh           # gli stessi test in un altro ordine: nessun file deve contare su quello prima
 godot --headless --path . --script res://tests/run_tests.gd   # solo la suite
 ```
 
@@ -623,6 +624,25 @@ Sequenza non ancora raggiunta.
 Multiplayer, 3D **a runtime** (il 3D esiste solo nella produzione degli sprite), monetizzazione,
 **doppiaggio**, mondo aperto senza gating, console port.
 L'audio NON è un non-goal: ha il suo sistema data-driven in `data/audio.json`.
+
+## Workflow
+
+- profilo: scuola
+- tipo: gioco (Godot 4.3, GDScript, dati JSON, strumenti Python)
+- codice: .
+- prd: 006_PRD
+- story: prd.json
+- lezioni: progress.txt
+- documentazione: docs/documentazione.py
+- diario: diario.py
+- shell: bash
+- branch principale: main
+- remote: origin
+- install: python -m pip install numpy pillow python-docx
+- lint: python tools/validate_data.py
+- test: bash tools/run_tests.sh
+- ambiente di test: Godot 4.3 headless (`GODOT=/percorso/godot`), salvataggi in una cartella temporanea per ogni parte; nessun DB, nessun servizio
+- marcatori debito: TODO: FIXME HACK
 
 ## Repo
 

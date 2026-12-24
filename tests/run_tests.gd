@@ -35,6 +35,11 @@ func _init() -> void:
 		quit(1)
 		return
 
+	# Quello che c'e' prima dei test (gli autoload e il loro stato): alla fine di ogni file il resto si butta e lo stato
+	# torna quello, cosi' un file non trova il giocatore finto o la partita del file prima e l'ordine non conta.
+	var di_casa: Array[Node] = root.get_children()
+	var pulito: Dictionary = root.get_node("GameState").call("snapshot")
+
 	var total := 0
 	var failed := 0
 	var all_failures: PackedStringArray = []
@@ -83,6 +88,16 @@ func _init() -> void:
 				for f in fails:
 					all_failures.append("%s.%s — %s" % [suite_name, mname, f])
 					print("       %s" % f)
+		for n in root.get_children():
+			if n not in di_casa:
+				n.free()
+		var gs: Node = root.get_node("GameState")
+		gs.call("applica", pulito.duplicate(true))
+		for campo in ["_partita_attiva", "da_salvataggio"]:      # quello che il salvataggio non porta
+			gs.set(campo, false)
+		gs.set("_slot_corrente", -1)
+		gs.call("scegli_slot", 0)
+		root.get_node("Book").call("azzera")
 
 	print("")
 	if total == 0 and failed == 0:

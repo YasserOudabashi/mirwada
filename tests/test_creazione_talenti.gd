@@ -70,8 +70,6 @@ func _pagina_creazione() -> Array:
 
 func test_la_pagina_creazione_offre_le_checkbox_dei_talenti() -> void:
 	# la partita non deve essere in corso
-	if bool(_n("/root/GameState").call("partita_in_corso")):
-		return  # un'altra suite ha lasciato una partita attiva: salta, il path e' coperto sopra
 	var res: Array = _pagina_creazione()
 	var pag: Node = res[1]
 	var n_checkbox := 0

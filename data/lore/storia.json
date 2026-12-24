@@ -198,47 +198,129 @@
     }
   },
   "nemici": {
-    "tagliaborse": "lore.nemico.tagliaborse",
-    "scaricatore_ubriaco": "lore.nemico.scaricatore_ubriaco",
-    "guardia_corrotta": "lore.nemico.guardia_corrotta",
-    "devoto_fuori_controllo": "lore.nemico.devoto_fuori_controllo",
-    "contrabbandiere_balestra": "lore.nemico.contrabbandiere_balestra",
-    "belva_dei_moli": "lore.nemico.belva_dei_moli",
-    "soldato_caduto": "lore.nemico.soldato_caduto",
-    "alfiere_spettrale": "lore.nemico.alfiere_spettrale",
-    "corvo_della_battaglia": "lore.nemico.corvo_della_battaglia",
-    "ombra_strisciante": "lore.nemico.ombra_strisciante",
-    "colosso_arrugginito": "lore.nemico.colosso_arrugginito",
-    "capitano_senza_riposo": "lore.nemico.capitano_senza_riposo",
-    "lupo_della_luna": "lore.nemico.lupo_della_luna",
-    "germoglio_spinoso": "lore.nemico.germoglio_spinoso",
-    "guardiana_delle_radici": "lore.nemico.guardiana_delle_radici",
-    "sciame_di_spore": "lore.nemico.sciame_di_spore",
-    "cervo_corna_rosse": "lore.nemico.cervo_corna_rosse",
-    "madre_dei_lupi": "lore.nemico.madre_dei_lupi",
-    "scrivano_di_carta": "lore.nemico.scrivano_di_carta",
-    "automa_custode": "lore.nemico.automa_custode",
-    "lettore_proibito": "lore.nemico.lettore_proibito",
-    "glifo_vivente": "lore.nemico.glifo_vivente",
-    "bibliotecario_muto": "lore.nemico.bibliotecario_muto",
-    "custode_del_sapere": "lore.nemico.custode_del_sapere",
-    "maschera_senza_volto": "lore.nemico.maschera_senza_volto",
-    "viandante_delle_porte": "lore.nemico.viandante_delle_porte",
-    "marionetta_del_teatro": "lore.nemico.marionetta_del_teatro",
-    "ladro_di_tempo": "lore.nemico.ladro_di_tempo",
-    "il_doppio": "lore.nemico.il_doppio",
-    "ratto_delle_fogne": "lore.nemico.ratto_delle_fogne",
-    "melma": "lore.nemico.melma",
-    "scheletro_catacombe": "lore.nemico.scheletro_catacombe",
-    "pipistrello_cieco": "lore.nemico.pipistrello_cieco",
-    "custode_della_cripta": "lore.nemico.custode_della_cripta",
-    "granchio_corazzato": "lore.nemico.granchio_corazzato",
-    "pirata_naufrago": "lore.nemico.pirata_naufrago",
-    "gabbiano_ladro": "lore.nemico.gabbiano_ladro",
-    "voce_dell_acqua": "lore.nemico.voce_dell_acqua",
-    "barca_fantasma": "lore.nemico.barca_fantasma",
-    "coccodrillo_rapper": "lore.nemico.coccodrillo_rapper",
-    "brigante": "lore.nemico.brigante"
+    "tagliaborse": {
+      "testo_i18n": "lore.nemico.tagliaborse"
+    },
+    "scaricatore_ubriaco": {
+      "testo_i18n": "lore.nemico.scaricatore_ubriaco"
+    },
+    "guardia_corrotta": {
+      "testo_i18n": "lore.nemico.guardia_corrotta"
+    },
+    "devoto_fuori_controllo": {
+      "testo_i18n": "lore.nemico.devoto_fuori_controllo"
+    },
+    "contrabbandiere_balestra": {
+      "testo_i18n": "lore.nemico.contrabbandiere_balestra"
+    },
+    "belva_dei_moli": {
+      "testo_i18n": "lore.nemico.belva_dei_moli"
+    },
+    "soldato_caduto": {
+      "testo_i18n": "lore.nemico.soldato_caduto"
+    },
+    "alfiere_spettrale": {
+      "testo_i18n": "lore.nemico.alfiere_spettrale"
+    },
+    "corvo_della_battaglia": {
+      "testo_i18n": "lore.nemico.corvo_della_battaglia"
+    },
+    "ombra_strisciante": {
+      "testo_i18n": "lore.nemico.ombra_strisciante"
+    },
+    "colosso_arrugginito": {
+      "testo_i18n": "lore.nemico.colosso_arrugginito"
+    },
+    "capitano_senza_riposo": {
+      "testo_i18n": "lore.nemico.capitano_senza_riposo"
+    },
+    "lupo_della_luna": {
+      "testo_i18n": "lore.nemico.lupo_della_luna"
+    },
+    "germoglio_spinoso": {
+      "testo_i18n": "lore.nemico.germoglio_spinoso"
+    },
+    "guardiana_delle_radici": {
+      "testo_i18n": "lore.nemico.guardiana_delle_radici"
+    },
+    "sciame_di_spore": {
+      "testo_i18n": "lore.nemico.sciame_di_spore"
+    },
+    "cervo_corna_rosse": {
+      "testo_i18n": "lore.nemico.cervo_corna_rosse"
+    },
+    "madre_dei_lupi": {
+      "testo_i18n": "lore.nemico.madre_dei_lupi"
+    },
+    "scrivano_di_carta": {
+      "testo_i18n": "lore.nemico.scrivano_di_carta"
+    },
+    "automa_custode": {
+      "testo_i18n": "lore.nemico.automa_custode"
+    },
+    "lettore_proibito": {
+      "testo_i18n": "lore.nemico.lettore_proibito"
+    },
+    "glifo_vivente": {
+      "testo_i18n": "lore.nemico.glifo_vivente"
+    },
+    "bibliotecario_muto": {
+      "testo_i18n": "lore.nemico.bibliotecario_muto"
+    },
+    "custode_del_sapere": {
+      "testo_i18n": "lore.nemico.custode_del_sapere"
+    },
+    "maschera_senza_volto": {
+      "testo_i18n": "lore.nemico.maschera_senza_volto"
+    },
+    "viandante_delle_porte": {
+      "testo_i18n": "lore.nemico.viandante_delle_porte"
+    },
+    "marionetta_del_teatro": {
+      "testo_i18n": "lore.nemico.marionetta_del_teatro"
+    },
+    "ladro_di_tempo": {
+      "testo_i18n": "lore.nemico.ladro_di_tempo"
+    },
+    "il_doppio": {
+      "testo_i18n": "lore.nemico.il_doppio"
+    },
+    "ratto_delle_fogne": {
+      "testo_i18n": "lore.nemico.ratto_delle_fogne"
+    },
+    "melma": {
+      "testo_i18n": "lore.nemico.melma"
+    },
+    "scheletro_catacombe": {
+      "testo_i18n": "lore.nemico.scheletro_catacombe"
+    },
+    "pipistrello_cieco": {
+      "testo_i18n": "lore.nemico.pipistrello_cieco"
+    },
+    "custode_della_cripta": {
+      "testo_i18n": "lore.nemico.custode_della_cripta"
+    },
+    "granchio_corazzato": {
+      "testo_i18n": "lore.nemico.granchio_corazzato"
+    },
+    "pirata_naufrago": {
+      "testo_i18n": "lore.nemico.pirata_naufrago"
+    },
+    "gabbiano_ladro": {
+      "testo_i18n": "lore.nemico.gabbiano_ladro"
+    },
+    "voce_dell_acqua": {
+      "testo_i18n": "lore.nemico.voce_dell_acqua"
+    },
+    "barca_fantasma": {
+      "testo_i18n": "lore.nemico.barca_fantasma"
+    },
+    "coccodrillo_rapper": {
+      "testo_i18n": "lore.nemico.coccodrillo_rapper"
+    },
+    "brigante": {
+      "testo_i18n": "lore.nemico.brigante"
+    }
   },
   "npc": {
     "npc_mirco": {

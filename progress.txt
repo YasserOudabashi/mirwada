@@ -2083,3 +2083,12 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - [2026-12-24] US-8C36 — scritta: misurate le piante, 22 interni su 31 sono rettangoli pieni, le quattro basi hanno la stessa pianta.
 - [2026-12-24] generale — il sito e' aggiornato fino alle schivate; da qui in poi non si tocca finche' l'utente non lo dice. Consumi non aggiornati.
 - [2026-12-24] generale — metodo nuovo (una cosa alla volta, agenti con punti critici diversi) in CLAUDE.md e 006_PRD/prossimi-passi.md.
+
+## 2026-12-24 (notte) — sistemato quello che ha trovato il controllo assoluto
+- I 41 testi della storia dei nemici (data/lore/storia.json `nemici`) non erano in un campo `*_i18n`: il validator li dava per orfani e la
+  pulizia che consigliava (`generate_i18n_stubs.py`) li avrebbe cancellati. Ora sono `{"testo_i18n": ...}` come il resto.
+- Difetto vero: con una tribolazione aperta "Ricevi il Dono" prendeva il sacrificio e poi non faceva avanzare. Ora si rifiuta prima
+  (`boon_system.gd`, stesso motivo della pozione e del rituale), con un test.
+- L'ordine dei test non conta piu': `tests/run_tests.gd` fra un file e l'altro butta i nodi rimasti e rimette lo stato di partenza. Due
+  test che si saltavano da soli se trovavano una partita aperta adesso girano sempre. `MISCHIA=<seme> bash tools/run_tests.sh`: provati 3, 7, 11.
+- CLAUDE.md: blocco Workflow. README e prossimi-passi allineati.
