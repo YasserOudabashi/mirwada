@@ -155,20 +155,19 @@ class Casa(Disegno):
 
     @property
     def accese(self):
-        """Le finestre e le lanterne accese disegnate finora: [(x, y)] in pixel del disegno."""
+        """Le finestre e le lanterne accese disegnate finora: [(x, y, gruppo, i pixel della luce)]."""
         return self.__dict__.setdefault("_accese", [])
 
     def fine(self):
         im = super().fine()
-        im.info["accese"] = list(self.accese)
+        # fa luce solo la fonte che si vede: una lanterna coperta da una colonna o da un panno no (nota dell'utente)
+        im.info["accese"] = [(x, y) for x, y, n, m in self.accese if (self.t.grp[m] == self.t.gid(n)).mean() > 0.6]
         return im
 
     # --- aperture -----------------------------------------------------------------------------------------------------
     def fin(self, x, y, w, h, luce=None, telaio=None, ante=None, arco=False, fiori=None, nome=None, croce=True):
         """Una finestra (x, y in alto a sinistra): vetro buio col riflesso o acceso, telaio, scuri, davanzale, fiori."""
         n = nome or f"fin{x}_{y}"
-        if luce:                                       # di notte fa luce davvero (mondo.json sprite "luci")
-            self.accese.append((float(x + w / 2), float(y + h / 2)))
         te = telaio or K["legno"]
         m = self.qua(x, y + (w // 2 if arco else 0), w, h - (w // 2 if arco else 0))
         c = self.qua(x - 2, y - 2 + (w // 2 if arco else 0), w + 4, h + 4 - (w // 2 if arco else 0))
@@ -183,6 +182,8 @@ class Casa(Disegno):
         else:
             col = self._tre(v, self.Y < y + 3, (d % 17 < 3) & (self.Y > y + 3))
         self.posa(m, col, n, separa=False)
+        if luce:                                       # di notte fa luce davvero (mondo.json sprite "luci")
+            self.accese.append((float(x + w / 2), float(y + h / 2), n, m))
         if croce:
             self.posa(m & ((self.X == x + w // 2) | (self.Y == y + h // 2)), self._tre(te, m, ~m), n, separa=False)
         if ante:
@@ -224,7 +225,7 @@ class Casa(Disegno):
     def lanterna(self, x, y, s=1.0, catena=0, nome=None, acceso=True):
         n = nome or f"lan{x}_{y}"
         if acceso:
-            self.accese.append((float(x), float(y)))
+            self.accese.append((float(x), float(y), n, self.ell(x, y, 3 * s, 4 * s)))
         if catena:
             L.riga(self.t, (x, y - 5 * s - catena), (x, y - 5 * s), 0.6, "ink", n)
         if acceso:                                     # alone a puntini

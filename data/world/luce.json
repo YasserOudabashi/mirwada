@@ -8,7 +8,7 @@
   "sottosuolo": "#ffffff",
   "transizione": 3.0,
   "luci": {
-    "_comment": "US-8B27: le luci della notte (scripts/world/luci_notte.gd), aloni a gradini che si sommano sopra il buio. forza: quanto sono accese in ogni momento del giorno (0 = spente). finestre: una casa su 'probabilita' ha le finestre accese (sempre le stesse), alone di 'raggio' caselle davanti alla facciata. faro: sopra il nodo della soglia del faro, spostato di 'scostamento' unita' fino alla lanterna, con un alone di 'raggio' caselle e un fascio lungo 'lunghezza' caselle che fa 'giri_al_minuto'.",
+    "_comment": "US-8B27: le luci della notte (scripts/world/luci_notte.gd), aloni a gradini che si sommano sopra il buio. forza: quanto sono accese in ogni momento del giorno (0 = spente). finestre: un alone di 'raggio' caselle su ogni finestra o lanterna accesa disegnata (mondo.json sprite luci), mai senza una fonte che si vede. faro: sopra il nodo della soglia del faro, spostato di 'scostamento' unita' fino alla lanterna, con un alone di 'raggio' caselle e un fascio lungo 'lunghezza' caselle che fa 'giri_al_minuto'.",
     "forza": {
       "alba": 0.25,
       "mezzogiorno": 0.0,
@@ -16,25 +16,19 @@
       "notte_fonda": 1.0
     },
     "transizione": 3.0,
-    "finestre": {
-      "probabilita": 0.55,
-      "colore": "#ffc46b",
-      "raggio": 1.5,
-      "raggio_finestra": 0.8
-    },
+    "finestre": {"colore": "#b9874a", "raggio": 0.8},
     "scene": {
-      "_comment": "le cose di data/world/scene.json che fanno luce: colore, raggio in caselle, dove = [x, su] in unita' dalla base",
-      "lampione": {"colore": "#ffd98a", "raggio": 2.4, "dove": [0, 44]},
-      "falo": {"colore": "#ff9a3c", "raggio": 2.6, "dove": [0, 10]},
-      "braciere": {"colore": "#ff9a3c", "raggio": 2.0, "dove": [0, 24]},
-      "bidone_acceso": {"colore": "#ff9a3c", "raggio": 1.9, "dove": [0, 22]},
-      "banco_di_ceri": {"colore": "#ffc46b", "raggio": 1.7, "dove": [0, 14]},
-      "campana_caduta": {"colore": "#ffc46b", "raggio": 1.6, "dove": [0, 6]},
-      "cripta": {"colore": "#ff9a3c", "raggio": 1.5, "dove": [0, 26]},
-      "pila_di_libri": {"colore": "#ffd98a", "raggio": 1.2, "dove": [0, 34]},
-      "porta_sola_rossa": {"colore": "#ffd98a", "raggio": 1.4, "dove": [0, 48]},
-      "porta_sola_blu": {"colore": "#b58cff", "raggio": 1.6, "dove": [-6, 20]},
-      "relitto_prua": {"colore": "#8fe3ff", "raggio": 2.0, "dove": [66, 52]}
+      "_comment": "le cose di data/world/scene.json che fanno luce: colore, raggio in caselle, dove = [[x, su], ...] in unita' dalla base: dove sta la fiamma o la lanterna nel disegno",
+      "lampione": {"colore": "#c9a05c", "raggio": 2.4, "dove": [[0, 44]]},
+      "falo": {"colore": "#ff9a3c", "raggio": 2.6, "dove": [[0, 10]]},
+      "braciere": {"colore": "#ff9a3c", "raggio": 2.0, "dove": [[0, 24]]},
+      "bidone_acceso": {"colore": "#ff9a3c", "raggio": 1.9, "dove": [[0, 22]]},
+      "banco_di_ceri": {"colore": "#ffc46b", "raggio": 1.7, "dove": [[0, 14]]},
+      "campana_caduta": {"colore": "#ffc46b", "raggio": 1.0, "dove": [[-28, 8], [-6, 11], [16, 10]]},
+      "cripta": {"colore": "#ff9a3c", "raggio": 1.5, "dove": [[-21, 28], [21, 28]]},
+      "pila_di_libri": {"colore": "#ffd98a", "raggio": 1.2, "dove": [[0, 34]]},
+      "porta_sola_rossa": {"colore": "#ffd98a", "raggio": 1.4, "dove": [[0, 48]]},
+      "relitto_prua": {"colore": "#8fe3ff", "raggio": 2.0, "dove": [[66, 56]]}
     },
     "faro": {
       "nodo": "Soglia_faro",

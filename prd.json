@@ -2368,7 +2368,23 @@
       "priority": 3,
       "fase": "8c",
       "passes": false,
-      "notes": ""
+      "notes": "Fatto e provato a schermo (18 abilita' lanciate con tests/manual/qa_effetti.gd): data/vfx.json abilita_vfx (34 effetti, sul nemico colpito), icone proprie in assets/icone/oggetti/propri/ con l'elenco 'propri' in data/ui/icone.json (30). DA VERIFICARE solo dall'utente sul sito, poi si chiude."
+    },
+    {
+      "id": "US-8C32",
+      "title": "Ogni oggetto il suo disegno: le altre 329 icone a griglia",
+      "description": "Decisione dell'utente del 2026-11-18: ogni oggetto la sua icona 32x32, famiglie riconoscibili. 329 oggetti su 359 si dividono ancora 130 icone del vecchio stile 3D (20 sono la stessa carta).",
+      "acceptanceCriteria": [
+        "una scheda per ogni oggetto (forma, tinta, variante, segno) che racconta il suo nome",
+        "nessuna icona uguale a un'altra (controllo automatico)",
+        "le rare si riconoscono (oro, brillio)",
+        "anche la serie cupa",
+        "guardate tutte ingrandite e messe sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": false,
+      "notes": "INIZIATA: tools/art/griglia/icone.py ha gia' 41 forme (FORME) e 57 segni (SEGNI) nello stile di oggetti.py, mai guardate a schermo. Mancano: il dizionario SCHEDE ('<forma> <tinta> [tinta2] [vN] [segno]' per ogni id), la funzione disegna(id), il brillio delle rare, il collegamento in build_griglia.py --oggetti e il controllo dei doppioni."
     },
     {
       "id": "US-8C18",

@@ -2028,3 +2028,11 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   sulle cose di scena (luce.json luci.scene: lampioni, falo', bracieri, ceri).
 - Corretto: un proiettile che scoppiava dopo che chi l'aveva lanciato era sparito dava errore (projectile.gd _chi).
 - Foto: tests/manual/qa_case.gd accetta "notte", "cupo", "x,y" e "sotto:<ingresso>". Suite 1126, 0 falliti.
+
+## Chiusura del 2026-12-24
+- [2026-12-24] US-8B27 — nota dell'utente sulle "luci a caso sopra la porta": tolto l'alone di ripiego (12 edifici) e la regola "una casa
+  su due"; una luce vuole una fonte che si vede, e se e' coperta (mondo.gd coperto(punto, davanti_a)) non si accende. Test dedicato.
+- [2026-12-24] US-8C17 — fatta: 34 effetti unici (vfx.json abilita_vfx) e 30 icone proprie (icone.json "propri") nel gioco; la chiude l'utente.
+- [2026-12-24] US-8C32 — iniziata: tools/art/griglia/icone.py ha le forme e i segni, mancano SCHEDE e disegna(); mai guardata a schermo.
+- [2026-12-24] generale — build_forme.py (3D) tolto: rifaceva le vecchie forme sopra le nuove. E' nella storia di git.
+- [2026-12-24] generale — consumi: la sessione 305798ea si somma solo dopo la sua "fine", togliendo le risposte gia' contate in 4b10164e.

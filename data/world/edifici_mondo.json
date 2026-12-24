@@ -10,8 +10,8 @@
     {"disegno": "casa_antica", "luogo": "centro_antico", "misura": [4, 3]},
     {"disegno": "casa_antica_loggia", "luogo": "centro_antico", "misura": [5, 3]},
     {"disegno": "casa_antica_pergola", "luogo": "centro_antico", "misura": [3, 3]},
-    {"disegno": "taverna", "luogo": "porto", "misura": [4, 3]},
-    {"disegno": "casa_pescatore", "luogo": "porto", "misura": [3, 2]},
+    {"disegno": "taverna", "luogo": "porto", "misura": [4, 3], "luci": [[41, 251], [131, 251], [221, 251], [216, 324], [108, 304], [168, 304]]},
+    {"disegno": "casa_pescatore", "luogo": "porto", "misura": [3, 2], "luci": [[138, 193]]},
     {"disegno": "mulino", "luogo": "fattoria_1", "misura": [3, 3], "libero": true},
     {"disegno": "torre_guardia", "luogo": "soglia_del_crepuscolo", "misura": [2, 2], "libero": true},
     {"disegno": "capanna_paglia", "luogo": "villaggio_sugli_alberi", "misura": [3, 2], "libero": true}

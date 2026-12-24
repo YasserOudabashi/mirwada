@@ -285,13 +285,25 @@ def edifici():
 
 
 def oggetti():
-    """Le icone degli oggetti a griglia (griglia/oggetti.py) -> arte/prova/oggetto_<id>.png (32x32)."""
+    """Le icone degli oggetti a griglia (griglia/oggetti.py), 32x32: nel gioco in assets/icone/oggetti/propri/ (e propri/cupo/,
+    coi colori della modalita' cupa) con l'elenco in data/ui/icone.json "propri"; per il sito in arte/prova/oggetto_<id>.png."""
+    from edifici_mondo import cupo
     from griglia.oggetti import OGGETTI, disegna
     os.makedirs(PROVA, exist_ok=True)
+    dest = os.path.join(ROOT, "assets", "icone", "oggetti", "propri")
+    os.makedirs(os.path.join(dest, "cupo"), exist_ok=True)
+    path = os.path.join(ROOT, "data", "ui", "icone.json")
+    dati = json.load(open(path, encoding="utf-8"))
+    dati["propri"] = sorted(OGGETTI)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(dati, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     ims = []
     for nome in OGGETTI:
         im = disegna(nome)
         im.save(os.path.join(PROVA, f"oggetto_{nome}.png"))
+        im.save(os.path.join(dest, nome + ".png"))
+        cupo(im).save(os.path.join(dest, "cupo", nome + ".png"))
         ims.append(im)
         print(f"  prova: oggetto_{nome}.png")
     out = Image.new("RGBA", (len(ims) * 36, 36), (200, 208, 186, 255))

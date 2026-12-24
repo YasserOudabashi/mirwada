@@ -913,7 +913,8 @@ func _varco_sta(q: Vector2i, rid: String, parete: bool) -> bool:
 
 ## Un punto coperto da un oggetto di scena che gli sta davanti (un albero piu' a sud, con la chioma sopra il punto):
 ## il disegno dell'oggetto non e' trasparente li'. La fauna (US-8B23b) e l'orto della base (US-8B20c) non ci si mettono.
-func coperto(punto: Vector2) -> bool:
+## davanti_a: conta solo chi sta piu' a sud di questa riga (una luce coperta dal suo stesso edificio non e' coperta).
+func coperto(punto: Vector2, davanti_a: float = -1.0) -> bool:
 	var lato: int = BLOCCO
 	var meta: Dictionary = dati.get("sprite", {})
 	var per_blocco: Dictionary = _oggetti_per_blocco
@@ -922,7 +923,7 @@ func coperto(punto: Vector2) -> bool:
 		for dx in range(-1, 2):
 			for o in per_blocco.get(c + Vector2i(dx, dy), []):
 				var base := Vector2(float(o[1]) * tile, float(o[2]) * tile)
-				if base.y <= punto.y:
+				if base.y <= maxf(punto.y, davanti_a):
 					continue
 				var img: Image = _immagine_oggetto(str(o[0]))
 				var m: Dictionary = meta.get(str(o[0]), {})

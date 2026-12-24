@@ -207,12 +207,13 @@ PRD: `006_PRD/prd-fase-8b-arte.md`.
 mondo: il gioco si gioca dalla Sequenza 9 fino al finale. **Fase 15** (nemici e boss): 42 tipi di nemico e boss con le
 fasi. **Fase 16** (audio): 27 suoni CC0.
 
-**In corso — Fase 8c, arte nel nuovo stile a griglia**: figure, edifici, effetti e icone rifatti a giri
-(`tools/art/griglia/`, `tools/art/build_griglia.py`) e giudicati uno per uno. 1105 test.
+**In corso — Fase 8c, arte nel nuovo stile a griglia** (`tools/art/griglia/`): tutte le figure, 367 edifici diversi, alberi,
+scene dei luoghi ed effetti sono nel gioco; tutti i 42 tipi di nemico si incontrano nel mondo e i 10 boss hanno mosse loro. Quello
+che Enel equipaggia si vede addosso. 1130 test.
 
-**Cosa manca** (tutto in `prd.json`, 55 story aperte; ordine in `006_PRD/prossimi-passi.md`): portare nel gioco i disegni
-approvati, le figure dei boss, la musica, il Mondo vivo (fase 12), sette fusioni ancora stub, una partita intera giocata a
-mano, l'eseguibile per Windows, la traduzione inglese.
+**Cosa manca** (tutto in `prd.json`, 49 story aperte; ordine in `006_PRD/prossimi-passi.md`): le icone di 329 oggetti, il libro
+rifatto, la musica, il Mondo vivo (fase 12), sette fusioni ancora stub, una partita intera giocata a mano, l'eseguibile per
+Windows, la traduzione inglese.
 
 ## Setup
 

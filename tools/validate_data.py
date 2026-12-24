@@ -1525,6 +1525,12 @@ def main():
                         f"(python tools/art/build_icone.py)")
         if _sez == "oggetti" and _k not in _items_tutti:
             err(f"data/ui/icone.json oggetti.{_k}: non e' un oggetto di data/items/")
+    for _iid in _ic.get("propri", []):                # US-8C17: gli oggetti col disegno loro
+        if _iid not in _items_tutti:
+            err(f"data/ui/icone.json propri: '{_iid}' non e' un oggetto di data/items/")
+        for _cart in ("", "cupo/"):
+            if not os.path.isfile(os.path.join(ROOT, "assets", "icone", "oggetti", "propri", f"{_cart}{_iid}.png")):
+                err(f"data/ui/icone.json propri: manca assets/icone/oggetti/propri/{_cart}{_iid}.png (python tools/art/build_griglia.py --oggetti)")
     for _iid in sorted(set(_items_tutti) - set(_ic.get("oggetti", {}))):
         err(f"data/ui/icone.json: l'oggetto '{_iid}' non ha l'icona (python tools/art/build_icone.py)")
 
@@ -2258,10 +2264,8 @@ def main():
             continue
         if _scene_note is not None and f"scena_{_k}" not in _scene_note:
             err(f"{_luce_rel}: luci.scene.{_k} non e' una cosa di data/world/scene.json")
-        if not _colore_ok(_v.get("colore")) or not isinstance(_v.get("raggio"), (int, float)) or len(_v.get("dove", [])) != 2:
-            err(f"{_luce_rel}: luci.scene.{_k} vuole colore, raggio e dove [x, su]")
-    if not (0 <= (_luci.get("finestre") or {}).get("probabilita", -1) <= 1):
-        err(f"{_luce_rel}: luci.finestre.probabilita deve essere fra 0 e 1")
+        if not _colore_ok(_v.get("colore")) or not isinstance(_v.get("raggio"), (int, float)) or not _v.get("dove") or any(len(_q) != 2 for _q in _v["dove"]):
+            err(f"{_luce_rel}: luci.scene.{_k} vuole colore, raggio e dove [[x, su], ...]")
     for _tema in ("luminoso", "cupo"):
         _per = (_luce.get("momenti", {}) or {}).get(_tema, {})
         for _m in sorted(_momenti_luce):

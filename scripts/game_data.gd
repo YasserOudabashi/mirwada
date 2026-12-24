@@ -788,7 +788,13 @@ func get_mezzo(id: String) -> Dictionary:
 
 ## US-8B70: l'icona di un oggetto (data/ui/icone.json, disegni di tools/art/build_icone.py): la sua voce in
 ## "oggetti", altrimenti quella della sua categoria; null se non c'e'.
+## US-8C17: un oggetto col disegno suo (assets/icone/oggetti/propri/<id>.png, elenco "propri") usa quello.
 func icona_oggetto(item_id: String, tema: String = "luminoso") -> Texture2D:
+	if item_id in (_icone.get("propri", []) as Array):
+		var suo: String = "res://assets/icone/oggetti/propri/%s%s.png"
+		if tema != "luminoso" and FileAccess.file_exists(suo % [tema + "/", item_id]):
+			return _icona_png(suo % [tema + "/", item_id])
+		return _icona_png(suo % ["", item_id])
 	var ic: String = str((_icone.get("oggetti", {}) as Dictionary).get(item_id, ""))
 	if ic.is_empty():
 		ic = str((_icone.get("categorie", {}) as Dictionary).get(str(get_item(item_id).get("categoria", "")), ""))

@@ -12,6 +12,7 @@ striscia dietro. I disegni sono a 64 px per casella (il doppio del mondo): "scal
 import glob
 import hashlib
 import json
+import math
 import os
 import sys
 from collections import deque
@@ -55,6 +56,10 @@ def salva(im, path):
     p.save(path, optimize=True)
 
 
+# i monumenti (griglia/edifici.py) non sanno quali finestre sono accese: lo dicono i dati, in pixel del disegno. Chi non c'e' e' buio
+LUCI_MONUMENTI = {m["disegno"]: m["luci"] for m in json.load(open(DATI, encoding="utf-8"))["monumenti"] if "luci" in m}
+
+
 def _disegna(v):
     """(chiave, voce) -> scrive i due temi e rende l'ancora e l'altezza in caselle del disegno."""
     chiave, (gen, arg) = v
@@ -77,9 +82,9 @@ def _disegna(v):
         im, m = edificio(*arg), 26
     ax, ay = im.width // 2, im.height - m
     meta = {"ax": ax, "ay": ay, "scala": 0.5}
-    if "accese" in im.info:                                      # US-8B27: dove sono le luci, in unita' dalla base: [x, su]
+    if chiave.startswith("edificio_"):                           # US-8B27: dove sono le luci, in unita' dalla base: [x, su]
         luci = []
-        for x, y in im.info["accese"]:                           # due luci attaccate si sommano e abbagliano: una basta
+        for x, y in im.info.get("accese", LUCI_MONUMENTI.get(chiave[9:], [])):                           # due luci attaccate si sommano e abbagliano: una basta
             q = (round((x - ax) / 2), round((ay - y) / 2))
             if all((q[0] - z[0]) ** 2 + (q[1] - z[1]) ** 2 > 20 ** 2 for z in luci):
                 luci.append(q)
@@ -141,7 +146,7 @@ def raggiungibili(b, da):
     return visto
 
 
-def scene(b, luoghi, soglie):
+def scene(b, luoghi, soglie, tetti=()):
     """Le cose di data/world/scene.json: [(chiave, x, y, larghezza, blocca, piatta)], con x, y la casella in basso a sinistra. Una
     cosa fissa fuori posto e' un errore; quelle sparse cercano un posto libero, mai sopra un'altra."""
     from griglia.scena import PIATTI, SCENA
@@ -150,6 +155,8 @@ def scene(b, luoghi, soglie):
     doc = json.load(open(SCENE))
     for x, y, w, h in doc["arene"]:                              # le radure dei boss e dei varchi restano libere
         occ[y - 2:y + h + 2, x - 2:x + w + 2] = True
+    for x, y, w, h in tetti:                                     # dietro una casa non si vedrebbe niente (o solo la sua luce)
+        occ[max(y, 0):y + h, x:x + w] = True
     for x, y in soglie:
         occ[y:y + 4, x] = True
 
@@ -304,7 +311,8 @@ def posa(disegni=True):
                 e[1], e[3] = e[1] + e[3] - alte, alte
                 _sedime(b, e, PIENO)
     ingressi = [(i[0] + q, i[1] - 1) for i in dati.get("sottosuolo", {}).get("ingressi", {}).values() for q in (-1, 0, 1)]
-    cose = scene(b, luoghi, [(e[0] + e[2] // 2 + q, e[1] + e[3]) for e in voci for q in (-1, 0, 1)] + ingressi)   # davanti alle porte, niente
+    cose = scene(b, luoghi, [(e[0] + e[2] // 2 + q, e[1] + e[3]) for e in voci for q in (-1, 0, 1)] + ingressi,   # davanti alle porte, niente
+                 [(e[0], e[1] + e[3] - math.ceil(sprite[k]["ay"] / 64), e[2], math.ceil(sprite[k]["ay"] / 64)) for e, (k, _) in zip(voci, chiavi)])
     libero = b.copy()
     for _ in range(12):                                          # chi chiude un passaggio non si posa
         b = libero.copy()

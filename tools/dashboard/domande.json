@@ -220,14 +220,14 @@
  },
  {
   "id": "d6-arma-visibile",
-  "k": "prova:enel",
+  "k": "prova:veste_ascia_cappotto",
   "tipo": "domanda",
   "quando": "2026-12-23",
-  "testo": "Mi hai dato due risposte diverse: qui sul sito «lo spadone resta sempre», in chat «sì, vorrei vedere» l'equipaggiamento addosso. Quale vale?",
+  "testo": "Mi avevi dato due risposte diverse: sul sito «lo spadone resta sempre», in chat «sì, vorrei vedere». Intanto l'ho fatto: arma e armatura si vedono addosso a Enel (guarda «Quello che Enel ha addosso»). Lo tengo?",
   "opzioni": [
-   "Si deve vedere: arma, armatura e oggetti cambiano la figura",
-   "Solo l'arma cambia, il resto no",
-   "Lo spadone resta sempre"
+   "Sì, tienilo così",
+   "Tieni solo l'arma, l'armatura no",
+   "Toglilo: lo spadone resta sempre"
   ]
  },
  {
@@ -467,5 +467,52 @@
   "tipo": "spiegazione",
   "quando": "2026-12-23",
   "testo": "Ora annusa per terra a scattini e ogni tanto alza il naso; scappa trotterellando."
+ },
+ {
+  "id": "d7-nemici-quanti",
+  "k": "nemico:brigante",
+  "tipo": "domanda",
+  "quando": "2026-12-24",
+  "testo": "Prima nel mondo incontravi solo 14 tipi di nemico, ora tutti e 42, a gruppi: circa uno ogni quattro o cinque schermate, più fitti nelle Marche, alla Frontiera e sottoterra. Quando ci giochi, dimmi com'è.",
+  "opzioni": [
+   "Va bene così",
+   "Troppi: diminuiscili",
+   "Troppo pochi: aumentali",
+   "Bene, ma tornano troppo presto dopo che li uccido"
+  ]
+ },
+ {
+  "id": "d8-musica",
+  "k": "prova:notte_porto",
+  "tipo": "domanda",
+  "quando": "2026-12-24",
+  "testo": "Manca tutta la musica. Come la scegliamo?",
+  "opzioni": [
+   "Cerca tu brani liberi (CC0) e fammene ascoltare tre per zona sul sito",
+   "Solo suoni d'ambiente, niente musica",
+   "La porto io",
+   "Più avanti"
+  ]
+ },
+ {
+  "id": "d9-prossimo",
+  "k": "prova:notte_quartiere_operaio",
+  "tipo": "domanda",
+  "quando": "2026-12-24",
+  "testo": "Finite le icone degli oggetti, cosa vuoi vedere per primo?",
+  "opzioni": [
+   "Il libro: niente barra di scorrimento, scritte più grandi, diagramma scenografico",
+   "Gli interni e i terreni nello stile nuovo",
+   "Le schivate diverse e le evocazioni che combattono con te",
+   "La musica",
+   "I dungeon e i villaggi nuovi tra le regioni"
+  ]
+ },
+ {
+  "id": "s-luci-fonte",
+  "k": "prova:notte_porto",
+  "tipo": "spiegazione",
+  "quando": "2026-12-24",
+  "testo": "Sistemato: le luci a caso sopra le porte erano un alone finto su dodici edifici. Ora ogni luce nasce solo da una finestra, una lanterna, un lampione o un fuoco che si vede, e se qualcosa la copre non si accende. Chi non ha una fonte resta al buio."
  }
 ]

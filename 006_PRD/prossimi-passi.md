@@ -1,7 +1,6 @@
 # Prossimi passi — istruzioni per la prossima sessione di Claude Code
 
-> Aggiornato il 2026-12-23 dopo il controllo generale (la versione del 2026-11-10 dava per mancanti il finale, i nemici
-> diversi e i suoni, che ora ci sono).
+> Aggiornato il 2026-12-24 alla chiusura della sessione di boss, storia, citta' e mondo.
 > Leggilo **dopo** `CLAUDE.md` e **prima** di toccare qualunque file. Il dettaglio di ogni story fatta e' in
 > `progress.txt` (le fasi 1-11 in `archive/progress-fasi-1-11.txt`), le story aperte in `prd.json`.
 
@@ -9,46 +8,42 @@
 
 ## 0. Il quadro in tre righe
 
-Il gioco si gioca dalla Sequenza 9 al finale (fase 13 chiusa), con 42 tipi di nemico, 10 boss con figura e mosse loro e 27 suoni veri.
-Si sta rifacendo tutta l'arte nel nuovo stile a griglia, a giri giudicati dall'utente sul sito (fase 8c). Mancano la
-**musica**, i **disegni approvati dentro al gioco** e una **partita intera giocata a mano** dall'inizio alla fine.
+Il gioco si gioca dalla Sequenza 9 al finale, con una storia unica (`data/lore/storia.json`), 42 tipi di nemico che si incontrano
+tutti, 10 boss con mosse loro, una citta' di 367 edifici diversi e il mondo pieno di cose da guardare. Mancano le **icone degli
+oggetti**, il **libro** rifatto, la **musica** e una **partita intera giocata a mano**.
 
 ---
 
-## 1. Stato del repo (2026-12-23)
+## 1. Stato del repo (2026-12-24)
 
-- `main` contiene tutto fino al 2026-12-23 (PR #11 unita). Le animazioni nuove (US-8C20, US-8C21, US-8C22: nemici umani, boss, animali, Aldo, Doran e Vesna) sono fatte nella PR #12, da unire quando lo dice l'utente.
-- CI GitHub Actions accesa su push a `main` e sulle pull request (validator + `tools/run_tests.sh`).
-- Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1113 test, meno di un minuto: quattro parti insieme).
+- Tutto il lavoro dal 23.12 e' nella **PR #12** (ramo `claude/map-creation-resources-g0g7d5`), da unire solo quando lo dice l'utente.
+- Verifica locale: `python tools/validate_data.py` (0 errori) e `bash tools/run_tests.sh` (1130 test, 0 falliti).
 - **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29).
-- 189 story in `prd.json`: 129 fatte, 60 aperte.
+- 193 story in `prd.json`: 144 fatte, 49 aperte.
 
 ---
 
-## 2. Cosa manca per finire il gioco, in ordine
+## 2. Cosa manca, in ordine
 
-Tutto in `prd.json` (`passes: false`), la priorita' e' il numero tra parentesi.
+**Prima di tutto**: leggere sul sito giudizi, note e risposte (`giudizi`, `risposte`) e sistemare quello che c'e' scritto.
 
 | # | Blocco | Story | Perche' |
 |---|---|---|---|
-| 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..19 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
-| 2 | **Nemici e boss** (70-72), fase 15 | US-1507, US-8C23..28, US-8B60a | i nemici che mancano, uno per uno e con la loro riga di storia (`data/lore/storia.json`), nemici giusti per regione, abitanti, evocazioni che si vedono |
-| 3 | **Audio** (75-79), fase 16 | US-1601..1605 | manca tutta la musica (la sceglie l'utente) e 10 ambienti di regione |
-| 4 | Mondo vivo (80-96), fase 12 | US-1200..1216 | punti d'interesse, villaggi, dungeon tra le regioni; prima US-1200 riscrive il PRD sul mondo generato |
-| 5 | Fusioni (100-106), fase 7b | US-7B01..07 | 7 percorsi di fusione su 8 sono vuoti (stub) |
-| 6 | **Rilascio** (108-111), fase 17 | US-1701..1704 | quattro partite intere fino al finale, bilanciamento, primi minuti chiari, eseguibile per Windows |
-| 7 | Rifiniture d'arte (114-119) | US-8B80d, 8B26, 8B74b, 8B90, 8B92 | cannocchiale da tasca, panorami per regione, nuoto, arrampicata: non bloccano niente |
-| 8 | Inglese (125-129) | US-EN01..05 | mancano 1496 voci su 1784 di `data/i18n/en.json` |
-| — | Facoltativa | fase 14 | altri Pathway Non-Standard |
+| 1 | **Icone** | US-8C32 (a meta'), US-8C17 (fatta, aspetta l'utente) | 329 oggetti usano ancora 130 icone vecchie. `tools/art/griglia/icone.py` ha 41 forme e 57 segni; mancano SCHEDE, `disegna(id)`, il brillio delle rare, il collegamento e il controllo dei doppioni. Le forme non sono mai state guardate: prima cosa, un foglio con tutte le varianti |
+| 2 | **Libro** | US-8C15, US-8C16 | note dell'utente: niente barra di scorrimento, scritte piu' grandi, diagramma scenografico, ricettario coi disegni |
+| 3 | Schivate ed evocazioni | US-8C18 (aspetta la risposta d4), US-8B60a | dieci schivate, le creature evocate che combattono davvero |
+| 4 | Interni e terreni a griglia | story da scrivere | pavimenti, pareti, arredi comuni, terreni, barca, varchi e tre animali piccoli sono ancora nel vecchio stile |
+| 5 | **Audio** | US-1601..1605 | nessuna musica (domanda d8) |
+| 6 | Mondo vivo | US-1200..1216 | alcune cose ci sono gia' (villaggi vivi, nemici, scene): prima US-1200 riscrive il PRD togliendo il fatto |
+| 7 | Fusioni | US-7B01..07 | 7 percorsi su 8 vuoti |
+| 8 | **Rilascio** | US-1701..1704 | partite intere, bilanciamento (ora ci sono molti piu' nemici), primi dieci minuti, eseguibile Windows |
+| 9 | Rifiniture e inglese | US-8B80d, 8B26, 8B74b, 8B90, 8B92, US-EN01..05 | non bloccano niente |
 
-Il **gioco e' finito e giocabile al 100% in italiano** alla fine del blocco 6.
+**Decisioni che aspettano l'utente** (domande sul sito): d6 equipaggiamento visibile (**gia' fatto, va confermato**), d4 schivate per
+Pathway, d5 Disinnesco, d7 quanti nemici, d8 musica, d9 cosa viene dopo le icone.
 
-**Decisioni che aspettano l'utente** (domande sul sito): l'equipaggiamento si vede su Enel (d6)? la proposta delle
-schivate per Pathway (d4)? il Disinnesco fa danno (d5)? In piu': quale musica fra i candidati CC0 di
-`data/audio_fonti.json`.
-
-**Controlli che spettano all'utente** (non si fanno in headless): giocare per provare i tempi d'attacco, la durata dei
-tragitti, la base, il caricamento del mondo su Windows; ascoltare i 27 suoni, scelti dal nome del file.
+**Controlli che spettano all'utente**: giocare (tempi d'attacco, quantita' di nemici, durata dei tragitti, caricamento su Windows) e
+ascoltare i 27 suoni.
 
 ---
 
@@ -57,6 +52,11 @@ tragitti, la base, il caricamento del mondo su Windows; ascoltare i 27 suoni, sc
 - **Un test che va in errore risulta superato**: GDScript non ha eccezioni. Usa sempre
   `bash tools/run_tests.sh`, che fallisce se nell'output compare `SCRIPT ERROR` o un errore di
   formattazione. Mai `"%s" % lista` con un Array: si scrive `"%s" % [lista]`.
+- **Il sito legge i file del gioco**: non lanciare `tools/dashboard/build.py` mentre un altro script riscrive `assets/world/`.
+- **Le foto dal gioco** (`build.py --foto`) durano ~15 minuti: lanciarle in sottofondo e intanto non toccare `assets/`.
+- **Una cosa di scena nuova** si mette in `data/world/scene.json` e si posa con `edifici_mondo.py`: niente dentro le arene dei boss
+  (`arene`), niente dietro un tetto, e chi chiude un passaggio viene tolto e stampato.
+- **Una luce nuova** ha bisogno di una fonte disegnata: `test_luce.test_ogni_luce_ha_la_sua_fonte`.
 - **Quattro test contano sull'ordine** (test_sigillato, test_vertical_slice, test_synergy_engine): lanciati da soli o in
   un altro ordine falliscono, nella suite intera no. Da rendere indipendenti quando li si tocca.
 - **Un test che chiama la funzione non prova il tasto**: l'attacco pesante e' rimasto un mese senza partire (K faceva anche
@@ -71,9 +71,8 @@ tragitti, la base, il caricamento del mondo su Windows; ascoltare i 27 suoni, sc
 - **Livelli**: un'area dell'altro livello (superficie/sottosuolo) va spenta (`monitoring`), non solo
   nascosta, altrimenti si raccoglie un oggetto sotterraneo camminandoci sopra.
 - **forge3d**: `box` usa i semi-lati, `cylinder` (raggio x, raggio y, mezza altezza).
-- **Esportare il mondo** costa ~1 ora e ~18 MB nel repo: usare le opzioni parziali
-  (`--solo-blocchi`, `--sottosuolo`, `--solo-dati`, `--edifici`) quando bastano. `--edifici` (~5 minuti) rifa' gli
-  oggetti di scena dal generatore e toglie quelli dentro le case: rilanciato da' gli stessi file byte per byte.
+- **Esportare il mondo** costa ~1 ora: usare le opzioni parziali (`--solo-blocchi`, `--sottosuolo`, `--solo-dati`) o
+  `edifici_mondo.py` (30 secondi) e `natura_mondo.py` (13 secondi), che non toccano la mappa.
 - **Il tetto di una casa sporge verso nord** di 3-4 caselle (muro + colmo): una porta va dove la soglia e le 3
   caselle sotto sono libere, altrimenti il giocatore sulla soglia sparisce sotto il tetto della casa davanti.
 - `export_spec` di forge3d scrive `<categoria>_<nome>.png`: esportare in una cartella temporanea

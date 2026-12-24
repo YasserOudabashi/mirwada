@@ -520,8 +520,8 @@
   "v": "7efde4ceb1dc"
  },
  "prova:carica": {
-  "dal": "2026-12-24T01:53:49Z",
-  "v": "9d9861214e84"
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "3c15421ffab5"
  },
  "prova:carica_spalla": {
   "dal": "2026-12-23T10:22:05Z",
@@ -2075,6 +2075,30 @@
   "dal": "2026-12-24T01:53:49Z",
   "v": "e32913784b55"
  },
+ "prova:notte_bassifondi": {
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "afbed45da306"
+ },
+ "prova:notte_citta_nuova": {
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "afbed45da306"
+ },
+ "prova:notte_isola_pirati": {
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "afbed45da306"
+ },
+ "prova:notte_piazza_mercato": {
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "afbed45da306"
+ },
+ "prova:notte_porto": {
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "afbed45da306"
+ },
+ "prova:notte_quartiere_operaio": {
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "afbed45da306"
+ },
  "prova:occhio_nell_ombra": {
   "dal": "2026-11-23T12:02:34Z",
   "v": "a49a4049e56d"
@@ -2596,8 +2620,8 @@
   "v": "7798573169ee"
  },
  "prova:scena_frontiera": {
-  "dal": "2026-12-24T01:53:49Z",
-  "v": "eef3eb65348f"
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "f1fb6b61d6a4"
  },
  "prova:scena_isole": {
   "dal": "2026-12-24T01:53:49Z",
@@ -2608,8 +2632,8 @@
   "v": "73b9840b9e03"
  },
  "prova:scena_sapere": {
-  "dal": "2026-12-24T01:53:49Z",
-  "v": "bb623b82e7a6"
+  "dal": "2026-12-24T15:36:08Z",
+  "v": "483b7f35812c"
  },
  "prova:scheletro_catacombe": {
   "dal": "2026-12-23T11:31:31Z",

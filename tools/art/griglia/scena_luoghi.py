@@ -242,7 +242,7 @@ def pila_di_libri():
         d.rett(int(x - w / 2 + o) + 3, y - h + 2, int(w) - 3, h - 4, colore("cream"), f"l{i}", separa=False)
         y -= h
     L.pezza(d.t, [(x - 14, y - 1), (x, y - 5), (x + 14, y - 1), (x, y + 2)], K["carta"], "aperto")
-    d.lanterna(x + 1, y - 14, 0.7)
+    d.lanterna(x + 1, y - 10, 0.7)
     return d
 
 
@@ -440,7 +440,7 @@ def porta_sola_rossa():
     """Una porta in piedi da sola, senza muro e senza stanza. Lo zerbino dice bentornato."""
     def f(d, x, b):
         d.rett(x - 20, b - 1, 40, 6, K["cotto"].toni[1], "zerbino", separa=True)
-        d.lanterna(x, b - 98, 0.7)
+        d.lanterna(x, b - 95, 0.7)
     return _porta("rosso", 631, f)
 
 

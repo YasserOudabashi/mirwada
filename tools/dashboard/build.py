@@ -96,6 +96,8 @@ def _file_prova():
     out["prova:stretta_ferrea"] = ["assets/vfx/vfx_stretta_ferrea.png"]
     for k, (_, _, fonti) in fogli_citta().items():                                       # US-8C12/13/14: i fogli della citta'
         out["prova:" + k] = fonti
+    for k in NOTTE:
+        out["prova:notte_" + k] = ["data/world/luce.json", "scripts/world/luci_notte.gd"]
     for f in glob.glob(os.path.join(ROOT, "arte", "prova", "edificio_*.png")):          # edifici a griglia
         out["prova:" + os.path.basename(f)[:-4]] = [os.path.relpath(f, ROOT)]
     giro = [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["personaggi"]]
@@ -330,6 +332,15 @@ def fogli_citta():
     out["arredi_case"] = ("Le cose dentro le case", "Un arredo che racconta chi ci abita: la culla rifatta di Mirco, la rastrelliera di Aldo col gancio vuoto, la bacheca di Doran col filo che esce dal bordo, la porta incatenata di Dario.",
                           [f"assets/interni/luminoso/arredi/{a}.png" for a in ARREDI])
     return out
+
+
+NOTTE = {"porto": "Il porto", "quartiere_operaio": "Il quartiere operaio", "piazza_mercato": "La piazza del mercato", "bassifondi": "I bassifondi", "citta_nuova": "La città nuova", "isola_pirati": "L'isola dei pirati"}
+
+
+def notti():
+    """Le foto di notte (tests/manual/qa_case.gd -- <cartella> notte <luoghi>, copiate in foto/notte_<luogo>.jpg)."""
+    return [{"id": "notte_" + k, "file": f"foto/notte_{k}.jpg", "titolo": t + " di notte", "descrizione": "Ogni luce nasce da qualcosa che si vede: una finestra accesa, una lanterna, un lampione, un fuoco. Chi non ha una fonte disegnata resta al buio."}
+            for k, t in NOTTE.items() if os.path.isfile(os.path.join(OUT, "foto", f"notte_{k}.jpg"))]
 
 
 def fogli():
@@ -821,6 +832,7 @@ def main():
     CASA_DI.update({f"edificio_{n['id']}": "Casa di " + tr(f"lore.npc.{n['id'][4:]}.nome", n["id"]) for n in j("data", "npc", "roster.json")["npcs"]})
     dati["edifici_prova"] = edifici_prova()
     dati["fogli_citta"] = fogli()
+    dati["notti"] = notti()
     dati["giro2"] = giro2()
     dati["versioni"] = versioni()
     dati["domande"] = json.load(open(os.path.join(ROOT, "tools", "dashboard", "domande.json"), encoding="utf-8"))
