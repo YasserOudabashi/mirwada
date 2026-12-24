@@ -2226,5 +2226,166 @@
         }
       ]
     }
+  },
+  "boss_coccodrillo_rapper": {
+    "_comment": "US-1517: il Coccodrillo che rima, la barzelletta a meta' (tools/art/griglia/figure/coccodrillo_rapper.py).",
+    "_cella": {
+      "lato": 160,
+      "piedi": 125
+    },
+    "idle": {
+      "frames": 6,
+      "durate_ms": [
+        400,
+        280,
+        320,
+        400,
+        280,
+        320
+      ],
+      "loop": true,
+      "direzionale": true
+    },
+    "walk": {
+      "frames": 8,
+      "loop": true,
+      "direzionale": true,
+      "durate_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ]
+    },
+    "anticipo": {
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 0,
+          "evento": "tell_audio"
+        },
+        {
+          "frame": 0,
+          "evento": "tell_visivo"
+        }
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "durate_ms": [
+        40,
+        40,
+        50,
+        150,
+        110,
+        90
+      ],
+      "loop": false,
+      "direzionale": true,
+      "attivi": [
+        2
+      ],
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "hitbox_on"
+        },
+        {
+          "frame": 3,
+          "evento": "hitbox_off"
+        }
+      ],
+      "anticipo_in_stato": "anticipo"
+    },
+    "stagger": {
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "direzionale": true
+    },
+    "death": {
+      "frames": 10,
+      "fps": 10,
+      "loop": false,
+      "direzionale": true
+    },
+    "strofa": {
+      "frames": 11,
+      "durate_ms": [
+        240,
+        260,
+        300,
+        300,
+        300,
+        300,
+        300,
+        90,
+        120,
+        240,
+        180
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "ritornello": {
+      "frames": 13,
+      "durate_ms": [
+        260,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        200
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 2,
+          "evento": "colpo"
+        }
+      ]
+    },
+    "colpo_di_coda": {
+      "frames": 8,
+      "durate_ms": [
+        150,
+        170,
+        200,
+        70,
+        90,
+        220,
+        180,
+        140
+      ],
+      "loop": false,
+      "direzionale": true,
+      "eventi": [
+        {
+          "frame": 3,
+          "evento": "colpo"
+        }
+      ]
+    }
   }
 }

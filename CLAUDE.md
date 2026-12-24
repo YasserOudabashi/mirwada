@@ -206,6 +206,19 @@ tabella li ricopia. Dash e parata restano a `fps`: sono finestre di gameplay.
   `"boss": <id>`; `scripts/boss.gd` (`Boss.monta` dal mondo e dagli interni) chiude l'arena all'ingaggio, la riapre
   alla morte di uno dei due o se si finisce lontano, e mostra la barra in alto (`hud.gd mostra_boss`). Battuto non
   torna (`WorldState` "boss:<id>"). Nel mondo il boss va nella radura piu' vicina, mai sotto una chioma.
+- US-1508..1517 (dal 2026-12-23): **ogni boss ha figura e mosse sue** (10 boss). La figura e' la categoria `boss_<id>` di
+  `data/animations.json` (`_cella.piedi`; un'animazione per mossa con l'evento `colpo`), fogli da `build_griglia.py --only`;
+  le mosse sono `balance.json boss.<id>.mosse` col vocabolario chiuso di `data/schema/boss_moves.json` (zone a terra, salto,
+  carica, tira, status, cura), eseguite da `scripts/boss_mosse.gd` e `boss_zona.gd`; gli effetti sono fogli `mossa_<nome>`
+  (`griglia/effetti_boss.py`, `build_griglia.py --mosse`). Una fase puo' cambiare i fogli (`anim`), aprirsi con una mossa
+  (`mossa`), lasciare un disegno (`lascia`). Nessuna mossa e' in comune fra due boss (test) e nessun boss ha codice suo.
+- I boss segreti e i mini-boss stanno in `data/world/boss_sparsi.json` (un luogo della mappa); `quando` in balance.json dice
+  a che ora e con che luna compaiono. Prova a schermo: `tests/manual/qa_mosse.gd -- <cartella> <boss>` (tre foto per mossa).
+
+### Storia
+- La storia unica sta in `data/lore/storia.json` (testi in `it.json`, regole in `006_PRD/storia.md`): dieci Sedie, dieci Ancore
+  (i boss), nemici, abitanti e case. Un personaggio, un nemico o una casa nuovi vengono da li', o ci si aggiungono.
+- I testi per il giocatore hanno gli accenti veri: dopo averne scritti si lancia `python tools/accenti.py`.
 
 ### Cannocchiale
 - US-8B24a: cannocchiali fissi in `data/world/cannocchiali.json` (luogo, bersaglio); `scripts/cannocchiale.gd` fa volare
@@ -474,12 +487,12 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
   sigilli come oggetti). Il gioco si gioca dalla Sequenza 4 alla 0 fino al finale: `tests/manual/qa_atto_2.gd`, `qa_atto_3.gd`.
 - Fase 14 — altri Pathway Non-Standard: facoltativa.
 - Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito.
-  Rifatti: Enel, Aldo, Doran, Vesna, il mercante, 16 tipi di nemico su 42, 3 boss (in prova), 16 animali, 19 edifici e
+  Rifatti: Enel, Aldo, Doran, Vesna, il mercante, 16 tipi di nemico su 42, 10 boss (nel gioco), 16 animali, 19 edifici e
   30 icone (in prova), 34 effetti unici. Dal 2026-12-23 ogni nemico umano, boss e animale ha le sue mosse
   (US-8C20..22: `tools/art/griglia/figure/_mosse.py`, una posa per fotogramma; andature degli animali in `_bestia.py`):
   una figura nuova ha pose sue, non quelle di Enel. Story aperte US-8C08 e US-8C12..19.
-- Fase 15 — Nemici e boss: 42 tipi nei dati con la loro figura, boss con le fasi (US-1501..1505). Restano le figure dei
-  boss nel gioco, i nemici giusti al posto giusto e le evocazioni (US-1506, US-1507, US-8B60a).
+- Fase 15 — Nemici e boss: 42 tipi nei dati con la loro figura, 10 boss con figura, fasi e mosse loro nel gioco
+  (US-1501..1505, US-1508..1517). Restano i nemici giusti al posto giusto e le evocazioni (US-1507, US-8B60a).
 - Fase 16 — Audio: 27 suoni CC0 veri (`assets/audio/`, fonti in `data/audio_fonti.json`); mancano la musica (tutta), 10
   ambienti di regione e i suoni dei gesti (US-1601..1605).
 - Fase 17 — Rilascio: **PIANIFICATA** (US-1701..1704): nessuno ha ancora giocato a mano una partita intera.

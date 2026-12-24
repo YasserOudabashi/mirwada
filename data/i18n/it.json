@@ -2292,5 +2292,11 @@
   "boss.belva_dei_moli.mossa.si_morde_la_coda": "Si morde la coda",
   "boss.belva_dei_moli.mossa.si_morde_la_coda.descrizione": "Si accorge di avere una coda e la vuole. Gira come una trottola con la catena che frusta tutto intorno, e intanto ti viene addosso. Alla fine gli gira la testa: è il momento giusto.",
   "boss.belva_dei_moli.mossa.chiamata": "Chiamata",
-  "boss.belva_dei_moli.mossa.chiamata.descrizione": "Si siede e ulula verso il mare. Poi resta zitto, con l'orecchio dritto, ad ascoltare se il suo padrone risponde. Non risponde mai, e in quel silenzio non si difende."
+  "boss.belva_dei_moli.mossa.chiamata.descrizione": "Si siede e ulula verso il mare. Poi resta zitto, con l'orecchio dritto, ad ascoltare se il suo padrone risponde. Non risponde mai, e in quel silenzio non si difende.",
+  "boss.coccodrillo_rapper.mossa.strofa": "Strofa",
+  "boss.coccodrillo_rapper.mossa.strofa.descrizione": "Quattro note, una per battuta, sempre dove sei: muoviti a tempo. E poi il quinto colpo, che è un morso: al cinque stagli lontano dal muso.",
+  "boss.coccodrillo_rapper.mossa.colpo_di_coda": "Colpo di coda",
+  "boss.coccodrillo_rapper.mossa.colpo_di_coda.descrizione": "Chi gli sta dietro si prende la coda, che sa il tempo meglio di lui. Davanti, per una volta, si sta al sicuro.",
+  "boss.coccodrillo_rapper.mossa.ritornello": "Ritornello",
+  "boss.coccodrillo_rapper.mossa.ritornello.descrizione": "Pesta i piedi, e la terra gli risponde a cerchi: verso fuori, poi verso dentro, poi ancora fuori. Balla da un cerchio all'altro, una battuta alla volta."
 }

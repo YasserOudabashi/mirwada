@@ -996,6 +996,102 @@ def chiamata(n=9, S=460):
     return fotogrammi(n, S, S, d)
 
 
+# --- Il Coccodrillo che rima ----------------------------------------------------------------------------------------------
+ORO_N = Rampa("orange_d", "amber", "yellow", riflesso="white")
+
+
+def strofa(n=7, W=76, H=130):
+    """Una nota d'oro grossa come un'incudine cade a tempo, si schiaccia, rimbalza e si rompe in note piccole."""
+    cx, cy = W / 2, H - 20
+
+    def nota(t, x, y, s, sq, nome):
+        segmento(t, (x - 4 * s, y), (x + 4 * s, y - 1 * s), 6.5 * s * sq, 5.5 * s * sq, ORO_N, nome)
+        segmento(t, (x + 9 * s, y - 2 * s), (x + 9 * s, y - 34 * s / sq), 1.8 * s, 1.8 * s, ORO_N, nome, uniti=(nome,))
+        segmento(t, (x + 9 * s, y - 34 * s / sq), (x + 20 * s, y - 24 * s / sq), 3.0 * s, 1.2 * s, ORO_N, nome, uniti=(nome,))
+
+    def d(t, k, u):
+        if k < 5:
+            y, sq = ((cy - 62, 0.9), (cy - 4, 1.5), (cy - 26, 0.9), (cy - 8, 1.2), (cy - 6, 1.0))[k]
+            for i in range(9 if k in (1, 3) else 0):       # la botta
+                a = i * 0.7
+                segmento(t, (cx + math.cos(a) * 19, cy + 3 + math.sin(a) * 9), (cx + math.cos(a) * 31, cy + 3 + math.sin(a) * 14), 2.4, 0.5, LUCE_P if i % 2 else TERRA, f"b{i}")
+            nota(t, cx - 4, y, 1.0, sq, "nota")
+        else:
+            for i in range(5):
+                a = -2.8 + i * 0.6
+                r = 18 + (k - 5) * 14
+                nota(t, cx + math.cos(a) * r - 4, cy + math.sin(a) * r, 0.42, 1.0, f"n{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def morso(n=6, W=150, H=170):
+    """Le mascelle d'osso di un coccodrillo grande come una porta si chiudono: clac."""
+    cy = H / 2
+
+    def d(t, k, u):
+        ap = (58, 40, 3, 3, 6, 16)[k]
+        sv = (1, 1, 1, 1, 0.7, 0.35)[k]
+        for s in (-1, 1):
+            b = cy + s * ap
+            segmento(t, (8, cy + s * ap * 0.35), (W - 34, b), 5.0 * sv, 8.0 * sv, Rampa("teal_d", "green_d", "green_m"), f"masc{s}")
+            segmento(t, (W - 34, b), (W - 18, b - s * 3), 8.0 * sv, 6.0 * sv, Rampa("teal_d", "green_d", "green_m"), f"masc{s}", uniti=(f"masc{s}",))
+            for i in range(7):
+                q = (i + 1) / 8
+                x, y = 12 + (W - 40) * q, cy + s * (ap * (0.35 + 0.65 * q) - 4)
+                x += 6 if s > 0 else 0
+                segmento(t, (x, y), (x + 1, y - s * 15 * sv), 3.6 * sv, 0.5, Rampa("tan", "cream", "white"), f"dente{s}{i}")
+        if k in (2, 3):
+            for i in range(10):
+                a = i * 0.63
+                segmento(t, (W * 0.55 + math.cos(a) * 34, cy + math.sin(a) * 30), (W * 0.55 + math.cos(a) * (46 + k * 5), cy + math.sin(a) * (42 + k * 5)), 2.4, 0.5, LUCE_P, f"clac{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def _battuta(raggio):
+    def fa(n=6, S=0):
+        S = int(raggio * 4 + 84)
+        c = S / 2
+        rng = np.random.RandomState(raggio)
+        q = max(10, int(raggio * 0.62))
+        alti = [0.45 + 0.55 * rng.rand() for _ in range(q)]
+
+        def d(t, k, u):
+            su = (0.5, 1.0, 0.85, 0.6, 0.35, 0.12)[k]
+            for i in sorted(range(q), key=lambda i: math.sin(i * 2 * math.pi / q)):
+                a = i * 2 * math.pi / q
+                x, y = c + math.cos(a) * raggio * 2, c + math.sin(a) * raggio * 2
+                h = 30 * su * alti[(i * 3 + k) % q]
+                r = Rampa("purple_d", "purple", "pink") if i % 3 == 0 else Rampa("green_d", "green_m", "green") if i % 3 == 1 else ORO_N
+                segmento(t, (x, y + 3), (x, y - h), 4.6, 4.6, r, f"barra{i}", tappi=False)
+                segmento(t, (x - 4, y - h), (x + 4, y - h), 1.6, 1.6, Rampa("cream", "white", "white"), f"barra{i}", uniti=(f"barra{i}",))
+        return fotogrammi(n, S, S, d)
+    fa.__doc__ = f"La terra a tempo di musica: colonnine colorate che saltano in cerchio (raggio {raggio}), come un equalizzatore."
+    return fa
+
+
+def colpo_di_coda(n=6, W=170, H=330):
+    """La coda che spazza: una mezzaluna verde con la cresta, le pietre che volano e un colpo di piatti."""
+    cy = H / 2
+    V = Rampa("teal_d", "green_d", "green_m")
+
+    def d(t, k, u):
+        a0, a1 = ((-98, -40), (-98, 40), (-60, 98), (10, 98), (55, 98), (80, 98))[k]
+        m = max(2, int((a1 - a0) / 9))
+        for i in range(m):
+            b0, b1 = (math.radians(a0 + (a1 - a0) * (i + q) / m) for q in (0, 1))
+            g = math.sin((i + 0.7) / m * math.pi * 0.85) * (1 - k * 0.1)
+            P2 = lambda b, r: (30 + math.cos(b) * r, cy + math.sin(b) * r)
+            segmento(t, P2(b0, 106), P2(b1, 106), 2 + 11 * max(g, 0), 2 + 11 * max(g, 0), V, "coda", uniti=("coda",))
+            if i % 2 == 0:
+                segmento(t, P2(b1, 116), P2(b1, 126), 3.4 * max(g, 0.2), 0.5, Rampa("teal_d", "green_m", "green"), f"cresta{i}")
+        for i in range(8):
+            a = math.radians(a1 - i * 14)
+            r = 84 + (i * 37 % 40)
+            if a1 - i * 14 > a0:
+                punto(t, 30 + math.cos(a) * r, cy + math.sin(a) * r, 3.4 - k * 0.4, TERRA if i % 2 else SPUMA, f"sasso{i}")
+    return fotogrammi(n, W, H, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
@@ -1008,4 +1104,5 @@ EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8
            "fili": (fili, 8), "botola": (botola, 9), "occhio_di_bue": (occhio_di_bue, 8), "giostra": (giostra, 7),
            "tante": (tante, 7), "una_sola": (una_sola, 7), "tua_forma": (tua_forma, 6),
            "bordata": (bordata, 9), "ancora_gettata": (ancora_gettata, 9), "alta_marea": (alta_marea, 7), "lanterna_mina": (lanterna_mina, 12),
-           "riporto": (riporto, 8), "scrollata": (scrollata, 7), "chiamata": (chiamata, 9)}
+           "riporto": (riporto, 8), "scrollata": (scrollata, 7), "chiamata": (chiamata, 9),
+           "strofa": (strofa, 7), "morso": (morso, 6), **{f"battuta_{r}": (_battuta(r), 6) for r in (26, 56, 86, 116)}, "colpo_di_coda": (colpo_di_coda, 6)}

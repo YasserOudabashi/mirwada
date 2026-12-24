@@ -414,7 +414,8 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 	_senza_abilita[rid_eventi] = true
 	for n in nemici:
 		var spec: Dictionary = n
-		var posto: Dictionary = {"cella": _luogo_varco(str(spec["luogo"])), "livello": "superficie"} if spec.has("luogo") \
+		var so: Array = spec.get("scostamento", [0, 0])
+		var posto: Dictionary = {"cella": _luogo_varco(str(spec["luogo"])) + Vector2i(int(so[0]), int(so[1])), "livello": "superficie"} if spec.has("luogo") \
 				else posto_dal_layout(rid, layout, int(spec.get("x", 0)), int(spec.get("y", 0)), vietate)
 		var c: Vector2i = posto["cella"]
 		if spec.has("boss") and posto["livello"] == "superficie":   # US-1505: il boss si vede, mai sotto le chiome

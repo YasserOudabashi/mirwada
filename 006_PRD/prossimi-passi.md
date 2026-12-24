@@ -9,7 +9,7 @@
 
 ## 0. Il quadro in tre righe
 
-Il gioco si gioca dalla Sequenza 9 al finale (fase 13 chiusa), con 42 tipi di nemico, 6 boss con le fasi e 27 suoni veri.
+Il gioco si gioca dalla Sequenza 9 al finale (fase 13 chiusa), con 42 tipi di nemico, 10 boss con figura e mosse loro e 27 suoni veri.
 Si sta rifacendo tutta l'arte nel nuovo stile a griglia, a giri giudicati dall'utente sul sito (fase 8c). Mancano la
 **musica**, i **disegni approvati dentro al gioco** e una **partita intera giocata a mano** dall'inizio alla fine.
 
@@ -19,9 +19,9 @@ Si sta rifacendo tutta l'arte nel nuovo stile a griglia, a giri giudicati dall'u
 
 - `main` contiene tutto fino al 2026-12-23 (PR #11 unita). Le animazioni nuove (US-8C20, US-8C21, US-8C22: nemici umani, boss, animali, Aldo, Doran e Vesna) sono fatte nella PR #12, da unire quando lo dice l'utente.
 - CI GitHub Actions accesa su push a `main` e sulle pull request (validator + `tools/run_tests.sh`).
-- Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1105 test, ~2 minuti).
+- Verifica locale: `python tools/validate_data.py` e `bash tools/run_tests.sh` (1113 test, meno di un minuto: quattro parti insieme).
 - **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29).
-- 172 story in `prd.json`: 117 fatte, 55 aperte.
+- 189 story in `prd.json`: 129 fatte, 60 aperte.
 
 ---
 
@@ -32,7 +32,7 @@ Tutto in `prd.json` (`passes: false`), la priorita' e' il numero tra parentesi.
 | # | Blocco | Story | Perche' |
 |---|---|---|---|
 | 1 | **Arte a griglia** (2-9), fase 8c | US-8C08, US-8C12..19 | gli approvati (edifici, effetti, icone) si vedono solo sul sito; note del 18/11 su mercato, campo di battaglia, case degli NPC e libro |
-| 2 | **Nemici e boss** (70-72), fase 15 | US-1506, US-1507, US-8B60a | figure dei boss nel gioco, nemici giusti per regione, evocazioni che si vedono |
+| 2 | **Nemici e boss** (70-72), fase 15 | US-1507, US-8C23..28, US-8B60a | i nemici che mancano, uno per uno e con la loro riga di storia (`data/lore/storia.json`), nemici giusti per regione, abitanti, evocazioni che si vedono |
 | 3 | **Audio** (75-79), fase 16 | US-1601..1605 | manca tutta la musica (la sceglie l'utente) e 10 ambienti di regione |
 | 4 | Mondo vivo (80-96), fase 12 | US-1200..1216 | punti d'interesse, villaggi, dungeon tra le regioni; prima US-1200 riscrive il PRD sul mondo generato |
 | 5 | Fusioni (100-106), fase 7b | US-7B01..07 | 7 percorsi di fusione su 8 sono vuoti (stub) |

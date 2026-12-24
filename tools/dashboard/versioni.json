@@ -31,6 +31,50 @@
   "dal": "2026-12-23T11:31:31Z",
   "v": "5f276595a245"
  },
+ "prova:ammiraglia_vuota": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "2d98fec1f3d8"
+ },
+ "prova:ammiraglia_vuota_alta_marea": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "50e5f501882b"
+ },
+ "prova:ammiraglia_vuota_ancora": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "73e1fd9bc62a"
+ },
+ "prova:ammiraglia_vuota_anticipo": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "d60244abe01d"
+ },
+ "prova:ammiraglia_vuota_attack": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "6eb4593783dd"
+ },
+ "prova:ammiraglia_vuota_bordata": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "51c6fef89be4"
+ },
+ "prova:ammiraglia_vuota_death": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "e549a3def51b"
+ },
+ "prova:ammiraglia_vuota_idle": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "f43e378320b3"
+ },
+ "prova:ammiraglia_vuota_lanterne": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "69d2bf1199d8"
+ },
+ "prova:ammiraglia_vuota_stagger": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "458e7a2d5d28"
+ },
+ "prova:ammiraglia_vuota_walk": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "c6963c0a2d54"
+ },
  "prova:analisi": {
   "dal": "2026-11-22T00:16:30Z",
   "v": "e1ad1d1dc3d9"
@@ -80,32 +124,92 @@
   "v": "ce8b15285052"
  },
  "prova:belva_dei_moli": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "6a58309d8166"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "771f1f1104a9"
  },
  "prova:belva_dei_moli_anticipo": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "3e1b30b724ca"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "4747437b3687"
  },
  "prova:belva_dei_moli_attack": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "7954bf22bcc4"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "6dc993805725"
+ },
+ "prova:belva_dei_moli_chiamata": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "5ab498d97d87"
  },
  "prova:belva_dei_moli_death": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "c8bc89a2e4fd"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "bd73e8fd7ea1"
  },
  "prova:belva_dei_moli_idle": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "de24b9647f86"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "f6e9b62840c7"
+ },
+ "prova:belva_dei_moli_riporto": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "2765964cfef2"
+ },
+ "prova:belva_dei_moli_scrollata": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "152d73f12fcc"
+ },
+ "prova:belva_dei_moli_si_morde_la_coda": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "f354fe1c2d1a"
  },
  "prova:belva_dei_moli_stagger": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "640fe5984a1a"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "f553a0bfe279"
  },
  "prova:belva_dei_moli_walk": {
-  "dal": "2026-12-23T11:31:31Z",
-  "v": "7671cd2a8ffb"
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "654911e8eb7c"
+ },
+ "prova:burattinaio": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "b1457622e4a3"
+ },
+ "prova:burattinaio_anticipo": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "00022be41fb5"
+ },
+ "prova:burattinaio_attack": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "f3628954e0ae"
+ },
+ "prova:burattinaio_cambio_di_scena": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "3ea8032a2b1d"
+ },
+ "prova:burattinaio_death": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "47e041007cc6"
+ },
+ "prova:burattinaio_fili": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "09fa0c715ce5"
+ },
+ "prova:burattinaio_giostra": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "66600a65a6e4"
+ },
+ "prova:burattinaio_idle": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "8189917f5389"
+ },
+ "prova:burattinaio_occhio_di_bue": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "e0b765d1e162"
+ },
+ "prova:burattinaio_stagger": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "7a89dd622d7d"
+ },
+ "prova:burattinaio_walk": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "009940802a61"
  },
  "prova:cane": {
   "dal": "2026-12-23T11:31:31Z",
@@ -202,6 +306,46 @@
  "prova:cinghiale_idle": {
   "dal": "2026-12-23T11:31:31Z",
   "v": "c06e0d1134a2"
+ },
+ "prova:coccodrillo_rapper": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "430544a7b565"
+ },
+ "prova:coccodrillo_rapper_anticipo": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "99cb7777b2bd"
+ },
+ "prova:coccodrillo_rapper_attack": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "d890e5e6f925"
+ },
+ "prova:coccodrillo_rapper_colpo_di_coda": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "f4ee98a7da6c"
+ },
+ "prova:coccodrillo_rapper_death": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "083b88fa98a3"
+ },
+ "prova:coccodrillo_rapper_idle": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "70610d834dde"
+ },
+ "prova:coccodrillo_rapper_ritornello": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "22e031b786fa"
+ },
+ "prova:coccodrillo_rapper_stagger": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "ad1e6f01c22b"
+ },
+ "prova:coccodrillo_rapper_strofa": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "0d0e5fca62ca"
+ },
+ "prova:coccodrillo_rapper_walk": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "fb80a1357d14"
  },
  "prova:contrabbandiere_balestra": {
   "dal": "2026-12-23T11:31:31Z",
@@ -494,6 +638,50 @@
  "prova:fendente_pesante": {
   "dal": "2026-11-18T00:00:00Z",
   "v": "83883e65ac2d"
+ },
+ "prova:figura_nera": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "d46259aa6f9f"
+ },
+ "prova:figura_nera_anticipo": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "d07b772e5e41"
+ },
+ "prova:figura_nera_attack": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "cf1b5e26b252"
+ },
+ "prova:figura_nera_death": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "0c361f1ed37e"
+ },
+ "prova:figura_nera_idle": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "cfe36d6da083"
+ },
+ "prova:figura_nera_la_tua_forma": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "c4f383f808a2"
+ },
+ "prova:figura_nera_notte_si_stringe": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "db4a1af83a89"
+ },
+ "prova:figura_nera_stagger": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "30da2f3e168b"
+ },
+ "prova:figura_nera_tante": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "7cc50a012572"
+ },
+ "prova:figura_nera_una_sola": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "2c40be6e7a24"
+ },
+ "prova:figura_nera_walk": {
+  "dal": "2026-12-24T00:14:10Z",
+  "v": "33f966041de9"
  },
  "prova:gatto": {
   "dal": "2026-12-23T11:31:31Z",

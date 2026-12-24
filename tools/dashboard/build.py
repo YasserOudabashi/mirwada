@@ -130,7 +130,7 @@ GIRO2 = {
     "nemici": ("scheletro_catacombe", "pirata_naufrago", "soldato_caduto", "ratto_delle_fogne", "granchio_corazzato",
                "tagliaborse", "scaricatore_ubriaco", "guardia_corrotta", "devoto_fuori_controllo",
                "contrabbandiere_balestra", "alfiere_spettrale", "custode_della_cripta", "lettore_proibito",
-               "cervo_corna_rosse", "belva_dei_moli"),
+               "cervo_corna_rosse"),
     # effetto -> (abilita', frame, dove: chi_lancia | corpo | nemico)
     "abilita": {"incubo": ("darkness_incubo", 8, "nemico"), "tocco_gelido": ("death_tocco_gelido", 7, "chi_lancia"),
                 "passo_breve": ("door_passo_breve", 7, "corpo"),
@@ -212,6 +212,8 @@ def _descrizioni():
         if mod.endswith(".py") and not mod.startswith("_"):
             m = importlib.import_module("griglia.figure." + mod[:-3])
             out["prova:" + getattr(m, "ASPETTO", mod[:-3])] = senza_sigle(m.__doc__)
+    from griglia.figure import uscio
+    out["prova:belva_dei_moli"] = senza_sigle(uscio.__doc__)        # il boss, non il cane piccolo
     from griglia.edifici import EDIFICI
     from griglia.effetti import EFFETTI
     from griglia.oggetti import OGGETTI
@@ -497,7 +499,7 @@ def nemici():
         boss.append({"id": bid, "nome": tr(b.get("name_i18n"), bid), "vita_x": b.get("vita_x"), "arena": b.get("arena"),
                      "fasi": b.get("fasi"), "posato": p,
                      "figura": "boss_" + bid if bid in BOSS else "nemico_base" if asp == "nemico_base" else "nem_" + asp,
-                     "colore_zone": b.get("colore_zone"), "storia": _ancora(bid),
+                     "colore_zone": b.get("colore_zone"), "quando": b.get("quando"), "storia": _ancora(bid),
                      "mosse": [{**m, "nome": tr(m["name_i18n"]), "descrizione": tr(m["descrizione_i18n"]),
                                 "colpo_frame": next(e["frame"] for e in ANIM["boss_" + bid][m["anim"]]["eventi"] if e["evento"] == "colpo")} for m in b.get("mosse", [])]})
     return out, boss

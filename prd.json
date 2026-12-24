@@ -1875,8 +1875,8 @@
       ],
       "priority": 70,
       "fase": "15",
-      "passes": false,
-      "notes": "Story d'arte: i PNG non contano nel limite dei file. PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
+      "passes": true,
+      "notes": "Fatta con US-1508..1517: ogni boss ha la sua figura nel gioco (categoria boss_<id>)."
     },
     {
       "id": "US-1507",
@@ -2633,8 +2633,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "uscio.py (cane, dalla belva piccola in scala, testa e collare nuovi) e coccodrillo_rapper.py. Uscio: riporto (due corse), scrollata, si morde la coda, chiamata. Coccodrillo: strofa (al cinque morde), colpo di coda (dietro), ritornello (cerchi a tempo). Nel mondo con boss_sparsi.json; il coccodrillo solo di notte fonda. Guardati nel gioco."
     },
     {
       "id": "US-8C23",

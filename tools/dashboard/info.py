@@ -428,6 +428,9 @@ def schede_prova(dati, INFO, add, abil):
         copia("boss:" + asp["id"], "prova:" + asp["id"])
         animazioni(asp["id"], "boss_" + asp["id"])
         b = next(x for x in dati["boss"] if x["id"] == asp["id"])
+        q = b.get("quando") or {}
+        add("prova:" + asp["id"], "Dove e quando", [f"si trova a: {b['posato'].get('regione', '?').replace('_', ' ')}", "sempre" if not q else "solo: " + ", ".join(m.replace("_", " ") for m in q.get("momenti", [])) +
+            (" con la luna " + " o in ".join(q["lune"]) if q.get("lune") else "")])
         for m in b["mosse"]:
             k = f"prova:{asp['id']}_{m['anim']}"
             fasi = b["fasi"]
