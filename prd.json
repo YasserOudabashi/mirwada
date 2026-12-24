@@ -1922,7 +1922,7 @@
       "priority": 76,
       "fase": "16",
       "passes": false,
-      "notes": "2026-11-14: nessuna traccia scaricata. In data/audio_fonti.json i candidati CC0 (raccolta cc0-music-1 e 15 chiptune in loop su OpenGameArt): la musica va ascoltata e scelta dall'utente, poi si scarica. Il gioco oggi sceglie la traccia ma non ha un lettore per la musica: va scritto qui. PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
+      "notes": "ASPETTA la skill della musica confermata dall'utente (US-1606, docs/prompt-skill-musica.md). 2026-11-14: nessuna traccia scaricata. In data/audio_fonti.json i candidati CC0 (raccolta cc0-music-1 e 15 chiptune in loop su OpenGameArt): la musica va ascoltata e scelta dall'utente, poi si scarica. Il gioco oggi sceglie la traccia ma non ha un lettore per la musica: va scritto qui. PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
     },
     {
       "id": "US-1603",
@@ -2842,8 +2842,8 @@
       ],
       "priority": 3,
       "fase": "16",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fatta (2026-12-24): docs/prompt-skill-musica.md, pronto da incollare. La musica (US-1602) aspetta la skill confermata dall'utente."
     }
   ]
 }
