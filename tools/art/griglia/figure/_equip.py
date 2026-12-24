@@ -1,8 +1,10 @@
 """Enel con addosso quello che ha equipaggiato (US-8C08): stesso corpo, stesse mosse e stessa faccia di personaggio.py; cambiano
 l'arma e cio' che porta sul busto. I disegni (vocabolario chiuso, data/schema/equip_slots.json "disegni"):
 
-arma: spadone (quello di sempre), spada (corta, di ferro grezzo, al fianco), lama_rossa (ricurva e seghettata, gocciola),
+arma: mani (niente: US-8C33, Enel era un impiegato di dogana e finche' non ha un'arma tira pugni), spadone, spada (corta, di ferro grezzo, al fianco), lama_rossa (ricurva e seghettata, gocciola),
 ascia (manico lungo, due tagli diversi: uno per la legna, uno no).
+accessorio (sopra tutto il resto, in fogli a parte che il gioco mette sopra la figura): amuleto (il disco d'argento al collo), anello_richiamo
+(viola) e anello_cristallo (azzurro) alla mano sinistra.
 armatura: cappotto (quello di sempre), cuoio (corazza a scaglie con le fibbie e uno spallaccio solo), espiazione (piastre nere con la
 crepa rossa e le punte girate verso dentro), scudo (il cappotto, e uno scudo di doghe rinforzate al braccio)."""
 from types import SimpleNamespace
@@ -14,6 +16,35 @@ from ..pixel import Rampa, colore, griglia, segmento
 
 RAMPE = {**P.R, "ferro": Rampa("slate_d", "slate", "grey_l", riflesso="white"), "ferro_s": Rampa("ink", "navy", "slate_d"), "piastra": Rampa("navy", "slate_d", "slate"), "rossa": Rampa("brown_dd", "red_d", "red", riflesso="pink"), "cuoio_c": Rampa("brown_dd", "brown_d", "orange_d"), "cuoio_s": Rampa("ink", "brown_dd", "brown_d"),
          "legno": Rampa("brown_d", "brown", "tan"), "ottone": Rampa("orange_d", "amber", "yellow"), "crepa": Rampa("red_d", "red", "orange")}
+
+
+# --- a mani nude (US-8C33): guardia da pugile di strada, un diretto, un gancio caricato con tutto il corpo, gli avambracci fasciati incrociati
+PUGNI = dict(braccio_r=(58, 18, 92), braccio_l=(70, -4, 84), gamba_l=(18, 5, 12), gamba_r=(-14, 5, 12), piega=8)
+# da davanti e da dietro il pugno dritto si perderebbe nel corpo: verso chi guarda va in basso, di spalle in alto, piu' in fuori
+VERSO = {"down": dict(gira=-8, braccio_r=(44, 4, 0), braccio_l=(20, 26, 120)), "up": dict(gira=-14, braccio_r=(128, 34, 0), braccio_l=(24, 26, 110))}
+A_MANI_NUDE = {
+    "attack_light": {"chiavi": [
+        (0.0, dict(PUGNI)),
+        (1 / 7, dict(PUGNI, gira=20, braccio_r=(24, 34, 112), braccio_l=(74, -4, 74))),
+        (2 / 7, dict(PUGNI, gira=34, braccio_r=(4, 38, 122), braccio_l=(78, -6, 66), piega=5, avanti=-0.5)),
+        (3 / 7, dict(PUGNI, gira=-30, braccio_r=(90, -2, 0), braccio_l=(34, 16, 108), avanti=3.5, piega=15, gamba_l=(32, 5, 22), gamba_r=(-24, 5, 6), per_vista=VERSO)),
+        (4 / 7, dict(PUGNI, gira=-36, braccio_r=(88, -8, 6), braccio_l=(30, 18, 110), avanti=3.5, piega=16, gamba_l=(32, 5, 22), gamba_r=(-24, 5, 6), per_vista=VERSO)),
+        (6 / 7, dict(PUGNI, gira=-10, avanti=1)),
+        (1.0, dict(PUGNI))]},
+    "attack_heavy": {"chiavi": [
+        (0.0, dict(PUGNI)),
+        (2 / 11, dict(PUGNI, gira=26, piega=16, braccio_r=(-8, 34, 104), braccio_l=(78, -4, 58), gamba_l=(26, 6, 30), gamba_r=(-10, 6, 20))),
+        (5 / 11, dict(PUGNI, gira=48, piega=26, braccio_r=(-44, 30, 100), braccio_l=(88, -4, 34), avanti=1.0, gamba_l=(34, 8, 50), gamba_r=(-14, 8, 30), tieni=True)),
+        (6 / 11, dict(PUGNI, gira=-34, piega=22, braccio_r=(100, 2, 0), braccio_l=(-24, 22, 70), avanti=6, gamba_l=(44, 6, 34), gamba_r=(-38, 6, 6), per_vista=VERSO)),
+        (7 / 11, dict(PUGNI, gira=-52, piega=26, braccio_r=(94, -12, 8), braccio_l=(-30, 26, 70), avanti=6.5, gamba_l=(44, 6, 40), gamba_r=(-38, 6, 8), per_vista=VERSO)),
+        (9 / 11, dict(PUGNI, gira=-26, piega=18, braccio_r=(66, -4, 50), braccio_l=(20, 16, 90), avanti=3.5, gamba_l=(30, 6, 28), gamba_r=(-22, 6, 14))),
+        (1.0, dict(PUGNI))]},
+    "parry": {"chiavi": [
+        (0.0, dict(PUGNI, braccio_r=(76, -16, 96), braccio_l=(84, -16, 92), piega=10, avanti=1.5, gamba_l=(22, 6, 18), gamba_r=(-18, 6, 14))),
+        (1 / 3, dict(PUGNI, braccio_r=(80, -20, 92), braccio_l=(88, -20, 88), piega=13, avanti=2, gamba_l=(24, 6, 22), gamba_r=(-20, 6, 16), scintilla=True)),
+        (2 / 3, dict(PUGNI, braccio_r=(72, -14, 96), braccio_l=(80, -14, 92), piega=8, avanti=1, gamba_l=(20, 6, 18), gamba_r=(-16, 6, 14))),
+        (1.0, dict(PUGNI))]},
+}
 
 
 def _dopo(v, g, lato="r"):
@@ -60,6 +91,7 @@ def _denti(tela, v, pomo, d, p):
 
 
 ARMI = {
+    "mani": (dict(manico=0, guardia=0, lama=0, spessa=(0, 0), punta=0, rampa="lama", elsa="cuoio", metallo="oro"), ()),
     "spadone": ({}, ()),
     "spada": (dict(manico=3.8, guardia=2.4, lama=15.4, spessa=(1.25, 0.95), punta=1.8, rampa="ferro", elsa="cuoio", metallo="cuoio"), ()),
     "lama_rossa": (dict(manico=4.6, guardia=2.2, lama=18.4, spessa=(1.4, 1.15), punta=0.0, rampa="rossa", elsa="cuoio", metallo="ferro_s"), (_con_arma(_denti, 11),)),
@@ -152,9 +184,37 @@ ARMATURE = {
 }
 
 
-def modulo(arma, armatura):
+def _amuleto(tela, v, g, posa):
+    """La catenina e il disco d'argento con la falce, sopra la sciarpa."""
+    c = g["collo"] - g["su"] * 5.6 + np.cross(g["su"], g["destra"]) * 3.6
+
+    def f():
+        if v.dir == "up" or abs(posa.get("cade", 0)) > 30:
+            return
+        x, y = v.xy(c)
+        k = v.xy(g["collo"] + np.cross(g["su"], g["destra"]) * 2.4 - g["su"] * 1.6)
+        for e in ((-1.8, 1.8) if v.dir == "down" else (0,)):
+            segmento(tela, (k[0] + e, k[1]), (x, y - 1), 0.45, 0.45, None, "addosso", separa=False, colore_fisso=colore("grey_l"))
+        griglia(tela, [".lll.", "lwooL", "lwowL", "lwooL", ".LLL."] if v.dir == "down" else [".l", "lw", "lw", "lL", ".L"], {"l": colore("white"), "w": colore("grey_l"), "L": colore("grey"), "o": colore("blue_d")},
+                int(round(x - (2.5 if v.dir == "down" else 1))), int(round(y - 1)), "addosso")
+    return v.prof(c) + 1.4, 1.4, f
+
+
+def _anello(gemma, luce):
+    def extra(tela, v, g, posa):
+        def f():
+            x, y = v.xy(g["mano_l"])
+            griglia(tela, ["LG", "gG"], {"L": colore("white"), "G": colore(gemma), "g": colore(luce)}, int(round(x - 1)), int(round(y - 1)), "addosso")
+        return _dopo(v, g, "l"), 2.5, f
+    return extra
+
+
+ACCESSORI = {"amuleto": _amuleto, "anello_richiamo": _anello("purple", "pink"), "anello_cristallo": _anello("cyan", "blue")}
+
+
+def modulo(arma, armatura, accessorio=None):
     """Una figura come i moduli di questa cartella: R, M, TESTA, DOLORE, CORPO, S, ANIM, EXTRA, disegna."""
     (a, ea), (b, eb) = ARMI[arma], ARMATURE[armatura]
-    st = SimpleNamespace(R=RAMPE, M=P.M, TESTA=P.TESTA, DOLORE=P.DOLORE, CORPO=P.CORPO, ANIM=P.ANIM, EXTRA=(*ea, *eb), S={**P.S, **b, "arma": {**P.S["arma"], **a}, **({"fodero": "fianco"} if arma == "spada" else {})})
+    st = SimpleNamespace(R=RAMPE, M=P.M, TESTA=P.TESTA, DOLORE=P.DOLORE, CORPO=P.CORPO, ANIM={**P.ANIM, **(A_MANI_NUDE if arma == "mani" else {})}, EXTRA=(*ea, *eb, *((ACCESSORI[accessorio],) if accessorio else ())), S={**P.S, **b, "arma": {**P.S["arma"], **a}, **({"fodero": "fianco"} if arma == "spada" else {})})
     st.disegna = lambda tela, v, g, posa: P.disegna(tela, v, g, posa, st)
     return st

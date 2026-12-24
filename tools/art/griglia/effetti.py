@@ -908,7 +908,45 @@ def turbine(n, S=96):
     return _frame(n, S, d, lampo=lambda X, Y: _ell(X, Y, cx, cy, 20, 8))
 
 
+def pugno(n, S=64, forte=False):
+    """Il pugno a mani nude (US-8C33), disegnato verso destra: righe d'aria che si chiudono sul punto dove arriva e una stella
+    schiacciata che scoppia; quello caricato ha anche un anello d'aria che si allarga e schegge."""
+    X, Y = _xy(S, S)
+    cx, cy, k = S * 0.60, S / 2, 1.5 if forte else 1.0
+    out = []
+    for i in range(n):
+        t = i / max(n - 1, 1)
+        liv = np.full((S, S), VUOTO, np.int8)
+        for j in (-2, -1, 0, 1, 2) if forte else (-1, 0, 1):          # l'aria spostata dal braccio
+            if t < 0.6:
+                x1 = cx - 6 + t * 8
+                _metti(liv, _lin(X, Y, x1 - (22 - abs(j) * 4) * (1 - t), cy + j * 6 * k * (1 - t * 0.6), x1, cy + j * 3.4 * k, 1.0), SCURO if abs(j) == 2 else PRIMARIO)
+        ang = np.arctan2(Y - cy, (X - cx) * 1.7)
+        r = np.hypot((X - cx) * 1.7, Y - cy)
+        raggio = (7 + 12 * min(t * 2.2, 1)) * (0.8 if not forte else 1.15)
+        stella = r <= raggio * (0.55 + 0.45 * np.abs(np.cos(ang * 4)) ** 2)
+        if t < 0.55:
+            _metti(liv, stella, ACCENTO if i == 0 else PRIMARIO)
+            _metti(liv, r <= raggio * 0.42, ACCENTO)
+        else:                                                          # si apre e resta solo il bordo
+            _metti(liv, stella & (r >= raggio * (0.35 + t * 0.5)), PRIMARIO if t < 0.8 else SCURO)
+        if forte and t > 0.12:
+            q = np.hypot((X - cx) * 2.6, Y - cy)
+            ra = 10 + 18 * t
+            _metti(liv, (np.abs(q - ra) <= 2.2 * (1 - t) + 0.6), SCURO if t > 0.6 else ACCENTO)
+            for a in (-0.9, -0.35, 0.3, 0.85):
+                _metti(liv, np.hypot(X - (cx + math.cos(a) * 22 * t), Y - (cy + math.sin(a) * 26 * t)) <= 2.0 * (1 - t) + 0.6, PRIMARIO)
+        out.append(_png(liv))
+    return out
+
+
+def pugno_caricato(n, S=64):
+    """Il pugno caricato con tutto il corpo: come il pugno, piu' largo, con l'anello d'aria."""
+    return pugno(n, S, True)
+
+
 EFFETTI = {
+    "vfx_pugno": (pugno, 5), "vfx_pugno_caricato": (pugno_caricato, 7),
     # nome del foglio -> (funzione, frame, dimensione di una cella)
     "vfx_fendente_pesante": (fendente_pesante, 8),
     "vfx_incantesimo": (incantesimo, 4),

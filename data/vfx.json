@@ -295,7 +295,9 @@
     }
   },
   "abilita_vfx": {
-    "_comment": "US-8C17: il disegno unico di un'abilita' (tools/art/griglia/effetti.py, cella di 64 a 4 grigi col colore del Pathway): si vede al posto dei fogli delle sue primitive; senza voce restano quelli. dove: corpo = su chi lancia; davanti = in piedi davanti a chi lancia, specchiato se guarda a sinistra; verso = disegnato verso destra e girato con lo sguardo; nemico = sul nemico colpito (o davanti, se non c'e'). proiettile: il foglio in volo e il suo scoppio. attacco_pesante e' il colpo pesante del giocatore.",
+    "_comment": "US-8C17: il disegno unico di un'abilita' (tools/art/griglia/effetti.py, cella di 64 a 4 grigi col colore del Pathway): si vede al posto dei fogli delle sue primitive; senza voce restano quelli. dove: corpo = su chi lancia; davanti = in piedi davanti a chi lancia, specchiato se guarda a sinistra; verso = disegnato verso destra e girato con lo sguardo; nemico = sul nemico colpito (o davanti, se non c'e'). proiettile: il foglio in volo e il suo scoppio. attacco_pesante e' il colpo pesante del giocatore; attacco_<leggero|pesante>_<disegno dell'arma> vale solo con quell'arma in mano (mani = niente).",
+    "attacco_leggero_mani": {"sprite": "vfx_pugno", "frames": 5, "dove": "verso", "fps": 22},
+    "attacco_pesante_mani": {"sprite": "vfx_pugno_caricato", "frames": 7, "dove": "verso", "fps": 18},
     "attacco_pesante": {"sprite": "vfx_fendente_pesante", "frames": 8, "dove": "davanti", "fps": 15},
     "tg_stretta_ferrea": {"sprite": "vfx_stretta_ferrea", "frames": 8, "dove": "nemico"},
     "darkness_incubo": {"sprite": "vfx_incubo", "frames": 8, "dove": "nemico"},

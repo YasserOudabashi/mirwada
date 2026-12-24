@@ -1,5 +1,5 @@
 extends "res://tests/test_case.gd"
-## US-8B70 — le icone degli oggetti (data/ui/icone.json, tools/art/build_icone.py): a terra e nello zaino.
+## US-8B70, US-8C32 — le icone degli oggetti (assets/icone/oggetti/propri/, tools/art/build_griglia.py --oggetti): a terra e nello zaino.
 
 const ItemPickup := preload("res://scripts/item_pickup.gd")
 
@@ -55,7 +55,7 @@ func test_senza_icona_resta_il_rombo() -> void:
 
 # --- US-8B70b ----------------------------------------------------------------------------
 
-## La serie della modalita' cupa (assets/icone/oggetti/cupo/): ogni oggetto la ha, 32 x 32, diversa dalla luminosa.
+## La serie della modalita' cupa (assets/icone/oggetti/propri/cupo/): ogni oggetto la ha, 32 x 32, diversa dalla luminosa.
 func test_la_serie_cupa_c_e_per_ogni_oggetto() -> void:
 	var gd: Node = _gd()
 	for iid in gd.call("item_ids"):

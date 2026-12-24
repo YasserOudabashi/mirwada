@@ -96,6 +96,8 @@ func prepara() -> void:
 	_inv().call("pulisci")
 	_car().call("pulisci")
 	_madness().call("azzera")
+	for da in [7, 5]:                      # le prove dei salti di fascia non sono l'argomento di questi test
+		Engine.get_main_loop().root.get_node("EndgameState").call("segna_tribolazione", da)
 	_vai_a(9)
 
 
@@ -133,6 +135,18 @@ func test_ricevi_boon_quest_avanza_la_sequenza() -> void:
 	assert_true(bool(r["ok"]), "ricevi_boon ok")
 	assert_true(bool(r["avanzato"]), "Sequenza avanzata")
 	assert_eq(_prog().sequence(), 4, "5 -> 4")
+	_pulisci_dati()
+
+
+## Con la tribolazione del salto ancora aperta il Dono si rifiuta PRIMA di prendere il sacrificio.
+func test_con_la_tribolazione_aperta_il_sacrificio_non_si_paga() -> void:
+	Engine.get_main_loop().root.get_node("EndgameState").call("pulisci")
+	_vai_a(7)
+	_car().call("aggiungi", "char_twilight_giant_9")
+	var r: Dictionary = _boon().call("ricevi_boon")
+	assert_eq(str(r["reason"]), "tribolazione_in_corso", "rifiutato per la tribolazione")
+	assert_eq(_prog().sequence(), 7, "Sequenza invariata")
+	assert_true(bool(_boon().call("puo_ricevere")), "la Caratteristica e' ancora li'")
 	_pulisci_dati()
 
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_comment": "US-8C12/8C14: gli edifici del mondo (tools/art/edifici_mondo.py). monumenti = i disegni di griglia/edifici.py al loro luogo (o villaggio) di mondo.json, misura in caselle [larghezza, profondita']; prendono il posto degli edifici anonimi che coprono (libero: anche su terra senza case; acqua: sullo scoglio, accanto al molo). case = la casa di ogni personaggio (griglia/case.py) al posto dell'edificio anonimo piu' vicino. antico = attorno a questo luogo gli edifici sono del tipo antico. Tutto il resto: griglia/citta.py, uno diverso dall'altro. Le porte verso gli interni sono nei layout: edifici[].npc o edifici[].monumento.",
+  "_comment": "US-8C12/8C14: gli edifici del mondo (tools/art/edifici_mondo.py). monumenti = i disegni di griglia/edifici.py al loro luogo (o villaggio) di mondo.json, misura in caselle [larghezza, profondita']; prendono il posto degli edifici anonimi che coprono (libero: anche su terra senza case; acqua: sullo scoglio, accanto al molo). case = la casa di ogni personaggio (griglia/case.py) al posto dell'edificio anonimo piu' vicino; partenza: la partita comincia davanti alla sua porta (la casa del giocatore, la prima sede della base). antico = attorno a questo luogo gli edifici sono del tipo antico. Tutto il resto: griglia/citta.py, uno diverso dall'altro. Le porte verso gli interni sono nei layout: edifici[].npc o edifici[].monumento.",
   "antico": {"luogo": "centro_antico", "raggio": 24},
   "monumenti": [
     {"disegno": "cattedrale", "luogo": "cattedrale", "misura": [7, 5]},
@@ -30,6 +30,7 @@
     {"npc": "npc_fenwick", "luogo": "villaggio_libero_colline", "larghezza": 3},
     {"npc": "npc_greta", "luogo": "villaggio_libero_colline", "larghezza": 3},
     {"npc": "npc_orsolya", "luogo": "villaggio_libero_paludi", "larghezza": 2},
-    {"npc": "npc_dario", "luogo": "villaggio_libero_paludi", "larghezza": 4}
+    {"npc": "npc_dario", "luogo": "villaggio_libero_paludi", "larghezza": 4},
+    {"npc": "npc_giocatore", "luogo": "casa_base_porto", "larghezza": 3, "partenza": true}
   ]
 }

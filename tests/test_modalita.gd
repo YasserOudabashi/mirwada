@@ -157,8 +157,6 @@ func _bottoni(nodo: Node, out: Array) -> Array:
 
 
 func test_il_frontespizio_offre_le_modalita_e_parte_con_quella_scelta() -> void:
-	if bool(_n("/root/GameState").call("partita_in_corso")):
-		return  # un'altra suite ha lasciato una partita attiva: il path dati e' coperto sopra
 	var res: Array = _pagina_creazione()
 	var pag: Node = res[1]
 	var bottoni: Array = _bottoni(pag, [])

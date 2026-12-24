@@ -166,15 +166,13 @@ tabella li ricopia. Dash e parata restano a `fps`: sono finestre di gameplay.
   `Accenti` sopra il nero (segue la camera), come vuole il principio 2 di `design-vfx.md`.
 
 ### Icone degli oggetti
-- Una forma per tipo di oggetto in `forge3d/icone.py` (`FORME`, vocabolario chiuso: fiala, cristallo, chiave, ...),
-  la **tinta** colora la parte che cambia (liquido, cristallo, metallo). Icona = `<forma>_<tinta>`, 32x32.
-- L'abbinamento oggetto -> icona e' un **dato** (`data/ui/icone.json` `oggetti`): `build_icone.py` lo propone per gli
-  oggetti nuovi (parole dell'id e tag) e tiene quelli esistenti, quindi si ritocca nel JSON. Il validator vuole
-  un'icona per ogni oggetto e il disegno di ogni icona usata.
-- Nel gioco: `GameData.icona_oggetto(id, tema)`; a terra a mezza grandezza (come gli sprite a 64) con l'ombra a terra
-  (`vfx.json ombra_terra.raggi.oggetto`) e la serie del mondo (`assets/icone/oggetti/cupo/` nella modalita' cupa,
-  US-8B70b); nel libro (zaino, Indosso, negozio) a 16 unita' (1:1) e sempre la serie luminosa: il libro e' uguale
-  nelle due modalita'.
+- **Ogni oggetto ha il suo disegno**, 32x32, file col suo id: `assets/icone/oggetti/propri/<id>.png` e la serie cupa in `propri/cupo/`
+  (`python tools/art/build_griglia.py --oggetti`, 5 secondi). Trenta disegni a mano libera in `griglia/oggetti.py`; gli altri dalla
+  **scheda** in `griglia/icone_schede.py`: `<forma> <tinta> [tinta2] [vN] [segno[:colore]]`. Forme comuni e segni in `griglia/icone.py`,
+  disegni che servono una volta sola in `griglia/icone_uniche.py`. Rari e leggendari brillano da soli (rarita' dai dati).
+- Un oggetto nuovo vuole la sua riga di scheda: il generatore si ferma se manca o se due icone si confondono, il validator se manca il file.
+- Nel gioco `GameData.icona_oggetto(id, tema)`: a terra a mezza grandezza con l'ombra (`vfx.json ombra_terra.raggi.oggetto`) e la serie
+  del mondo; nel libro (zaino, Indosso, negozio) a 16 unita' (1:1) e sempre la luminosa.
 - Icone degli status (`build_stati.py`): pixel art da griglie 10x10 in un tondo 16x16, bordo rosso se `negativo`,
   verde se e' un vantaggio. Nel gioco `GameData.icona_stato(id)` e `scripts/status_icons.gd`: fila sopra la testa
   di giocatore e nemici (segnale `StatsComponent.status_cambiati`), lampeggia negli ultimi 2 secondi.
@@ -393,15 +391,14 @@ python tools/art/build_nemici.py               # figure dei tipi di nemico (nemi
 python tools/art/build_fauna.py                # fauna d'atmosfera: fauna_<specie>_{idle,fuga}.png (cervo 64, gli altri 32)
 python tools/art/build_libro.py                # carta (grande e piccola dell'avvio), segnalibri, caselle e filetto (assets/ui/)
 python tools/art/build_panorami.py             # panorama a 6 strati x 4 momenti dietro il libro all'avvio (assets/ui/panorama/)
-python tools/art/build_icone.py                # icone degli oggetti: abbina i nuovi in data/ui/icone.json, disegna assets/icone/oggetti/
 python tools/art/build_stati.py                # icone degli status (griglie 16x16) -> assets/icone/stati/<status_id>.png
 python tools/art/build_primitive.py            # glifi delle primitive a 4 toni -> assets/icone/primitive/ (colori dallo shader)
 python tools/art/build_vfx.py                  # VFX a 4 toni (attacchi base e primitive, frame da data/vfx.json) -> assets/vfx/
 python tools/art/edifici_mondo.py              # citta', case dei personaggi, monumenti e scene dei luoghi (30 s; --dati solo dati e collisioni)
 python tools/art/natura_mondo.py               # alberi, rocce, trono a griglia nelle due modalita' (13 s)
-python tools/art/build_equip.py                # Enel con addosso arma e armatura: 15 coppie x 16 animazioni (13 s)
+python tools/art/build_equip.py                # Enel con addosso arma (o a mani nude), armatura, ciondolo e anelli: 19 coppie x 16 animazioni (13 s)
 python tools/art/build_interni.py arredi       # solo gli arredi degli interni
-python tools/art/build_griglia.py --oggetti    # icone proprie degli oggetti -> assets/icone/oggetti/propri/ (e cupo/)
+python tools/art/build_griglia.py --oggetti    # un'icona per ogni oggetto (dalla sua scheda) -> assets/icone/oggetti/propri/ (e cupo/)
 python scripts/forge.py contact FILE.png --scale 4
 
 # Rigenera la spina dorsale dei pathway (idempotente)
@@ -410,6 +407,7 @@ python tools/generate_pathways.py
 # Test headless: esce 0 se tutto passa (Godot 4.3)
 godot --headless --path . --import          # solo dopo aver cambiato le PNG
 bash tools/run_tests.sh                     # suite + fallisce sugli errori di script nascosti (usare questo)
+MISCHIA=7 bash tools/run_tests.sh           # gli stessi test in un altro ordine: nessun file deve contare su quello prima
 godot --headless --path . --script res://tests/run_tests.gd   # solo la suite
 ```
 
@@ -435,7 +433,7 @@ assets/placeholder/   sheet {categoria}_{nome}.png (ora generati da sprite-forge
 assets/world/         mondo.json, blocchi/regioni.png, <tema>/tessere+indici+oggetti, sotto/
 assets/interni/       <tema>/<interno_id>.png (pavimenti e pareti), <tema>/arredi/, arredi.json (build_interni.py)
 assets/ui/            libro (carta, segnalibri, caselle, filetto) e font Alegreya (OFL); panorama/<momento>/<strato>.png
-assets/icone/oggetti/ <forma>_<tinta>.png, 32x32, solo le icone usate (build_icone.py, data/ui/icone.json)
+assets/icone/oggetti/propri/ <id>.png, 32x32, una per oggetto; propri/cupo/ la serie cupa (build_griglia.py --oggetti)
 assets/icone/stati/   <status_id>.png, 16x16 (build_stati.py)
 assets/icone/primitive/ <primitiva>.png, 32x32 a 4 grigi (build_primitive.py, shaders/rampa_pathway.gdshader)
 assets/vfx/           sheet degli effetti
@@ -491,9 +489,10 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
   sigilli come oggetti). Il gioco si gioca dalla Sequenza 4 alla 0 fino al finale: `tests/manual/qa_atto_2.gd`, `qa_atto_3.gd`.
 - Fase 14 — altri Pathway Non-Standard: facoltativa.
 - Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito. **Tutte le
-  figure** sono fatte e nel gioco (Enel con 15 coppie arma + armatura, 2 forme, personaggi, 42 nemici, 10 boss, 3 compagni, 16
-  animali), piu' la citta' (367 edifici diversi), alberi, rocce, scene dei luoghi, 34 effetti unici e 30 icone. Mancano le icone
-  degli altri 329 oggetti (US-8C32, iniziata), il libro (US-8C15/16), le schivate (US-8C18), interni e terreni.
+  figure** sono fatte e nel gioco (Enel con 20 coppie arma + armatura, mani nude comprese, e gli accessori, 2 forme, personaggi, 42 nemici, 10 boss, 3 compagni, 16
+  animali), piu' la citta' (367 edifici diversi), alberi, rocce, scene dei luoghi, 34 effetti unici e 359 icone (una per
+  oggetto). Fatte anche le dieci schivate. Mancano gli
+  interni unici (US-8C36), il libro (US-8C15/16) e i terreni.
 - Fase 15 — Nemici e boss: tutti i 42 tipi si incontrano (`data/world/nemici_sparsi.json`), 10 boss con figura, fasi e mosse
   loro. Restano solo le evocazioni (US-8B60a).
 - Fase 16 — Audio: 27 suoni CC0 veri (`assets/audio/`, fonti in `data/audio_fonti.json`); mancano la musica (tutta), 10
@@ -502,7 +501,7 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
   PRD delle fasi 15-17: `prd-fasi-15-17-gioco-completo.md`.
 
 **Lavoro corrente** (aggiornato il 2026-12-24): tutto il lavoro che manca e' in `prd.json` (49 story aperte, con la
-fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`. Da riprendere: US-8C32 (icone) a meta'.
+fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`.
 
 ## Decisioni prese
 
@@ -560,6 +559,18 @@ fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`. Da riprendere: US
 - **Luci della notte** (2026-12-24, nota dell'utente): **nessuna luce senza una fonte che si vede** nel disegno (finestra o
   lanterna accesa, lampione, fuoco). Niente aloni messi a caso o sopra le porte; una luce coperta da qualcosa davanti non si accende.
   Gli edifici dicono dove sono le loro luci in `mondo.json` sprite `luci`, le cose di scena in `luce.json` `luci.scene`; un test lo controlla.
+- **Risposte dell'utente del 2026-12-24**: Enel non ha armi addosso se non le ha equipaggiate, e quello che e' equipaggiato (arma,
+  armatura, ciondolo o altro) si vede; le dieci schivate per Pathway come proposte in d4; il Disinnesco fa esplodere i mali tolti sui
+  nemici vicini; nemici un po' piu' fitti di ora ma con zone senza nemici per esplorare e nemici soli a caso in giro; per la musica
+  prima una skill (Claude scrive il prompt, l'utente la fa creare e la conferma), poi i brani; l'ordine del lavoro va dal piu' corto
+  al piu' lungo, senza che una cosa rovini quella dopo.
+- **Metodo di lavoro** (2026-12-24, richiesta dell'utente, vale da adesso): **piano, una cosa alla volta**. Ogni cosa si riguarda e ci si
+  chiede se ogni pezzo sta davvero al suo posto e se ha senso che stia li'; poi la controllano **altri agenti, ognuno con un punto
+  critico diverso** (storia e posto, giocatore alla prima partita, difetti nel codice, occhio d'artista), in sola lettura; si corregge e
+  si passa alla successiva solo quando e' confermata al 100%. **Per ora il sito (la vetrina) non si guarda e non si aggiorna.**
+- **Interni** (2026-12-24): niente stanze quadrate tutte uguali; ogni spazio interno e' **unico e da girare** (US-8C36).
+- **Distanze delle abilita'** (2026-12-24): nei dati sempre in **caselle** (raggio, gittata, distanza, velocita' dei proiettili);
+  `ability_engine.gd _in_unita` le converte in un punto solo. Un effetto che si vede non dice che il colpo arriva: `qa_colpi.gd`.
 - **Bersaglio delle abilita'** (2026-11-03): le primitive che colpiscono un altro (maledizione, possessione, anima
   recisa, debuff, danno nel tempo, paura) cadono sul **nemico piu' vicino davanti** (`balance.json
   combattimento.bersaglio`); **senza nemico l'abilita' non parte e non costa**. I costi voluti su di se' sono
@@ -613,6 +624,25 @@ Sequenza non ancora raggiunta.
 Multiplayer, 3D **a runtime** (il 3D esiste solo nella produzione degli sprite), monetizzazione,
 **doppiaggio**, mondo aperto senza gating, console port.
 L'audio NON è un non-goal: ha il suo sistema data-driven in `data/audio.json`.
+
+## Workflow
+
+- profilo: scuola
+- tipo: gioco (Godot 4.3, GDScript, dati JSON, strumenti Python)
+- codice: .
+- prd: 006_PRD
+- story: prd.json
+- lezioni: progress.txt
+- documentazione: docs/documentazione.py
+- diario: diario.py
+- shell: bash
+- branch principale: main
+- remote: origin
+- install: python -m pip install numpy pillow python-docx
+- lint: python tools/validate_data.py
+- test: bash tools/run_tests.sh
+- ambiente di test: Godot 4.3 headless (`GODOT=/percorso/godot`), salvataggi in una cartella temporanea per ogni parte; nessun DB, nessun servizio
+- marcatori debito: TODO: FIXME HACK
 
 ## Repo
 

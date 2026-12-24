@@ -2036,3 +2036,75 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - [2026-12-24] US-8C32 — iniziata: tools/art/griglia/icone.py ha le forme e i segni, mancano SCHEDE e disegna(); mai guardata a schermo.
 - [2026-12-24] generale — build_forme.py (3D) tolto: rifaceva le vecchie forme sopra le nuove. E' nella storia di git.
 - [2026-12-24] generale — consumi: la sessione 305798ea si somma solo dopo la sua "fine", togliendo le risposte gia' contate in 4b10164e.
+
+## 2026-12-24 — US-8C32: ogni oggetto il suo disegno (359 icone)
+- `python tools/art/build_griglia.py --oggetti` (5 s): 30 disegni a mano libera (griglia/oggetti.py) + 329 dalla scheda (griglia/icone_schede.py,
+  forme in icone.py, disegni unici in icone_uniche.py). Niente seed: stessi file, stessi PNG. Si ferma sui doppioni.
+- Tolto il vecchio sistema: data/ui/icone.json, build_icone.py, forge3d/icone.py e 260 PNG condivise.
+- Guardate tutte ingrandite in 5 fogli (due giri, circa 30 corrette) e nel gioco (tests/manual/qa_libro.gd: a terra, mondo luminoso e cupo, zaino).
+- Suite: test_mondo si fa a pezzi e i blocchi pesano uguale (tools/run_tests.sh): 54 s invece di 75. Sito: PNG scritte in parallelo, 17 s invece di 66.
+- Testi: 19 nomi e descrizioni di oggetti senza apostrofo o accento corretti in it.json.
+- PR #12 unita in main (risposta 7 dell'utente); il lavoro continua sullo stesso ramo, PR nuova.
+
+## 2026-12-24 — US-8C34: il Disinnesco scoppia, e le abilita' colpiscono davvero
+- Le distanze nei dati erano in caselle (raggio 1.8, gittata 10) ma il motore le usava come pixel: si vedeva l'effetto e il nemico non
+  prendeva niente. Ora i dati sono tutti in caselle e `ability_engine.gd _in_unita` converte in un punto solo; il validator rifiuta
+  valori sopra 60 (999 = ovunque). Convertiti 24 valori in pixel di Darkness, Death, Door, Aeon, Fool, 6 della fusione, 2 sinergie.
+- Prova nel gioco vero: `godot --headless --script res://tests/manual/qa_colpi.gd | grep COLPO`: 18 abilita' su 18 tolgono vita.
+- Il teletrasporto non finisce piu' dentro un muro o in mare: torna indietro fino alla prima casella libera.
+- Imparato: un effetto che si vede non dice che il colpo arriva. Le foto delle abilita' non bastano, va guardata la vita del nemico.
+
+## 2026-12-24 — US-1507b: quanti nemici
+- data/world/nemici_sparsi.json: `quiete` (aree di 3x3 blocchi senza nemici, 30% in superficie, 15% sottoterra), `soli` (12% dei blocchi
+  rimasti vuoti: un nemico solo che gira, blocco `vaga` letto da enemy.gd), probabilita' dei gruppi piu' alte.
+- Numeri: terra di mezzo un incontro ogni 4.0 blocchi, Valle 3.2, Marche 2.6, Archivio 3.2, Frontiera 3.0. Guardato a schermo in 9 posti.
+
+## 2026-12-24 — US-1606: prompt per la skill della musica
+- docs/prompt-skill-musica.md. L'utente lo passa a Claude, la skill torna qui e solo dopo la sua conferma si compone (US-1602).
+
+## 2026-12-24 — US-8C33: Enel senza armi se non le ha equipaggiate
+- `python tools/art/build_equip.py` (13 s): 5 armi (mani comprese) x 4 armature, e `personaggio_addosso_<accessorio>[_mani]_<animazione>.png`
+  (amuleto, anello_richiamo, anello_cristallo) che animation_machine.gd `indossa` mette sopra la figura. `build_griglia.py --effetti`:
+  vfx_pugno e vfx_pugno_caricato. `build_griglia.py --oggetti`: spadone_della_dogana. Niente seed.
+- data/schema/equip_slots.json: il primo di arma e armatura = niente; `coi_fogli_base` = la coppia dei fogli di sempre.
+- balance.json combattimento.per_arma: a mani nude 0.8 di danno e 0.9 di raggio. Lo spadone e' in casa di Enel (base_casa).
+- Prova: tests/manual/qa_equip.gd -- CARTELLA (21 foto guardate).
+- Un accessorio nuovo: la voce in ACCESSORI di _equip.py e in equip_slots.json, `disegno` nell'oggetto, poi build_equip.py.
+
+## 2026-12-24 — US-8C18: dieci schivate, una per Pathway
+- `python tools/art/build_equip.py` (26 s): `<...>_dash_<stile>.png` per le 20 coppie e gli accessori; pose e finiture (fumo, porta, foglie, molla...)
+  in tools/art/griglia/figure/_schivate.py. Seme fisso per il rumore. Le quattro approvate restano com'erano.
+- `AnimationMachine.imposta_stile(animazione, stile)`: stessi tempi, altro foglio; le forme tengono il loro. Quale: balance.json.
+- La tinta dell'invulnerabilita' e' leggera, se no copriva i colori. Prova: tests/manual/qa_schivate.gd -- CARTELLA (cinque istanti per Pathway).
+
+## Chiusura del 2026-12-24 (sera)
+- [2026-12-24] US-8C35 — cominciata: riguardando l'inizio della partita si vede Enel sul piedistallo della statua, lo spadone in mezzo al pavimento
+  di casa e una boccetta che sembra su un tetto. Non corretti. Quattro agenti critici lanciati e fermati prima dei risultati.
+- [2026-12-24] US-8C36 — scritta: misurate le piante, 22 interni su 31 sono rettangoli pieni, le quattro basi hanno la stessa pianta.
+- [2026-12-24] generale — il sito e' aggiornato fino alle schivate; da qui in poi non si tocca finche' l'utente non lo dice. Consumi non aggiornati.
+- [2026-12-24] generale — metodo nuovo (una cosa alla volta, agenti con punti critici diversi) in CLAUDE.md e 006_PRD/prossimi-passi.md.
+
+## 2026-12-24 (notte) — sistemato quello che ha trovato il controllo assoluto
+- I 41 testi della storia dei nemici (data/lore/storia.json `nemici`) non erano in un campo `*_i18n`: il validator li dava per orfani e la
+  pulizia che consigliava (`generate_i18n_stubs.py`) li avrebbe cancellati. Ora sono `{"testo_i18n": ...}` come il resto.
+- Difetto vero: con una tribolazione aperta "Ricevi il Dono" prendeva il sacrificio e poi non faceva avanzare. Ora si rifiuta prima
+  (`boon_system.gd`, stesso motivo della pozione e del rituale), con un test.
+- L'ordine dei test non conta piu': `tests/run_tests.gd` fra un file e l'altro butta i nodi rimasti e rimette lo stato di partenza. Due
+  test che si saltavano da soli se trovavano una partita aperta adesso girano sempre. `MISCHIA=<seme> bash tools/run_tests.sh`: provati 3, 7, 11.
+- CLAUDE.md: blocco Workflow. README e prossimi-passi allineati.
+
+## 2026-12-24 (notte) — US-8C35, primo pezzo: l'inizio della partita e tutto quello che e' posato
+- La casa di Enel ha un disegno suo (`griglia/case.py` giocatore: la facciata e' una pagina del registro, la cassa senza mittente accanto alla
+  porta) al posto di un magazzino anonimo; si comincia un passo fuori dalla sua porta (`edifici_mondo.json` `partenza`), con la piazza davanti.
+- Causa delle boccette "sui tetti": `mondo.gd` prendeva la prima casella libera senza guardare i disegni. Ora `in_vista()` (centro, lati e testa
+  non coperti da niente piu' a sud): prima 17 oggetti, 11 nemici, 4 porte e 1 abitante nascosti, ora 0 (test_niente_e_posato_dietro_un_disegno).
+- Ogni oggetto a terra ha `luogo` e `accanto` (la cosa di scene.json che spiega perche' sta li'): terra di cimitero alle tombe, moneta alla
+  fontana, sangue di toro al macellaio, acqua sorgiva ai pozzi. Il validator lo pretende. Guardati tutti e 79 (tests/manual/qa_posati.gd).
+- Negli interni un oggetto sta su un mobile (`alto`, in unita') o i dati dicono perche' e' per terra (`a_terra`): lo spadone e' sopra il camino.
+- `python tools/art/edifici_mondo.py` (33 s; `--dati` 2 s): 7 cose di scena che non trovavano posto ora ce l'hanno (se manca si ferma), 85 alberi
+  tolti da davanti a porte e scene. Niente seed nuovi.
+
+## 2026-12-24 (notte) — US-8C36, IN CORSO (fermato dall'utente a meta')
+- Motore nuovo delle stanze `tools/art/griglia/stanze.py` (64 px per casella, stili in STILI, "materiali" per stanza) e mobili `griglia/mobili.py`;
+  `python tools/art/build_interni.py [id|arredi]`, `--anteprima <id> OUT.png`. Fatta solo base_casa; gli altri 30 hanno la pianta vecchia.
+- NON lanciata la suite dopo queste modifiche (test_base_scena forse da aggiornare). I quattro critici di US-8C35 chiusi prima di finire: da rilanciare.

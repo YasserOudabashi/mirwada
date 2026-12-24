@@ -1922,7 +1922,7 @@
       "priority": 76,
       "fase": "16",
       "passes": false,
-      "notes": "2026-11-14: nessuna traccia scaricata. In data/audio_fonti.json i candidati CC0 (raccolta cc0-music-1 e 15 chiptune in loop su OpenGameArt): la musica va ascoltata e scelta dall'utente, poi si scarica. Il gioco oggi sceglie la traccia ma non ha un lettore per la musica: va scritto qui. PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
+      "notes": "ASPETTA la skill della musica confermata dall'utente (US-1606, docs/prompt-skill-musica.md). 2026-11-14: nessuna traccia scaricata. In data/audio_fonti.json i candidati CC0 (raccolta cc0-music-1 e 15 chiptune in loop su OpenGameArt): la musica va ascoltata e scelta dall'utente, poi si scarica. Il gioco oggi sceglie la traccia ma non ha un lettore per la musica: va scritto qui. PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
     },
     {
       "id": "US-1603",
@@ -2383,8 +2383,8 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": "INIZIATA: tools/art/griglia/icone.py ha gia' 41 forme (FORME) e 57 segni (SEGNI) nello stile di oggetti.py, mai guardate a schermo. Mancano: il dizionario SCHEDE ('<forma> <tinta> [tinta2] [vN] [segno]' per ogni id), la funzione disegna(id), il brillio delle rare, il collegamento in build_griglia.py --oggetti e il controllo dei doppioni."
+      "passes": true,
+      "notes": "Fatta (2026-12-24): 359 icone, una per oggetto, dalla scheda in griglia/icone_schede.py; nessuna uguale (controllo nel generatore e nel validator); rari e leggendari con la stellina; serie cupa; vecchie icone 3D condivise tolte. Guardate ingrandite e nel gioco; sul sito in nove fogli per famiglia."
     },
     {
       "id": "US-8C18",
@@ -2397,8 +2397,8 @@
       ],
       "priority": 8,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fatta (2026-12-24): affondo (Gigante), ombra (Oscurita'), fumo (Morte), porta (Porta), sdoppio (Errore), capriola (Matto), sigillo (Eremita), balzo (Luna), foglie (Madre), molla (Paragone). Stessi fotogrammi e i-frame di dash; balance.json combattimento.schivata.per_pathway; fogli per ogni coppia arma + armatura."
     },
     {
       "id": "US-8C19",
@@ -2784,6 +2784,100 @@
       "fase": "8c",
       "passes": true,
       "notes": "Celle: gigante 128, gli altri 64. python tools/art/build_griglia.py --only <id>."
+    },
+    {
+      "id": "US-8C33",
+      "title": "Enel senza armi se non le ha equipaggiate",
+      "description": "Risposta dell'utente del 2026-12-24 (d6): Enel non ha niente addosso finche' non lo equipaggia; arma, armatura, ciondolo e il resto si vedono solo da equipaggiati.",
+      "acceptanceCriteria": [
+        "senza arma equipaggiata il foglio e' a mani nude e si combatte coi pugni",
+        "il ciondolo, l'anello e la reliquia equipaggiati si vedono sulla figura",
+        "i fogli con lo spadone restano identici (approvati.sha)",
+        "verifica a schermo",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 4,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatta (2026-12-24): senza arma Enel e' a mani vuote e tira pugni (pose, effetti e numeri suoi); lo spadone e' un oggetto in casa (era quello della dogana); ciondolo e anelli in fogli a parte sopra la figura; 19 coppie + 57 fogli di accessori. Fogli approvati identici. Tolto lo spicchio giallo segnaposto dei colpi: anche i nemici hanno il fendente."
+    },
+    {
+      "id": "US-8C34",
+      "title": "Il Disinnesco fa esplodere i mali tolti",
+      "description": "Risposta dell'utente del 2026-12-24 (d5): gli effetti negativi tolti colpiscono i nemici vicini con un danno ad area piccolo.",
+      "acceptanceCriteria": [
+        "solo dati, nessuna primitiva nuova",
+        "il danno e' ai nemici, mai a chi lancia",
+        "la scheda sul sito lo dice",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 1,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Fatta (2026-12-24): light_purify ha i parametri danno, danno_per_effetto, stagger, tag_danno (nessuna primitiva nuova). Il Disinnesco: 10 di danno a 3 caselle, +14 per male tolto. Trovato e corretto un difetto piu' grande: le distanze di quasi tutte le abilita' erano in caselle nei dati e usate come pixel."
+    },
+    {
+      "id": "US-1507b",
+      "title": "Quanti nemici: piu' fitti, zone libere, nemici soli",
+      "description": "Risposta dell'utente del 2026-12-24 (d7): un po' meno di troppi e poco piu' di giusti, aree senza nemici per esplorare, nemici singoli a caso.",
+      "acceptanceCriteria": [
+        "densita', zone libere e nemici soli in data/world/nemici_sparsi.json",
+        "le zone libere si trovano (test)",
+        "verifica a schermo",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 2,
+      "fase": "15",
+      "passes": true,
+      "notes": "Fatta (2026-12-24): probabilita' alzate, aree 'quiete' senza nemici (circa il 30%), nemici 'soli' che passeggiano. Un incontro ogni 2,6-4 blocchi di 16 caselle; il test tiene i numeri."
+    },
+    {
+      "id": "US-1606",
+      "title": "Prompt per la skill della musica",
+      "description": "Risposta dell'utente del 2026-12-24 (d8): prima di comporre serve una skill; Claude scrive il prompt, l'utente la fa creare e la conferma.",
+      "acceptanceCriteria": [
+        "prompt completo in docs/, pronto da incollare",
+        "dice zone, momenti e stile del gioco dalla storia",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 3,
+      "fase": "16",
+      "passes": true,
+      "notes": "Fatta (2026-12-24): docs/prompt-skill-musica.md, pronto da incollare. La musica (US-1602) aspetta la skill confermata dall'utente."
+    },
+    {
+      "id": "US-8C35",
+      "title": "Ogni pezzo al suo posto: revisione una cosa alla volta",
+      "description": "Richiesta dell'utente del 2026-12-24: andare piano, una cosa alla volta, riguardarla e chiedersi se ogni pezzo sta davvero al posto giusto e se ha senso che sia li'; farla controllare da altri agenti, ognuno con un punto critico diverso; si passa alla successiva solo quando e' confermata al 100%.",
+      "acceptanceCriteria": [
+        "l'inizio della partita: Enel non comincia sul piedistallo della statua (partenza 526,414), lo spadone in casa non e' buttato in mezzo al pavimento (base_casa 10,5)",
+        "nessun oggetto a terra sopra un tetto o nascosto dietro un disegno (una boccetta sul tetto a nord-ovest della partenza): controllo automatico su tutti, mondo.gd coperto()",
+        "riviste cosi', una alla volta, le cose del 2026-12-24: distanze delle abilita', nemici, Enel e accessori, schivate, icone",
+        "per ogni pezzo i pareri degli agenti e le correzioni in progress.txt",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 1,
+      "fase": "8c",
+      "passes": false,
+      "notes": "COMINCIATA il 2026-12-24 dal primo pezzo (Enel a mani vuote, casa, partenza): difetti qui sopra visti e NON corretti; i quattro agenti sono stati fermati prima di finire."
+    },
+    {
+      "id": "US-8C36",
+      "title": "Interni: ogni spazio unico e da girare, non un quadrato",
+      "description": "Richiesta dell'utente del 2026-12-24: gli spazi interni devono essere meno un quadrato e piu' uno spazio navigabile unico nel suo genere. Oggi 22 interni su 31 sono un rettangolo pieno e le quattro basi hanno la stessa pianta.",
+      "acceptanceCriteria": [
+        "ogni interno ha una pianta sua che viene da chi ci vive o da cosa ci succede: nicchie, corridoi, soppalchi, scale, stanze che girano, colonne, passaggi stretti",
+        "nessuna pianta uguale a un'altra e nessuna che sia un rettangolo pieno (test sui dati)",
+        "si gira tutto a piedi: ogni arredo, oggetto, forziere, persona e uscita e' raggiungibile (test)",
+        "porte, spawn, stanze della base, arene dei boss negli interni e testi restano validi",
+        "uno alla volta, guardato a schermo e controllato dagli agenti prima del successivo",
+        "nessuna luce senza una fonte che si vede",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": false,
+      "notes": "Piante in data/world/interni/<id>.json 'mappa' (# muro, . pavimento, + porta); disegni con tools/art/build_interni.py <id>."
     }
   ]
 }

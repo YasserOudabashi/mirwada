@@ -438,6 +438,7 @@ func _esito_dono_testo(stato: Dictionary) -> String:
 	var chiavi := {
 		"nessun_boon": "BOOK_DIAGRAMMA_DONO_ESITO_NESSUN_BOON",
 		"requisiti_mancanti": "BOOK_DIAGRAMMA_DONO_ESITO_REQUISITI_MANCANTI",
+		"tribolazione_in_corso": "BOOK_DIAGRAMMA_RITUALE_ESITO_TRIBOLAZIONE",
 	}
 	var chiave: String = str(chiavi.get(str(stato.get("reason", "")), ""))
 	return tr(chiave) if not chiave.is_empty() else str(stato.get("reason", ""))

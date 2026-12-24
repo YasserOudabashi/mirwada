@@ -4,9 +4,9 @@ extends Area2D
 ## la macchina di animazione sugli eventi hitbox_on / hitbox_off, cioe' dai
 ## frame di data/animations.json.
 ##
-## Colpisce ogni Hurtbox che tocca UNA volta per attivazione. La forma e la
-## grafica placeholder sono un settore circolare (angolo, raggio) costruito
-## a runtime: nella direzione guardata.
+## Colpisce ogni Hurtbox che tocca UNA volta per attivazione. La forma e'
+## un settore circolare (angolo, raggio) costruito a runtime nella direzione
+## guardata; non si vede: il colpo lo disegna Vfx (fendente, pugno).
 ##
 ## Layer/mask: monitoring su mask 3 (le Hurtbox stanno sul layer 3).
 ##
@@ -21,7 +21,6 @@ var _tag: String = ""
 var _colpiti: Array = []
 
 var _forma: CollisionShape2D
-var _grafica: Polygon2D
 
 
 func _ready() -> void:
@@ -30,7 +29,7 @@ func _ready() -> void:
 	disattiva()
 
 
-## Ricostruisce settore e grafica. angolo in gradi, raggio in px.
+## Ricostruisce il settore. angolo in gradi, raggio in px.
 func configura(angolo: float, raggio: float) -> void:
 	_costruisci(angolo, raggio)
 
@@ -43,12 +42,10 @@ func attiva(danno: float, stagger: float, origine: Node, tag_danno: String = "")
 	_tag = tag_danno
 	_colpiti.clear()
 	monitoring = true
-	visible = true
 
 
 func disattiva() -> void:
 	monitoring = false
-	visible = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -86,12 +83,3 @@ func _costruisci(angolo: float, raggio: float) -> void:
 		punti.append_array(arco)
 		poly.points = punti
 		_forma.shape = poly
-
-	if _grafica == null:
-		_grafica = Polygon2D.new()
-		_grafica.color = Color(1.0, 0.96, 0.7, 0.55)
-		_grafica.z_index = 5
-		add_child(_grafica)
-	var vis: PackedVector2Array = [Vector2.ZERO]
-	vis.append_array(arco)
-	_grafica.polygon = vis

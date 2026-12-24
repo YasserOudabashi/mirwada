@@ -144,102 +144,22 @@
     }
   ],
   "oggetti": [
-    {
-      "x": 8,
-      "y": 13,
-      "item_id": "ferro_temperato",
-      "quantita": 1
-    },
-    {
-      "x": 36,
-      "y": 4,
-      "item_id": "radice_di_quercia",
-      "quantita": 1
-    },
-    {
-      "x": 30,
-      "y": 17,
-      "item_id": "sangue_di_toro",
-      "quantita": 1
-    },
-    {
-      "x": 6,
-      "y": 16,
-      "item_id": "estratto_di_muscolo",
-      "quantita": 1
-    },
-    {
-      "x": 28,
-      "y": 22,
-      "item_id": "osso_di_pugile",
-      "quantita": 1
-    },
-    {
-      "x": 11,
-      "y": 27,
-      "item_id": "sale_di_roccia",
-      "quantita": 1
-    },
-    {
-      "x": 50,
-      "y": 30,
-      "item_id": "acciaio_stellare",
-      "quantita": 1
-    },
-    {
-      "x": 30,
-      "y": 34,
-      "item_id": "polvere_di_arena",
-      "quantita": 1
-    },
-    {
-      "x": 44,
-      "y": 9,
-      "item_id": "tendine_di_lupo",
-      "quantita": 1
-    },
-    {
-      "x": 7,
-      "y": 34,
-      "item_id": "moneta_comune",
-      "quantita": 1
-    },
-    {
-      "x": 18,
-      "y": 2,
-      "item_id": "velo_di_mezzanotte",
-      "quantita": 1
-    },
-    {
-      "x": 42,
-      "y": 6,
-      "item_id": "occhio_che_non_dorme",
-      "quantita": 1
-    },
-    {
-      "x": 35,
-      "y": 12,
-      "item_id": "cenere_di_stella_morta",
-      "quantita": 1
-    },
-    {
-      "x": 9,
-      "y": 22,
-      "item_id": "lente_graduata",
-      "quantita": 1
-    },
-    {
-      "x": 48,
-      "y": 20,
-      "item_id": "polvere_reagente",
-      "quantita": 1
-    },
-    {
-      "x": 30,
-      "y": 12,
-      "item_id": "taccuino_di_appunti",
-      "quantita": 1
-    }
+    {"x": 8, "y": 13, "item_id": "ferro_temperato", "quantita": 1, "luogo": "cantiere_navale", "accanto": "gru"},
+    {"x": 36, "y": 4, "item_id": "radice_di_quercia", "quantita": 1, "luogo": "cantiere_navale", "accanto": "catasta"},
+    {"x": 30, "y": 17, "item_id": "sangue_di_toro", "quantita": 1, "luogo": "piazza_mercato", "accanto": "bancarella_carne"},
+    {"x": 6, "y": 16, "item_id": "estratto_di_muscolo", "quantita": 1, "luogo": "dogana", "accanto": "casse_e_barili"},
+    {"x": 28, "y": 22, "item_id": "osso_di_pugile", "quantita": 1, "luogo": "bassifondi", "accanto": "bidone_acceso"},
+    {"x": 11, "y": 27, "item_id": "sale_di_roccia", "quantita": 1, "luogo": "porto", "accanto": "casse_e_barili"},
+    {"x": 50, "y": 30, "item_id": "acciaio_stellare", "quantita": 1, "luogo": "museo", "accanto": "bancarella_spada"},
+    {"x": 30, "y": 34, "item_id": "polvere_di_arena", "quantita": 1, "luogo": "bassifondi", "accanto": "carretto"},
+    {"x": 44, "y": 9, "item_id": "tendine_di_lupo", "quantita": 1, "luogo": "fattoria_3", "accanto": "spaventapasseri"},
+    {"x": 7, "y": 34, "item_id": "moneta_comune", "quantita": 1, "luogo": "museo", "accanto": "fontana"},
+    {"x": 18, "y": 2, "item_id": "velo_di_mezzanotte", "quantita": 1, "luogo": "bassifondi", "accanto": "panni_stesi"},
+    {"x": 42, "y": 6, "item_id": "occhio_che_non_dorme", "quantita": 1, "luogo": "cimitero", "accanto": "angelo"},
+    {"x": 35, "y": 12, "item_id": "cenere_di_stella_morta", "quantita": 1, "luogo": "quartiere_operaio", "accanto": "bidone_acceso"},
+    {"x": 9, "y": 22, "item_id": "lente_graduata", "quantita": 1, "luogo": "archivio_ordine", "accanto": "sfera_armillare"},
+    {"x": 48, "y": 20, "item_id": "polvere_reagente", "quantita": 1, "luogo": "piazza_mercato", "accanto": "bancarella_fiala"},
+    {"x": 30, "y": 12, "item_id": "taccuino_di_appunti", "quantita": 1, "luogo": "centro_antico", "accanto": "panchina"}
   ],
   "drop": {
     "8": [
@@ -338,6 +258,7 @@
       "x": 56,
       "y": 28,
       "interno_id": "base_casa",
+      "npc": "npc_giocatore",
       "villaggio": "casa_base_porto"
     },
     {"x": 27, "y": 19, "interno_id": "mirwada_casa_mirco", "npc": "npc_mirco"},

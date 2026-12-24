@@ -75,8 +75,8 @@ func test_l_equip_si_vede_addosso() -> void:
 	var p: Node = load("res://scenes/player.tscn").instantiate()
 	_root().add_child(p)
 	var anim: AnimatedSprite2D = p.get("_anim")
-	assert_eq(str(anim.call("aspetto_corrente")), "", "senza equip Enel e' quello di sempre")
-	for id in ["ascia_da_guerra", "corazza_cuoio"]:
+	assert_eq(str(anim.call("aspetto_corrente")), "veste_mani_cappotto", "senza equip niente armi addosso (US-8C33)")
+	for id in ["ascia_da_guerra", "corazza_cuoio", "amuleto_lunare", "anello_di_cristallo"]:
 		inv.call("aggiungi", id, 1)
 		var iid: String = ""
 		for v in inv.call("per_categoria", "equip"):
@@ -84,7 +84,15 @@ func test_l_equip_si_vede_addosso() -> void:
 				iid = str(v.get("instance_id", ""))
 		assert_true(eq.call("equipaggia", iid), "%s montato" % id)
 	assert_eq(str(anim.call("aspetto_corrente")), "veste_ascia_cuoio", "ascia e corazza addosso")
+	var sopra: Array = anim.get("_addosso").map(func(a: Dictionary) -> String: return a["id"])
+	assert_eq(sopra, ["amuleto", "anello_cristallo"], "ciondolo e anello sopra la figura")
+	for stato in ["idle", "walk", "attack_light"]:
+		anim.call("riproduci", stato, "down")
+		for a in anim.get("_addosso"):
+			assert_true((a["spr"] as Sprite2D).visible and (a["spr"] as Sprite2D).region_rect == (anim.sprite_frames.get_frame_texture(anim.animation, anim.frame) as AtlasTexture).region,
+				"%s segue la figura in %s" % [a["id"], stato])
 	p.get("_stats").call("imposta_forma", "prova", "gigante")
+	assert_true((anim.get("_addosso") as Array).is_empty(), "la forma non porta il ciondolo")
 	assert_eq(str(anim.call("aspetto_corrente")), "gigante", "la forma copre l'equip")
 	eq.call("pulisci")
 	assert_eq(str(anim.call("aspetto_corrente")), "gigante", "in forma non cambia niente")
@@ -98,9 +106,9 @@ func test_ogni_coppia_di_equip_ha_tutti_i_fogli() -> void:
 	var coppie := 0
 	for a in dis["arma"]:
 		for b in dis["armatura"]:
-			if a == dis["arma"][0] and b == dis["armatura"][0]:
+			if [a, b] == gd.call("equip_fogli_base"):
 				continue
 			coppie += 1
 			for nome in gd.call("animation_names", "personaggio"):
 				assert_true(ResourceLoader.exists("res://assets/placeholder/personaggio_veste_%s_%s_%s.png" % [a, b, nome]), "%s %s %s" % [a, b, nome])
-	assert_eq(coppie, 15, "4 armi x 4 armature, meno Enel com'e'")
+	assert_eq(coppie, 19, "5 armi (mani comprese) x 4 armature, meno la coppia dei fogli base")

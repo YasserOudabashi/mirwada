@@ -443,7 +443,8 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 		var chiave: String = "%s@%d" % [rid_eventi, i]          # stabile: preso una volta, non ricompare
 		if _in_rect(spec_o, dietro) or (ws != null and bool(ws.call("preso", chiave))):
 			continue
-		var posto_o: Dictionary = posto_dal_layout(rid, layout, int(spec_o.get("x", 0)), int(spec_o.get("y", 0)), occupate)
+		var posto_o: Dictionary = {"cella": accanto(str(spec_o["luogo"]), str(spec_o["accanto"]), occupate), "livello": "superficie"} \
+				if spec_o.has("accanto") else posto_dal_layout(rid, layout, int(spec_o.get("x", 0)), int(spec_o.get("y", 0)), occupate)
 		var c_o: Vector2i = posto_o["cella"]
 		occupate[c_o] = true
 		vietate[c_o] = true
@@ -458,6 +459,27 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 			if bool(pickup.get("_raccolta")) and ws != null:
 				ws.call("prendi", chiave))
 		_mostra(pickup, posto_o["livello"] == livello)
+
+
+## US-8C35: un oggetto a terra sta accanto alla cosa che lo spiega (la terra di cimitero alla fossa aperta, la moneta alla
+## fontana): la casella libera e in vista piu' vicina al davanti del disegno di scena.json `disegno` attorno a `luogo` (un
+## luogo o un villaggio della mappa). (-1, -1) se il disegno li' non c'e'.
+func accanto(luogo: String, disegno: String, occupate: Dictionary = {}) -> Vector2i:
+	var l: Array = (dati.get("villaggi", {}) as Dictionary).get(luogo, (dati.get("luoghi", {}) as Dictionary).get(luogo, []))
+	if l.is_empty():
+		return Vector2i(-1, -1)
+	var c := Vector2(float(l[0]), float(l[1]))
+	var b := Vector2i(c / BLOCCO)
+	var base := Vector2.INF
+	for dy in range(-2, 3):
+		for dx in range(-2, 3):
+			for o in (_livelli["superficie"]["oggetti"] as Dictionary).get(b + Vector2i(dx, dy), []):
+				var q := Vector2(float(o[1]), float(o[2]))
+				if str(o[0]).trim_prefix("scena_").trim_suffix("_b") == disegno and q.distance_to(c) < base.distance_to(c):
+					base = q
+	if base == Vector2.INF:
+		return Vector2i(-1, -1)
+	return cella_libera(Vector2i(floori(base.x), floori(base.y + 0.02)), occupate, "", "", 24, PackedByteArray(), true)
 
 
 ## Un nemico in una casella: spec = {tipo, sequenza, scala} di un layout, di boss_sparsi.json o di nemici_sparsi.json (US-1507).
@@ -512,7 +534,7 @@ func _libera_nella_regione(c: Vector2i, occupate: Dictionary, rid: String,
 		blocchi: PackedByteArray = PackedByteArray()) -> Vector2i:
 	var b: PackedByteArray = _blocchi if blocchi.is_empty() else blocchi
 	for raggio in [40, 120, 300]:
-		var q: Vector2i = cella_libera(c, occupate, "", rid, raggio, b)
+		var q: Vector2i = cella_libera(c, occupate, "", rid, raggio, b, blocchi.is_empty())
 		if regione_a(q.x, q.y) == rid and b[q.y * larghezza + q.x] == 0:
 			return q
 	return c
@@ -622,12 +644,11 @@ func _casa_piu_vicina(c: Vector2i, rid: String, prese: Dictionary) -> int:
 		if prese.has(i):
 			continue
 		var p := Vector2i(int(ed[i][0]) + int(ed[i][2]) / 2, int(ed[i][1]) + int(ed[i][3]))
-		if (not rid.is_empty() and regione_a(p.x, p.y) != rid) or not _soglia_visibile(p):
-			continue
 		var d: float = Vector2(p).distance_squared_to(Vector2(c))
-		if d < dist:
-			dist = d
-			migliore = i
+		if d >= dist or (not rid.is_empty() and regione_a(p.x, p.y) != rid) or not _soglia_visibile(p):
+			continue
+		dist = d
+		migliore = i
 	return migliore
 
 
@@ -635,7 +656,7 @@ func _soglia_visibile(p: Vector2i) -> bool:
 	for dy in SOGLIA_LIBERA:
 		if bloccata(p.x, p.y + dy):
 			return false
-	return true
+	return in_vista(p)
 
 
 func _porta(iid: String, c: Vector2i, liv: String) -> Area2D:
@@ -875,7 +896,7 @@ func crea_soglie() -> void:
 		porta.set_meta("arrivo", cella_libera(arrivo, {}, "", regione_a(arrivo.x, arrivo.y)))
 		var dove: Vector2i = _luogo_varco(str(spec.get("chiave_luogo", "")))
 		if dove.x >= 0 and not (inv != null and bool(inv.call("possiede", str(spec.get("chiave", ""))))):
-			var c: Vector2i = cella_libera(dove, {}, "", regione_a(dove.x, dove.y))
+			var c: Vector2i = cella_libera(dove, {}, "", regione_a(dove.x, dove.y), 24, PackedByteArray(), true)
 			var pickup: Node2D = preload("res://scripts/item_pickup.gd").new()
 			add_child(pickup)
 			pickup.name = "Chiave_%s" % str(id).trim_prefix("soglia_")
@@ -917,7 +938,7 @@ func _varco_sta(q: Vector2i, rid: String, parete: bool) -> bool:
 func coperto(punto: Vector2, davanti_a: float = -1.0) -> bool:
 	var lato: int = BLOCCO
 	var meta: Dictionary = dati.get("sprite", {})
-	var per_blocco: Dictionary = _oggetti_per_blocco
+	var per_blocco: Dictionary = _livelli["superficie"]["oggetti"]
 	var c := Vector2i(floori(punto.x / tile / lato), floori(punto.y / tile / lato))
 	for dy in range(0, 2):                                  # chi copre sta allo stesso blocco o a quello sotto
 		for dx in range(-1, 2):
@@ -925,22 +946,34 @@ func coperto(punto: Vector2, davanti_a: float = -1.0) -> bool:
 				var base := Vector2(float(o[1]) * tile, float(o[2]) * tile)
 				if base.y <= maxf(punto.y, davanti_a):
 					continue
-				var img: Image = _immagine_oggetto(str(o[0]))
 				var m: Dictionary = meta.get(str(o[0]), {})
 				var t: Vector2i = Vector2i((punto - base) / float(m.get("scala", 1.0)) + Vector2(float(m.get("ax", 0)), float(m.get("ay", 0))))
+				if t.x < 0 or t.y < 0 or t.x > 2 * int(m.get("ax", 0)) + 64:      # lontano: niente disegno da guardare
+					continue
+				var img: Image = _immagine_oggetto(str(o[0]))
 				if img != null and t.x >= 0 and t.y >= 0 and t.x < img.get_width() and t.y < img.get_height() \
-						and img.get_pixel(t.x, t.y).a > 0.5:
+						and img.get_pixel(t.x, t.y).a > 0.5 and not _nello_spiazzo(Vector2i(int(o[1]), int(o[2]))):
 					return true
 	return false
 
 
-var _immagini_oggetti: Dictionary = {}
+## US-8C35: una casella dove una cosa si vede: ne' il centro, ne' i lati, ne' la testa di chi ci sta in piedi sono dietro
+## un tetto, una chioma o una bancarella.
+func in_vista(q: Vector2i) -> bool:
+	var p: Vector2 = (Vector2(q) + Vector2(0.5, 0.5)) * tile
+	for d in [Vector2.ZERO, Vector2(-8, 4), Vector2(8, 4), Vector2(0, -8), Vector2(0, -28)]:
+		if coperto(p + d, p.y):
+			return false
+	return true
+
+
+static var _immagini_oggetti: Dictionary = {}          # di tutti i mondi: le due modalita' hanno le stesse sagome
 
 
 func _immagine_oggetto(chiave: String) -> Image:
 	if not _immagini_oggetti.has(chiave):
-		var tex: Texture2D = _texture_oggetto(chiave)
-		_immagini_oggetti[chiave] = tex.get_image() if tex != null else null
+		_immagini_oggetti[chiave] = Image.load_from_file(ProjectSettings.globalize_path(
+				cartella.path_join(_tema_caricato).path_join("oggetti/%s.png" % chiave)))
 	return _immagini_oggetti[chiave]
 
 
@@ -1431,7 +1464,7 @@ func crea_cannocchiali() -> void:
 		var s: Array = spec.get("scostamento", [0, 0])
 		var sb: Array = spec.get("scostamento_bersaglio", [0, 0])
 		var c := Vector2i(int(l[0]) + int(s[0]), int(l[1]) + int(s[1]))
-		var q: Vector2i = cella_libera(c, soglie, "", regione_a(c.x, c.y))
+		var q: Vector2i = cella_libera(c, soglie, "", regione_a(c.x, c.y), 24, PackedByteArray(), true)
 		var verso := Vector2((float(b[0]) + float(sb[0]) + 0.5) * tile, (float(b[1]) + float(sb[1]) + 0.5) * tile)
 		var n: Area2D = preload("res://scripts/cannocchiale.gd").new()
 		n.call("setup", str(id), Vector2((q.x + 0.5) * tile, (q.y + 0.5) * tile), verso, vista)
@@ -1635,7 +1668,7 @@ func _mostra(n: Node, si: bool) -> void:
 ## cosi' un gruppo di NPC non sta in fila come una griglia.
 ## blocchi: le collisioni di un altro livello (default: quelle mostrate).
 func cella_libera(c: Vector2i, occupate: Dictionary = {}, chiave: String = "", regione: String = "",
-		raggio_max: int = 24, blocchi: PackedByteArray = PackedByteArray()) -> Vector2i:
+		raggio_max: int = 24, blocchi: PackedByteArray = PackedByteArray(), vista: bool = false) -> Vector2i:
 	var bl: PackedByteArray = _blocchi if blocchi.is_empty() else blocchi
 	var scelta := c
 	var punteggio: int = 0
@@ -1653,12 +1686,13 @@ func cella_libera(c: Vector2i, occupate: Dictionary = {}, chiave: String = "", r
 				var i: int = q.y * larghezza + q.x
 				if bl[i] > 0 or (idx >= 0 and _regioni[i] != idx) or _vicino_occupato(q, occupate):
 					continue
+				var h: int = hash(chiave + str(q)) if not chiave.is_empty() else 0
+				if (primo >= 0 and h >= punteggio) or (vista and not in_vista(q)):
+					continue
 				if chiave.is_empty():
 					return q
-				var h: int = hash(chiave + str(q))
-				if primo < 0 or h < punteggio:
-					scelta = q
-					punteggio = h
+				scelta = q
+				punteggio = h
 				if primo < 0:
 					primo = r
 	return scelta
@@ -1742,7 +1776,7 @@ func crea_npc() -> void:
 			var c: Vector2i = luogo_del_tag(rid, str(presenti[id]))
 			if c.x < 0:
 				continue
-			var q: Vector2i = cella_libera(c, occupate, str(id))
+			var q: Vector2i = cella_libera(c, occupate, str(id), "", 24, PackedByteArray(), true)
 			occupate[q] = true
 			var aspetto: String = str(gd.call("aspetto_npc", str(id)))      # US-8B60b: la Soglia ha il volto del suo Pathway
 			add_child(_npc(str(id), Vector2((q.x + 0.5) * tile, (q.y + 0.5) * tile), aspetto))

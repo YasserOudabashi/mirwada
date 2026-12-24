@@ -72,7 +72,6 @@ const PATH_CANNOCCHIALI := "res://data/world/cannocchiali.json"
 const PATH_BOSS_SPARSI := "res://data/world/boss_sparsi.json"
 const PATH_NEMICI_SPARSI := "res://data/world/nemici_sparsi.json"
 const PATH_LUCE := "res://data/world/luce.json"
-const PATH_ICONE := "res://data/ui/icone.json"
 const PATH_ROSTER := "res://data/npc/roster.json"
 const PATH_FACTIONS := "res://data/factions.json"
 const PATH_ANTAGONISTI := "res://data/lore/antagonisti.json"
@@ -145,7 +144,6 @@ var _cannocchiali: Dictionary = {}
 var _boss_sparsi: Dictionary = {}
 var _nemici_sparsi: Dictionary = {}
 var _luce: Dictionary = {}
-var _icone: Dictionary = {}
 var _icone_tex: Dictionary = {}
 var _roster: Dictionary = {}
 var _dialogues: Dictionary = {}
@@ -249,7 +247,6 @@ func load_all() -> void:
 	_load_single(PATH_BOSS_SPARSI, "boss", _boss_sparsi, TYPE_ARRAY)
 	_load_single(PATH_NEMICI_SPARSI, "zone", _nemici_sparsi, TYPE_ARRAY)
 	_load_single(PATH_LUCE, "momenti", _luce, TYPE_DICTIONARY)
-	_load_single(PATH_ICONE, "oggetti", _icone, TYPE_DICTIONARY)
 	_icone_tex.clear()
 	_load_single(PATH_ROSTER, "npcs", _roster, TYPE_ARRAY)
 	_load_single(PATH_FACTIONS, "factions", _factions, TYPE_ARRAY)
@@ -651,6 +648,11 @@ func equip_disegni() -> Dictionary:
 	return _dict_or_empty(_equip_slots.get("disegni"))
 
 
+## US-8C33: [arma, armatura] della coppia che usa i fogli personaggio_<animazione>.png di sempre.
+func equip_fogli_base() -> Array:
+	return _equip_slots.get("coi_fogli_base", [])
+
+
 func equip_slot_tipi() -> Array:
 	return _array_or_empty(_equip_slots.get("tipi"))
 
@@ -786,25 +788,10 @@ func get_mezzo(id: String) -> Dictionary:
 	return _mezzi.get(id, {}) if typeof(_mezzi.get(id)) == TYPE_DICTIONARY else {}
 
 
-## US-8B70: l'icona di un oggetto (data/ui/icone.json, disegni di tools/art/build_icone.py): la sua voce in
-## "oggetti", altrimenti quella della sua categoria; null se non c'e'.
-## US-8C17: un oggetto col disegno suo (assets/icone/oggetti/propri/<id>.png, elenco "propri") usa quello.
+## US-8C32: l'icona di un oggetto: il disegno col suo id (assets/icone/oggetti/propri/<id>.png, tools/art/build_griglia.py
+## --oggetti); nel mondo cupo la serie cupa. Il libro usa sempre la luminosa. null se l'oggetto non esiste.
 func icona_oggetto(item_id: String, tema: String = "luminoso") -> Texture2D:
-	if item_id in (_icone.get("propri", []) as Array):
-		var suo: String = "res://assets/icone/oggetti/propri/%s%s.png"
-		if tema != "luminoso" and FileAccess.file_exists(suo % [tema + "/", item_id]):
-			return _icona_png(suo % [tema + "/", item_id])
-		return _icona_png(suo % ["", item_id])
-	var ic: String = str((_icone.get("oggetti", {}) as Dictionary).get(item_id, ""))
-	if ic.is_empty():
-		ic = str((_icone.get("categorie", {}) as Dictionary).get(str(get_item(item_id).get("categoria", "")), ""))
-	if ic.is_empty():
-		return null
-	# US-8B70b: nel mondo cupo la serie cupa (assets/icone/oggetti/cupo/); il libro e' uguale nei due temi.
-	var cupa: String = "res://assets/icone/oggetti/%s/%s.png" % [tema, ic]
-	if tema != "luminoso" and FileAccess.file_exists(cupa):
-		return _icona_png(cupa)
-	return _icona_png("res://assets/icone/oggetti/%s.png" % ic)
+	return _icona_png("res://assets/icone/oggetti/propri/%s%s.png" % ["" if tema == "luminoso" else tema + "/", item_id])
 
 
 ## US-8B71: l'icona di uno status (assets/icone/stati/<id>.png, tools/art/build_stati.py); null se non c'e'.

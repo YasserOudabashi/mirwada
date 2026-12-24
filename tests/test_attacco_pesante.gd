@@ -37,7 +37,8 @@ func test_tenere_premuto_ferma_sul_frame_della_carica_e_carica() -> void:
 func test_piu_carica_piu_danno_e_area() -> void:
 	var p := _player()
 	var hb: Area2D = p.get_node("Hitbox")
-	var n := _numeri()
+	var n := _numeri().duplicate()
+	n["danno"] = float(n["danno"]) * float((_root().get_node("GameData").call("get_balance", "combattimento") as Dictionary)["per_arma"]["mani"]["danno_x"])   # US-8C33
 	p.call("inizia_pesante")
 	p.call("_su_evento_anim", "hitbox_on")
 	var danno_scarico: float = float(hb.get("_danno"))

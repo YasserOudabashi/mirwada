@@ -209,10 +209,9 @@ fasi. **Fase 16** (audio): 27 suoni CC0.
 
 **In corso — Fase 8c, arte nel nuovo stile a griglia** (`tools/art/griglia/`): tutte le figure, 367 edifici diversi, alberi,
 scene dei luoghi ed effetti sono nel gioco; tutti i 42 tipi di nemico si incontrano nel mondo e i 10 boss hanno mosse loro. Quello
-che Enel equipaggia si vede addosso. 1130 test.
+che Enel equipaggia si vede addosso, ogni oggetto ha la sua icona (359) e ogni Pathway la sua schivata. 1138 test.
 
-**Cosa manca** (tutto in `prd.json`, 49 story aperte; ordine in `006_PRD/prossimi-passi.md`): le icone di 329 oggetti, il libro
-rifatto, la musica, il Mondo vivo (fase 12), sette fusioni ancora stub, una partita intera giocata a mano, l'eseguibile per
+**Cosa manca** (tutto in `prd.json`; ordine in `006_PRD/prossimi-passi.md`): gli interni unici, il libro rifatto, la musica, il Mondo vivo (fase 12), sette fusioni ancora stub, una partita intera giocata a mano, l'eseguibile per
 Windows, la traduzione inglese.
 
 ## Setup
@@ -224,8 +223,8 @@ Richiede Godot 4.3 e Python 3 (strumenti di dati); numpy e Pillow per
 python tools/validate_data.py      # valida tutti i dati, esce 0 se ok
 godot --headless --path . --import # la prima volta e dopo aver cambiato le PNG
 bash tools/run_tests.sh            # suite headless + errori di script nascosti, esce 0 se ok
-python tools/art/build_personaggi.py  # Enel, nemico_base, pet a 64 px (sprite-forge)
-python tools/art/build_npc.py         # aspetti degli NPC
+python tools/art/build_griglia.py     # tutte le figure (stile a griglia), effetti (--effetti), icone (--oggetti)
+python tools/art/build_equip.py       # Enel con quello che ha addosso e le dieci schivate
 python tools/art/build_libro.py       # aspetto del libro (assets/ui/)
 python tools/art/esporta_mondo.py     # il mondo per il gioco (~1 ora; --solo-blocchi, --sottosuolo, --solo-dati)
 python tools/generate_pathways.py  # rigenera la spina dorsale dei 10 pathway

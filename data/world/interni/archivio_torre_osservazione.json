@@ -62,17 +62,7 @@
     }
   ],
   "oggetti": [
-    {
-      "x": 22,
-      "y": 7,
-      "item_id": "mappa_delle_costellazioni_perdute",
-      "quantita": 1
-    },
-    {
-      "x": 24,
-      "y": 2,
-      "item_id": "piuma_dei_venti",
-      "quantita": 1
-    }
+    {"x": 5, "y": 3, "item_id": "mappa_delle_costellazioni_perdute", "quantita": 1, "alto": 48},
+    {"x": 21, "y": 3, "item_id": "piuma_dei_venti", "quantita": 1, "alto": 82}
   ]
 }

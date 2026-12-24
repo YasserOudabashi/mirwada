@@ -6,7 +6,7 @@
     python tools/art/build_griglia.py --effetti             # effetti unici -> assets/vfx/
     python tools/art/build_griglia.py --mosse               # effetti delle mosse dei boss -> assets/vfx/mossa_*.png
     python tools/art/build_griglia.py --edifici             # edifici a griglia -> arte/prova/ (da giudicare)
-    python tools/art/build_griglia.py --oggetti             # icone degli oggetti a griglia -> arte/prova/
+    python tools/art/build_griglia.py --oggetti             # un'icona per ogni oggetto -> assets/icone/oggetti/propri/
     python tools/art/generate_all.py --only personaggio     # poi in assets/ (con il tell del nemico)
 
 Scrive arte/sprite/<categoria>[_<aspetto>]_<anim>.png (frame in colonne, direzioni in righe down, up, left, right)
@@ -15,6 +15,7 @@ le pose dalle chiavi della figura. Niente caso: stessi file, stessi PNG.
 """
 import argparse
 import importlib
+import glob
 import json
 import multiprocessing
 import os
@@ -285,31 +286,34 @@ def edifici():
 
 
 def oggetti():
-    """Le icone degli oggetti a griglia (griglia/oggetti.py), 32x32: nel gioco in assets/icone/oggetti/propri/ (e propri/cupo/,
-    coi colori della modalita' cupa) con l'elenco in data/ui/icone.json "propri"; per il sito in arte/prova/oggetto_<id>.png."""
+    """Le icone degli oggetti, 32x32, una per oggetto di data/items/ (US-8C32): le trenta disegnate a mano libera in griglia/oggetti.py,
+    le altre dalla loro scheda (griglia/icone_schede.py). Nel gioco assets/icone/oggetti/propri/<id>.png (e propri/cupo/ coi colori
+    della modalita' cupa); foglio di controllo in arte/revisione/icone_oggetti.png. Si ferma se due icone si confondono."""
     from edifici_mondo import cupo
+    from griglia.icone_schede import SCHEDE, disegna as da_scheda, doppioni
     from griglia.oggetti import OGGETTI, disegna
-    os.makedirs(PROVA, exist_ok=True)
     dest = os.path.join(ROOT, "assets", "icone", "oggetti", "propri")
     os.makedirs(os.path.join(dest, "cupo"), exist_ok=True)
-    path = os.path.join(ROOT, "data", "ui", "icone.json")
-    dati = json.load(open(path, encoding="utf-8"))
-    dati["propri"] = sorted(OGGETTI)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(dati, f, ensure_ascii=False, indent=1)
-        f.write("\n")
-    ims = []
-    for nome in OGGETTI:
-        im = disegna(nome)
-        im.save(os.path.join(PROVA, f"oggetto_{nome}.png"))
-        im.save(os.path.join(dest, nome + ".png"))
-        cupo(im).save(os.path.join(dest, "cupo", nome + ".png"))
-        ims.append(im)
-        print(f"  prova: oggetto_{nome}.png")
-    out = Image.new("RGBA", (len(ims) * 36, 36), (200, 208, 186, 255))
-    for i, im in enumerate(ims):
-        out.alpha_composite(im, (i * 36 + 2, 2))
-    out.resize((out.width * 4, out.height * 4), Image.NEAREST).save(os.path.join(REV, "griglia_oggetti.png"))
+    os.makedirs(PROVA, exist_ok=True)
+    rarita = {o["id"]: o.get("rarita", "comune") for f in sorted(glob.glob(os.path.join(ROOT, "data", "items", "*.json"))) for o in json.load(open(f, encoding="utf-8")).get("items", [])}
+    ims = {}
+    for oid in rarita:
+        if oid not in OGGETTI and oid not in SCHEDE:
+            raise SystemExit(f"{oid}: manca la scheda in griglia/icone_schede.py")
+        ims[oid] = disegna(oid) if oid in OGGETTI else da_scheda(oid, rarita[oid])
+    uguali = doppioni(ims)
+    if uguali:
+        raise SystemExit(f"icone che si confondono: {uguali}")
+    for oid, im in ims.items():
+        im.save(os.path.join(dest, oid + ".png"))
+        cupo(im).save(os.path.join(dest, "cupo", oid + ".png"))
+        if oid in OGGETTI:
+            im.save(os.path.join(PROVA, f"oggetto_{oid}.png"))
+    print(f"  {len(ims)} icone, nessuna uguale a un'altra")
+    out = Image.new("RGBA", (24 * 36, (len(ims) + 23) // 24 * 36), (226, 206, 166, 255))
+    for i, im in enumerate(ims.values()):
+        out.alpha_composite(im, (i % 24 * 36 + 2, i // 24 * 36 + 2))
+    out.resize((out.width * 2, out.height * 2), Image.NEAREST).save(os.path.join(REV, "icone_oggetti.png"), optimize=True)
 
 
 def main():
@@ -318,7 +322,7 @@ def main():
     ap.add_argument("--effetti", action="store_true", help="solo gli effetti (griglia/effetti.py)")
     ap.add_argument("--mosse", nargs="*", help="gli effetti delle mosse dei boss (griglia/effetti_boss.py), tutti o i nomi dati")
     ap.add_argument("--edifici", action="store_true", help="solo gli edifici (griglia/edifici.py) -> arte/prova/")
-    ap.add_argument("--oggetti", action="store_true", help="solo le icone (griglia/oggetti.py) -> arte/prova/")
+    ap.add_argument("--oggetti", action="store_true", help="solo le icone degli oggetti -> assets/icone/oggetti/propri/")
     a = ap.parse_args()
     if a.effetti:
         effetti()

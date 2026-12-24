@@ -245,9 +245,9 @@ func test_modifica_primitiva_altera_il_parametro_prima_dell_handler() -> void:
 	for e in (senza["effects"] as Array):
 		if str((e as Dictionary).get("tipo")) == "decay":
 			r_senza = float((e as Dictionary).get("raggio", 0.0))
-	assert_almost_eq(r_senza, 7.0, "senza sinergia: raggio base del decay (tg_crepuscolo)")
+	assert_almost_eq(r_senza, 7.0 * 32, "senza sinergia: raggio base del decay (tg_crepuscolo), 7 caselle")
 
-	# sinergia_marea_crepuscolare: modifica_primitiva decay.raggio +20
+	# sinergia_marea_crepuscolare: modifica_primitiva decay.raggio +2 caselle
 	_se().call("imposta_override_tag", {"crescita": 1, "bestia": 1})
 	_se().call("rivaluta")
 	var con: Dictionary = ae.call("execute_stored", "tg_crepuscolo", _p)
@@ -255,7 +255,7 @@ func test_modifica_primitiva_altera_il_parametro_prima_dell_handler() -> void:
 	for e in (con["effects"] as Array):
 		if str((e as Dictionary).get("tipo")) == "decay":
 			r_con = float((e as Dictionary).get("raggio", 0.0))
-	assert_almost_eq(r_con, 27.0, "con la sinergia: raggio 7 + 20 = 27")
+	assert_almost_eq(r_con, 9.0 * 32, "con la sinergia: 7 + 2 = 9 caselle")
 
 	_se().call("imposta_override_tag", {})
 	_se().call("rivaluta")

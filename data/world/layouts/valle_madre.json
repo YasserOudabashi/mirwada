@@ -156,66 +156,16 @@
     }
   ],
   "oggetti": [
-    {
-      "x": 5,
-      "y": 5,
-      "item_id": "goccia_di_linfa",
-      "quantita": 1
-    },
-    {
-      "x": 23,
-      "y": 7,
-      "item_id": "seme_dormiente",
-      "quantita": 1
-    },
-    {
-      "x": 44,
-      "y": 8,
-      "item_id": "terriccio_di_prima_luna",
-      "quantita": 1
-    },
-    {
-      "x": 12,
-      "y": 33,
-      "item_id": "corteccia_febbrifuga",
-      "quantita": 1
-    },
-    {
-      "x": 30,
-      "y": 30,
-      "item_id": "fiore_di_camomilla_selvatica",
-      "quantita": 1
-    },
-    {
-      "x": 48,
-      "y": 33,
-      "item_id": "radice_amara",
-      "quantita": 1
-    },
-    {
-      "x": 17,
-      "y": 13,
-      "item_id": "acqua_di_fonte_benedetta",
-      "quantita": 1
-    },
-    {
-      "x": 7,
-      "y": 8,
-      "item_id": "radice_di_valeriana",
-      "quantita": 1
-    },
-    {
-      "x": 16,
-      "y": 5,
-      "item_id": "rugiada_notturna",
-      "quantita": 1
-    },
-    {
-      "x": 47,
-      "y": 10,
-      "item_id": "fiore_di_luna",
-      "quantita": 1
-    }
+    {"x": 5, "y": 5, "item_id": "goccia_di_linfa", "quantita": 1, "luogo": "villaggio_sugli_alberi", "accanto": "totem"},
+    {"x": 23, "y": 7, "item_id": "seme_dormiente", "quantita": 1, "luogo": "radice_del_mondo", "accanto": "sedia_vuota"},
+    {"x": 44, "y": 8, "item_id": "terriccio_di_prima_luna", "quantita": 1},
+    {"x": 12, "y": 33, "item_id": "corteccia_febbrifuga", "quantita": 1, "luogo": "villaggio_sugli_alberi", "accanto": "tavolata"},
+    {"x": 30, "y": 30, "item_id": "fiore_di_camomilla_selvatica", "quantita": 1},
+    {"x": 48, "y": 33, "item_id": "radice_amara", "quantita": 1, "luogo": "radice_del_mondo", "accanto": "totem"},
+    {"x": 17, "y": 13, "item_id": "acqua_di_fonte_benedetta", "quantita": 1, "luogo": "villaggio_sugli_alberi", "accanto": "pozzo"},
+    {"x": 7, "y": 8, "item_id": "radice_di_valeriana", "quantita": 1, "luogo": "villaggio_sugli_alberi", "accanto": "orto_vivo"},
+    {"x": 16, "y": 5, "item_id": "rugiada_notturna", "quantita": 1, "luogo": "galleria_di_alberi", "accanto": "panchina"},
+    {"x": 47, "y": 10, "item_id": "fiore_di_luna", "quantita": 1}
   ],
   "drop": {
     "0": [

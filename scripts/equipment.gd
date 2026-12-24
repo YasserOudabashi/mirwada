@@ -151,19 +151,26 @@ func equipaggiato(mount: String) -> Dictionary:
 	return _def(str(_slot[mount].get("item_id", "")))
 
 
-## US-8C08: i fogli di Enel con addosso arma e armatura montate ("veste_<arma>_<armatura>"), "" se non cambia niente. I
-## disegni sono dati: il "disegno" dell'item, il primo di equip_slots.json "disegni" per uno slot vuoto.
-func aspetto() -> String:
+## US-8C08: come si vede quello che e' montato in uno slot: il "disegno" dell'oggetto, o il primo di equip_slots.json
+## "disegni" se lo slot e' vuoto ("mani", "cappotto").
+func disegno(mount: String) -> String:
 	var gd: Node = get_node_or_null("/root/GameData")
-	var disegni: Dictionary = gd.call("equip_disegni") if gd != null else {}
-	var pezzi: Array = []
-	var cambiato: bool = false
-	for m in ["arma", "armatura"]:
-		var tutti: Array = disegni.get(m, [""])
-		var d: String = str(equipaggiato(m).get("disegno", tutti[0]))
-		cambiato = cambiato or d != str(tutti[0])
-		pezzi.append(d)
-	return "veste_%s_%s" % pezzi if cambiato else ""
+	var tutti: Array = (gd.call("equip_disegni") as Dictionary).get(mount, [""]) if gd != null else [""]
+	return str(equipaggiato(mount).get("disegno", tutti[0]))
+
+
+## I fogli di Enel con addosso arma e armatura montate: "veste_<arma>_<armatura>", o "" per la coppia che usa i fogli di
+## base (equip_slots.json "coi_fogli_base").
+func aspetto() -> String:
+	var pezzi: Array = [disegno("arma"), disegno("armatura")]
+	var gd: Node = get_node_or_null("/root/GameData")
+	return "" if gd == null or pezzi == gd.call("equip_fogli_base") else "veste_%s_%s" % pezzi
+
+
+## US-8C33: ciondolo e anelli montati, da mettere sopra la figura (personaggio_addosso_<disegno>_<animazione>.png).
+func accessori_visibili() -> Array:
+	return ["accessorio_1", "accessorio_2"].map(func(m: String) -> String: return str(equipaggiato(m).get("disegno", ""))).filter(
+		func(d: String) -> bool: return not d.is_empty())
 
 
 func slot_pieni() -> Dictionary:

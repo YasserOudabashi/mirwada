@@ -22,7 +22,8 @@ func test_ogni_interno_ha_la_sua_immagine_nelle_due_modalita() -> void:
 			var path: String = "res://assets/interni/%s/%s.png" % [tema, iid]
 			assert_true(FileAccess.file_exists(path), "%s esiste" % path)
 			var img := Image.load_from_file(ProjectSettings.globalize_path(path))
-			assert_eq(img.get_size(), Vector2i(str(mappa[0]).length(), mappa.size()) * 32, "%s grande quanto la mappa" % path)
+			var lato := Vector2i(str(mappa[0]).length(), mappa.size())
+			assert_true(img.get_size() in [lato * 32, lato * 64], "%s grande quanto la mappa" % path)
 
 
 func test_l_interno_mostra_l_immagine_e_tiene_le_collisioni() -> void:

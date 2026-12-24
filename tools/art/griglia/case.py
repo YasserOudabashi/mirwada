@@ -1076,5 +1076,72 @@ def doran():
     return d.fine()
 
 
+def giocatore():
+    """La casa di Enel, l'impiegato della dogana: la facciata e' una pagina del suo registro, assi chiare con le righe azzurre e il
+    margine rosso; il tetto verde a capanna con la penna d'oca come banderuola. Alla finestra accesa lo scrittoio col libro bianco
+    aperto e la lampada; accanto alla porta la cassa senza mittente, aperta, con la paglia fuori e il coperchio con l'etichetta vuota."""
+    d = Casa(3, 2, muro=132, sopra=50, seme=315)
+    b, cima = d.terra_y, 70
+    ay = d.tetto_capanna(d.tegole_m, K["verde"], Rampa("navy", "teal_d", "green_d"), cima)
+    tim = d.timpano(cima - 1)
+    righe = d.Y % 11
+    d.posa(tim, d._tre(Rampa("tan", "cream", "white"), tim & (righe == 10), righe == 0), "muro", uniti=("tetto_t",))
+    d.posa(tim & (righe == 9), d._tre(K["azzurro"], tim, ~tim), "muro", separa=False)              # le righe del quaderno
+    for q in (d.x0 - 8, d.x1 + 8):                     # la tavola di gronda davanti al muro
+        segmento(d.t, (d.cx, d.gronda_y - cima), (q, d.gronda_y + 8 * cima // 96), 2.8, 2.8, K["legno"], "gronda", uniti=("gronda",))
+    d.ombra(tim & d.poli((d.x0, d.gronda_y + 12), (d.cx, d.gronda_y - cima + 14), (d.x1, d.gronda_y + 12), (d.x1, d.gronda_y - 2), (d.cx, d.gronda_y - cima), (d.x0, d.gronda_y - 2)))
+    d.rett(d.x0 + 18, d.gronda_y - 4, 2, b - d.gronda_y + 4, colore("red"), "margine", separa=False)       # il margine rosso
+    d.muro(d.qua(d.x0, b - 16, 192, 17), K["pietra"], "zoccolo", bw=20, bh=8, uniti=("muro",))
+    for x in (d.x0, d.x1 - 6):
+        d.rett(x, d.gronda_y + 2, 6, b - d.gronda_y - 18, K["legno"].toni[1], f"canto{x}", separa=True)
+    # la soffitta: una finestra tonda, coi registri vecchi accatastati dietro il vetro
+    y = d.gronda_y - 18
+    d.posa(d.ell(d.cx, y, 15, 15), d._tre(K["verde"], d.X > d.cx + 8, d.X < d.cx - 6), "occhio")
+    d.posa(d.ell(d.cx, y, 11, 11), d._tre(K["vetro"], d.Y < y - 6, (d.X - d.cx + d.Y - y) % 17 < 3), "occhio", separa=False)
+    for i, r in enumerate(("rosso", "blu", "legno_c")):
+        d.posa(d.qua(d.cx - 7 + i, y + 7 - i * 4, 13 - i * 2, 4) & d.ell(d.cx, y, 11, 11), d._tre(K[r], d.X % 7 == 0, d.X % 7 < 3), "occhio", separa=False)
+    d.posa(d.ell(d.cx, y, 11, 11) & (d.X == d.cx), d._tre(K["verde"], tim, ~tim), "occhio", separa=False)
+    # piano di sopra: due finestre, spente (abita solo)
+    for x in (d.x0 + 40, d.x1 - 60):
+        d.fin(x, d.gronda_y + 14, 20, 26, telaio=K["verde"], ante=K["verde"])
+    # la finestra dello scrittoio, larga e accesa
+    x, y, w, h = d.x0 + 26, b - 62, 40, 34
+    d.fin(x, y, w, h, luce=1, telaio=K["legno"], croce=False, nome="studio")
+    d.rett(x, y + h - 9, w, 9, colore("brown_d"), "studio", separa=False)                          # il piano dello scrittoio
+    d.rett(x, y + h - 9, w, 1, colore("brown"), "studio", separa=False)
+    L.pezza(d.t, [(x + 10, y + h - 16), (x + 19, y + h - 13), (x + 19, y + h - 6), (x + 9, y + h - 8)], K["bianco"], "libro")
+    L.pezza(d.t, [(x + 19, y + h - 13), (x + 28, y + h - 16), (x + 29, y + h - 8), (x + 19, y + h - 6)], K["bianco"], "libro", uniti=("libro",))
+    for i in range(2):
+        d.rett(x + 12, y + h - 13 + i * 3, 5, 1, colore("slate"), "libro", separa=False)
+    segmento(d.t, (x + 28, y + h - 10), (x + 34, y + h - 26), 0.9, 2.2, K["bianco"], "penna")       # la penna, che scrive da sola
+    segmento(d.t, (x + 5, y + h - 9), (x + 5, y + h - 14), 2.6, 1.6, K["ottone"], "lampada")
+    d.posa(d.ell(x + 5, y + h - 19, 4, 5), d._tre(K["luce"], d.X > x + 7, d.Y < y + h - 19), "lampada_v")
+    # la porta, con la cassetta delle lettere e il numero di registro
+    px = d.cx + 2                                      # la soglia e' la casella di mezzo
+    d.uscio(px, 34, 58, r=K["blu"], arco=True, cornice=K["legno_c"])
+    d.rett(px - 7, b - 27, 14, 4, K["ottone"].toni[1], "buca", separa=True)
+    d.rett(px - 5, b - 26, 10, 1, colore("brown_dd"), "buca", separa=False)
+    d.rett(px - 9, b - 76, 18, 9, K["ottone"].toni[1], "targa", separa=True)
+    for i in range(3):
+        d.rett(px - 6 + i * 5, b - 73, 2, 4, colore("brown_d"), "targa", separa=False)
+    d.lanterna(px + 30, b - 62, 0.95, catena=5, nome="lume")
+    # la cassa senza mittente
+    cx, w = d.x1 - 52, 34
+    d.cassa(cx, b + 4, w, 21, nome="cassa_m")
+    d.posa(d.qua(cx + 3, b - 18, w - 6, 4), d._tre(K["nero"], tim, ~tim), "cassa_m", separa=False)
+    for i in range(9):                                 # la paglia dell'imballo
+        q = cx + 3 + i * 3.4
+        segmento(d.t, (q, b - 15), (q + (i * 7 % 5 - 2) * 1.6, b - 22 - i * 5 % 4), 0.9, 0.7, K["ottone"], "paglia", uniti=("paglia",))
+    L.pezza(d.t, [(cx + w + 1, b + 4), (cx + w + 5, b + 4), (cx + w + 13, b - 24), (cx + w + 9, b - 25)], K["legno_c"], "coperchio")
+    L.pezza(d.t, [(cx + 10, b - 11), (cx + 24, b - 11), (cx + 24, b - 3), (cx + 10, b - 3)], K["bianco"], "etichetta")
+    # la banderuola: una penna d'oca
+    segmento(d.t, (d.cx, ay - 2), (d.cx, ay - 40), 1.6, 1.1, K["ferro"], "asta")
+    L.punto(d.t, d.cx, ay - 3, 3.4, K["ferro"], "asta", uniti=("asta",))
+    segmento(d.t, (d.cx - 19, ay - 34), (d.cx + 6, ay - 37), 0.9, 1.2, K["ottone"], "banderuola")
+    segmento(d.t, (d.cx + 5, ay - 37), (d.cx + 24, ay - 43), 4.4, 1.4, K["bianco"], "piuma")
+    d.camino(d.x1 - 44, d.gronda_y - 34, 18, 34, r=K["mattone"], sbuffi=3)
+    return d.fine()
+
+
 CASE = {n: f for n, f in (("mirco", mirco), ("sidon", sidon), ("vesna", vesna), ("aldo", aldo), ("ottavia", ottavia), ("bruno", bruno), ("lena", lena), ("doran", doran),
-                          ("rosalba", rosalba), ("bram", bram), ("fenwick", fenwick), ("greta", greta), ("orsolya", orsolya), ("dario", dario))}
+                          ("rosalba", rosalba), ("bram", bram), ("fenwick", fenwick), ("greta", greta), ("orsolya", orsolya), ("dario", dario), ("giocatore", giocatore))}

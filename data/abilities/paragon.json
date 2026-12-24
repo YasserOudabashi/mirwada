@@ -117,9 +117,13 @@
       "primitive": [
         {
           "tipo": "light_purify",
-          "raggio": 4,
+          "raggio": 3,
           "potenza": 2,
-          "riduce_sequenza": false
+          "riduce_sequenza": false,
+          "danno": 10,
+          "danno_per_effetto": 14,
+          "stagger": 20,
+          "tag_danno": "spirito"
         }
       ],
       "tag_sinergia": [
@@ -127,7 +131,7 @@
         "purificazione",
         "area"
       ],
-      "note": "Disinnesca trappole antiche: gli effetti d'area ostili nel raggio spariscono."
+      "note": "Il male che hai addosso e' un congegno: lo smonti, e i pezzi scoppiano addosso a chi ti sta vicino (US-8C34)."
     },
     {
       "schema_version": 1,

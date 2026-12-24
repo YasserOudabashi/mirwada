@@ -12,6 +12,7 @@ Gli schema in data/schema/ restano la documentazione formale del formato.
 """
 
 import glob
+import hashlib
 import json
 import os
 import re
@@ -179,6 +180,14 @@ def valida_arredi(doc, rel, vocab, calpestabili):
             err(f"{rel}: arredi[{i}] x/y devono essere interi")
             continue
         aw, ah = vocab[aid]["misura"]
+        if vocab[aid].get("parete"):                         # US-8C36: si appende al muro, col pavimento subito sotto
+            for cx in range(x, x + aw):
+                if not (0 <= cx < w and 0 <= y < h - 1) or mappa[y][cx] != "#" or mappa[y + 1][cx] == "#":
+                    err(f"{rel}: arredi[{i}] '{aid}' vuole una parete col pavimento davanti in ({cx},{y})")
+                elif (cx, y) in occupate:
+                    err(f"{rel}: arredi[{i}] '{aid}' si sovrappone a '{occupate[(cx, y)]}' in ({cx},{y})")
+                occupate[(cx, y)] = aid
+            continue
         for cy in range(y, y + ah):
             for cx in range(x, x + aw):
                 if not (0 <= cx < w and 0 <= cy < h) or mappa[cy][cx] not in calpestabili:
@@ -216,6 +225,13 @@ def valida_arredi(doc, rel, vocab, calpestabili):
                     and mappa[ny][nx] in calpestabili):
                 visto.add((nx, ny))
                 coda.append((nx, ny))
+    # US-8C35: un oggetto non e' buttato in mezzo al pavimento: sta sopra (o appeso sopra) il mobile alla sua casella nord
+    # ("alto" = quanto in alto, in unita'), oppure i dati dicono perche' e' per terra ("a_terra")
+    for i, o in enumerate(doc.get("oggetti", [])):
+        su = occupate.get((o.get("x"), o.get("y", 0) - 1))
+        if not o.get("a_terra") and not (isinstance(o.get("alto"), int) and o["alto"] > 0 and su and vocab[su].get("blocca", True)):
+            err(f"{rel}: oggetti[{i}] '{o.get('item_id')}' e' in mezzo al pavimento: mettilo sotto un mobile con 'alto' "
+                f"(quanto sta in alto) o scrivi in 'a_terra' perche' sta per terra")
     for c in sorted(da_raggiungere - visto - bloccate):
         err(f"{rel}: dallo spawn non si arriva a {c}: gli arredi chiudono il passaggio")
     for x, y in forzieri:
@@ -614,6 +630,9 @@ def main():
                     err(f"{rel} [{aid}]: name_i18n senza prefisso 'ability.fusion.'")
                 for p in ab.get("primitive", []):
                     tipo = p.get("tipo")
+                    for _k in ("raggio", "gittata", "distanza"):      # in caselle: sopra 60 sono pixel (999 = ovunque)
+                        if isinstance(p.get(_k), (int, float)) and 60 < p[_k] != 999:
+                            err(f"{rel} [{aid}]: {tipo}.{_k} {p[_k]} sembra in pixel: le distanze delle abilita' sono in caselle")
                     if tipo in deferred_primitives:
                         err(f"{rel} [{aid}]: primitiva '{tipo}' e' DIFFERITA")
                     elif tipo not in primitives:
@@ -774,6 +793,9 @@ def main():
                     err(f"{rel} [{aid}]: sequence_id '{ab.get('sequence_id')}' inesistente")
                 for p in ab.get("primitive", []):
                     tipo = p.get("tipo")
+                    for _k in ("raggio", "gittata", "distanza"):      # in caselle: sopra 60 sono pixel (999 = ovunque)
+                        if isinstance(p.get(_k), (int, float)) and 60 < p[_k] != 999:
+                            err(f"{rel} [{aid}]: {tipo}.{_k} {p[_k]} sembra in pixel: le distanze delle abilita' sono in caselle")
                     if tipo in deferred_primitives:
                         err(f"{rel} [{aid}]: primitiva '{tipo}' e' DIFFERITA (nessun Pathway attivo "
                             f"la richiede). Non implementarla: e' codice che nessuno usa.")
@@ -1297,7 +1319,7 @@ def main():
     # regione; una regione SENZA file qui resta piatta come oggi (fallback
     # esplicito in codice) -> solo un warning, non un errore, finche' US-807
     # non disegna le altre 4.
-    LEGENDA_LAYOUT = set(".,=#ot~+")
+    LEGENDA_LAYOUT = set(".,=#ot~+^")      # ^ = il salto di un soppalco (US-8C36)
     CALPESTABILI_LAYOUT = set(".,=+")
     region_tags_by_id = {}
     if regions_doc is not None:
@@ -1342,6 +1364,27 @@ def main():
         for nome in [c[0] for c in v.get("cose", [])] + list(v.get("sparsi", {}).get("quanti", {})):
             if _mondo_doc is not None and f"scena_{nome}" not in _mondo_doc.get("sprite", {}):
                 err(f"data/world/scene.json: il disegno '{nome}' non c'e': tools/art/griglia/scena.py, poi tools/art/edifici_mondo.py")
+    # US-8C35: un oggetto a terra sta accanto a una cosa della scena del suo luogo (mondo.gd accanto); solo quelli dietro un
+    # varco (stanno nell'interno) tengono le coordinate del layout
+    _reg_doc = load_json(os.path.join(DATA, "world", "regions.json")) or {}
+    _varchi = {r.get("id"): [(g.get("varco") or {}).get("zona") for g in r.get("gating", [])] for r in _reg_doc.get("regions", [])}
+    _scena_a = {}
+    for o in (_mondo_doc or {}).get("oggetti", []):
+        if o[0].startswith("scena_"):
+            _scena_a.setdefault(o[0][6:].removesuffix("_b"), []).append((o[1], o[2]))
+    for f in sorted(glob.glob(os.path.join(DATA, "world", "layouts", "*.json"))) + [os.path.join(DATA, "world", "campagna.json")]:
+        _l = load_json(f) or {}
+        _zone = [z for n, z in _l.get("zone", {}).items() if n in _varchi.get(_l.get("region_id"), [])]
+        for i, o in enumerate(_l.get("oggetti", [])):
+            ctx = f"{os.path.relpath(f, ROOT)}: oggetti[{i}] '{o.get('item_id')}'"
+            if any(z[0] <= o.get("x", 0) < z[0] + z[2] and z[1] <= o.get("y", 0) < z[1] + z[3] for z in _zone):
+                continue
+            if "accanto" not in o or "luogo" not in o:
+                err(f"{ctx}: manca 'luogo' o 'accanto' (la cosa di data/world/scene.json che spiega perche' sta li')")
+            elif _mondo_doc is not None:
+                l = _mondo_doc.get("villaggi", {}).get(o["luogo"], _mondo_doc.get("luoghi", {}).get(o["luogo"]))
+                if l is None or not any(abs(x - l[0]) <= 30 and abs(y - l[1]) <= 30 for x, y in _scena_a.get(o["accanto"], [])):
+                    err(f"{ctx}: a '{o['luogo']}' non c'e' nessun disegno '{o['accanto']}' (data/world/scene.json)")
     interni_npc_refs = []   # [(rel, iid, npc_id)] - risolti dopo il roster NPC, sotto
     interni_basi = set()    # gli interni con le stanze della base (US-8B20)
     if os.path.isdir(interni_dir):
@@ -1509,30 +1552,19 @@ def main():
         if "barca" not in mondo_doc.get("sprite", {}):
             err("data/world/mezzi.json: manca il disegno della barca (python tools/art/esporta_mondo.py --barca)")
 
-    # US-8B70: ogni oggetto ha un'icona del vocabolario chiuso, e ogni icona usata ha il suo disegno
-    _ic = load_json(os.path.join(DATA, "ui", "icone.json")) or {}
-    _forme = _ic.get("forme", {})
-    _rif = [("categorie", k, v) for k, v in _ic.get("categorie", {}).items()] + \
-        [("oggetti", k, v) for k, v in _ic.get("oggetti", {}).items()]
-    for _sez, _k, _v in _rif:
-        _f, _, _t = str(_v).partition("_")
-        if _f not in _forme or (_t not in _forme[_f] if _forme[_f] else _t):
-            err(f"data/ui/icone.json {_sez}.{_k}: '{_v}' non e' <forma>_<tinta> del vocabolario 'forme'")
-        else:
-            for _cart in ("", "cupo/"):           # US-8B70b: anche la serie della modalita' cupa
-                if not os.path.isfile(os.path.join(ROOT, "assets", "icone", "oggetti", f"{_cart}{_v}.png")):
-                    err(f"data/ui/icone.json {_sez}.{_k}: manca assets/icone/oggetti/{_cart}{_v}.png "
-                        f"(python tools/art/build_icone.py)")
-        if _sez == "oggetti" and _k not in _items_tutti:
-            err(f"data/ui/icone.json oggetti.{_k}: non e' un oggetto di data/items/")
-    for _iid in _ic.get("propri", []):                # US-8C17: gli oggetti col disegno loro
-        if _iid not in _items_tutti:
-            err(f"data/ui/icone.json propri: '{_iid}' non e' un oggetto di data/items/")
+    # US-8C32: ogni oggetto ha il suo disegno, nelle due modalita', e nessuno e' uguale a un altro
+    _impronte = {}
+    for _iid in sorted(_items_tutti):
         for _cart in ("", "cupo/"):
-            if not os.path.isfile(os.path.join(ROOT, "assets", "icone", "oggetti", "propri", f"{_cart}{_iid}.png")):
-                err(f"data/ui/icone.json propri: manca assets/icone/oggetti/propri/{_cart}{_iid}.png (python tools/art/build_griglia.py --oggetti)")
-    for _iid in sorted(set(_items_tutti) - set(_ic.get("oggetti", {}))):
-        err(f"data/ui/icone.json: l'oggetto '{_iid}' non ha l'icona (python tools/art/build_icone.py)")
+            _png = os.path.join(ROOT, "assets", "icone", "oggetti", "propri", f"{_cart}{_iid}.png")
+            if not os.path.isfile(_png):
+                err(f"data/items: l'oggetto '{_iid}' non ha l'icona assets/icone/oggetti/propri/{_cart}{_iid}.png "
+                    f"(scheda in tools/art/griglia/icone_schede.py, poi python tools/art/build_griglia.py --oggetti)")
+                continue
+            with open(_png, "rb") as _fh:
+                _altro = _impronte.setdefault((_cart, hashlib.sha256(_fh.read()).hexdigest()), _iid)
+            if _altro != _iid:
+                err(f"assets/icone/oggetti/propri/{_cart}: '{_iid}' e '{_altro}' hanno lo stesso disegno")
 
     layouts_dir = os.path.join(DATA, "world", "layouts")
     layout_region_ids = set()
@@ -1842,9 +1874,24 @@ def main():
     es_doc = load_json(os.path.join(DATA, "schema", "equip_slots.json"))
     equip_tipi = set((es_doc or {}).get("tipi", []))
     dis = (es_doc or {}).get("disegni", {})
+    if (es_doc or {}).get("coi_fogli_base") not in [[a, b] for a in dis.get("arma", []) for b in dis.get("armatura", [])]:
+        err("data/schema/equip_slots.json: 'coi_fogli_base' deve essere [arma, armatura] dei 'disegni'")
+    # US-8C18: la schivata di ogni Pathway
+    _stili = ((balance.get("combattimento") or {}).get("schivata") or {}).get("per_pathway", {})
+    for _pid, _st in _stili.items():
+        if not os.path.isfile(os.path.join(DATA, "pathways", f"{_pid}.json")):
+            err(f"data/balance.json combattimento.schivata.per_pathway: '{_pid}' non e' un Pathway attivo")
+        for a in dis.get("arma", []):
+            for b in dis.get("armatura", []):
+                _f = f"personaggio_dash_{_st}.png" if [a, b] == es_doc.get("coi_fogli_base") else f"personaggio_veste_{a}_{b}_dash_{_st}.png"
+                if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", _f)):
+                    err(f"data/balance.json combattimento.schivata.per_pathway.{_pid}: manca assets/placeholder/{_f} (python tools/art/build_equip.py)")
+    for c in dis.get("accessorio", []):
+        if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_addosso_{c}_idle.png")):
+            err(f"data/schema/equip_slots.json: mancano i fogli dell'accessorio '{c}': python tools/art/build_equip.py")
     for a in dis.get("arma", []):
         for b in dis.get("armatura", []):
-            if (a, b) != (dis["arma"][0], dis["armatura"][0]) and not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_{a}_{b}_idle.png")):
+            if [a, b] != es_doc.get("coi_fogli_base") and not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_{a}_{b}_idle.png")):
                 err(f"data/schema/equip_slots.json: mancano i fogli di '{a}' + '{b}': python tools/art/build_equip.py")
     sig_doc = load_json(os.path.join(DATA, "schema", "sigillato_effect_types.json"))
     sigillato_tick_tipi = set((sig_doc or {}).get("tick", []))
@@ -1895,8 +1942,9 @@ def main():
                         err(f"{rel} [{iid}]: slot '{it.get('slot')}' non in equip_slots.tipi "
                             f"({sorted(equip_tipi)})")
                     disegni = (es_doc or {}).get("disegni", {}).get(it.get("slot"))      # US-8C08: arma e armatura si vedono addosso
-                    if disegni is not None and it.get("disegno") not in disegni[1:]:
-                        err(f"{rel} [{iid}]: disegno '{it.get('disegno')}' non in equip_slots.disegni ({disegni[1:]})")
+                    ammessi = disegni if it.get("slot") == "accessorio" else (disegni or [])[1:]      # il primo di arma e armatura = niente
+                    if disegni is not None and it.get("disegno") not in ammessi:
+                        err(f"{rel} [{iid}]: disegno '{it.get('disegno')}' non in equip_slots.disegni ({ammessi})")
                     for k, v in (it.get("stat_modifiers") or {}).items():
                         if k not in known_item_stats:
                             err(f"{rel} [{iid}]: stat_modifiers ha una stat ignota '{k}'")
@@ -2020,6 +2068,9 @@ def main():
                 err(f"{_ns_rel}: zona '{z.get('zona')}' non e' in {k}")
             if not 0 < z.get("probabilita", 0) <= 1:
                 err(f"{_ns_rel} [{z.get('zona')}]: probabilita deve essere in (0, 1]")
+    for k, v in (("soli.probabilita", (_ns.get("soli") or {}).get("probabilita", 0)), *((f"quiete.{q}", (_ns.get("quiete") or {}).get(q, 0)) for q in ("quota", "quota_sotto"))):
+        if not isinstance(v, (int, float)) or not 0 <= v < 1:
+            err(f"{_ns_rel}: {k} deve essere in [0, 1)")
     for g, ctx in _gruppi:
         if ctx.startswith("luogo") and _md and g.get("luogo") not in _posti:
             err(f"{_ns_rel}: {ctx} non e' in assets/world/mondo.json")
@@ -3349,7 +3400,9 @@ def main():
         for _aid, _e in vfx.get("abilita_vfx", {}).items():
             if _aid.startswith("_"):
                 continue
-            if _aid != "attacco_pesante" and _aid not in _abil:
+            _dis_arma = (load_json(os.path.join(DATA, "schema", "equip_slots.json")) or {}).get("disegni", {}).get("arma", [])
+            _colpi = {"attacco_pesante"} | {f"attacco_{k}_{a}" for k in ("leggero", "pesante") for a in _dis_arma}      # US-8C33
+            if _aid not in _colpi and _aid not in _abil:
                 err(f"data/vfx.json [abilita_vfx.{_aid}]: non e' un'abilita' di data/abilities/")
             if "sprite" in _e and _e.get("dove") not in ("corpo", "davanti", "verso", "nemico"):
                 err(f"data/vfx.json [abilita_vfx.{_aid}]: dove dev'essere corpo, davanti, verso o nemico")

@@ -150,60 +150,15 @@
     }
   ],
   "oggetti": [
-    {
-      "x": 8,
-      "y": 8,
-      "item_id": "filo_di_lana_rossa",
-      "quantita": 1
-    },
-    {
-      "x": 28,
-      "y": 18,
-      "item_id": "gesso_consacrato",
-      "quantita": 1
-    },
-    {
-      "x": 12,
-      "y": 32,
-      "item_id": "polvere_di_sale_nero",
-      "quantita": 1
-    },
-    {
-      "x": 25,
-      "y": 35,
-      "item_id": "cera_di_candela_rituale",
-      "quantita": 1
-    },
-    {
-      "x": 48,
-      "y": 6,
-      "item_id": "inchiostro_luminescente",
-      "quantita": 1
-    },
-    {
-      "x": 58,
-      "y": 12,
-      "item_id": "punta_d_argento",
-      "quantita": 1
-    },
-    {
-      "x": 56,
-      "y": 6,
-      "item_id": "grimaldello_cantante",
-      "quantita": 1
-    },
-    {
-      "x": 44,
-      "y": 25,
-      "item_id": "guanto_del_borseggiatore",
-      "quantita": 1
-    },
-    {
-      "x": 52,
-      "y": 30,
-      "item_id": "refurtiva_dimenticata",
-      "quantita": 1
-    }
+    {"x": 8, "y": 8, "item_id": "filo_di_lana_rossa", "quantita": 1, "luogo": "scalinata_archivio", "accanto": "scaffale_sepolto"},
+    {"x": 28, "y": 18, "item_id": "gesso_consacrato", "quantita": 1, "luogo": "scalinata_archivio", "accanto": "lettore_di_pietra"},
+    {"x": 12, "y": 32, "item_id": "polvere_di_sale_nero", "quantita": 1, "luogo": "torre_osservazione", "accanto": "cristallo_ghiaccio"},
+    {"x": 25, "y": 35, "item_id": "cera_di_candela_rituale", "quantita": 1, "luogo": "scalinata_archivio", "accanto": "lampione"},
+    {"x": 48, "y": 6, "item_id": "inchiostro_luminescente", "quantita": 1, "luogo": "torre_osservazione", "accanto": "pagine_a_terra"},
+    {"x": 58, "y": 12, "item_id": "punta_d_argento", "quantita": 1, "luogo": "torre_osservazione", "accanto": "sfera_armillare"},
+    {"x": 56, "y": 6, "item_id": "grimaldello_cantante", "quantita": 1, "luogo": "torre_osservazione", "accanto": "scaffale_sepolto"},
+    {"x": 44, "y": 25, "item_id": "guanto_del_borseggiatore", "quantita": 1},
+    {"x": 52, "y": 30, "item_id": "refurtiva_dimenticata", "quantita": 1}
   ],
   "drop": {
     "0": [

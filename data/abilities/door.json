@@ -13,7 +13,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 999,
+          "distanza": 31,
           "richiede_visuale": false,
           "porta_alleati": true
         },
@@ -42,7 +42,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 120,
+          "distanza": 4,
           "richiede_visuale": true,
           "porta_alleati": false
         }
@@ -95,7 +95,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 160,
+          "distanza": 5,
           "richiede_visuale": false,
           "porta_alleati": false
         },
@@ -125,7 +125,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 200,
+          "distanza": 6,
           "richiede_visuale": true,
           "porta_alleati": false
         },
@@ -264,7 +264,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 500,
+          "distanza": 15.5,
           "richiede_visuale": false,
           "porta_alleati": true
         }
@@ -287,7 +287,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 400,
+          "distanza": 12.5,
           "richiede_visuale": false,
           "porta_alleati": true
         },
@@ -354,7 +354,7 @@
         },
         {
           "tipo": "teleport",
-          "distanza": 200,
+          "distanza": 6,
           "richiede_visuale": false,
           "porta_alleati": false
         }
@@ -377,7 +377,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 600,
+          "distanza": 19,
           "richiede_visuale": false,
           "porta_alleati": true
         },
@@ -407,7 +407,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 1500,
+          "distanza": 47,
           "richiede_visuale": false,
           "porta_alleati": true
         }
@@ -462,7 +462,7 @@
         },
         {
           "tipo": "teleport",
-          "distanza": 300,
+          "distanza": 9.5,
           "richiede_visuale": false,
           "porta_alleati": true
         }
@@ -519,7 +519,7 @@
         },
         {
           "tipo": "teleport",
-          "distanza": 400,
+          "distanza": 12.5,
           "richiede_visuale": false,
           "porta_alleati": true
         }

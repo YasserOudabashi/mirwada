@@ -1,175 +1,72 @@
 {
   "schema_version": 1,
   "interno_id": "base_casa",
-  "stile": "casa",
+  "_comment": "US-8C36: la casa di Enel e' ordinata come un registro. Dalla porta un ingresso stretto, poi la stanza del camino; una scala sale allo studio (il soppalco) dove il libro bianco sta aperto sotto la finestra; dallo studio si va in camera e alla biblioteca, dal piano di sotto al laboratorio (la vecchia carbonaia) e alla stanza del rituale (la cantina, l'unica senza finestre).",
+  "stile": "casa_registro",
   "mappa": [
-    "################",
-    "#....#....#....#",
-    "#....#....#....#",
-    "#....#....#....#",
-    "##+####+####+###",
-    "#..............#",
-    "#..............#",
-    "################"
+    "#######################",
+    "#######################",
+    "##....###......##.....#",
+    "##....###......##.....#",
+    "##....+........+......#",
+    "#########^^^=##########",
+    "######,,,......########",
+    "#....#,,,......##.....#",
+    "#....+.........##.....#",
+    "#....#.........+......#",
+    "#....#####...####.....#",
+    "##########...##########",
+    "#######################"
   ],
-  "spawn": [
-    8,
-    6
+  "spawn": [11, 11],
+  "materiali": [
+    {"rect": [1, 7, 5, 4], "pav": ["cotto", "assi_s"], "muro": ["mattoni", "mattone"]},
+    {"rect": [16, 7, 6, 4], "pav": ["lastre", "ardesia_p"], "muro": ["pietra", "pietra"]},
+    {"rect": [2, 2, 4, 3], "pav": ["assi_l", "assi_c"], "muro": ["fiori", "carta_a"], "riv": "calce"},
+    {"rect": [16, 2, 6, 3], "pav": ["spina", "assi_m"]}
   ],
   "arredi": [
-    {
-      "id": "letto",
-      "x": 1,
-      "y": 5
-    },
-    {
-      "id": "camino",
-      "x": 4,
-      "y": 5
-    },
-    {
-      "id": "tappeto",
-      "x": 7,
-      "y": 5
-    },
-    {
-      "id": "cassa",
-      "x": 14,
-      "y": 5
-    }
+    {"id": "letto_blu", "x": 5, "y": 2},
+    {"id": "cassa", "x": 2, "y": 2},
+    {"id": "finestra_tonda", "x": 3, "y": 1},
+    {"id": "tappeto_tondo", "x": 3, "y": 3},
+    {"id": "scrittoio_bianco", "x": 11, "y": 2},
+    {"id": "finestra_larga", "x": 11, "y": 1},
+    {"id": "sedia_schiena", "x": 11, "y": 3},
+    {"id": "scaffale_registri", "x": 13, "y": 2},
+    {"id": "scaffale_registri", "x": 9, "y": 2},
+    {"id": "camino", "x": 6, "y": 6},
+    {"id": "tavolo_cena", "x": 10, "y": 7},
+    {"id": "sedia", "x": 9, "y": 7},
+    {"id": "poltrona_verde", "x": 8, "y": 8},
+    {"id": "attaccapanni", "x": 13, "y": 5},
+    {"id": "orologio", "x": 14, "y": 5},
+    {"id": "cassa_mittente", "x": 14, "y": 6},
+    {"id": "vaso_pianta", "x": 6, "y": 9},
+    {"id": "tappeto", "x": 10, "y": 9},
+    {"id": "mensola_pentole", "x": 8, "y": 5}
   ],
+  "stanze": {
+    "laboratorio": {"rect": [1, 7, 4, 4], "livelli": [
+      [{"id": "cantiere", "x": 2, "y": 7}],
+      [{"id": "alambicco", "x": 1, "y": 7}],
+      [{"id": "alambicco", "x": 1, "y": 7}, {"id": "scaffale_pozioni", "x": 3, "y": 7}, {"id": "botte", "x": 4, "y": 10}, {"id": "tavolino_candela", "x": 1, "y": 10}]
+    ]},
+    "stanza_rituale": {"rect": [17, 7, 5, 4], "livelli": [
+      [{"id": "cantiere", "x": 18, "y": 7}],
+      [{"id": "altare", "x": 18, "y": 7}],
+      [{"id": "altare", "x": 18, "y": 7}, {"id": "sigillo", "x": 18, "y": 8}, {"id": "candele", "x": 17, "y": 7}, {"id": "candele", "x": 21, "y": 7}, {"id": "candele", "x": 21, "y": 10}]
+    ]},
+    "biblioteca": {"rect": [17, 2, 5, 3], "livelli": [
+      [{"id": "cantiere", "x": 19, "y": 2}],
+      [{"id": "scrittoio", "x": 19, "y": 3}],
+      [{"id": "scaffale_libri", "x": 17, "y": 2}, {"id": "scaffale_libri", "x": 19, "y": 2}, {"id": "poltrona", "x": 21, "y": 2}, {"id": "tavolino_te", "x": 21, "y": 3}]
+    ]}
+  },
   "_comment_esterno": "US-8B20c: fuori dalla porta della base nel mondo, caselle dalla porta (x, y) dove cercare il posto dell'orto e delle strutture (US-8B20e, chiave = id della struttura; la fila libera piu' vicina).",
   "esterno": {"giardino": [3, 1], "deposito": [3, 3], "palizzata": [-5, 1], "totem_veglia": [-3, 2]},
-  "stanze": {
-    "laboratorio": {
-      "rect": [
-        1,
-        1,
-        4,
-        3
-      ],
-      "livelli": [
-        [
-          {
-            "id": "cantiere",
-            "x": 3,
-            "y": 1
-          }
-        ],
-        [
-          {
-            "id": "alambicco",
-            "x": 1,
-            "y": 1
-          }
-        ],
-        [
-          {
-            "id": "alambicco",
-            "x": 1,
-            "y": 1
-          },
-          {
-            "id": "scaffale",
-            "x": 3,
-            "y": 1
-          },
-          {
-            "id": "botte",
-            "x": 4,
-            "y": 3
-          }
-        ]
-      ]
-    },
-    "stanza_rituale": {
-      "rect": [
-        6,
-        1,
-        4,
-        3
-      ],
-      "livelli": [
-        [
-          {
-            "id": "cantiere",
-            "x": 8,
-            "y": 1
-          }
-        ],
-        [
-          {
-            "id": "altare",
-            "x": 7,
-            "y": 1
-          }
-        ],
-        [
-          {
-            "id": "altare",
-            "x": 7,
-            "y": 1
-          },
-          {
-            "id": "sigillo",
-            "x": 7,
-            "y": 2
-          },
-          {
-            "id": "vaso",
-            "x": 6,
-            "y": 1
-          },
-          {
-            "id": "vaso",
-            "x": 9,
-            "y": 1
-          }
-        ]
-      ]
-    },
-    "biblioteca": {
-      "rect": [
-        11,
-        1,
-        4,
-        3
-      ],
-      "livelli": [
-        [
-          {
-            "id": "cantiere",
-            "x": 13,
-            "y": 1
-          }
-        ],
-        [
-          {
-            "id": "scrittoio",
-            "x": 13,
-            "y": 2
-          }
-        ],
-        [
-          {
-            "id": "scrittoio",
-            "x": 13,
-            "y": 2
-          },
-          {
-            "id": "scaffale",
-            "x": 11,
-            "y": 1
-          },
-          {
-            "id": "scaffale",
-            "x": 13,
-            "y": 1
-          }
-        ]
-      ]
-    }
-  },
   "nemici": [],
-  "oggetti": []
+  "oggetti": [
+    {"x": 6, "y": 7, "item_id": "spadone_della_dogana", "quantita": 1, "alto": 66}
+  ]
 }

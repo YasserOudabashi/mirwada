@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "_comment": "Registro CHIUSO delle primitive. Il codice implementa queste e solo queste. 28 attive + 3 differite = 31. Aggiungerne una richiede discussione esplicita: se un'abilita' sembra richiederne una nuova, quasi sempre significa che una primitiva esistente e' sottoparametrizzata. US-8B44a: 'bersaglio' (nemico | self) dice su chi cade una primitiva che colpisce un altro: 'nemico' = il nemico piu' vicino davanti (balance.json combattimento.bersaglio); il parametro 'bersaglio' dell'abilita' lo cambia (self per un costo voluto su di se').",
+  "_comment": "Registro CHIUSO delle primitive. Il codice implementa queste e solo queste. 28 attive + 3 differite = 31. Aggiungerne una richiede discussione esplicita: se un'abilita' sembra richiederne una nuova, quasi sempre significa che una primitiva esistente e' sottoparametrizzata. US-8B44a: 'bersaglio' (nemico | self) dice su chi cade una primitiva che colpisce un altro: 'nemico' = il nemico piu' vicino davanti (balance.json combattimento.bersaglio); il parametro 'bersaglio' dell'abilita' lo cambia (self per un costo voluto su di se'). Distanze (raggio, gittata, distanza, e velocita di projectile al secondo) sempre in CASELLE: le converte il motore (ability_engine.gd _in_unita).",
   "primitives": {
     "projectile": {
       "params": [
@@ -234,7 +234,11 @@
       "params": [
         "raggio",
         "potenza",
-        "riduce_sequenza"
+        "riduce_sequenza",
+        "danno",
+        "danno_per_effetto",
+        "stagger",
+        "tag_danno"
       ],
       "implemented": true
     },

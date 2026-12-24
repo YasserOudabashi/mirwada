@@ -251,7 +251,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 200,
+          "distanza": 6,
           "richiede_visuale": false,
           "porta_alleati": false
         }
@@ -273,7 +273,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 160,
+          "distanza": 5,
           "richiede_visuale": true,
           "porta_alleati": true
         },

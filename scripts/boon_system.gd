@@ -87,6 +87,10 @@ func ricevi_boon() -> Dictionary:
 		return {"ok": false, "avanzato": false, "reason": "nessun_boon"}
 	if not puo_ricevere():
 		return {"ok": false, "avanzato": false, "reason": "requisiti_mancanti"}
+	# come la pozione e il rituale: con la tribolazione aperta l'avanzamento e' rifiutato, quindi non si paga niente
+	var trib: Node = get_node_or_null("/root/TribulationSystem")
+	if trib != null and bool(trib.call("avanzamento_bloccato", int(_prog().call("sequence")))):
+		return {"ok": false, "avanzato": false, "reason": "tribolazione_in_corso"}
 	for s in requisiti_stato():
 		if str(s.get("tipo", "")) == "sacrificio":
 			_paga_sacrificio(s.get("costo", {}))

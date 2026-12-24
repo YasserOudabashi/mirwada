@@ -193,12 +193,18 @@
       "danno_x": 2.5,
       "area_x": 1.8
     },
+    "per_arma": {
+      "_comment": "US-8C33: numeri dell'attacco base secondo il disegno dell'arma in mano (equip_slots.json disegni.arma). mani = niente arma: i pugni fanno e arrivano un po' meno.",
+      "mani": {"danno_x": 0.8, "raggio_x": 0.9}
+    },
     "cap_schivata": 0.85,
     "schivata": {
       "_comment": "La finestra di invulnerabilita' NON e' qui: sono i frame iframe_da/iframe_a di animations.json personaggio.dash. Qui distanza, durata e cooldown.",
       "distanza": 96,
       "durata": 0.18,
-      "cooldown": 0.6
+      "cooldown": 0.6,
+      "_per_pathway": "US-8C18 (scelta dell'utente del 2026-12-24): come si vede la schivata di ogni Pathway, uno stile di tools/art/griglia/figure/_schivate.py. Tempi e invulnerabilita' sono gli stessi per tutti; un Pathway senza voce ha la schivata di sempre.",
+      "per_pathway": {"twilight_giant": "affondo", "darkness": "ombra", "death": "fumo", "door": "porta", "error": "sdoppio", "fool": "capriola", "hermit": "sigillo", "moon": "balzo", "mother": "foglie", "paragon": "molla"}
     },
     "parata": {
       "_comment": "La finestra di parata perfetta NON e' qui: e' finestra_perfetta di animations.json personaggio.parry. Qui la riduzione del blocco tenuto e quanta postura toglie all'attaccante una parata perfetta.",

@@ -11,7 +11,7 @@
       "name_i18n": "ability.fusion.fus_door_error_furto_dislocato",
       "primitive": [
         { "tipo": "steal", "categoria": "oggetto", "durata_prestito": 0, "probabilita": 0.8 },
-        { "tipo": "teleport", "distanza": 120, "richiede_visuale": true, "porta_alleati": false }
+        { "tipo": "teleport", "distanza": 4, "richiede_visuale": true, "porta_alleati": false }
       ],
       "tag_sinergia": ["furto", "spazio", "singolo"],
       "note": "Il Marauder che ruba DOVE sei: alleggerisce il bersaglio e nello stesso gesto si ancora alla sua posizione."
@@ -22,7 +22,7 @@
       "name_i18n": "ability.fusion.fus_door_error_grimaldello_spaziale",
       "primitive": [
         { "tipo": "steal", "categoria": "oggetto", "durata_prestito": 0, "probabilita": 0.9, "non_sottrae": true },
-        { "tipo": "terrain_modify", "tipo_modifica": "apre_varco", "raggio": 40, "durata": 8.0, "permanente": false }
+        { "tipo": "terrain_modify", "tipo_modifica": "apre_varco", "raggio": 1.5, "durata": 8.0, "permanente": false }
       ],
       "tag_sinergia": ["furto", "viaggio", "cavillo"],
       "note": "Non forza la serratura: fotocopia il passaggio e apre un varco accanto. La refurtiva e' il 'dove', non l'oggetto."
@@ -33,7 +33,7 @@
       "name_i18n": "ability.fusion.fus_door_error_refurtiva_scambiata",
       "primitive": [
         { "tipo": "steal", "categoria": "oggetto", "durata_prestito": 10.0, "probabilita": 0.75 },
-        { "tipo": "teleport", "distanza": 160, "richiede_visuale": false, "porta_alleati": false }
+        { "tipo": "teleport", "distanza": 5, "richiede_visuale": false, "porta_alleati": false }
       ],
       "tag_sinergia": ["furto", "spazio", "inganno"],
       "note": "Scambia la refurtiva con il proprio posto: quello che hai preso resta dov'eri tu, tu sei dove stava lui."
@@ -44,7 +44,7 @@
       "name_i18n": "ability.fusion.fus_door_error_nota_dislocata",
       "primitive": [
         { "tipo": "steal", "categoria": "abilita", "ability_id": "door_passo_breve", "durata_prestito": 18.0, "probabilita": 0.7, "non_sottrae": true },
-        { "tipo": "teleport", "distanza": 100, "richiede_visuale": false, "porta_alleati": false }
+        { "tipo": "teleport", "distanza": 3, "richiede_visuale": false, "porta_alleati": false }
       ],
       "tag_sinergia": ["parassita", "spazio"],
       "note": "Copia un'abilita' del bersaglio e la rilancia da un angolo cieco, gia' spostati."
@@ -55,7 +55,7 @@
       "name_i18n": "ability.fusion.fus_door_error_soglia_rubata",
       "primitive": [
         { "tipo": "steal", "categoria": "conoscenza", "durata_prestito": 0, "probabilita": 0.85 },
-        { "tipo": "terrain_modify", "tipo_modifica": "varco_forzato", "raggio": 48, "durata": 0.0, "permanente": true }
+        { "tipo": "terrain_modify", "tipo_modifica": "varco_forzato", "raggio": 1.5, "durata": 0.0, "permanente": true }
       ],
       "tag_sinergia": ["furto", "occultamento", "conoscenza"],
       "note": "Ruba il 'dove' di un segreto invece del segreto: il varco che apre resta aperto anche dopo."
@@ -65,7 +65,7 @@
       "da_sequenza": 7,
       "name_i18n": "ability.fusion.fus_door_error_colpo_tra_le_porte",
       "primitive": [
-        { "tipo": "teleport", "distanza": 180, "richiede_visuale": true, "porta_alleati": false },
+        { "tipo": "teleport", "distanza": 5.5, "richiede_visuale": true, "porta_alleati": false },
         { "tipo": "steal", "categoria": "oggetto", "durata_prestito": 6.0, "probabilita": 0.8 }
       ],
       "tag_sinergia": ["furto", "viaggio", "spazio"],
