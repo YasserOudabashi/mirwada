@@ -261,6 +261,8 @@ def edifici():
     """Gli edifici a griglia (griglia/edifici.py) -> arte/prova/edificio_<id>.png (da giudicare prima di andare nel
     mondo) e un controllo x2 su prato in arte/revisione/griglia_edifici.png."""
     from griglia.edifici import EDIFICI
+    from griglia.case import CASE
+    EDIFICI = {**EDIFICI, **{"npc_" + n: f for n, f in CASE.items()}}      # US-8C14: le case dei personaggi
     os.makedirs(PROVA, exist_ok=True)
     ims = []
     for nome, f in EDIFICI.items():

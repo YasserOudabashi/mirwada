@@ -220,7 +220,7 @@ def _descrizioni():
         d = " ".join((d or "").split())
         d = re.sub(r" \((?:nemico_base, aspetto|personaggio, aspetto|fauna, specie|aspetto) [^)]*\)", "", d)
         d = re.sub(r" \([\w/]+\.py\)|,? a griglia(?=[,:])|, cella \d+| Pose sue(?= \(_mosse\.py\)|\.)|: `balance\.json boss`", "", d)
-        for brutto, bello in (("iu'", "iù"), ("se'", "sé"), ("la'", "là"), ("meta'", "metà"), ("giu'", "giù"), ("e'", "è")):
+        for brutto, bello in (("che'", "ché"), ("cosi'", "così"), ("li'", "lì"), ("iu'", "iù"), ("se'", "sé"), ("la'", "là"), ("meta'", "metà"), ("giu'", "giù"), ("e'", "è")):
             d = re.sub(r"\b(\w*)" + brutto + r"(?=[ .,;:])", lambda m, b=bello: m.group(1) + b, d)
         return re.sub(r"(?<=\.)\.+", "", re.sub(r"\s+([.,:;])", r"\1", d)).strip()
     for mod in os.listdir(os.path.join(ROOT, "tools", "art", "griglia", "figure")):
