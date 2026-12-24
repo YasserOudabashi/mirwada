@@ -1970,3 +1970,8 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Ogni figura viene dalla sua riga di storia (data/lore/storia.json): il corvo ha l'elmetto e la medaglia, il colosso tre elmi
   saldati e i corvi dentro, il capitano la lanterna e le piastrine dei suoi.
 - Comandi: build_griglia.py --only <id>, poi generate_all.py --only nemico_base.
+
+## 2026-12-23 — US-8C24: i nemici della Valle nello stile a griglia
+- Il germoglio guarda verso di te con la bocca aperta come un pulcino; la guardiana mette radici da ferma e muore chiusa in un
+  bozzolo da cui spunta un germoglio; lo sciame trattiene il fiato prima di colpire; la Madre dei Lupi ha due cuccioli di luce
+  che la seguono, e quando muore li copre con la coda.
