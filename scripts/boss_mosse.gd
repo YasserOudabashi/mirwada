@@ -231,9 +231,14 @@ func _su_evento(nome: String) -> void:
 			_salta(str(corrente["salto"]))
 		if corrente.has("carica"):
 			var c: Dictionary = corrente["carica"]
-			var u: Vector2 = nemico.global_position.direction_to(bersaglio.global_position) if is_instance_valid(bersaglio) else Vector2.DOWN
-			_carica_v = u * float(c.get("velocita", 260.0))
-			get_tree().create_timer(float(c.get("durata_s", 0.4)), false, true).timeout.connect(_ferma_carica)
+			for i in int(c.get("volte", 1)):              # la seconda volta riparte da dov'e' arrivato (il riporto)
+				if i == 0:
+					_parte(c)
+				else:
+					var m: Dictionary = corrente
+					get_tree().create_timer(i * float(c.get("ogni_s", 1.0)), false, true).timeout.connect(func() -> void:
+						if is_inside_tree() and corrente == m:
+							_parte(c))
 		if corrente.has("evoca"):
 			var g: Dictionary = corrente["evoca"]
 			var vivi: int = get_tree().get_nodes_in_group("gregari").filter(func(x: Node) -> bool: return str(x.call("stato")) != "MORTO").size()
@@ -241,6 +246,12 @@ func _su_evento(nome: String) -> void:
 				boss.call("_gregario", str(g["tipo"]), k, int(g.get("quanti", 1)))
 	elif nome == "fine_carica":
 		_ferma_carica()
+
+
+func _parte(c: Dictionary) -> void:
+	var u: Vector2 = nemico.global_position.direction_to(bersaglio.global_position) if is_instance_valid(bersaglio) else Vector2.DOWN
+	_carica_v = u * float(c.get("velocita", 260.0))
+	get_tree().create_timer(float(c.get("durata_s", 0.4)), false, true).timeout.connect(_ferma_carica)
 
 
 func _ferma_carica() -> void:

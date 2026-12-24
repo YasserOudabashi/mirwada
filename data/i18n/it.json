@@ -2284,5 +2284,13 @@
   "boss.ammiraglia_vuota.mossa.lanterne": "Lanterne",
   "boss.ammiraglia_vuota.mossa.lanterne.descrizione": "Le lanterne si accendono forte e ne spuntano altre, posate sulla nebbia. Restano lì qualche secondo: non toccarle, e occhio a dove schivi.",
   "boss.ammiraglia_vuota.mossa.alta_marea": "Alta marea",
-  "boss.ammiraglia_vuota.mossa.alta_marea.descrizione": "Otto colpi di campana, e arriva la marea che aspettava da sempre: un muro d'acqua attraversa tutta l'arena. Non c'è un punto salvo: schiva attraverso l'onda quando ti arriva addosso."
+  "boss.ammiraglia_vuota.mossa.alta_marea.descrizione": "Otto colpi di campana, e arriva la marea che aspettava da sempre: un muro d'acqua attraversa tutta l'arena. Non c'è un punto salvo: schiva attraverso l'onda quando ti arriva addosso.",
+  "boss.belva_dei_moli.mossa.riporto": "Riporto",
+  "boss.belva_dei_moli.mossa.riporto.descrizione": "Si schiaccia davanti col sedere per aria: vuole giocare. Ti passa addosso di corsa, si volta e torna indietro. Schiva due volte, e la seconda arriva subito.",
+  "boss.belva_dei_moli.mossa.scrollata": "Scrollata",
+  "boss.belva_dei_moli.mossa.scrollata.descrizione": "Si scrolla di dosso mezzo mare: dieci spruzzi tutto intorno, poi altri dieci in mezzo ai primi. Appena passano i primi, spostati dove sono caduti.",
+  "boss.belva_dei_moli.mossa.si_morde_la_coda": "Si morde la coda",
+  "boss.belva_dei_moli.mossa.si_morde_la_coda.descrizione": "Si accorge di avere una coda e la vuole. Gira come una trottola con la catena che frusta tutto intorno, e intanto ti viene addosso. Alla fine gli gira la testa: è il momento giusto.",
+  "boss.belva_dei_moli.mossa.chiamata": "Chiamata",
+  "boss.belva_dei_moli.mossa.chiamata.descrizione": "Si siede e ulula verso il mare. Poi resta zitto, con l'orecchio dritto, ad ascoltare se il suo padrone risponde. Non risponde mai, e in quel silenzio non si difende."
 }

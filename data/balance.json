@@ -383,6 +383,26 @@
         {"id": "lanterne", "name_i18n": "boss.ammiraglia_vuota.mossa.lanterne", "descrizione_i18n": "boss.ammiraglia_vuota.mossa.lanterne.descrizione", "anim": "lanterne", "dalla_fase": 1, "peso": 2, "distanza": [0, 600], "ricarica_s": 12, "recupero_s": 0.8, "danno": 14, "stagger": 12, "tag_danno": "luce", "tell": "wind_up_light", "zone": [{"forma": "cerchio", "raggio": 17, "dove": "a_caso", "n": 10, "passo_ms": 80, "dura_ms": 3600, "effetto": {"sprite": "mossa_lanterna_mina", "frames": 12, "fps": 3.3}}]},
         {"id": "alta_marea", "name_i18n": "boss.ammiraglia_vuota.mossa.alta_marea", "descrizione_i18n": "boss.ammiraglia_vuota.mossa.alta_marea.descrizione", "anim": "alta_marea", "dalla_fase": 2, "peso": 3, "distanza": [0, 600], "ricarica_s": 14, "recupero_s": 1.4, "danno": 24, "stagger": 26, "tag_danno": "acqua", "tell": "wind_up_unblockable", "zone": [{"forma": "linea", "lunga": 380, "larga": 40, "dove": "arena", "n": 10, "passo": 40, "giro": 0, "passo_ms": 170, "avviso_ms": 900, "dura_ms": 170, "effetto": {"sprite": "mossa_alta_marea", "frames": 7, "fps": 16, "gira": true}}]}
       ]
+    },
+    "belva_dei_moli": {
+      "name_i18n": "boss.belva_dei_moli",
+      "vita_x": 3.5,
+      "gregari_distanza": 60,
+      "arena": {"raggio": 135, "colore": "#b86f50"},
+      "corpo": 2.6,
+      "ogni_s": [1.4, 2.6],
+      "colore_zone": "#e43b44",
+      "fasi": [
+        {"da": 1.0, "cfg": {"comportamento": "mischia", "raggio_attacco": 42, "danno_attacco": 13}},
+        {"da": 0.6, "mossa": "chiamata", "cfg": {"recupero_s": 0.5}},
+        {"da": 0.3, "cfg": {"danno_attacco": 17, "recupero_s": 0.35}}
+      ],
+      "mosse": [
+        {"id": "riporto", "name_i18n": "boss.belva_dei_moli.mossa.riporto", "descrizione_i18n": "boss.belva_dei_moli.mossa.riporto.descrizione", "anim": "riporto", "dalla_fase": 0, "peso": 3, "distanza": [50, 260], "ricarica_s": 6, "recupero_s": 1.1, "danno": 14, "stagger": 16, "tag_danno": "fisico", "tell": "wind_up_heavy", "carica": {"velocita": 430, "durata_s": 0.36, "volte": 2, "ogni_s": 0.76}, "zone": [{"forma": "linea", "lunga": 205, "larga": 34, "dove": "boss", "dura_ms": 340, "effetto": {"sprite": "mossa_riporto", "frames": 8, "fps": 16, "gira": true, "sotto": true}}, {"forma": "linea", "lunga": 205, "larga": 34, "dove": "boss", "ritardo_ms": 760, "avviso_ms": 390, "dura_ms": 340, "effetto": {"sprite": "mossa_riporto", "frames": 8, "fps": 16, "gira": true, "sotto": true}}]},
+        {"id": "scrollata", "name_i18n": "boss.belva_dei_moli.mossa.scrollata", "descrizione_i18n": "boss.belva_dei_moli.mossa.scrollata.descrizione", "anim": "scrollata", "dalla_fase": 0, "peso": 2, "distanza": [0, 110], "ricarica_s": 6, "recupero_s": 0.8, "danno": 9, "stagger": 6, "tag_danno": "acqua", "tell": "wind_up_light", "zone": [{"forma": "linea", "lunga": 94, "larga": 13, "dove": "boss", "n": 10, "giro": 36, "dura_ms": 200, "effetto": {"sprite": "mossa_scrollata", "frames": 7, "fps": 17, "gira": true}}, {"forma": "linea", "lunga": 94, "larga": 13, "dove": "boss", "n": 10, "giro": 36, "sfasa": 18, "ritardo_ms": 330, "avviso_ms": 330, "dura_ms": 200, "effetto": {"sprite": "mossa_scrollata", "frames": 7, "fps": 17, "gira": true}}]},
+        {"id": "si_morde_la_coda", "name_i18n": "boss.belva_dei_moli.mossa.si_morde_la_coda", "descrizione_i18n": "boss.belva_dei_moli.mossa.si_morde_la_coda.descrizione", "anim": "si_morde_la_coda", "dalla_fase": 1, "peso": 2, "distanza": [0, 170], "ricarica_s": 9, "recupero_s": 1.8, "danno": 10, "stagger": 10, "tag_danno": "fisico", "tell": "wind_up_heavy", "carica": {"velocita": 95, "durata_s": 0.95}, "zone": [{"forma": "cerchio", "raggio": 34, "dove": "boss", "n": 4, "passo_ms": 240, "avviso_ms": 300, "dura_ms": 230}]},
+        {"id": "chiamata", "name_i18n": "boss.belva_dei_moli.mossa.chiamata", "descrizione_i18n": "boss.belva_dei_moli.mossa.chiamata.descrizione", "anim": "chiamata", "dalla_fase": 1, "peso": 1, "distanza": [0, 400], "ricarica_s": 18, "recupero_s": 2.2, "danno": 8, "stagger": 8, "tag_danno": "spirito", "tell": "wind_up_ranged", "status": {"id": "paura", "durata_s": 4}, "zone": [{"forma": "anello", "raggio_da": 10, "raggio": 112, "spesso": 12, "dove": "boss", "dura_ms": 900, "effetto": {"sprite": "mossa_chiamata", "frames": 9, "fps": 10, "a_terra": true}}]}
+      ]
     }
   },
   "nemici_tipi": {

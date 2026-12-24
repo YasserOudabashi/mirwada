@@ -80,6 +80,7 @@ FIGURE = {
     "burattinaio": ("burattinaio", "boss_burattinaio", ""),
     "figura_nera": ("figura_nera", "boss_figura_nera", ""),
     "ammiraglia_vuota": ("ammiraglia_vuota", "boss_ammiraglia_vuota", ""),
+    "uscio": ("uscio", "boss_belva_dei_moli", ""),
 }
 
 

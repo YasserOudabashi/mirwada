@@ -938,6 +938,64 @@ def lanterna_mina(n=12, W=56, H=92):
     return fotogrammi(n, W, H, d)
 
 
+# --- Uscio, la Belva dei Moli ----------------------------------------------------------------------------------------------
+def riporto(n=8, W=420, H=84):
+    """La corsa di un cane enorme: le orme bagnate una dietro l'altra, gli spruzzi e la polvere che gli resta dietro."""
+    cy = H / 2
+
+    def d(t, k, u):
+        testa = min(1.0, (k + 1) / 4) * (W - 20)
+        for i in range(11):
+            x = 22 + i * 37
+            eta = (testa - x) / 95
+            if eta <= 0 or eta > 4.4 and i % 2:
+                continue
+            s = 1 if i % 2 else -1
+            q = max(0.0, 1 - max(0, k - 4) / 4)
+            segmento(t, (x, cy + s * 13), (x + 5, cy + s * 13), 5.0 * q + 0.5, 4.4 * q + 0.5, ACQUA, f"orma{i}")
+            for e in (-1, 0, 1):
+                punto(t, x + 13, cy + s * 13 + e * 4.5, 2.1 * q + 0.4, ACQUA, f"dito{i}{e}")
+            if eta < 1.6:
+                for j in range(4):
+                    a = math.radians(-150 + j * 40)
+                    segmento(t, (x + math.cos(a) * 8 * eta, cy + s * 13 + math.sin(a) * 10 * eta), (x + math.cos(a) * 15 * eta, cy + s * 13 + math.sin(a) * 17 * eta), 2.4, 0.6, SPUMA if j % 2 else TERRA, f"sp{i}{j}")
+    return fotogrammi(n, W, H, d)
+
+
+def scrollata(n=7, W=190, H=44):
+    """Uno spruzzo d'acqua che parte dal pelo come una frustata: gocce grosse davanti, piccole dietro."""
+    cy = H / 2
+
+    def d(t, k, u):
+        x = 16 + (W - 34) * min(1, (k + 0.6) / 4)
+        q = 1 - max(0, k - 3) / 4
+        segmento(t, (max(8, x - 74), cy), (x, cy), 1.0, 7.0 * q, ACQUA, "getto")
+        punto(t, x + 4, cy, 8.0 * q, ACQUA, "getto")
+        segmento(t, (x - 8, cy - 3), (x + 3, cy - 4), 1.6 * q, 1.2 * q, None, "getto", separa=False, colore_fisso=colore("white"))
+        for i in range(6):
+            y = cy + (-1) ** i * (6 + i * 1.7)
+            segmento(t, (x - 14 - i * 12, y), (x - 7 - i * 12, y), 0.8, (3.0 - i * 0.3) * q, SPUMA if i % 2 else ACQUA, f"g{i}")
+    return fotogrammi(n, W, H, d)
+
+
+def chiamata(n=9, S=460):
+    """L'ululato: archi che si allargano, spezzati, e dentro le impronte di un uomo che non arriva mai."""
+    c = S / 2
+
+    def d(t, k, u):
+        for g in range(2):
+            r = 18 + (S / 2 - 30) * ((k + 0.5) / n) - g * 26
+            if r < 14:
+                continue
+            for i in range(12):
+                a0 = i * 2 * math.pi / 12 + g * 0.26
+                for j in range(3):
+                    b0, b1 = a0 + j * 0.11, a0 + (j + 1) * 0.11
+                    sp = (2.0, 3.6, 2.0)[j] * (1 - 0.4 * g)
+                    segmento(t, (c + math.cos(b0) * r, c + math.sin(b0) * r), (c + math.cos(b1) * r, c + math.sin(b1) * r), sp, sp, Rampa("tan", "cream", "white"), f"arco{g}{i}", uniti=(f"arco{g}{i}",))
+    return fotogrammi(n, S, S, d)
+
+
 # nome del foglio (senza "mossa_") -> (funzione, fotogrammi)
 EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8), "punto_e_tiro": (punto_e_tiro, 7),
            "scucitura": (scucitura, 8),
@@ -949,4 +1007,5 @@ EFFETTI = {"imbastitura": (imbastitura, 7), "marea_di_ratti": (marea_di_ratti, 8
            "scudo_va": (scudo_va, 8), "scudo_torna": (scudo_torna, 8), "tramonto": (tramonto, 6),
            "fili": (fili, 8), "botola": (botola, 9), "occhio_di_bue": (occhio_di_bue, 8), "giostra": (giostra, 7),
            "tante": (tante, 7), "una_sola": (una_sola, 7), "tua_forma": (tua_forma, 6),
-           "bordata": (bordata, 9), "ancora_gettata": (ancora_gettata, 9), "alta_marea": (alta_marea, 7), "lanterna_mina": (lanterna_mina, 12)}
+           "bordata": (bordata, 9), "ancora_gettata": (ancora_gettata, 9), "alta_marea": (alta_marea, 7), "lanterna_mina": (lanterna_mina, 12),
+           "riporto": (riporto, 8), "scrollata": (scrollata, 7), "chiamata": (chiamata, 9)}

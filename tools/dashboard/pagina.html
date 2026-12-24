@@ -936,7 +936,7 @@ function mossaInScena(b, m) {
   const l = {velocita: 1, pausa: false, passo(dt) {
     if (!this.pausa) T += dt * this.velocita; if (T > fineTutto) riparti();
     if (T >= colpo && m.salto) { const p = m.salto === "giocatore" ? E0 : m.salto === "centro" ? C : m.salto === "dietro" ? {x: E0.x + 34, y: E0.y} : B; B = {...p}; }
-    if (m.carica) { const u = Math.atan2(E0.y - B0.y, E0.x - B0.x), q = Math.max(0, Math.min(m.carica.durata_s, (T - colpo) / 1000)) * m.carica.velocita; B = {x: B0.x + Math.cos(u) * q, y: B0.y + Math.sin(u) * q}; }
+    if (m.carica) { B = {...B0}; for (let i = 0; i < (m.carica.volte || 1); i++) { const t0 = (T - colpo) / 1000 - i * (m.carica.ogni_s || 1); if (t0 <= 0) break; const u = Math.atan2(E0.y - B.y, E0.x - B.x), q = Math.min(m.carica.durata_s, t0) * m.carica.velocita; B = {x: B.x + Math.cos(u) * q, y: B.y + Math.sin(u) * q}; } }
     for (const q of zone) if (!q.preso && T >= q.al && T <= q.fine && dentro(q, E, T)) { q.preso = true; preso = T; if (m.tira && !tirato) tirato = {t: T, x: E.x, y: E.y}; }
     if (tirato) { const d = Math.hypot(B.x - tirato.x, B.y - tirato.y), k = Math.min(1, (T - tirato.t) / 220) * Math.min(m.tira, Math.max(d - 22, 0)) / Math.max(d, 1); E = {x: tirato.x + (B.x - tirato.x) * k, y: tirato.y + (B.y - tirato.y) * k}; }
     const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.fillStyle = "#5a5f6b"; g.fillRect(0, 0, W, H); g.fillStyle = "#535864"; for (let y = 0; y < H; y += 64) for (let x = (y / 64 % 2) * 64; x < W; x += 128) g.fillRect(x, y, 64, 64);
