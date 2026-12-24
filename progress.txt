@@ -2076,3 +2076,10 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   in tools/art/griglia/figure/_schivate.py. Seme fisso per il rumore. Le quattro approvate restano com'erano.
 - `AnimationMachine.imposta_stile(animazione, stile)`: stessi tempi, altro foglio; le forme tengono il loro. Quale: balance.json.
 - La tinta dell'invulnerabilita' e' leggera, se no copriva i colori. Prova: tests/manual/qa_schivate.gd -- CARTELLA (cinque istanti per Pathway).
+
+## Chiusura del 2026-12-24 (sera)
+- [2026-12-24] US-8C35 — cominciata: riguardando l'inizio della partita si vede Enel sul piedistallo della statua, lo spadone in mezzo al pavimento
+  di casa e una boccetta che sembra su un tetto. Non corretti. Quattro agenti critici lanciati e fermati prima dei risultati.
+- [2026-12-24] US-8C36 — scritta: misurate le piante, 22 interni su 31 sono rettangoli pieni, le quattro basi hanno la stessa pianta.
+- [2026-12-24] generale — il sito e' aggiornato fino alle schivate; da qui in poi non si tocca finche' l'utente non lo dice. Consumi non aggiornati.
+- [2026-12-24] generale — metodo nuovo (una cosa alla volta, agenti con punti critici diversi) in CLAUDE.md e 006_PRD/prossimi-passi.md.

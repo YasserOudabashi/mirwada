@@ -490,7 +490,8 @@ PR #5). Il dettaglio di ogni fase e' in `progress.txt` e nei PRD di `006_PRD/`.
 - Fase 8c — Arte nel nuovo stile a griglia: **IN CORSO** (dal 2026-11-18), a giri giudicati dall'utente sul sito. **Tutte le
   figure** sono fatte e nel gioco (Enel con 20 coppie arma + armatura, mani nude comprese, e gli accessori, 2 forme, personaggi, 42 nemici, 10 boss, 3 compagni, 16
   animali), piu' la citta' (367 edifici diversi), alberi, rocce, scene dei luoghi, 34 effetti unici e 359 icone (una per
-  oggetto). Mancano il libro (US-8C15/16), le schivate (US-8C18), interni e terreni.
+  oggetto). Fatte anche le dieci schivate. Mancano gli
+  interni unici (US-8C36), il libro (US-8C15/16) e i terreni.
 - Fase 15 — Nemici e boss: tutti i 42 tipi si incontrano (`data/world/nemici_sparsi.json`), 10 boss con figura, fasi e mosse
   loro. Restano solo le evocazioni (US-8B60a).
 - Fase 16 — Audio: 27 suoni CC0 veri (`assets/audio/`, fonti in `data/audio_fonti.json`); mancano la musica (tutta), 10
@@ -562,6 +563,13 @@ fase e la priorita'), l'ordine in `006_PRD/prossimi-passi.md`.
   nemici vicini; nemici un po' piu' fitti di ora ma con zone senza nemici per esplorare e nemici soli a caso in giro; per la musica
   prima una skill (Claude scrive il prompt, l'utente la fa creare e la conferma), poi i brani; l'ordine del lavoro va dal piu' corto
   al piu' lungo, senza che una cosa rovini quella dopo.
+- **Metodo di lavoro** (2026-12-24, richiesta dell'utente, vale da adesso): **piano, una cosa alla volta**. Ogni cosa si riguarda e ci si
+  chiede se ogni pezzo sta davvero al suo posto e se ha senso che stia li'; poi la controllano **altri agenti, ognuno con un punto
+  critico diverso** (storia e posto, giocatore alla prima partita, difetti nel codice, occhio d'artista), in sola lettura; si corregge e
+  si passa alla successiva solo quando e' confermata al 100%. **Per ora il sito (la vetrina) non si guarda e non si aggiorna.**
+- **Interni** (2026-12-24): niente stanze quadrate tutte uguali; ogni spazio interno e' **unico e da girare** (US-8C36).
+- **Distanze delle abilita'** (2026-12-24): nei dati sempre in **caselle** (raggio, gittata, distanza, velocita' dei proiettili);
+  `ability_engine.gd _in_unita` le converte in un punto solo. Un effetto che si vede non dice che il colpo arriva: `qa_colpi.gd`.
 - **Bersaglio delle abilita'** (2026-11-03): le primitive che colpiscono un altro (maledizione, possessione, anima
   recisa, debuff, danno nel tempo, paura) cadono sul **nemico piu' vicino davanti** (`balance.json
   combattimento.bersaglio`); **senza nemico l'abilita' non parte e non costa**. I costi voluti su di se' sono

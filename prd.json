@@ -2844,6 +2844,40 @@
       "fase": "16",
       "passes": true,
       "notes": "Fatta (2026-12-24): docs/prompt-skill-musica.md, pronto da incollare. La musica (US-1602) aspetta la skill confermata dall'utente."
+    },
+    {
+      "id": "US-8C35",
+      "title": "Ogni pezzo al suo posto: revisione una cosa alla volta",
+      "description": "Richiesta dell'utente del 2026-12-24: andare piano, una cosa alla volta, riguardarla e chiedersi se ogni pezzo sta davvero al posto giusto e se ha senso che sia li'; farla controllare da altri agenti, ognuno con un punto critico diverso; si passa alla successiva solo quando e' confermata al 100%.",
+      "acceptanceCriteria": [
+        "l'inizio della partita: Enel non comincia sul piedistallo della statua (partenza 526,414), lo spadone in casa non e' buttato in mezzo al pavimento (base_casa 10,5)",
+        "nessun oggetto a terra sopra un tetto o nascosto dietro un disegno (una boccetta sul tetto a nord-ovest della partenza): controllo automatico su tutti, mondo.gd coperto()",
+        "riviste cosi', una alla volta, le cose del 2026-12-24: distanze delle abilita', nemici, Enel e accessori, schivate, icone",
+        "per ogni pezzo i pareri degli agenti e le correzioni in progress.txt",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 1,
+      "fase": "8c",
+      "passes": false,
+      "notes": "COMINCIATA il 2026-12-24 dal primo pezzo (Enel a mani vuote, casa, partenza): difetti qui sopra visti e NON corretti; i quattro agenti sono stati fermati prima di finire."
+    },
+    {
+      "id": "US-8C36",
+      "title": "Interni: ogni spazio unico e da girare, non un quadrato",
+      "description": "Richiesta dell'utente del 2026-12-24: gli spazi interni devono essere meno un quadrato e piu' uno spazio navigabile unico nel suo genere. Oggi 22 interni su 31 sono un rettangolo pieno e le quattro basi hanno la stessa pianta.",
+      "acceptanceCriteria": [
+        "ogni interno ha una pianta sua che viene da chi ci vive o da cosa ci succede: nicchie, corridoi, soppalchi, scale, stanze che girano, colonne, passaggi stretti",
+        "nessuna pianta uguale a un'altra e nessuna che sia un rettangolo pieno (test sui dati)",
+        "si gira tutto a piedi: ogni arredo, oggetto, forziere, persona e uscita e' raggiungibile (test)",
+        "porte, spawn, stanze della base, arene dei boss negli interni e testi restano validi",
+        "uno alla volta, guardato a schermo e controllato dagli agenti prima del successivo",
+        "nessuna luce senza una fonte che si vede",
+        "Tests pass (bash tools/run_tests.sh), python tools/validate_data.py esce 0"
+      ],
+      "priority": 2,
+      "fase": "8c",
+      "passes": false,
+      "notes": "Piante in data/world/interni/<id>.json 'mappa' (# muro, . pavimento, + porta); disegni con tools/art/build_interni.py <id>."
     }
   ]
 }

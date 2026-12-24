@@ -1,6 +1,6 @@
 # Prossimi passi — istruzioni per la prossima sessione di Claude Code
 
-> Aggiornato il 2026-12-24 alla chiusura della sessione di boss, storia, citta' e mondo.
+> Aggiornato il 2026-12-24 (sera), alla chiusura della sessione di icone, combattimento, equipaggiamento e schivate.
 > Leggilo **dopo** `CLAUDE.md` e **prima** di toccare qualunque file. Il dettaglio di ogni story fatta e' in
 > `progress.txt` (le fasi 1-11 in `archive/progress-fasi-1-11.txt`), le story aperte in `prd.json`.
 
@@ -8,42 +8,48 @@
 
 ## 0. Il quadro in tre righe
 
-Il gioco si gioca dalla Sequenza 9 al finale, con una storia unica (`data/lore/storia.json`), 42 tipi di nemico che si incontrano
-tutti, 10 boss con mosse loro, una citta' di 367 edifici diversi e il mondo pieno di cose da guardare. Mancano le **icone degli
-oggetti**, il **libro** rifatto, la **musica** e una **partita intera giocata a mano**.
+Il gioco si gioca dalla Sequenza 9 al finale, con una storia unica (`data/lore/storia.json`), 42 tipi di nemico, 10 boss con mosse
+loro, una citta' di 367 edifici diversi, 360 icone tutte diverse, dieci schivate. Mancano gli **interni** (quasi tutti rettangoli), il
+**libro** rifatto, la **musica** e una **partita intera giocata a mano**.
 
 ---
 
 ## 1. Stato del repo (2026-12-24)
 
-- Tutto il lavoro dal 23.12 e' nella **PR #12** (ramo `claude/map-creation-resources-g0g7d5`), da unire solo quando lo dice l'utente.
-- Verifica locale: `python tools/validate_data.py` (0 errori) e `bash tools/run_tests.sh` (1130 test, 0 falliti).
-- **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29).
-- 193 story in `prd.json`: 144 fatte, 49 aperte.
+- La PR #12 e' unita in `main`. Il lavoro nuovo e' nella **PR #13** (bozza, ramo `claude/map-creation-resources-g0g7d5`): **non unirla
+  finche' l'utente non lo dice**.
+- Verifica locale: `python tools/validate_data.py` (0 errori) e `bash tools/run_tests.sh` (1137 test, 0 falliti, circa 55 secondi).
+- **Niente controlli automatici** della PR o della CI (decisione dell'utente, 2026-10-29). Se il sistema iscrive da solo alla PR, ci si disiscrive.
+- 199 story in `prd.json`: 150 fatte, 49 aperte.
 
 ---
 
-## 2. Cosa manca, in ordine
+## 2. Come si lavora adesso (richiesta dell'utente del 2026-12-24)
 
-**Prima di tutto**: leggere sul sito giudizi, note e risposte (`giudizi`, `risposte`) e sistemare quello che c'e' scritto.
+1. **Una cosa alla volta, piano.** Si finisce, si riguarda a schermo, ci si chiede per ogni pezzo: sta al posto giusto? ha senso che stia li'?
+2. **Poi la controllano altri agenti**, in sola lettura, ognuno con un punto critico diverso: *storia e posto delle cose*, *giocatore alla prima
+   partita*, *cacciatore di difetti nel codice* (con prove riprodotte), *occhio d'artista* (fogli ingranditi guardati uno per uno). A ognuno: niente
+   modifiche al repo, una sua cartella, una prova per ogni difetto, e l'elenco di cio' che conferma al 100%.
+3. Si corregge, si ricontrolla, e **solo quando e' confermata** si passa alla successiva. Un commit per story.
+4. **Il sito (la vetrina) per ora non si guarda e non si aggiorna**, finche' l'utente non lo dice. Restano da mettere sul sito, quando lo dira':
+   le novita' dopo la versione `1798133507-67bf` e i consumi delle sessioni del 24.12.
 
-| # | Blocco | Story | Perche' |
+## 2a. Cosa manca, in ordine
+
+| # | Blocco | Story | Nota |
 |---|---|---|---|
-| 1 | **Icone** | US-8C32 (a meta'), US-8C17 (fatta, aspetta l'utente) | 329 oggetti usano ancora 130 icone vecchie. `tools/art/griglia/icone.py` ha 41 forme e 57 segni; mancano SCHEDE, `disegna(id)`, il brillio delle rare, il collegamento e il controllo dei doppioni. Le forme non sono mai state guardate: prima cosa, un foglio con tutte le varianti |
-| 2 | **Libro** | US-8C15, US-8C16 | note dell'utente: niente barra di scorrimento, scritte piu' grandi, diagramma scenografico, ricettario coi disegni |
-| 3 | Schivate ed evocazioni | US-8C18 (aspetta la risposta d4), US-8B60a | dieci schivate, le creature evocate che combattono davvero |
-| 4 | Interni e terreni a griglia | story da scrivere | pavimenti, pareti, arredi comuni, terreni, barca, varchi e tre animali piccoli sono ancora nel vecchio stile |
-| 5 | **Audio** | US-1601..1605 | nessuna musica (domanda d8) |
-| 6 | Mondo vivo | US-1200..1216 | alcune cose ci sono gia' (villaggi vivi, nemici, scene): prima US-1200 riscrive il PRD togliendo il fatto |
+| 1 | **Ogni pezzo al suo posto** | US-8C35 | si riparte dall'inizio della partita: Enel comincia **sopra il piedistallo della statua** (partenza 526,414), lo **spadone e' buttato in mezzo al pavimento** (base_casa 10,5), una **boccetta sembra su un tetto** a nord-ovest della partenza. Visti, non corretti. Poi, uno alla volta, gli altri lavori del 24.12 |
+| 2 | **Interni unici** | US-8C36 | 22 interni su 31 sono rettangoli pieni e le quattro basi hanno la stessa pianta: ognuno deve essere uno spazio da girare, suo |
+| 3 | **Libro** | US-8C15, poi US-8C16 | niente barra di scorrimento, scritte piu' grandi, diagramma scenografico, ricettario coi disegni. Prova pronta: `tests/manual/qa_libro.gd` (apre il libro pieno) |
+| 4 | Evocazioni | US-8B60a | le creature evocate combattono davvero |
+| 5 | Terreni a griglia | da scrivere | terreni, barca, varchi e tre animali piccoli sono ancora nel vecchio stile |
+| 6 | Mondo vivo | US-1200..1216 | prima US-1200 riscrive il PRD togliendo il gia' fatto |
 | 7 | Fusioni | US-7B01..07 | 7 percorsi su 8 vuoti |
-| 8 | **Rilascio** | US-1701..1704 | partite intere, bilanciamento (ora ci sono molti piu' nemici), primi dieci minuti, eseguibile Windows |
-| 9 | Rifiniture e inglese | US-8B80d, 8B26, 8B74b, 8B90, 8B92, US-EN01..05 | non bloccano niente |
+| 8 | **Audio** | US-1602 e le altre | la musica **aspetta la skill**: il prompt e' in `docs/prompt-skill-musica.md`, l'utente la fa creare e la conferma |
+| 9 | **Rilascio** | US-1701..1704 | partite intere e bilanciamento: ora le abilita' colpiscono davvero e i nemici sono piu' fitti, i numeri vanno rivisti |
+| 10 | Rifiniture e inglese | US-8B80d, 8B26, 8B74b, 8B90, 8B92, US-EN01..05 | non bloccano niente |
 
-**Decisioni che aspettano l'utente** (domande sul sito): d6 equipaggiamento visibile (**gia' fatto, va confermato**), d4 schivate per
-Pathway, d5 Disinnesco, d7 quanti nemici, d8 musica, d9 cosa viene dopo le icone.
-
-**Controlli che spettano all'utente**: giocare (tempi d'attacco, quantita' di nemici, durata dei tragitti, caricamento su Windows) e
-ascoltare i 27 suoni.
+L'ordine va dal piu' corto al piu' lungo, senza che una cosa rovini quella dopo (scelta dell'utente).
 
 ---
 
@@ -54,7 +60,9 @@ ascoltare i 27 suoni.
 - `sha256sum -c tools/art/approvati.sha --quiet`: i disegni approvati devono restare identici. Prima di ogni commit d'arte.
 - `python tools/art/anteprima.py OUT.png 2 <figura> idle,walk,attack 0,2`: una figura ingrandita senza scrivere i fogli, e i pixel sul bordo.
 - `bash tests/manual/foto.sh CARTELLA [notte] [cupo] piazza_mercato 205,47 sotto:fogne_1`: foto dal gioco vero.
-- `tests/manual/qa_effetti.gd` (abilita'), `qa_mosse.gd` (boss): foto delle mosse.
+- `tests/manual/qa_effetti.gd` (abilita'), `qa_mosse.gd` (boss): foto delle mosse. `qa_colpi.gd`: quanta vita toglie davvero ogni abilita'.
+- `qa_equip.gd` (quello che Enel ha addosso), `qa_schivate.gd` (le dieci schivate), `qa_libro.gd` (libro pieno e oggetti a terra).
+- `python tools/art/build_equip.py` (26 s), `build_griglia.py --oggetti` (5 s): si fermano da soli se manca qualcosa o se due icone si confondono.
 - Sito: `build.py`, poi `prova_sito.js`, poi `list_files` + `tools/dashboard/cambiati.py ELENCO.json` e `publish_files` coi soli file cambiati.
 
 ---

@@ -520,8 +520,8 @@
   "v": "7efde4ceb1dc"
  },
  "prova:carica": {
-  "dal": "2026-12-24T15:36:08Z",
-  "v": "3c15421ffab5"
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "ac5bcbb8e243"
  },
  "prova:carica_spalla": {
   "dal": "2026-12-23T10:22:05Z",
@@ -1620,8 +1620,8 @@
   "v": "b6ed65d6f38b"
  },
  "prova:icone_piante": {
-  "dal": "2026-12-24T16:05:33Z",
-  "v": "ae6ebeca19b6"
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "14840fc0180c"
  },
  "prova:icone_pietre": {
   "dal": "2026-12-24T16:05:33Z",
@@ -1640,8 +1640,8 @@
   "v": "71630be190e2"
  },
  "prova:icone_strumenti": {
-  "dal": "2026-12-24T16:05:33Z",
-  "v": "d60ea03f6d14"
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "ac7ec32376de"
  },
  "prova:il_doppio": {
   "dal": "2026-12-24T00:48:23Z",
@@ -2703,17 +2703,45 @@
   "dal": "2026-11-19T14:14:58Z",
   "v": "be01449173ff"
  },
+ "prova:schivata_balzo": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "0a3c4d588750"
+ },
  "prova:schivata_capriola": {
   "dal": "2026-11-21T13:02:32Z",
   "v": "32abe74be326"
+ },
+ "prova:schivata_foglie": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "877bbafeef9a"
+ },
+ "prova:schivata_fumo": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "d8bcf7355b0d"
+ },
+ "prova:schivata_molla": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "e9ca195b2b34"
  },
  "prova:schivata_ombra": {
   "dal": "2026-11-19T14:14:58Z",
   "v": "743e9ae1a604"
  },
+ "prova:schivata_porta": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "8b464195b194"
+ },
  "prova:schivata_scivolata": {
   "dal": "2026-11-19T14:14:58Z",
   "v": "d67353a7b0e7"
+ },
+ "prova:schivata_sdoppio": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "22ac7656a482"
+ },
+ "prova:schivata_sigillo": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "dad38185f846"
  },
  "prova:sciame_di_spore": {
   "dal": "2026-12-24T00:48:23Z",
@@ -3222,6 +3250,74 @@
  "prova:veste_lama_rossa_cappotto_walk": {
   "dal": "2026-12-24T01:55:34Z",
   "v": "c473b46da5b6"
+ },
+ "prova:veste_mani_cappotto": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "8bda8c717e06"
+ },
+ "prova:veste_mani_cappotto_attack_heavy": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "d05bb3ce0a45"
+ },
+ "prova:veste_mani_cappotto_attack_light": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "78be4db1afa3"
+ },
+ "prova:veste_mani_cappotto_cast": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "db565c384da2"
+ },
+ "prova:veste_mani_cappotto_dash": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "b30e8be6fc19"
+ },
+ "prova:veste_mani_cappotto_death": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "e5d346c8b344"
+ },
+ "prova:veste_mani_cappotto_drink": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "6979fda1f6c2"
+ },
+ "prova:veste_mani_cappotto_fly": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "1f97e1282cb8"
+ },
+ "prova:veste_mani_cappotto_hurt": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "a155d6d61d58"
+ },
+ "prova:veste_mani_cappotto_idle": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "e0bd55523ef1"
+ },
+ "prova:veste_mani_cappotto_interact": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "c5ae756c13d0"
+ },
+ "prova:veste_mani_cappotto_meditate": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "e6cd3a940fff"
+ },
+ "prova:veste_mani_cappotto_parry": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "3d23651a8a66"
+ },
+ "prova:veste_mani_cappotto_pickup": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "e4c9fca4dee7"
+ },
+ "prova:veste_mani_cappotto_ritual": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "5d3b7a877ecb"
+ },
+ "prova:veste_mani_cappotto_sail": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "b2e09934e9d0"
+ },
+ "prova:veste_mani_cappotto_walk": {
+  "dal": "2026-12-24T17:30:53Z",
+  "v": "2eb91cd6135d"
  },
  "prova:veste_spada_cappotto": {
   "dal": "2026-12-24T01:55:34Z",
