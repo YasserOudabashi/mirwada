@@ -204,7 +204,9 @@ func _aggiorna_addosso() -> void:
 	for a in _addosso:
 		var spr: Sprite2D = a["spr"]
 		var file: String = "res://assets/placeholder/%s_addosso_%s%s_%s.png"
-		var suo: String = file % [_categoria, a["id"], _variante, nome]
+		var suo: String = file % [_categoria, a["id"], "", "%s_%s" % [nome, stili.get(nome, "")]]
+		if not ResourceLoader.exists(suo):
+			suo = file % [_categoria, a["id"], _variante, nome]
 		if not ResourceLoader.exists(suo):
 			suo = file % [_categoria, a["id"], "", nome]
 		spr.visible = at != null and ResourceLoader.exists(suo)
@@ -273,7 +275,24 @@ func _processa_frame(f: int) -> void:
 		finestra_cambiata.emit("parata_perfetta", parata)
 
 
+## US-8C18: un'animazione puo' avere piu' stili coi suoi stessi tempi (la schivata di ogni Pathway): {animazione: stile}, fogli
+## <...>_<animazione>_<stile>.png. Chi non ha quel foglio (le forme) tiene il suo.
+var stili: Dictionary = {}
+
+
+func imposta_stile(nome: String, stile: String) -> void:
+	if str(stili.get(nome, "")) == stile:
+		return
+	stili[nome] = stile
+	if not _categoria.is_empty():
+		configura(_categoria, _aspetto)
+
+
 func _foglio(categoria: String, aspetto: String, nome: String) -> Texture2D:
+	if stili.has(nome):
+		var con_stile: String = "res://assets/placeholder/%s_%s%s_%s.png" % [categoria, aspetto + "_" if not aspetto.is_empty() else "", nome, stili[nome]]
+		if ResourceLoader.exists(con_stile):
+			return load(con_stile)
 	var proprio: String = "res://assets/placeholder/%s_%s_%s.png" % [categoria, aspetto, nome]
 	if not aspetto.is_empty() and ResourceLoader.exists(proprio):
 		return load(proprio)

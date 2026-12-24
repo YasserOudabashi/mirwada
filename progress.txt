@@ -2070,3 +2070,9 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - balance.json combattimento.per_arma: a mani nude 0.8 di danno e 0.9 di raggio. Lo spadone e' in casa di Enel (base_casa).
 - Prova: tests/manual/qa_equip.gd -- CARTELLA (21 foto guardate).
 - Un accessorio nuovo: la voce in ACCESSORI di _equip.py e in equip_slots.json, `disegno` nell'oggetto, poi build_equip.py.
+
+## 2026-12-24 — US-8C18: dieci schivate, una per Pathway
+- `python tools/art/build_equip.py` (26 s): `<...>_dash_<stile>.png` per le 20 coppie e gli accessori; pose e finiture (fumo, porta, foglie, molla...)
+  in tools/art/griglia/figure/_schivate.py. Seme fisso per il rumore. Le quattro approvate restano com'erano.
+- `AnimationMachine.imposta_stile(animazione, stile)`: stessi tempi, altro foglio; le forme tengono il loro. Quale: balance.json.
+- La tinta dell'invulnerabilita' e' leggera, se no copriva i colori. Prova: tests/manual/qa_schivate.gd -- CARTELLA (cinque istanti per Pathway).

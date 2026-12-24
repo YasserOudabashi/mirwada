@@ -1840,6 +1840,16 @@ def main():
     dis = (es_doc or {}).get("disegni", {})
     if (es_doc or {}).get("coi_fogli_base") not in [[a, b] for a in dis.get("arma", []) for b in dis.get("armatura", [])]:
         err("data/schema/equip_slots.json: 'coi_fogli_base' deve essere [arma, armatura] dei 'disegni'")
+    # US-8C18: la schivata di ogni Pathway
+    _stili = ((balance.get("combattimento") or {}).get("schivata") or {}).get("per_pathway", {})
+    for _pid, _st in _stili.items():
+        if not os.path.isfile(os.path.join(DATA, "pathways", f"{_pid}.json")):
+            err(f"data/balance.json combattimento.schivata.per_pathway: '{_pid}' non e' un Pathway attivo")
+        for a in dis.get("arma", []):
+            for b in dis.get("armatura", []):
+                _f = f"personaggio_dash_{_st}.png" if [a, b] == es_doc.get("coi_fogli_base") else f"personaggio_veste_{a}_{b}_dash_{_st}.png"
+                if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", _f)):
+                    err(f"data/balance.json combattimento.schivata.per_pathway.{_pid}: manca assets/placeholder/{_f} (python tools/art/build_equip.py)")
     for c in dis.get("accessorio", []):
         if not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_addosso_{c}_idle.png")):
             err(f"data/schema/equip_slots.json: mancano i fogli dell'accessorio '{c}': python tools/art/build_equip.py")

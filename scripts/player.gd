@@ -359,6 +359,8 @@ func start_dash(spec: Dictionary) -> void:
 	_dashing = true
 	_dash_left = durata
 	_dash_vel = dir * (distanza / durata)
+	var prog: Node = get_node_or_null("/root/Progression")            # US-8C18: la schivata del suo Pathway
+	_anim.call("imposta_stile", "dash", str((b.get("per_pathway", {}) as Dictionary).get(str(prog.call("pathway")) if prog != null else "", "")))
 	_anim.call("riproduci", "dash", _dir_sguardo)
 	if _audio != null:
 		_audio.call("feedback", "dash")
@@ -594,7 +596,7 @@ func _regione_corrente() -> Node:
 func _su_finestra_anim(nome: String, attiva: bool) -> void:
 	if nome == "iframe":
 		_hurtbox.call("set_invulnerabile", attiva)
-		_anim.modulate = Color(0.55, 0.9, 1.0, 0.75) if attiva else Color.WHITE
+		_anim.modulate = Color(0.88, 0.97, 1.0) if attiva else Color.WHITE       # leggera: la schivata ha i suoi colori (US-8C18)
 	elif nome == "parata_perfetta" and _parando:
 		_hurtbox.call("set_parata",
 			Hurtbox.Parata.PERFETTA if attiva else Hurtbox.Parata.BLOCCO)

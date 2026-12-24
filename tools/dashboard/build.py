@@ -95,9 +95,10 @@ def _file_prova():
     for n in lupo:
         out[f"prova:lupo_{n}"] = [f"assets/placeholder/nemico_base_lupo_della_luna_{n}.png"]
     out["prova:lupo"] = [f"assets/placeholder/nemico_base_lupo_della_luna_{n}.png" for n in lupo]
-    for f in glob.glob(os.path.join(ROOT, "arte", "prova", "personaggio_dash_*.png")):
-        vid = os.path.basename(f)[len("personaggio_dash_"):-4]
-        out[f"prova:schivata_{vid}"] = [f"arte/prova/personaggio_dash_{vid}.png"]
+    for f in glob.glob(os.path.join(ROOT, "assets", "placeholder", "personaggio_veste_mani_cappotto_dash_*.png")):         # US-8C18
+        vid = os.path.basename(f)[len("personaggio_veste_mani_cappotto_dash_"):-4]
+        prima = f"arte/prova/personaggio_dash_{vid}.png"                      # le approvate restano approvate: stesso disegno
+        out[f"prova:schivata_{vid}"] = [prima if os.path.isfile(os.path.join(ROOT, prima)) else os.path.relpath(f, ROOT)]
     for k, sp in (("fendente_pesante", "vfx_fendente_pesante"), ("incantesimo", "vfx_incantesimo"),
                   ("incantesimo_scoppio", "vfx_incantesimo_scoppio")):
         out[f"prova:{k}"] = [f"assets/vfx/{sp}.png"]
@@ -442,19 +443,19 @@ def edifici_prova():
 
 
 def varianti_schivata():
-    """Le versioni della schivata da scegliere (tools/art/build_griglia.py -> arte/prova/): una figura ciascuna."""
-    import importlib
+    """US-8C18: le dieci schivate, una per Pathway (balance.json combattimento.schivata.per_pathway), coi fogli del gioco. Le quattro gia'
+    approvate hanno il loro id di sempre."""
     sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
-    mod = importlib.import_module("griglia.figure.personaggio")
+    from griglia.figure._schivate import SCHIVATE
     a = ANIM["personaggio"]["dash"]
-    for vid, v in getattr(mod, "VARIANTI", {}).get("dash", {}).items():
-        src = os.path.join(ROOT, "arte", "prova", f"personaggio_dash_{vid}.png")
-        if not os.path.isfile(src):
-            continue
+    di = {v: k for k, v in j("data", "balance.json")["combattimento"]["schivata"]["per_pathway"].items()}
+    for vid, (nome, _, _) in SCHIVATE.items():
+        src = os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_mani_cappotto_dash_{vid}.png")
         im = Image.open(src)
         nome_file = f"img/fig_dash_{vid}.png"
         _salva(im, os.path.join(OUT, nome_file))
         n = int(a["frames"])
+        v = {"nome": tr("pathway." + di[vid], di[vid]) + ": " + nome.lower()}
         FIGURE["dash_" + vid] = {"file": nome_file, "nome": v["nome"], "anims": [{
             "nome": "dash", "y": 0, "righe": 4, "frames": n, "w": im.width // n, "h": im.height // 4,
             "durate": [int(1000 / float(a.get("fps", 20)))] * n, "loop": True}]}

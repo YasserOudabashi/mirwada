@@ -996,8 +996,8 @@ function elementiProva() {
       [tutto, ...D.figure.enel.anims.map(a => anim("enel", "enel", a.nome))]);
   }
   const varianti = Object.keys(D.figure).filter(f => f.startsWith("dash_"));
-  if (varianti.length) gruppo("Schivata: scegli la versione", "Quattro versioni. Metti Va bene su quella che vuoi nel gioco (Rifare sulle altre, o una nota per cambiarla).",
-    varianti.map(fid => ({k: "prova:schivata_" + fid.slice(5), titolo: (D.figure[fid].nome || fid.slice(5)), breve: "4 fotogrammi, invulnerabile nei primi 3.",
+  if (varianti.length) gruppo("Le dieci schivate", "Una per Pathway, già nel gioco: stessi tempi e stessa invulnerabilità, cambia come Enel si sposta.",
+    varianti.map(fid => ({k: "prova:schivata_" + fid.slice(5), titolo: (D.figure[fid].nome || fid.slice(5)), breve: "8 fotogrammi in un quarto di secondo, invulnerabile nei primi 6.",
       anteprima: () => lettore(fid, {scala: 2, giro: false, anim: "dash"}), media: () => [...figuraAnim(fid, "dash", 6), fotogrammi(fid, "dash")]})));
   if (D.figure.nem_lupo_della_luna) gruppo("Lupo della luna", "Gobbo da predatore, criniera a punte scure, sella sul dorso, falce di luna gialla, zanne, coda folta.",
     [{k: "prova:lupo", titolo: "Lupo: aspetto", breve: "La figura intera in tutte le animazioni.", anteprima: () => lettore("nem_lupo_della_luna", {scala: 2, giro: false, anim: "idle"}), media: () => studioFigura("nem_lupo_della_luna", 5)},

@@ -2397,8 +2397,8 @@
       ],
       "priority": 8,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fatta (2026-12-24): affondo (Gigante), ombra (Oscurita'), fumo (Morte), porta (Porta), sdoppio (Errore), capriola (Matto), sigillo (Eremita), balzo (Luna), foglie (Madre), molla (Paragone). Stessi fotogrammi e i-frame di dash; balance.json combattimento.schivata.per_pathway; fogli per ogni coppia arma + armatura."
     },
     {
       "id": "US-8C19",
