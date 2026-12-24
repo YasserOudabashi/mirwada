@@ -1,6 +1,6 @@
 extends "res://tests/test_case.gd"
 ## US-8B50 — forme di Enel: una forma con "aspetto" (data/forms.json) ha i suoi fogli del personaggio
-## (tools/art/build_forme.py), con celle piu' grandi lette dal foglio; la transform li mette e li toglie.
+## (tools/art/build_griglia.py --only gigante, arma_luce), con celle piu' grandi lette dal foglio; la transform li mette e li toglie.
 
 const AnimMachine := preload("res://scripts/animation_machine.gd")
 

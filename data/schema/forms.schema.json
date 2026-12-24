@@ -4,7 +4,7 @@
   "forma": {
     "name_i18n": "string, chiave i18n del nome della forma (obbligatoria)",
     "descrizione_i18n": "string, chiave i18n della descrizione (facoltativa)",
-    "aspetto": "string facoltativa (US-8B50): id neutro dei fogli del personaggio in questa forma, assets/placeholder/personaggio_<aspetto>_<animazione>.png (tools/art/build_forme.py). Senza aspetto la forma non cambia il disegno.",
+    "aspetto": "string facoltativa (US-8B50): id neutro dei fogli del personaggio in questa forma, assets/placeholder/personaggio_<aspetto>_<animazione>.png (tools/art/build_griglia.py --only gigante, arma_luce). Senza aspetto la forma non cambia il disegno.",
     "stat_modifiers": "oggetto { nome_stat: numero }: delta additivo sulle statistiche base, applicato come modificatore per id 'transform:<ability_id>' e rimosso a fine trasformazione. Deve contenere almeno un trade-off negativo: nessuna forma e' solo vantaggi."
   },
   "regole_validator": [

@@ -91,7 +91,7 @@ func configura(categoria: String, aspetto: String = "") -> void:
 	# piedi sull'origine del nodo: offset in pixel della cella, prima della scala
 	var piedi = gd.call("animation_convention", "piedi_px")
 	_configura_ombra(gd.call("get_vfx", "ombra_terra"))
-	# US-8B50: un aspetto puo' avere celle piu' grandi (una forma piu' grande, build_forme.py): la cella si legge dal
+	# US-8B50: un aspetto puo' avere celle piu' grandi (una forma piu' grande, build_griglia.py --only gigante, arma_luce): la cella si legge dal
 	# foglio. La scala resta quella dei dati, cosi' i pixel hanno la stessa grana degli altri sprite.
 	var cella: int = dim
 

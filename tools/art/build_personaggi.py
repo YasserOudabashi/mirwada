@@ -38,7 +38,7 @@ def enel(lama="steel", **volto):
     """Cappotto lungo quasi nero aperto davanti (si vedono le gambe), coppola, occhi freddi che brillano, crepa
     luminosa sul viso, sciarpa rossa che dietro pende sulla schiena, bende sugli avambracci, spadone.
     `volto`: il dettaglio dei ritratti (build_ritratti.py), ad esempio detail=3 e l'espressione. `lama`: il materiale
-    della lama (la forma con l'arma di luce, build_forme.py)."""
+    della lama (la vecchia forma con l'arma di luce)."""
     kw = dict(skin="skin_enel", hair="hair_black", hair_style="short", outfit="tunic", top="coat_enel",
               bottom="trou_enel", boots="leather_dark", belt="leather_dark", hat="cap", weapon=None,
               eyes="eye_cyan", scarf="cloth_red", head=0.86, detail=2, name="enel")
