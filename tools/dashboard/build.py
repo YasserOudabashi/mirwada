@@ -104,6 +104,12 @@ def _file_prova():
         out[f"prova:{asp}"] = fs
         for n, f in zip(anims, fs):
             out[f"prova:{asp}_{n}"] = [f]
+    for asp in (*GIRO2["abitanti"], *GIRO2["soglie"]):
+        fs = [f"assets/placeholder/personaggio_{asp}_{n}.png" for n in ("idle", "walk")]
+        out[f"prova:{asp}"] = [*fs, f"assets/ritratti/{asp}.png"]
+        for n, f in zip(("idle", "walk"), fs):
+            out[f"prova:{asp}_{n}"] = [f]
+    out["prova:ritratti"] = sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, "assets", "ritratti", "*.png")))
     for b in BOSS:                                       # US-1508: la figura del boss e, per ogni mossa, anche i suoi effetti
         fs = [f"assets/placeholder/boss_{b}_{n}.png" for n in _anims("boss_" + b)]
         out[f"prova:{b}"] = fs
@@ -130,7 +136,16 @@ GIRO2 = {
     "nemici": ("scheletro_catacombe", "pirata_naufrago", "soldato_caduto", "ratto_delle_fogne", "granchio_corazzato",
                "tagliaborse", "scaricatore_ubriaco", "guardia_corrotta", "devoto_fuori_controllo",
                "contrabbandiere_balestra", "alfiere_spettrale", "custode_della_cripta", "lettore_proibito",
-               "cervo_corna_rosse"),
+               "cervo_corna_rosse", "corvo_della_battaglia", "ombra_strisciante", "colosso_arrugginito", "capitano_senza_riposo",
+               "germoglio_spinoso", "guardiana_delle_radici", "sciame_di_spore", "madre_dei_lupi",
+               "scrivano_di_carta", "automa_custode", "glifo_vivente", "bibliotecario_muto", "custode_del_sapere",
+               "maschera_senza_volto", "viandante_delle_porte", "marionetta_del_teatro", "ladro_di_tempo", "il_doppio",
+               "melma", "pipistrello_cieco", "gabbiano_ladro", "voce_dell_acqua", "barca_fantasma", "brigante", "coccodrillo_rapper"),
+    # US-8C28/29: aspetto -> modulo del disegno (solo fermo e cammina, piu' il ritratto)
+    "abitanti": {"amico": "mirco", "archivista": "ottavia", "contrabbandiere": "bruno", "bambina": "lena", "erborista": "rosalba",
+                 "fabbro": "bram", "fabbro_b": "fenwick", "mercante_b": "greta", "scavatore": "dario", "alchimista": "orsolya",
+                 "popolano_a": "popolano_a", "popolano_b": "popolano_b", "popolano_c": "popolano_c"},
+    "soglie": {"soglia": "soglia", **{f"soglia_{i:02d}": f"soglia_{i:02d}" for i in range(1, 11)}},
     # effetto -> (abilita', frame, dove: chi_lancia | corpo | nemico)
     "abilita": {"incubo": ("darkness_incubo", 8, "nemico"), "tocco_gelido": ("death_tocco_gelido", 7, "chi_lancia"),
                 "passo_breve": ("door_passo_breve", 7, "corpo"),
@@ -203,7 +218,7 @@ def _descrizioni():
     pulisci = lambda d: " ".join((d or "").split("\n\n")[0].split())
     def senza_sigle(d):                              # tutta la docstring, senza gli id e i nomi dei file
         d = " ".join((d or "").split())
-        d = re.sub(r" \((?:nemico_base, aspetto|fauna, specie|aspetto) [^)]*\)", "", d)
+        d = re.sub(r" \((?:nemico_base, aspetto|personaggio, aspetto|fauna, specie|aspetto) [^)]*\)", "", d)
         d = re.sub(r" \([\w/]+\.py\)|,? a griglia(?=[,:])|, cella \d+| Pose sue(?= \(_mosse\.py\)|\.)|: `balance\.json boss`", "", d)
         for brutto, bello in (("iu'", "iù"), ("se'", "sé"), ("la'", "là"), ("meta'", "metà"), ("giu'", "giù"), ("e'", "è")):
             d = re.sub(r"\b(\w*)" + brutto + r"(?=[ .,;:])", lambda m, b=bello: m.group(1) + b, d)
@@ -212,6 +227,9 @@ def _descrizioni():
         if mod.endswith(".py") and not mod.startswith("_"):
             m = importlib.import_module("griglia.figure." + mod[:-3])
             out["prova:" + getattr(m, "ASPETTO", mod[:-3])] = senza_sigle(m.__doc__)
+    for asp, mod in {**GIRO2["abitanti"], **GIRO2["soglie"]}.items():
+        out["prova:" + asp] = out["prova:" + mod]
+    out["prova:coccodrillo_rapper"] = senza_sigle(importlib.import_module("griglia.figure.coccodrillo_rapper").__doc__)
     from griglia.figure import uscio
     out["prova:belva_dei_moli"] = senza_sigle(uscio.__doc__)        # il boss, non il cane piccolo
     from griglia.edifici import EDIFICI
@@ -226,10 +244,20 @@ def _descrizioni():
 
 def giro2():
     """Le figure e le icone dei giri di disegni da testare per la pagina Da testare."""
-    out = {"personaggi": [], "animali": [], "nemici": [], "boss": [], "oggetti": [], "descr": _descrizioni()}
+    out = {"abitanti": [], "soglie": [], "personaggi": [], "animali": [], "nemici": [], "boss": [], "oggetti": [], "descr": _descrizioni()}
     for asp in GIRO2["personaggi"]:
         if figura("npc_" + asp, "personaggio", asp):
             out["personaggi"].append({"id": asp, "figura": "npc_" + asp})
+    chi = {}
+    for n in j("data", "npc", "roster.json")["npcs"]:
+        chi.setdefault((n.get("aspetto") or {}).get("sprite"), tr(f"lore.npc.{n['id'][4:]}.nome", tr(n.get("name_i18n"), n["id"])))
+    for a in j("data", "lore", "antagonisti.json")["antagonisti"]:
+        chi[a["aspetto"]] = tr(a.get("name_i18n"), a["name"])
+    chi.update(popolano_a="Il facchino", popolano_b="La lavandaia", popolano_c="Il vecchio marinaio", soglia="La Soglia")
+    for gr in ("abitanti", "soglie"):
+        for asp in GIRO2[gr]:
+            if figura("npc_" + asp, "personaggio", asp):
+                out[gr].append({"id": asp, "figura": "npc_" + asp, "nome": chi.get(asp, asp)})
     for sp in GIRO2["animali"]:
         if figura("fauna_" + sp, "fauna", sp):
             out["animali"].append({"id": sp, "figura": "fauna_" + sp})

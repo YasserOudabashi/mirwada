@@ -1040,12 +1040,18 @@ function elementiProva() {
     contrattacco: "Contrattacco (Gigante): uno scudo di luce si alza, il colpo ci sbatte con le scintille, poi lo scudo diventa un fendente largo in avanti.",
   };
   for (const [k, t] of Object.entries(G2.descr || {})) if (!DESCR[k.slice(6)]) DESCR[k.slice(6)] = t;
-  const giroFig = (fid, chiave, titolo, gruppoNome) => {
+  const ritrattoDi = (id, s) => D.atlanti.ritratti?.indice[id] !== undefined ? daAtlante("ritratti", id, s) : null;
+  const giroFig = (fid, chiave, titolo, gruppoNome, ritratto) => {
     if (!D.figure[fid]) return;
     gruppo(gruppoNome, DESCR[chiave] || "", [{k: "prova:" + chiave, titolo: titolo + ": aspetto", breve: DESCR[chiave] || "",
-      anteprima: () => lettore(fid, {scala: 2, giro: false, anim: D.figure[fid].anims[0].nome}), media: () => [h("p", {text: DESCR[chiave] || ""}), ...studioFigura(fid, 5)]},
+      anteprima: () => lettore(fid, {scala: 2, giro: false, anim: D.figure[fid].anims[0].nome}), media: () => [h("p", {text: DESCR[chiave] || ""}), ritratto && ritrattoDi(chiave, 3) ? h("div", {style: "margin:0 0 12px"}, h("h4", {text: "Il ritratto nel dialogo"}), ritrattoDi(chiave, 3)) : null, ...studioFigura(fid, 5)].filter(Boolean)},
       ...D.figure[fid].anims.map(a => anim(fid, chiave, a.nome))]);
   };
+  const conRitratto = ["personaggio", ...(D.personaggi.npc || []).map(n => n.ritratto), ...(D.personaggi.antagonisti || []).map(n => n.ritratto)].filter((x, i, l) => x && l.indexOf(x) === i && ritrattoDi(x, 1));
+  gruppo("Ritratti", "I ritratti del dialogo ora sono la stessa persona dello sprite, vista da vicino.", [{k: "prova:ritratti", titolo: "Tutti i ritratti", breve: "Prima venivano da un modello vecchio e non somigliavano più a nessuno. Ora si disegnano dalla figura, tre volte più grande.",
+    anteprima: () => h("div", {style: "display:flex;gap:6px;flex-wrap:wrap"}, conRitratto.slice(0, 4).map(x => ritrattoDi(x, 1))), media: () => [h("div", {style: "display:flex;gap:10px;flex-wrap:wrap"}, conRitratto.map(x => ritrattoDi(x, 2)))]}]);
+  for (const p of G2.abitanti || []) giroFig(p.figura, p.id, p.nome, "Abitanti", true);
+  for (const p of G2.soglie || []) giroFig(p.figura, p.id, p.nome, "Chi sedeva sulle Sedie", true);
   const NOMI_PG = {rivale: "Aldo, il rivale", investigatore: "Doran, l'investigatore", guaritrice: "Vesna, la guaritrice"};
   for (const p of G2.personaggi || []) giroFig(p.figura, p.id, NOMI_PG[p.id] || bello(p.id), "Personaggi completi (tutte le mosse)");
   for (const a of G2.animali || []) giroFig(a.figura, a.id, bello(a.id), "Animali");
@@ -1088,6 +1094,7 @@ VISTE.provare = () => {
 // ---------- Note e testate: cartelle per argomento, dentro le note mandate e le approvate ----------
 const CARTELLE_F = () => [["prova:enel", "Enel"], ["prova:schivata", "Schivate"], ["prova:lupo", "Lupo della luna"], ["prova:edificio", "Edifici"], ["prova:mercante", "Mercante"], ["prova:cervo", "Cervo"], ["prova:rivale", "Aldo"], ["prova:investigatore", "Doran"], ["prova:guaritrice", "Vesna"], ["prova:oggetto", "Oggetti"],
   ...((D.giro2 || {}).boss || []).map(n => ["prova:" + n.id, "Boss"]), ...((D.giro2 || {}).nemici || []).map(n => ["prova:" + n.id, "Nemici"]),
+  ["prova:ritratti", "Ritratti"], ...((D.giro2 || {}).soglie || []).slice().reverse().map(n => ["prova:" + n.id, "Chi sedeva sulle Sedie"]), ...((D.giro2 || {}).abitanti || []).slice().sort((a, b) => b.id.length - a.id.length).map(n => ["prova:" + n.id, "Abitanti"]),
   ...((D.giro2 || {}).animali || []).map(n => ["prova:" + n.id, "Animali"]), ["prova:", "Effetti e combattimento"],
   ["boss:", "Boss"], ["nemico:", "Nemici"], ["personaggio:", "Personaggi"], ["luogo:", "Luoghi"], ["villaggio:", "Paesi e case"], ["interno:", "Interni"],
   ["libro:", "Libro e HUD"], ["oggetto:", "Oggetti"], ["", "Altro"]];

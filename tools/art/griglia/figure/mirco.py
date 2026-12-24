@@ -15,9 +15,9 @@ CORPO = Umano(anca=11.0, busto=12.0, spalle=6.2, fianchi=3.0, braccio=5.6, avamb
 R = {"pelle": Rampa("skin_m", "skin_l", "cream"), "giacca": Rampa("teal_d", "green_d", "green_m"), "braghe": Rampa("slate_d", "slate", "grey"), "cuoio": Rampa("brown_dd", "brown_d", "brown"), "legno": Rampa("brown_d", "brown", "tan"), "ottone": Rampa("orange_d", "amber", "yellow", riflesso="white"), "luce": Rampa("orange", "yellow", "white"), "cuffia": Rampa("blue", "cyan", "white"), "sangue": Rampa("red_d", "red", "red")}
 M = {"G": colore("green_d"), "g": colore("green_m"), "n": colore("teal_d"), "y": colore("yellow"), "S": colore("skin_l"), "s": colore("skin_m"), "K": colore("ink"), "B": colore("grey_l"), "b": colore("grey"), "r": colore("rust")}
 TESTA = {
-    "down": ["....GGGGGG....", "...GgGGGGGG...", "..GgGGGGGGGG..", "..yyyyyyyyyy..", ".nnnnnnnnnnnn.", "..bSSSSSSSSb..", "..bKKSSSSKKb..", "..SSKSssSKSS..", "..BSSrssrSSB..", "..BBBBBBBBBB..", "..BBBBKKBBBB..", "...BBbBBbBB...", "....BBBBBB...."],
+    "down": ["....GGGGGG....", "...GgGGGGGG...", "..GgGGGGGGGG..", "..yyyyyyyyyy..", ".nnnnnnnnnnnn.", "..bSSSSSSSSb..", "..bKKSSSSKKb..", "..SKSSssSSKS..", "..BSSrssrSSB..", "..BBBBBBBBBB..", "..BBBBKKBBBB..", "...BBbBBbBB...", "....BBBBBB...."],
     "up": ["....GGGGGG....", "...GgGGGGGG...", "..GgGGGGGGGG..", "..yyyyyyyyyy..", "..GGGGGGGGGG..", "..bbbbbbbbbb..", "..bbbbbbbbbb..", "..bbbbbbbbbb..", "..sbbbbbbbbs..", "...ssssssss...", "....ssssss....", "..............", ".............."],
-    "left": ["....GGGGGG....", "...GgGGGGGG...", "..GgGGGGGGGG..", "..yyyyyyyyyy..", ".nnnnnGGGGGG..", "...SSSSbbbbb..", "..KKSSSSbbbb..", "..SKSSSsbbbb..", ".SSSSSSBbbb...", "..BBBBBBBb....", ".BKBBBBBB.....", "..BBBbBB......", "...BBBB......."],
+    "left": ["....GGGGGG....", "...GgGGGGGG...", "..GgGGGGGGGG..", "..yyyyyyyyyy..", ".nnnnnGGGGGG..", "...SSSSbbbbb..", "..KKSSSSbbbb..", "..KSSSSsbbbb..", ".SSSSSSBbbb...", "..BBBBBBBb....", ".BKBBBBBB.....", "..BBBbBB......", "...BBBB......."],
 }
 S = dict(P.S, profilo=0.85, falde=3.0, sciarpa=False, fiale=False, busto="giacca", braccio="giacca", avambraccio="giacca", gamba="braghe", piede="cuoio", camicia=None, larghezza=(6.2, 6.2),
          arma=dict(manico=0.5, guardia=0, lama=0, spessa=(1, 1), punta=0, rampa="cuoio", elsa="cuoio", metallo="ottone"))

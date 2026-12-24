@@ -361,7 +361,10 @@ def costruisci(dati, tr):
 
 # Le cose da testare (chiavi prova:<id>) mostrano la stessa scheda della cosa vera, piu' i dettagli dell'animazione:
 # richiesta dell'utente del 2026-11-23, "scrivi tutti i dettagli: oggetto, personaggio, animazione, animale".
-NPC_DI = {"rivale": "npc_aldo", "investigatore": "npc_doran", "guaritrice": "npc_vesna", "mercante": "npc_sidon"}
+NPC_DI = {"rivale": "npc_aldo", "investigatore": "npc_doran", "guaritrice": "npc_vesna", "mercante": "npc_sidon",
+          "amico": "npc_mirco", "archivista": "npc_ottavia", "contrabbandiere": "npc_bruno", "bambina": "npc_lena", "erborista": "npc_rosalba",
+          "fabbro": "npc_bram", "fabbro_b": "npc_fenwick", "mercante_b": "npc_greta", "scavatore": "npc_dario", "alchimista": "npc_orsolya",
+          "popolano_a": "npc_generic_01", "popolano_b": "npc_generic_02", "popolano_c": "npc_generic_03", "soglia": "npc_antagonista"}
 LUOGO_DI = {"cattedrale": "cattedrale", "faro": "faro", "dogana": "dogana", "museo": "museo", "cantiere_navale": "cantiere_navale",
             "casa_antica": "centro_antico", "casa_antica_pergola": "centro_antico", "casa_antica_loggia": "centro_antico",
             "bottega": "piazza_mercato", "bottega_pesce": "piazza_mercato", "bottega_speziale": "piazza_mercato",
@@ -403,6 +406,17 @@ def schede_prova(dati, INFO, add, abil):
     for asp in g2["personaggi"] + [{"id": "mercante"}]:
         copia("npc:" + NPC_DI[asp["id"]], "prova:" + asp["id"])
         animazioni(asp["id"], "personaggio")
+    for asp in g2["abitanti"] + g2["soglie"]:            # US-8C28: chi ha solo fermo e cammina
+        k = "prova:" + asp["id"]
+        copia("npc:" + NPC_DI.get(asp["id"], "npc_antagonista"), k)
+        if asp["id"].startswith("soglia_"):
+            a = next(x for x in j("data", "lore", "antagonisti.json")["antagonisti"] if x["aspetto"] == asp["id"])
+            add(k, "Cosa si dice di lui", [i["text"] for i in a["indizi"]])
+            add(k, "Quando si incontra", ["E' chi teneva la Sedia prima di te: compare nell'Atto III, uno solo per partita, quello del tuo Pathway."])
+        for nome in ("idle", "walk"):
+            a = anim["personaggio"][nome]
+            add(f"{k}_{nome}", "Quando si vede", [QUANDO.get(nome)])
+            add(f"{k}_{nome}", "Tempi", [f"{a['frames']} fotogrammi, {sum(a['durate_ms']) / 1000:.2f} secondi in tutto", "si ripete", "4 direzioni"])
     fauna = j("data", "world", "fauna.json")["specie"]
     fugge = {"vola": "vola via", "corre": "scappa correndo", "resta": "non scappa"}
     for asp in g2["animali"] + [{"id": "cervo"}]:

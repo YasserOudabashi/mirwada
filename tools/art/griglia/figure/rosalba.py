@@ -15,9 +15,9 @@ CORPO = Umano(anca=10.5, busto=11.0, spalle=5.6, fianchi=3.0, braccio=5.0, avamb
 R = {"pelle": Rampa("skin_m", "skin_l", "cream"), "veste": Rampa("teal_d", "green_d", "green_m"), "lino": Rampa("tan", "cream", "white"), "cesto": Rampa("brown_d", "brown", "tan"), "foglia": Rampa("green_d", "green_m", "green"), "capelli": Rampa("brown_dd", "brown_d", "brown"), "coperta": Rampa("red_d", "red", "pink"), "cuoio": Rampa("brown_dd", "brown_d", "brown"), "fiore": Rampa("grey_l", "white", "white"), "sangue": Rampa("red_d", "red", "red")}
 M = {"H": colore("brown_d"), "h": colore("brown"), "d": colore("brown_dd"), "S": colore("skin_l"), "s": colore("skin_m"), "K": colore("ink"), "w": colore("white"), "y": colore("yellow"), "g": colore("green_m"), "p": colore("pink"), "m": colore("red_d")}
 TESTA = {
-    "down": ["....w..w......", "...wywwyw.w...", "..gwHgwHgwyw..", "..HhHHHHHHwg..", ".HhHHHHHHHHHH.", ".HHHSSHSSSHHH.", ".HHSSSSSSSSHH.", ".HSKKSSSSKKSH.", ".HSSKSssSKSSH.", "..SpSSSSSSpS..", "...SSmmmSSS...", "....SSSSSS...."],
+    "down": ["....w..w......", "...wywwyw.w...", "..gwHgwHgwyw..", "..HhHHHHHHwg..", ".HhHHHHHHHHHH.", ".HHHSSHSSSHHH.", ".HHSSSSSSSSHH.", ".HSKKSSSSKKSH.", ".HSKSSssSSKSH.", "..SpSSSSSSpS..", "...SSmmmSSS...", "....SSSSSS...."],
     "up": ["....w..w......", "...wywwyw.w...", "..gwHgwHgwyw..", "..HhHHHHHHwg..", ".HhHHHHHHHHHH.", ".HHHHHHHHHHHH.", ".HHHHHHHHHHHH.", ".HHHHddddHHHH.", "..HHHHhHHHHH..", "...HHdhdHHH...", "....sHhHss....", ".....dHd......"],
-    "left": ["....w..w......", "...wywwyw.w...", "..gwHgwHgwyw..", "..HHhHHHHHwg..", "..HHHHHHHHHHH.", "..SSSHHHHHHHH.", "..SSSSHHHHHHH.", "..KKSSSHHHHHH.", ".SSKSSSsHHHH..", "..SSSpSsHHH...", "...mSSSSdH....", "....SSSS......"],
+    "left": ["....w..w......", "...wywwyw.w...", "..gwHgwHgwyw..", "..HHhHHHHHwg..", "..HHHHHHHHHHH.", "..SSSHHHHHHHH.", "..SSSSHHHHHHH.", "..KKSSSHHHHHH.", ".SKSSSSsHHHH..", "..SSSpSsHHH...", "...mSSSSdH....", "....SSSS......"],
 }
 S = dict(P.S, profilo=0.85, falde=0.0, sciarpa=False, fiale=False, busto="veste", braccio="veste", avambraccio="pelle", gamba="pelle", piede="pelle", camicia=None, larghezza=(5.6, 5.6), spessore=0.96,
          arma=dict(manico=0.5, guardia=0, lama=0, spessa=(1, 1), punta=0, rampa="cuoio", elsa="cuoio", metallo="cuoio"))
