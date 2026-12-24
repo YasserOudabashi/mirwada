@@ -127,6 +127,8 @@ func _physics_process(delta: float) -> void:
 	match _stato:
 		Stato.IDLE:
 			velocity = Vector2.ZERO
+			if _cfg.has("vaga"):
+				_passeggia(delta)
 			_attesa_left = maxf(_attesa_left - delta, 0.0)
 			if _attesa_left <= 0.0 and dist <= float(_cfg.get("raggio_aggro", 140.0)):
 				_vai(Stato.INSEGUIMENTO)
@@ -224,6 +226,31 @@ func _su_evento_anim(nome: String) -> void:
 				str(_cfg.get("tag_danno_attacco", "fisico")))
 		"hitbox_off":
 			_hitbox.call("disattiva")
+
+
+# --- US-1507b: chi gira da solo (dati: blocco "vaga"): qualche passo attorno a dove e' nato, una sosta, altri passi ---
+
+var _casa: Vector2 = Vector2.INF
+var _meta: Vector2 = Vector2.INF
+var _passeggio_left: float = 0.0             # quanto dura ancora la sosta, o al massimo il tratto
+
+
+func _passeggia(delta: float) -> void:
+	var v: Dictionary = _cfg["vaga"]
+	if _casa == Vector2.INF:
+		_casa = global_position
+	_passeggio_left -= delta
+	if _meta == Vector2.INF:
+		if _passeggio_left > 0.0:
+			return
+		_meta = _casa + Vector2.from_angle(randf() * TAU) * float(v.get("raggio", 90.0)) * randf_range(0.4, 1.0)
+		_passeggio_left = 5.0
+	velocity = global_position.direction_to(_meta) * _stats.get_stat("velocita") * float(v.get("velocita_x", 0.4))
+	_guarda_verso(_meta)
+	if global_position.distance_to(_meta) < 6.0 or _passeggio_left <= 0.0 or get_slide_collision_count() > 0:
+		var s: Array = v.get("sosta_s", [1.5, 4.0])
+		_meta = Vector2.INF
+		_passeggio_left = randf_range(float(s[0]), float(s[1]))
 
 
 # --- US-1508: le mosse dei boss (scripts/boss_mosse.gd le sceglie; qui solo lo stato e l'animazione) ---

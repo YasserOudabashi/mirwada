@@ -42,8 +42,15 @@ func previsti(b: Vector2i, momento: String = "") -> Array:
 		var esce: bool = rng.randf() < float(z["probabilita"])
 		var c: Vector2i = b * lato + Vector2i(rng.randi_range(2, lato - 3), rng.randi_range(2, lato - 3))
 		var gruppi: Array = (z["gruppi"] as Array).filter(func(g): return _e_ora(g, momento))
-		if esce and not gruppi.is_empty() and not _vietata(c, livello):
-			_aggiungi(out, _scegli(gruppi, rng), c, "%s:%s" % [livello, b], str(z.get("bottino_di", "")), rng, str(z["zona"]))
+		if gruppi.is_empty() or _vietata(c, livello) or _tranquilla(b, livello):
+			continue
+		var g: Dictionary = _scegli(gruppi, rng)
+		if not esce:                                 # US-1507b: a volte uno da solo che gira
+			var soli: Dictionary = doc.get("soli", {})
+			if rng.randf() >= float(soli.get("probabilita", 0.0)):
+				continue
+			g = {"chi": [[(g["chi"] as Array)[0][0], 1, 1]], "sequenza": g["sequenza"], "override": soli.get("override", {})}
+		_aggiungi(out, g, c, "%s:%s" % [livello, b], str(z.get("bottino_di", "")), rng, str(z["zona"]))
 	for g in (_per_blocco.get(livello, {}) as Dictionary).get(b, []):
 		if _e_ora(g["dati"], momento):
 			_aggiungi(out, g["dati"], g["cella"], str(g["chiave"]), str((g["dati"] as Dictionary).get("bottino_di", "")), rng, "")
@@ -59,7 +66,7 @@ func popola(b: Vector2i) -> void:
 		var chiave: String = str(n["chiave"])
 		if _morti.has(chiave) and _giorno() - int(_morti[chiave]) < int(_doc().get("torna_dopo_giorni", 1)):
 			continue
-		var override: Dictionary = {}
+		var override: Dictionary = (n["override"] as Dictionary).duplicate(true)
 		var drop: Dictionary = (gd.call("get_layout", str(n["bottino_di"])) as Dictionary).get("drop", {})
 		if drop.has(str(n["sequenza"])):
 			override["oggetti_a_morte"] = drop[str(n["sequenza"])]
@@ -134,6 +141,16 @@ func _zona(c: Vector2i, livello: String) -> String:
 	return out
 
 
+## US-1507b: un'area del mondo senza nemici, per esplorare in pace. Sempre le stesse: il seme e' l'area.
+func _tranquilla(b: Vector2i, livello: String) -> bool:
+	var q: Dictionary = _doc().get("quiete", {})
+	var lato: float = maxf(float(q.get("lato_blocchi", 1)), 1.0)
+	var area := Vector2i(floori(b.x / lato), floori(b.y / lato))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([area, livello, "quiete"])
+	return rng.randf() < float(q.get("quota" if livello == "superficie" else "quota_sotto", 0.0))
+
+
 ## Vicino a un villaggio, alla partenza o a un'arena non ci va nessuno.
 func _vietata(c: Vector2i, livello: String) -> bool:
 	if livello != "superficie":
@@ -162,7 +179,7 @@ func _aggiungi(out: Array, g: Dictionary, centro: Vector2i, chiave: String, bott
 			if _mondo.call("bloccata", c.x, c.y) or prese.has(c) or (sopra and (_vicino_alla_partenza(c) or _mondo.call("_in_una_casa", c.x, c.y))):
 				continue
 			prese[c] = true
-			out.append({"chiave": "%s:%d" % [chiave, i], "tipo": str(chi[0]), "sequenza": int(g["sequenza"]), "cella": c, "bottino_di": bottino})
+			out.append({"chiave": "%s:%d" % [chiave, i], "tipo": str(chi[0]), "sequenza": int(g["sequenza"]), "cella": c, "bottino_di": bottino, "override": g.get("override", {})})
 
 
 func _scegli(gruppi: Array, rng: RandomNumberGenerator) -> Dictionary:

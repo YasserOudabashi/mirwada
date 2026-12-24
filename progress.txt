@@ -2053,3 +2053,8 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Prova nel gioco vero: `godot --headless --script res://tests/manual/qa_colpi.gd | grep COLPO`: 18 abilita' su 18 tolgono vita.
 - Il teletrasporto non finisce piu' dentro un muro o in mare: torna indietro fino alla prima casella libera.
 - Imparato: un effetto che si vede non dice che il colpo arriva. Le foto delle abilita' non bastano, va guardata la vita del nemico.
+
+## 2026-12-24 — US-1507b: quanti nemici
+- data/world/nemici_sparsi.json: `quiete` (aree di 3x3 blocchi senza nemici, 30% in superficie, 15% sottoterra), `soli` (12% dei blocchi
+  rimasti vuoti: un nemico solo che gira, blocco `vaga` letto da enemy.gd), probabilita' dei gruppi piu' alte.
+- Numeri: terra di mezzo un incontro ogni 4.0 blocchi, Valle 3.2, Marche 2.6, Archivio 3.2, Frontiera 3.0. Guardato a schermo in 9 posti.

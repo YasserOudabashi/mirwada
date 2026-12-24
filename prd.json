@@ -2828,8 +2828,8 @@
       ],
       "priority": 2,
       "fase": "15",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fatta (2026-12-24): probabilita' alzate, aree 'quiete' senza nemici (circa il 30%), nemici 'soli' che passeggiano. Un incontro ogni 2,6-4 blocchi di 16 caselle; il test tiene i numeri."
     },
     {
       "id": "US-1606",
