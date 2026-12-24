@@ -178,7 +178,8 @@ def disegna(tela, v, g, posa, st=None):
 
     def busto():
         a, b = v.xy(g["bacino"] + g["su"] * 0.5), v.xy(g["collo"])
-        segmento(tela, a, b, S["larghezza"][0], S["larghezza"][1], R[S["busto"]], "busto", tappi=False, piatto=0.35)
+        q = S.get("profilo", 1.0) if v.dir in ("left", "right") else 1.0      # di profilo un busto largo e' piu' stretto
+        segmento(tela, a, b, S["larghezza"][0] * q, S["larghezza"][1] * q, R[S["busto"]], "busto", tappi=False, piatto=0.35)
         if v.dir == "down":                      # cappotto aperto: camicia scura, cintura con due fiale
             if S["camicia"]:
                 segmento(tela, (a[0], a[1] - 1), (b[0], b[1] + 1), 1.8, 2.0, R[S["camicia"]], "camicia", tappi=False)

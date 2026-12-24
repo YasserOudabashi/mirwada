@@ -1986,3 +1986,12 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Maschera: si prova una faccia dopo l'altra, colpisce con quella che urla. Viandante: il pugno passa da un varco all'altro, e
   quando muore finalmente esce da una porta. Marionetta: coi fili. Ladro di tempo: la clessidra, e la sabbia col cilindro.
   Il Doppio: Enel a colori rovesciati con la mano di cristallo; cadendo per un attimo e' proprio Enel, poi va in pezzi.
+
+## 2026-12-23 — US-8C27 e US-8C28 (prima parte): sottosuolo e mare, abitanti, ritratti dalla figura
+- Nemici: la melma con cinque facce che si danno il cambio, il pipistrello col cuore che batte, il gabbiano con la mascherina e
+  le monete, la voce dell'acqua col pesce dentro, la scialuppa della Santa Quiete, il brigante che si ripara con la porta di
+  casa sua, il coccodrillo di strada. Tutti i 42 tipi di nemico sono nello stile a griglia.
+- Abitanti: Mirco, Ottavia, Bruno, Lena, Rosalba, Bram, Fenwick (aspetto fabbro_b), Greta, Dario (aspetto scavatore), Orsolya:
+  ognuno col suo gesto da fermo preso dalla sua storia (_abiti.py: gonne, grembiuli, aste).
+- Ritratti: `build_ritratti.py` usa la figura a griglia ingrandita tre volte (`pixel.Tela(k=3)`): ritratto e sprite sono la
+  stessa persona. Chi non ha ancora la figura resta dal modello 3D.

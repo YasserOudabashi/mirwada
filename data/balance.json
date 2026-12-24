@@ -861,7 +861,7 @@
       "name_i18n": "enemy.brigante",
       "rarita": "comune",
       "comportamento": "mischia",
-      "aspetto": "nemico_base",
+      "aspetto": "brigante",
       "telegraph": "wind_up_heavy",
       "tag": "",
       "danno_attacco": 9

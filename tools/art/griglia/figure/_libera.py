@@ -19,8 +19,8 @@ def lato(v):
 
 
 def _maschera(tela, punti):
-    im = Image.new("L", (tela.w, tela.h), 0)
-    ImageDraw.Draw(im).polygon([(float(x), float(y)) for x, y in punti], fill=255)
+    im = Image.new("L", (tela.w * tela.k, tela.h * tela.k), 0)
+    ImageDraw.Draw(im).polygon([(float(x) * tela.k, float(y) * tela.k) for x, y in punti], fill=255)
     return np.asarray(im) > 0
 
 
@@ -31,9 +31,9 @@ def pezza(tela, punti, rampa, nome, uniti=(), separa=True, luce=0.33, buio=0.72)
         return
     ys, xs = np.nonzero(mask)
     x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
-    Y, X = np.mgrid[0:tela.h, 0:tela.w]
+    Y, X = np.mgrid[0:tela.h * tela.k, 0:tela.w * tela.k]
     t = 0.6 * (X - x0) / max(x1 - x0, 1) + 0.4 * (Y - y0) / max(y1 - y0, 1)
-    col = np.zeros((tela.h, tela.w, 3), np.uint8)
+    col = np.zeros((*Y.shape, 3), np.uint8)
     col[:] = rampa.toni[1]
     col[t < luce] = rampa.toni[2]
     col[t > buio] = rampa.toni[0]

@@ -2708,8 +2708,8 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "melma, pipistrello_cieco, gabbiano_ladro, voce_dell_acqua, barca_fantasma, brigante (ora con un aspetto suo) e il coccodrillo di strada: figure e mosse nuove, nel gioco. Suite 1113 test, 0 falliti."
     },
     {
       "id": "US-8C28",

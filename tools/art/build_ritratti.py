@@ -7,10 +7,15 @@ stesso punto, fondo grigio che schiarisce verso la luce.
 
     python tools/art/build_ritratti.py      # assets/ritratti/<aspetto>.png (64x80) + arte/revisione/ritratti.png
 
+Dal 2026-12-24 (US-8C29) chi ha la figura a griglia (build_griglia.FIGURE, categoria personaggio) ha il ritratto dalla
+stessa figura, disegnata tre volte piu' grande (pixel.Tela k=3: i pezzi alla grana del ritratto, la testa con Scale3x), vista
+di fronte; gli altri restano dal modello 3D finche' non hanno la loro figura.
+
 Il nome del file e' l'id dell'aspetto (data/npc/roster.json "aspetto.sprite"; "personaggio" per il giocatore), mai
 il nome dell'NPC. Nessun numero casuale: stessi parametri, stessi PNG.
 """
 
+import importlib
 import os
 import sys
 
@@ -19,10 +24,13 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import build_griglia as BG  # noqa: E402
 import build_npc as BN  # noqa: E402
 import build_personaggi as BP  # noqa: E402
 from forge3d.engine import render, rotm  # noqa: E402
 from forge3d.materials import E32, hex_to_rgb  # noqa: E402
+from griglia.corpo import Vista  # noqa: E402
+from griglia.pixel import Tela  # noqa: E402
 
 OUT = os.path.join(BP.ROOT, "assets", "ritratti")
 REVISIONE = os.path.join(BP.ROOT, "arte", "revisione", "ritratti.png")
@@ -67,6 +75,32 @@ def busto(rig, posa):
     return tela[y0:y0 + H, x0:x0 + W]
 
 
+def griglia_di(aspetto):
+    """Il modulo della figura a griglia di un aspetto, o None."""
+    for modulo, cat, asp in BG.FIGURE.values():
+        if cat == "personaggio" and (asp or "personaggio") == aspetto:
+            return importlib.import_module(f"griglia.figure.{modulo}")
+    return None
+
+
+def busto_griglia(mod):
+    """Il mezzobusto dalla figura a griglia, a tre volte la grana; la posa puo' essere sua (`RITRATTO` nel modulo)."""
+    k, lato = 3, 64
+    posa = {**mod.ANIM["idle"]["chiavi"][0][1], **{c: v for c, v in mod.ANIM["idle"].items() if c not in ("chiavi", "vista")},
+            **getattr(mod, "RITRATTO", {})}
+    t = Tela(lato, lato, k)
+    v = Vista("down", cx=lato / 2, piedi=54)
+    g = mod.CORPO.giunture(posa)
+    mod.disegna(t, v, g, posa)
+    t.contorno()
+    x, y = v.xy(g["testa"] + g["su"] * getattr(mod, "S", {}).get("testa_su", 4.5))
+    img = np.asarray(t.immagine())
+    x0, y0 = int(round(x * k)) - W // 2, int(round(y * k)) - TESTA_Y
+    grande = np.zeros((img.shape[0] + 2 * H, img.shape[1] + 2 * W, 4), np.uint8)
+    grande[H:-H, W:-W] = img
+    return grande[y0 + H:y0 + 2 * H, x0 + W:x0 + 2 * W]
+
+
 def fondo():
     luce, ombra = (np.array(hex_to_rgb(E32[n]), np.uint8) for n in FONDO)
     yy, xx = np.mgrid[0:H, 0:W]
@@ -89,8 +123,11 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     consentiti = {hex_to_rgb(c) for c in E32.values()}
     fatti = []
-    for aspetto, (rig, posa) in ritratti().items():
-        img = componi(busto(rig, posa))
+    tutti = ritratti()
+    tutti.update({asp: (None, None) for _, cat, asp in BG.FIGURE.values() if cat == "personaggio" and asp and asp not in tutti})
+    for aspetto, (rig, posa) in tutti.items():
+        mod = griglia_di(aspetto)
+        img = componi(busto_griglia(mod) if mod else busto(rig, posa))
         assert not ({tuple(int(v) for v in p) for p in img[..., :3].reshape(-1, 3)} - consentiti), aspetto
         Image.fromarray(img).save(os.path.join(OUT, aspetto + ".png"))
         fatti.append(img)

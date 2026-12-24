@@ -876,7 +876,7 @@
       "memoria": {},
       "aspetto": {
         "variante": 4,
-        "sprite": "fabbro"
+        "sprite": "fabbro_b"
       }
     },
     {
@@ -966,7 +966,7 @@
       "memoria": {},
       "aspetto": {
         "variante": 1,
-        "sprite": "mercante_b"
+        "sprite": "scavatore"
       }
     }
   ]
