@@ -44,7 +44,7 @@ func setup(spec: Dictionary, posizione: Vector2, direzione: Vector2, caster: Nod
 	add_child(shape)
 	var vfx: Node = Engine.get_main_loop().root.get_node_or_null("Vfx")   # US-8B40: il disegno in volo
 	if vfx != null:
-		vfx.call("veste_proiettile", self, caster, _direzione)
+		vfx.call("veste_proiettile", self, caster, _direzione, origine)
 
 
 func _ready() -> void:
@@ -94,5 +94,5 @@ func _chi() -> Node:
 func _finisci() -> void:
 	var vfx: Node = Engine.get_main_loop().root.get_node_or_null("Vfx")
 	if vfx != null and is_inside_tree():
-		vfx.call("scoppio_proiettile", global_position, _chi(), get_parent())
+		vfx.call("scoppio_proiettile", global_position, _chi(), get_parent(), origine)
 	queue_free()

@@ -3340,6 +3340,24 @@ def main():
                         if _larg % _fr:
                             err(f"data/vfx.json [primitive_vfx.{name}]: assets/vfx/{_sp}.png non e' fatto di {_fr} "
                                 f"frame (python tools/art/build_vfx.py)")
+        # US-8C17: il disegno unico di un'abilita' vera, col suo foglio
+        _abil = {a.get("id") for _f in glob.glob(os.path.join(DATA, "abilities", "*.json")) for a in (load_json(_f) or {}).get("abilities", [])}
+        for _aid, _e in vfx.get("abilita_vfx", {}).items():
+            if _aid.startswith("_"):
+                continue
+            if _aid != "attacco_pesante" and _aid not in _abil:
+                err(f"data/vfx.json [abilita_vfx.{_aid}]: non e' un'abilita' di data/abilities/")
+            if "sprite" in _e and _e.get("dove") not in ("corpo", "davanti", "verso", "nemico"):
+                err(f"data/vfx.json [abilita_vfx.{_aid}]: dove dev'essere corpo, davanti, verso o nemico")
+            _pr = _e.get("proiettile") or {}
+            for _sp, _fr in ((_e.get("sprite"), _e.get("frames")), (_pr.get("sprite"), _pr.get("frames")), ((_pr.get("scoppio") or {}).get("sprite"), (_pr.get("scoppio") or {}).get("frames"))):
+                _png = os.path.join(ROOT, "assets", "vfx", f"{_sp}.png")
+                if _sp and not os.path.isfile(_png):
+                    err(f"data/vfx.json [abilita_vfx.{_aid}]: manca assets/vfx/{_sp}.png (python tools/art/build_griglia.py --effetti)")
+                elif _sp:
+                    with open(_png, "rb") as _fh:
+                        if not isinstance(_fr, int) or _fr <= 0 or struct.unpack(">I", _fh.read(24)[16:20])[0] % _fr:
+                            err(f"data/vfx.json [abilita_vfx.{_aid}]: {_sp}.png non e' fatto di {_fr} frame")
         # US-8B40b: il feedback del colpo usa i momenti di audio.json combat_feedback e ha il suo foglio
         _cf = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("combat_feedback", {}))
         for _nome, _fb in vfx.get("feedback_colpo", {}).items():

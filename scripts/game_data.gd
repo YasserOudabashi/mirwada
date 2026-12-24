@@ -697,6 +697,11 @@ func get_primitive_vfx(tipo: String) -> Dictionary:
 	return _dict_or_empty(_dict_or_empty(_vfx.get("primitive_vfx")).get(tipo))
 
 
+## US-8C17: il disegno unico di un'abilita' (data/vfx.json abilita_vfx), {} se usa quelli delle sue primitive.
+func get_ability_vfx(ability_id: String) -> Dictionary:
+	return _dict_or_empty(_dict_or_empty(_vfx.get("abilita_vfx")).get(ability_id))
+
+
 func get_vfx(sezione: String) -> Dictionary:
 	return _dict_or_empty(_vfx.get(sezione))
 

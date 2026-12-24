@@ -97,3 +97,38 @@ func test_riduci_flash_non_toglie_l_informazione() -> void:
 	assert_true(ov.call("impatto_attivo"), "con riduci_flash l'impact frame c'e' comunque (come bordo)")
 	am.call("imposta_accessibilita", "riduci_flash", false)
 	ov.free()
+
+
+## US-8C17: un'abilita' con un disegno suo (data/vfx.json abilita_vfx) mostra quello, una volta sola; "nemico" va sul nemico.
+func test_il_disegno_unico_dell_abilita() -> void:
+	var root: Node = Engine.get_main_loop().root
+	var gd: Node = root.get_node("GameData")
+	var vfx: Node = root.get_node("Vfx")
+	var madre := Node2D.new()
+	root.add_child(madre)
+	var caster := Node2D.new()
+	madre.add_child(caster)
+	var nemico := Node2D.new()
+	madre.add_child(nemico)
+	var quanti: int = 0
+	for id in gd.call("get_vfx", "abilita_vfx"):
+		var pv: Dictionary = gd.call("get_ability_vfx", id)
+		if str(id).begins_with("_") or not pv.has("sprite"):
+			continue
+		quanti += 1
+		vfx.call("gioca_propria", pv, caster, {}, nemico)
+		var dove: Node = nemico if pv["dove"] == "nemico" else madre
+		var trovati: Array = dove.get_children().filter(func(c): return c.has_meta("proprio"))
+		assert_eq(trovati.size(), 1, "%s: un foglio solo, %s" % [id, pv["dove"]])
+		for c in trovati:
+			c.free()
+	assert_true(quanti >= 30, "gli effetti unici sono nel gioco: %d" % quanti)
+	madre.free()
+
+
+func test_il_proiettile_dell_abilita_ha_il_suo_foglio() -> void:
+	var root: Node = Engine.get_main_loop().root
+	var vfx: Node = root.get_node("Vfx")
+	var gd: Node = root.get_node("GameData")
+	assert_eq(str((vfx.call("_proiettile_di", gd, "hermit_incantesimo_tradizionale") as Dictionary).get("sprite")), "vfx_incantesimo", "il sigillo con le rune")
+	assert_eq(str((vfx.call("_proiettile_di", gd, "") as Dictionary).get("sprite")), "vfx_bolt", "gli altri quello comune")

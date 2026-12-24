@@ -492,7 +492,7 @@ func _su_evento_anim(nome: String) -> void:
 				str(arco.get("tag_danno", "")))
 			var vfx: Node = get_node_or_null("/root/Vfx")       # US-8B40: il fendente dell'attacco base
 			if vfx != null:
-				vfx.call("gioca_per", "melee_arc", self)
+				vfx.call("gioca_per", "melee_arc", self, "attacco_pesante" if _pesante else "")
 		"hitbox_off":
 			_hitbox.call("disattiva")
 

@@ -161,31 +161,10 @@ GIRO2 = {
                 "veste_spadone_espiazione": ("Con la corazza dell'espiazione", "Piastre scure con le punte sulle spalle, una crepa rossa sul petto e il drappo alla cintura."),
                 "veste_spadone_scudo": ("Con lo scudo rinforzato", "Doghe di legno e bordo di ferro sul braccio sinistro: copre davvero quando si gira."),
                 "veste_ascia_espiazione": ("Ascia e corazza dell'espiazione", "Un esempio di coppia: ogni arma sta con ogni armatura, quindici in tutto.")},
-    # effetto -> (abilita', frame, dove: chi_lancia | corpo | nemico)
-    "abilita": {"incubo": ("darkness_incubo", 8, "nemico"), "tocco_gelido": ("death_tocco_gelido", 7, "chi_lancia"),
-                "passo_breve": ("door_passo_breve", 7, "corpo"),
-                "pugnalata_furtiva": ("error_pugnalata_furtiva", 6, "chi_lancia"),
-                "velo_illusorio": ("fool_velo_illusorio", 8, "corpo"),
-                "sigillo_su_arma": ("hermit_sigillo_su_arma", 8, "corpo"),
-                "richiamo_compagno": ("moon_richiamo_compagno", 8, "chi_lancia"),
-                "germoglio_rapido": ("mother_germoglio_rapido", 8, "chi_lancia"),
-                "analisi": ("paragon_analisi", 7, "nemico"), "contrattacco": ("tg_contrattacco", 7, "chi_lancia"),
-                "terrore_notturno": ("darkness_terrore_notturno", 8, "nemico"),
-                "poesia_amara": ("darkness_poesia_amara", 8, "nemico"),
-                "rianima_servo": ("death_rianima_servo", 8, "chi_lancia"),
-                "lamento_funebre": ("death_lamento_funebre", 8, "chi_lancia"),
-                "scambio_di_posto": ("door_scambio_di_posto", 7, "corpo"),
-                "occhio_nell_ombra": ("door_occhio_nell_ombra", 8, "chi_lancia"),
-                "scasso": ("error_scasso", 7, "chi_lancia"), "lettura_rubata": ("error_lettura_rubata", 7, "nemico"),
-                "acrobazia": ("fool_acrobazia", 7, "corpo"), "oggetto_dal_nulla": ("fool_oggetto_dal_nulla", 8, "chi_lancia"),
-                "percezione_mistica": ("hermit_percezione_mistica", 8, "corpo"),
-                "evocazione_minore": ("hermit_evocazione_minore", 8, "chi_lancia"),
-                "distillato_curativo": ("moon_distillato_curativo", 8, "corpo"),
-                "legame_bestiale": ("moon_legame_bestiale", 7, "corpo"), "sutura": ("mother_sutura", 8, "corpo"),
-                "mano_verde": ("mother_mano_verde", 8, "chi_lancia"), "scavo": ("paragon_scavo", 7, "chi_lancia"),
-                "disinnesco": ("paragon_disinnesco", 8, "corpo"),
-                "carica_spalla": ("tg_carica_spalla", 7, "chi_lancia"), "turbine": ("tg_turbine", 8, "corpo")},
 }
+GIRO2["abilita"] = {v["sprite"][4:]: (a, v["frames"], {"davanti": "chi_lancia", "verso": "chi_lancia"}.get(v["dove"], v["dove"]))       # effetto -> (abilita', frame, dove), dai dati del gioco
+                    for a, v in json.load(open(os.path.join(ROOT, "data", "vfx.json"), encoding="utf-8"))["abilita_vfx"].items()
+                    if not a.startswith("_") and "sprite" in v and a not in ("attacco_pesante", "tg_stretta_ferrea")}
 PROVA_DIR = os.path.join(ROOT, "arte", "prova")
 CASA_DI = {}                                                          # edificio_<npc> -> "Casa di ..."
 BOSS = [k[5:] for k in ANIM if k.startswith("boss_")]                 # i boss con la figura loro (animations.json)
