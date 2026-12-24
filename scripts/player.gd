@@ -242,7 +242,15 @@ func teleport_verso(spec: Dictionary) -> void:
 	var dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if dir == Vector2.ZERO:
 		dir = get_facing()
-	global_position += dir.normalized() * distanza
+	# Non si ricompare dentro un muro, in mare o fuori dalla mappa: si torna indietro fino alla prima casella libera.
+	var mondo: Node = get_parent()
+	var passo: float = 16.0
+	while distanza > 0.0 and mondo != null and mondo.has_method("bloccata"):
+		var q: Vector2 = (global_position + dir.normalized() * distanza) / 32.0
+		if not bool(mondo.call("bloccata", floori(q.x), floori(q.y))):
+			break
+		distanza -= passo
+	global_position += dir.normalized() * maxf(distanza, 0.0)
 
 
 ## Mezzi (US-8B91 barca, US-8B93 volo; decisioni dell'utente 2026-10-25 e 2026-10-26). A piedi

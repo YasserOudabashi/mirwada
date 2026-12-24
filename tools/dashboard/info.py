@@ -50,7 +50,8 @@ def spiega(p):
         "fear": (f"Paura {_s(g('durata'))}" + (f" in un raggio di {g('raggio')} caselle" if g("raggio") else " sul bersaglio") + f"; resiste chi supera {g('soglia_resistenza')}.", "Il nemico scappa spaventato."),
         "heal": (f"Cura {g('quantita')} di vita " + ("subito" if g("istantaneo") else _s(g("durata"))) + f" a {'te' if g('bersaglio') in (None, 'self') else g('bersaglio')}.", "Ti cura."),
         "illusion": (f"Illusione '{str(g('tipo_illusione')).replace('_', ' ')}' di potenza {g('potenza')}, raggio {g('raggio')} caselle, {_s(g('durata'))}.", "Un'immagine falsa che inganna i nemici."),
-        "light_purify": (f"Toglie da te fino a {g('potenza')} effetti negativi (veleno, maledizioni, debolezze, status col bordo rosso). Non fa danno.", "Ti pulisce dai mali: non colpisce i nemici."),
+        "light_purify": (f"Toglie da te fino a {g('potenza')} effetti negativi (veleno, maledizioni, debolezze, status col bordo rosso). " + (f"Poi scoppia attorno a te per {g('raggio')} caselle: {g('danno')} di danno{tag} ai nemici, piu' {g('danno_per_effetto')} per ogni male tolto, e {g('stagger')} di sbilanciamento." if g("danno") else "Non fa danno."),
+                         "I mali che hai addosso scoppiano sui nemici vicini." if g("danno") else "Ti pulisce dai mali: non colpisce i nemici."),
         "mind_read": (f"Legge {str(g('rivela', '')).replace('_', ' ')} (profondita' {g('profondita')}) entro {g('raggio')} caselle.", "Capisci cosa pensa il nemico."),
         "plant_growth": (f"Fa crescere {str(g('specie', '')).replace('_', ' ')} in {g('raggio')} caselle a velocita' {g('velocita')}" + (", restano" if g("persistente") else "") + ".", "Fa spuntare piante."),
         "possess": (f"Prende i {str(g('controllo', '')).replace('_', ' ')} del bersaglio {_s(g('durata'))}; il tuo corpo prende {g('vulnerabilita_corpo', 0) * 100:.0f}% di danno in piu'; resiste oltre {g('soglia_resistenza')}.", "Controlli un nemico."),
@@ -475,7 +476,7 @@ def schede_prova(dati, INFO, add, abil):
         if not (e.get("unico") and a):
             continue
         k, prim = "prova:" + e["sprite"][4:], a.get("_prim", [])
-        colpi = [spiega(p)[0] for p in prim if p.get("tipo") in DANNO]
+        colpi = [spiega(p)[0] for p in prim if p.get("tipo") in DANNO or p.get("danno")]
         add(k, "Fa danno ai nemici?", colpi or ["No: " + " ".join(spiega(p)[1] for p in prim)])
         copia("abilita:" + a["id"], k)
         add(k, "Come si usa", ["Libro, diagramma dei Pathway, «Abilita' nei tasti»: scegli uno dei quattro tasti (1-4), poi la lanci con quello."])

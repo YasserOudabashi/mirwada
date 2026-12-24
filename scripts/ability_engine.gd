@@ -252,6 +252,7 @@ func _esegui_primitive(ability: Dictionary, caster: Node, stats: Node, ability_i
 		var se: Node = get_tree().root.get_node_or_null("SynergyEngine")
 		if se != null:
 			se.call("applica_modifiche_primitiva", tipo, prim)
+		_in_unita(prim)
 
 		if not _handlers.has(tipo):
 			if (_game_data().call("get_primitive", tipo) as Dictionary).is_empty():
@@ -275,6 +276,17 @@ func _esegui_primitive(ability: Dictionary, caster: Node, stats: Node, ability_i
 			continue
 		var effect: Dictionary = handler.call(prim, caster, stats, ability_id)
 		(result["effects"] as Array).append(effect)
+
+
+## 2026-12-24: nei dati le distanze delle abilita' sono in caselle (raggio 1.8, gittata 10), qui diventano unita' di gioco.
+## Un punto solo: prima arrivavano com'erano e un fendente aveva un raggio di 1.8 pixel. Gli handler lavorano in unita'.
+const UNITA_PER_CASELLA := 32.0
+
+
+func _in_unita(prim: Dictionary) -> void:
+	for k in ["raggio", "gittata", "distanza"] + (["velocita"] if str(prim.get("tipo", "")) == "projectile" else []):
+		if typeof(prim.get(k)) in [TYPE_FLOAT, TYPE_INT]:
+			prim[k] = float(prim[k]) * UNITA_PER_CASELLA
 
 
 ## US-8B44a: le primitive che colpiscono un altro hanno "bersaglio": "nemico" nel registro (primitives.json);
@@ -634,7 +646,7 @@ func _mod_stat(prim: Dictionary, stats: Node, ability_id: String, tipo: String, 
 ## purifica va per numero, non per tag. raggio e riduce_sequenza sono
 ## registrati; la purifica d'area su piu' entita' arriva con l'integrazione
 ## combat.
-func _p_light_purify(prim: Dictionary, _caster: Node, stats: Node, _ability_id: String) -> Dictionary:
+func _p_light_purify(prim: Dictionary, caster: Node, stats: Node, ability_id: String) -> Dictionary:
 	var raggio: float = _num(prim.get("raggio"), 0.0)
 	var potenza: int = int(_num(prim.get("potenza"), 1.0))
 	var riduce_sequenza: bool = _flag(prim.get("riduce_sequenza"), false)
@@ -663,8 +675,15 @@ func _p_light_purify(prim: Dictionary, _caster: Node, stats: Node, _ability_id: 
 				stats.call("rimuovi_status", sid)
 				rimossi += 1
 
+	# US-8C34: con "danno" i mali tolti esplodono addosso ai nemici vicini: un giro intero attorno a chi lancia,
+	# "danno_per_effetto" in piu' per ogni male.
+	var danno: float = _num(prim.get("danno"), 0.0) + rimossi * _num(prim.get("danno_per_effetto"), 0.0)
+	if danno > 0.0:
+		_p_melee_arc({"danno": danno, "angolo": 360.0, "raggio": raggio, "stagger": prim.get("stagger", 0.0),
+				"tag_danno": prim.get("tag_danno", "")}, caster, stats, ability_id)
+
 	return {"tipo": "light_purify", "raggio": raggio, "potenza": potenza,
-			"riduce_sequenza": riduce_sequenza, "rimossi": rimossi}
+			"riduce_sequenza": riduce_sequenza, "rimossi": rimossi, "danno": danno}
 
 
 ## transform: cambia forma applicando gli stat_modifiers di una forma definita

@@ -2045,3 +2045,11 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - Suite: test_mondo si fa a pezzi e i blocchi pesano uguale (tools/run_tests.sh): 54 s invece di 75. Sito: PNG scritte in parallelo, 17 s invece di 66.
 - Testi: 19 nomi e descrizioni di oggetti senza apostrofo o accento corretti in it.json.
 - PR #12 unita in main (risposta 7 dell'utente); il lavoro continua sullo stesso ramo, PR nuova.
+
+## 2026-12-24 — US-8C34: il Disinnesco scoppia, e le abilita' colpiscono davvero
+- Le distanze nei dati erano in caselle (raggio 1.8, gittata 10) ma il motore le usava come pixel: si vedeva l'effetto e il nemico non
+  prendeva niente. Ora i dati sono tutti in caselle e `ability_engine.gd _in_unita` converte in un punto solo; il validator rifiuta
+  valori sopra 60 (999 = ovunque). Convertiti 24 valori in pixel di Darkness, Death, Door, Aeon, Fool, 6 della fusione, 2 sinergie.
+- Prova nel gioco vero: `godot --headless --script res://tests/manual/qa_colpi.gd | grep COLPO`: 18 abilita' su 18 tolgono vita.
+- Il teletrasporto non finisce piu' dentro un muro o in mare: torna indietro fino alla prima casella libera.
+- Imparato: un effetto che si vede non dice che il colpo arriva. Le foto delle abilita' non bastano, va guardata la vita del nemico.

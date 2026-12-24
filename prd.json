@@ -2813,8 +2813,8 @@
       ],
       "priority": 1,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Fatta (2026-12-24): light_purify ha i parametri danno, danno_per_effetto, stagger, tag_danno (nessuna primitiva nuova). Il Disinnesco: 10 di danno a 3 caselle, +14 per male tolto. Trovato e corretto un difetto piu' grande: le distanze di quasi tutte le abilita' erano in caselle nei dati e usate come pixel."
     },
     {
       "id": "US-1507b",

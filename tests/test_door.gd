@@ -137,7 +137,7 @@ func test_traveler_e_teleport_coi_parametri_del_door() -> void:
 	var p: Dictionary = (ab.get("primitive", []) as Array)[0]
 	assert_eq(str(p["tipo"]), "teleport", "e' teleport, non una primitiva nuova")
 	assert_true(bool(p["porta_alleati"]), "porta gli alleati (il Traveler viaggia in gruppo)")
-	assert_gt(float(p["distanza"]), 300.0, "distanza grande (scorciatoia tra zone lontane)")
+	assert_gt(float(p["distanza"]), 10.0, "distanza grande (scorciatoia tra zone lontane), in caselle")
 
 
 func test_ogni_abilita_door_3_0_si_esegue_senza_warning() -> void:

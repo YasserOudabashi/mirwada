@@ -63,7 +63,7 @@
       "richiede_tag": { "crescita": 1, "bestia": 1 },
       "fonti": ["stanza", "pet"],
       "priorita": 0,
-      "effetto": { "tipo": "modifica_primitiva", "primitiva": "decay", "parametro": "raggio", "delta": 20, "moltiplicativo": false },
+      "effetto": { "tipo": "modifica_primitiva", "primitiva": "decay", "parametro": "raggio", "delta": 2, "moltiplicativo": false },
       "scoperta": "nascosta",
       "note": "Il giardino nutre, la bestia diffonde: il decadimento si allarga. Esempio di riferimento per modifica_primitiva (US-405): +20 al raggio di ogni primitiva decay finche' la sinergia e' attiva."
     },

@@ -64,7 +64,7 @@
       "richiede_tag": { "disastro": 1, "decadimento": 1 },
       "fonti": ["abilita", "sequenza"],
       "priorita": 0,
-      "effetto": { "tipo": "modifica_primitiva", "primitiva": "decay", "parametro": "raggio", "delta": 15, "moltiplicativo": false },
+      "effetto": { "tipo": "modifica_primitiva", "primitiva": "decay", "parametro": "raggio", "delta": 2, "moltiplicativo": false },
       "scoperta": "nascosta",
       "note": "Un'abilita' da disastro d'area + un Pathway del decadimento: il declino si propaga piu' lontano. MECCANISMO 6 (modifica_primitiva, +15 al raggio di ogni decay). Si somma a sinergia_marea_crepuscolare se attive insieme."
     },

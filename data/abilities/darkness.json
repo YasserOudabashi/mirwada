@@ -260,7 +260,7 @@
       "primitive": [
         {
           "tipo": "fear",
-          "raggio": 110,
+          "raggio": 3.5,
           "durata": 6.0,
           "soglia_resistenza": 0.2
         },
@@ -387,8 +387,8 @@
         {
           "tipo": "projectile",
           "danno": 45,
-          "velocita": 260,
-          "gittata": 180,
+          "velocita": 8,
+          "gittata": 5.5,
           "pierce": 1,
           "tag_danno": "spirito"
         }
@@ -437,7 +437,7 @@
         {
           "tipo": "terrain_modify",
           "tipo_modifica": "oscurita",
-          "raggio": 140,
+          "raggio": 4.5,
           "durata": 12.0,
           "permanente": false
         },
@@ -468,13 +468,13 @@
       "primitive": [
         {
           "tipo": "fear",
-          "raggio": 180,
+          "raggio": 5.5,
           "durata": 8.0,
           "soglia_resistenza": 0.15
         },
         {
           "tipo": "aura",
-          "raggio": 180,
+          "raggio": 5.5,
           "durata": 15.0,
           "effetto": "paura",
           "tick_rate": 2.0,
@@ -614,7 +614,7 @@
       "primitive": [
         {
           "tipo": "aura",
-          "raggio": 300,
+          "raggio": 9.5,
           "durata": -1,
           "effetto": "paura",
           "tick_rate": 3.0,
@@ -623,7 +623,7 @@
         {
           "tipo": "terrain_modify",
           "tipo_modifica": "oscurita",
-          "raggio": 300,
+          "raggio": 9.5,
           "durata": 60.0,
           "permanente": false
         },

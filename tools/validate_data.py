@@ -615,6 +615,9 @@ def main():
                     err(f"{rel} [{aid}]: name_i18n senza prefisso 'ability.fusion.'")
                 for p in ab.get("primitive", []):
                     tipo = p.get("tipo")
+                    for _k in ("raggio", "gittata", "distanza"):      # in caselle: sopra 60 sono pixel (999 = ovunque)
+                        if isinstance(p.get(_k), (int, float)) and 60 < p[_k] != 999:
+                            err(f"{rel} [{aid}]: {tipo}.{_k} {p[_k]} sembra in pixel: le distanze delle abilita' sono in caselle")
                     if tipo in deferred_primitives:
                         err(f"{rel} [{aid}]: primitiva '{tipo}' e' DIFFERITA")
                     elif tipo not in primitives:
@@ -775,6 +778,9 @@ def main():
                     err(f"{rel} [{aid}]: sequence_id '{ab.get('sequence_id')}' inesistente")
                 for p in ab.get("primitive", []):
                     tipo = p.get("tipo")
+                    for _k in ("raggio", "gittata", "distanza"):      # in caselle: sopra 60 sono pixel (999 = ovunque)
+                        if isinstance(p.get(_k), (int, float)) and 60 < p[_k] != 999:
+                            err(f"{rel} [{aid}]: {tipo}.{_k} {p[_k]} sembra in pixel: le distanze delle abilita' sono in caselle")
                     if tipo in deferred_primitives:
                         err(f"{rel} [{aid}]: primitiva '{tipo}' e' DIFFERITA (nessun Pathway attivo "
                             f"la richiede). Non implementarla: e' codice che nessuno usa.")
@@ -2010,6 +2016,9 @@ def main():
                 err(f"{_ns_rel}: zona '{z.get('zona')}' non e' in {k}")
             if not 0 < z.get("probabilita", 0) <= 1:
                 err(f"{_ns_rel} [{z.get('zona')}]: probabilita deve essere in (0, 1]")
+    for k, v in (("soli.probabilita", (_ns.get("soli") or {}).get("probabilita", 0)), *((f"quiete.{q}", (_ns.get("quiete") or {}).get(q, 0)) for q in ("quota", "quota_sotto"))):
+        if not isinstance(v, (int, float)) or not 0 <= v < 1:
+            err(f"{_ns_rel}: {k} deve essere in [0, 1)")
     for g, ctx in _gruppi:
         if ctx.startswith("luogo") and _md and g.get("luogo") not in _posti:
             err(f"{_ns_rel}: {ctx} non e' in assets/world/mondo.json")

@@ -133,7 +133,7 @@
       "primitive": [
         {
           "tipo": "dash",
-          "distanza": 90,
+          "distanza": 3,
           "durata": 0.2,
           "invulnerabile": true,
           "attraversa_nemici": true
@@ -337,7 +337,7 @@
       "primitive": [
         {
           "tipo": "teleport",
-          "distanza": 180,
+          "distanza": 5.5,
           "richiede_visuale": true,
           "porta_alleati": false
         },
