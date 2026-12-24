@@ -2678,8 +2678,8 @@
       ],
       "priority": 3,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "scrivano_di_carta, automa_custode, glifo_vivente, bibliotecario_muto, custode_del_sapere: figure e mosse nuove, nel gioco. Guardate davanti e di fianco, niente fuori dalla cella."
     },
     {
       "id": "US-8C26",
