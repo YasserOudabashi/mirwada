@@ -217,6 +217,13 @@ def valida_arredi(doc, rel, vocab, calpestabili):
                     and mappa[ny][nx] in calpestabili):
                 visto.add((nx, ny))
                 coda.append((nx, ny))
+    # US-8C35: un oggetto non e' buttato in mezzo al pavimento: sta sopra (o appeso sopra) il mobile alla sua casella nord
+    # ("alto" = quanto in alto, in unita'), oppure i dati dicono perche' e' per terra ("a_terra")
+    for i, o in enumerate(doc.get("oggetti", [])):
+        su = occupate.get((o.get("x"), o.get("y", 0) - 1))
+        if not o.get("a_terra") and not (isinstance(o.get("alto"), int) and o["alto"] > 0 and su and vocab[su].get("blocca", True)):
+            err(f"{rel}: oggetti[{i}] '{o.get('item_id')}' e' in mezzo al pavimento: mettilo sotto un mobile con 'alto' "
+                f"(quanto sta in alto) o scrivi in 'a_terra' perche' sta per terra")
     for c in sorted(da_raggiungere - visto - bloccate):
         err(f"{rel}: dallo spawn non si arriva a {c}: gli arredi chiudono il passaggio")
     for x, y in forzieri:
@@ -1349,6 +1356,27 @@ def main():
         for nome in [c[0] for c in v.get("cose", [])] + list(v.get("sparsi", {}).get("quanti", {})):
             if _mondo_doc is not None and f"scena_{nome}" not in _mondo_doc.get("sprite", {}):
                 err(f"data/world/scene.json: il disegno '{nome}' non c'e': tools/art/griglia/scena.py, poi tools/art/edifici_mondo.py")
+    # US-8C35: un oggetto a terra sta accanto a una cosa della scena del suo luogo (mondo.gd accanto); solo quelli dietro un
+    # varco (stanno nell'interno) tengono le coordinate del layout
+    _reg_doc = load_json(os.path.join(DATA, "world", "regions.json")) or {}
+    _varchi = {r.get("id"): [(g.get("varco") or {}).get("zona") for g in r.get("gating", [])] for r in _reg_doc.get("regions", [])}
+    _scena_a = {}
+    for o in (_mondo_doc or {}).get("oggetti", []):
+        if o[0].startswith("scena_"):
+            _scena_a.setdefault(o[0][6:].removesuffix("_b"), []).append((o[1], o[2]))
+    for f in sorted(glob.glob(os.path.join(DATA, "world", "layouts", "*.json"))) + [os.path.join(DATA, "world", "campagna.json")]:
+        _l = load_json(f) or {}
+        _zone = [z for n, z in _l.get("zone", {}).items() if n in _varchi.get(_l.get("region_id"), [])]
+        for i, o in enumerate(_l.get("oggetti", [])):
+            ctx = f"{os.path.relpath(f, ROOT)}: oggetti[{i}] '{o.get('item_id')}'"
+            if any(z[0] <= o.get("x", 0) < z[0] + z[2] and z[1] <= o.get("y", 0) < z[1] + z[3] for z in _zone):
+                continue
+            if "accanto" not in o or "luogo" not in o:
+                err(f"{ctx}: manca 'luogo' o 'accanto' (la cosa di data/world/scene.json che spiega perche' sta li')")
+            elif _mondo_doc is not None:
+                l = _mondo_doc.get("villaggi", {}).get(o["luogo"], _mondo_doc.get("luoghi", {}).get(o["luogo"]))
+                if l is None or not any(abs(x - l[0]) <= 30 and abs(y - l[1]) <= 30 for x, y in _scena_a.get(o["accanto"], [])):
+                    err(f"{ctx}: a '{o['luogo']}' non c'e' nessun disegno '{o['accanto']}' (data/world/scene.json)")
     interni_npc_refs = []   # [(rel, iid, npc_id)] - risolti dopo il roster NPC, sotto
     interni_basi = set()    # gli interni con le stanze della base (US-8B20)
     if os.path.isdir(interni_dir):

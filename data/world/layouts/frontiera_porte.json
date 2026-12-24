@@ -154,60 +154,15 @@
     }
   ],
   "oggetti": [
-    {
-      "x": 4,
-      "y": 4,
-      "item_id": "radice_di_veggente",
-      "quantita": 1
-    },
-    {
-      "x": 18,
-      "y": 3,
-      "item_id": "cardine_arrugginito_di_una_porta_perduta",
-      "quantita": 1
-    },
-    {
-      "x": 29,
-      "y": 6,
-      "item_id": "sangue_di_gufo_lunare",
-      "quantita": 1
-    },
-    {
-      "x": 42,
-      "y": 6,
-      "item_id": "chiave_senza_denti",
-      "quantita": 1
-    },
-    {
-      "x": 55,
-      "y": 7,
-      "item_id": "cerone_da_palcoscenico",
-      "quantita": 1
-    },
-    {
-      "x": 64,
-      "y": 13,
-      "item_id": "naso_finto_di_ceramica",
-      "quantita": 1
-    },
-    {
-      "x": 11,
-      "y": 32,
-      "item_id": "polvere_di_specchio_incrinato",
-      "quantita": 1
-    },
-    {
-      "x": 30,
-      "y": 36,
-      "item_id": "polvere_di_gesso_stellare",
-      "quantita": 1
-    },
-    {
-      "x": 60,
-      "y": 40,
-      "item_id": "sonaglio_che_confonde",
-      "quantita": 1
-    }
+    {"x": 4, "y": 4, "item_id": "radice_di_veggente", "quantita": 1, "luogo": "approdo_frontiera", "accanto": "orologio_fermo"},
+    {"x": 18, "y": 3, "item_id": "cardine_arrugginito_di_una_porta_perduta", "quantita": 1, "luogo": "approdo_frontiera", "accanto": "porta_sola_rossa"},
+    {"x": 29, "y": 6, "item_id": "sangue_di_gufo_lunare", "quantita": 1},
+    {"x": 42, "y": 6, "item_id": "chiave_senza_denti", "quantita": 1},
+    {"x": 55, "y": 7, "item_id": "cerone_da_palcoscenico", "quantita": 1, "luogo": "approdo_frontiera", "accanto": "fila_di_poltrone"},
+    {"x": 64, "y": 13, "item_id": "naso_finto_di_ceramica", "quantita": 1, "luogo": "approdo_frontiera", "accanto": "fila_di_poltrone"},
+    {"x": 11, "y": 32, "item_id": "polvere_di_specchio_incrinato", "quantita": 1},
+    {"x": 30, "y": 36, "item_id": "polvere_di_gesso_stellare", "quantita": 1, "luogo": "approdo_frontiera", "accanto": "porta_sola_blu"},
+    {"x": 60, "y": 40, "item_id": "sonaglio_che_confonde", "quantita": 1, "luogo": "approdo_frontiera", "accanto": "porta_sola_verde"}
   ],
   "drop": {
     "0": [

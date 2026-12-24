@@ -282,209 +282,39 @@
     }
   ],
   "oggetti": [
-    {
-      "x": 397,
-      "y": 346,
-      "item_id": "filo_di_lana_rossa",
-      "quantita": 1
-    },
-    {
-      "x": 251,
-      "y": 254,
-      "item_id": "gesso_consacrato",
-      "quantita": 1
-    },
-    {
-      "x": 239,
-      "y": 116,
-      "item_id": "polvere_di_sale_nero",
-      "quantita": 1
-    },
-    {
-      "x": 278,
-      "y": 335,
-      "item_id": "cera_di_candela_rituale",
-      "quantita": 1
-    },
-    {
-      "x": 458,
-      "y": 356,
-      "item_id": "inchiostro_luminescente",
-      "quantita": 1
-    },
-    {
-      "x": 376,
-      "y": 60,
-      "item_id": "punta_d_argento",
-      "quantita": 1
-    },
-    {
-      "x": 55,
-      "y": 283,
-      "item_id": "grimaldello_cantante",
-      "quantita": 1
-    },
-    {
-      "x": 400,
-      "y": 248,
-      "item_id": "guanto_del_borseggiatore",
-      "quantita": 1
-    },
-    {
-      "x": 138,
-      "y": 23,
-      "item_id": "refurtiva_dimenticata",
-      "quantita": 1
-    },
-    {
-      "x": 46,
-      "y": 76,
-      "item_id": "acqua_sorgiva",
-      "quantita": 1
-    },
-    {
-      "x": 30,
-      "y": 265,
-      "item_id": "filo_di_lana_rossa",
-      "quantita": 1
-    },
-    {
-      "x": 83,
-      "y": 256,
-      "item_id": "gesso_consacrato",
-      "quantita": 1
-    },
-    {
-      "x": 224,
-      "y": 327,
-      "item_id": "polvere_di_sale_nero",
-      "quantita": 1
-    },
-    {
-      "x": 180,
-      "y": 128,
-      "item_id": "cera_di_candela_rituale",
-      "quantita": 1
-    },
-    {
-      "x": 375,
-      "y": 268,
-      "item_id": "inchiostro_luminescente",
-      "quantita": 1
-    },
-    {
-      "x": 151,
-      "y": 351,
-      "item_id": "punta_d_argento",
-      "quantita": 1
-    },
-    {
-      "x": 54,
-      "y": 87,
-      "item_id": "grimaldello_cantante",
-      "quantita": 1
-    },
-    {
-      "x": 88,
-      "y": 393,
-      "item_id": "guanto_del_borseggiatore",
-      "quantita": 1
-    },
-    {
-      "x": 425,
-      "y": 163,
-      "item_id": "refurtiva_dimenticata",
-      "quantita": 1
-    },
-    {
-      "x": 113,
-      "y": 213,
-      "item_id": "acqua_sorgiva",
-      "quantita": 1
-    },
-    {
-      "x": 179,
-      "y": 323,
-      "item_id": "filo_di_lana_rossa",
-      "quantita": 1
-    },
-    {
-      "x": 343,
-      "y": 358,
-      "item_id": "gesso_consacrato",
-      "quantita": 1
-    },
-    {
-      "x": 435,
-      "y": 286,
-      "item_id": "polvere_di_sale_nero",
-      "quantita": 1
-    },
-    {
-      "x": 446,
-      "y": 76,
-      "item_id": "cera_di_candela_rituale",
-      "quantita": 1
-    },
-    {
-      "x": 10,
-      "y": 198,
-      "item_id": "inchiostro_luminescente",
-      "quantita": 1
-    },
-    {
-      "x": 374,
-      "y": 108,
-      "item_id": "punta_d_argento",
-      "quantita": 1
-    },
-    {
-      "x": 75,
-      "y": 172,
-      "item_id": "grimaldello_cantante",
-      "quantita": 1
-    },
-    {
-      "x": 493,
-      "y": 225,
-      "item_id": "guanto_del_borseggiatore",
-      "quantita": 1
-    },
-    {
-      "x": 378,
-      "y": 278,
-      "item_id": "refurtiva_dimenticata",
-      "quantita": 1
-    },
-    {
-      "x": 378,
-      "y": 290,
-      "item_id": "acqua_sorgiva",
-      "quantita": 1
-    },
-    {
-      "x": 301,
-      "y": 138,
-      "item_id": "filo_di_lana_rossa",
-      "quantita": 1
-    },
-    {
-      "x": 339,
-      "y": 346,
-      "item_id": "gesso_consacrato",
-      "quantita": 1
-    },
-    {
-      "x": 377,
-      "y": 126,
-      "item_id": "polvere_di_sale_nero",
-      "quantita": 1
-    },
-    {
-      "x": 256,
-      "y": 129,
-      "item_id": "cera_di_candela_rituale",
-      "quantita": 1
-    }
+    {"x": 397, "y": 346, "item_id": "filo_di_lana_rossa", "quantita": 1, "luogo": "casetta_1", "accanto": "panni_stesi"},
+    {"x": 251, "y": 254, "item_id": "gesso_consacrato", "quantita": 1, "luogo": "cattedrale", "accanto": "banco_di_ceri"},
+    {"x": 239, "y": 116, "item_id": "polvere_di_sale_nero", "quantita": 1, "luogo": "caverna_2", "accanto": "ometto_di_sassi"},
+    {"x": 278, "y": 335, "item_id": "cera_di_candela_rituale", "quantita": 1, "luogo": "cattedrale", "accanto": "campana_caduta"},
+    {"x": 458, "y": 356, "item_id": "inchiostro_luminescente", "quantita": 1, "luogo": "archivio_ordine", "accanto": "scaffale_sepolto"},
+    {"x": 376, "y": 60, "item_id": "punta_d_argento", "quantita": 1, "luogo": "accampamento_banditi_1", "accanto": "lance"},
+    {"x": 55, "y": 283, "item_id": "grimaldello_cantante", "quantita": 1, "luogo": "accampamento_banditi_2", "accanto": "casse_e_barili"},
+    {"x": 400, "y": 248, "item_id": "guanto_del_borseggiatore", "quantita": 1, "luogo": "piazza_mercato", "accanto": "bancarella_stoffa"},
+    {"x": 138, "y": 23, "item_id": "refurtiva_dimenticata", "quantita": 1, "luogo": "accampamento_banditi_4", "accanto": "casse_e_barili"},
+    {"x": 46, "y": 76, "item_id": "acqua_sorgiva", "quantita": 1, "luogo": "fattoria_1", "accanto": "pozzo"},
+    {"x": 30, "y": 265, "item_id": "filo_di_lana_rossa", "quantita": 1, "luogo": "casetta_5", "accanto": "panni_stesi"},
+    {"x": 83, "y": 256, "item_id": "gesso_consacrato", "quantita": 1, "luogo": "cimitero", "accanto": "cripta"},
+    {"x": 224, "y": 327, "item_id": "polvere_di_sale_nero", "quantita": 1, "luogo": "caverna_4", "accanto": "ometto_di_sassi"},
+    {"x": 180, "y": 128, "item_id": "cera_di_candela_rituale", "quantita": 1, "luogo": "cimitero", "accanto": "letto_di_pietra"},
+    {"x": 375, "y": 268, "item_id": "inchiostro_luminescente", "quantita": 1, "luogo": "casetta_3", "accanto": "tavolata"},
+    {"x": 151, "y": 351, "item_id": "punta_d_argento", "quantita": 1, "luogo": "accampamento_banditi_3", "accanto": "lance"},
+    {"x": 54, "y": 87, "item_id": "grimaldello_cantante", "quantita": 1, "luogo": "bassifondi", "accanto": "casse_e_barili"},
+    {"x": 88, "y": 393, "item_id": "guanto_del_borseggiatore", "quantita": 1, "luogo": "accampamento_banditi_4", "accanto": "tenda"},
+    {"x": 425, "y": 163, "item_id": "refurtiva_dimenticata", "quantita": 1, "luogo": "accampamento_banditi_1", "accanto": "casse_e_barili"},
+    {"x": 113, "y": 213, "item_id": "acqua_sorgiva", "quantita": 1, "luogo": "fattoria_6", "accanto": "pozzo"},
+    {"x": 179, "y": 323, "item_id": "filo_di_lana_rossa", "quantita": 1, "luogo": "casetta_9", "accanto": "panni_stesi"},
+    {"x": 343, "y": 358, "item_id": "gesso_consacrato", "quantita": 1, "luogo": "rovine_del_boss", "accanto": "braciere"},
+    {"x": 435, "y": 286, "item_id": "polvere_di_sale_nero", "quantita": 1, "luogo": "caverna_5", "accanto": "ometto_di_sassi"},
+    {"x": 446, "y": 76, "item_id": "cera_di_candela_rituale", "quantita": 1, "luogo": "rovine_del_boss", "accanto": "sedia_vuota"},
+    {"x": 10, "y": 198, "item_id": "inchiostro_luminescente", "quantita": 1, "luogo": "villaggio_libero_paludi", "accanto": "reti_stese"},
+    {"x": 374, "y": 108, "item_id": "punta_d_argento", "quantita": 1, "luogo": "rovine_del_boss", "accanto": "colonna_rotta"},
+    {"x": 75, "y": 172, "item_id": "grimaldello_cantante", "quantita": 1, "luogo": "dogana", "accanto": "panchina"},
+    {"x": 493, "y": 225, "item_id": "guanto_del_borseggiatore", "quantita": 1, "luogo": "porto", "accanto": "reti_stese"},
+    {"x": 378, "y": 278, "item_id": "refurtiva_dimenticata", "quantita": 1, "luogo": "citta_nuova", "accanto": "aiuola"},
+    {"x": 378, "y": 290, "item_id": "acqua_sorgiva", "quantita": 1, "luogo": "villaggio_libero_steppa", "accanto": "pozzo"},
+    {"x": 301, "y": 138, "item_id": "filo_di_lana_rossa", "quantita": 1, "luogo": "villaggio_libero_colline", "accanto": "panni_stesi"},
+    {"x": 339, "y": 346, "item_id": "gesso_consacrato", "quantita": 1, "luogo": "villaggio_libero_foreste", "accanto": "totem"},
+    {"x": 377, "y": 126, "item_id": "polvere_di_sale_nero", "quantita": 1, "luogo": "caverna_6", "accanto": "ometto_di_sassi"},
+    {"x": 256, "y": 129, "item_id": "cera_di_candela_rituale", "quantita": 1, "luogo": "villaggio_libero_paludi", "accanto": "totem"}
   ]
 }

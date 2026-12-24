@@ -2092,3 +2092,14 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - L'ordine dei test non conta piu': `tests/run_tests.gd` fra un file e l'altro butta i nodi rimasti e rimette lo stato di partenza. Due
   test che si saltavano da soli se trovavano una partita aperta adesso girano sempre. `MISCHIA=<seme> bash tools/run_tests.sh`: provati 3, 7, 11.
 - CLAUDE.md: blocco Workflow. README e prossimi-passi allineati.
+
+## 2026-12-24 (notte) — US-8C35, primo pezzo: l'inizio della partita e tutto quello che e' posato
+- La casa di Enel ha un disegno suo (`griglia/case.py` giocatore: la facciata e' una pagina del registro, la cassa senza mittente accanto alla
+  porta) al posto di un magazzino anonimo; si comincia un passo fuori dalla sua porta (`edifici_mondo.json` `partenza`), con la piazza davanti.
+- Causa delle boccette "sui tetti": `mondo.gd` prendeva la prima casella libera senza guardare i disegni. Ora `in_vista()` (centro, lati e testa
+  non coperti da niente piu' a sud): prima 17 oggetti, 11 nemici, 4 porte e 1 abitante nascosti, ora 0 (test_niente_e_posato_dietro_un_disegno).
+- Ogni oggetto a terra ha `luogo` e `accanto` (la cosa di scene.json che spiega perche' sta li'): terra di cimitero alle tombe, moneta alla
+  fontana, sangue di toro al macellaio, acqua sorgiva ai pozzi. Il validator lo pretende. Guardati tutti e 79 (tests/manual/qa_posati.gd).
+- Negli interni un oggetto sta su un mobile (`alto`, in unita') o i dati dicono perche' e' per terra (`a_terra`): lo spadone e' sopra il camino.
+- `python tools/art/edifici_mondo.py` (33 s; `--dati` 2 s): 7 cose di scena che non trovavano posto ora ce l'hanno (se manca si ferma), 85 alberi
+  tolti da davanti a porte e scene. Niente seed nuovi.

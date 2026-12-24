@@ -190,9 +190,49 @@ def scene(b, luoghi, soglie, tetti=()):
                     if fatte < n and sta(nome, x, y) and not occ[y - 1:y + 2, x - 1:x + SCENA[nome][1][0] + 1].any():
                         metti(nome, x, y, r.rand() < 0.5)
                         fatte += 1
-    if fuori:
-        print("  senza posto:", ", ".join(fuori))
+    assert not fuori, "data/world/scene.json, cose fisse senza posto entro 5 caselle: " + ", ".join(fuori)
     return out
+
+
+def alberi_davanti(dati):
+    """Gli alberi con la chioma davanti a una porta o a una cosa di scena (US-8C35): si tolgono, un albero non occupa la sua
+    casella. Per le cose di scena conta chi ne copre piu' di un venticinquesimo."""
+    T = dati["tile"]
+    per_x, alfa, via = {}, {}, set()
+    for o in dati["oggetti"]:
+        if o[0].startswith("tree"):
+            per_x.setdefault(int(o[1]) // 8, []).append(o)
+
+    def forma(k):                                             # la sagoma in unita' del mondo, e la sua ancora
+        if k not in alfa:
+            im, s = Image.open(os.path.join(OUT, "luminoso", "oggetti", k + ".png")).convert("RGBA"), dati["sprite"][k]
+            q = s.get("scala", 1.0)
+            a = np.array(im.resize((max(1, round(im.width * q)), max(1, round(im.height * q))), Image.NEAREST))[..., 3] > 127
+            alfa[k] = (a, round(s["ax"] * q), round(s["ay"] * q))
+        return alfa[k]
+
+    def coperti(maschera, x0, y0, riga, x, quanti):           # maschera: i pixel da tenere in vista, dall'angolo x0, y0
+        for k in range(int(x / T) // 8 - 1, int(x / T) // 8 + 2):
+            for o in per_x.get(k, []):
+                if tuple(o) in via or not riga < o[2] * T < riga + 7 * T:
+                    continue
+                a, ax, ay = forma(o[0])
+                dx, dy = round(o[1] * T) - ax - x0, round(o[2] * T) - ay - y0
+                r = slice(max(dy, 0), max(min(dy + a.shape[0], maschera.shape[0]), 0)), slice(max(dx, 0), max(min(dx + a.shape[1], maschera.shape[1]), 0))
+                q = slice(max(-dy, 0), max(-dy, 0) + maschera[r].shape[0]), slice(max(-dx, 0), max(-dx, 0) + maschera[r].shape[1])
+                if (maschera[r] & a[q]).sum() > quanti:
+                    via.add(tuple(o))
+
+    for x, y, w, h, *_ in dati["edifici"]:                    # chi sta sulla soglia: una casella larga e mezza alta
+        px, py = round((x + w // 2 + 0.5) * T), round((y + h + 0.5) * T)
+        coperti(np.ones((T + 4, 16), bool), px - 8, py - 28, py, px, 0)
+    porte = len(via)
+    for k, x, y in dati["oggetti"]:
+        if k.startswith("scena_"):
+            a, ax, ay = forma(k)
+            coperti(a, round(x * T) - ax, round(y * T) - ay, y * T, x * T, a.sum() * 0.04)
+    dati["oggetti"] = [o for o in dati["oggetti"] if tuple(o) not in via]
+    print(f"  alberi tolti: {porte} da davanti a una porta, {len(via) - porte} da davanti alle cose di scena")
 
 
 def posa(disegni=True):
@@ -275,6 +315,8 @@ def posa(disegni=True):
         case_npc[v["npc"]] = {"i": len(voci)}
         voci.append(nuovo)
         chiavi.append(("edificio_" + v["npc"], ("npc", v["npc"][4:])))
+        if v.get("partenza"):                                 # la partita comincia davanti alla sua porta (US-8C35)
+            dati["partenza"] = [nuovo[0] + lw // 2, nuovo[1] + 3]
         print(f"  {v['npc']}: {nuovo}")
 
     ax, ay = luoghi[piano["antico"]["luogo"]][:2]
@@ -344,6 +386,7 @@ def posa(disegni=True):
     dati["sprite"] = {k: v for k, v in dati["sprite"].items() if not k.startswith(("edificio_", "scena_"))}
     dati["sprite"].update(sprite)
     dati["edifici"], dati["case_npc"], dati["monumenti"] = voci, case_npc, monumenti
+    alberi_davanti(dati)
     with open(path, "w") as f:
         json.dump(dati, f, separators=(",", ":"))
     Image.fromarray(b).save(os.path.join(OUT, "blocchi.png"))

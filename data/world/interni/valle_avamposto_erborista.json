@@ -19,6 +19,6 @@
     {"id": "serra", "x": 1, "y": 1}
   ],
   "nemici": [],
-  "oggetti": [{"x": 5, "y": 2, "item_id": "quaderno_di_appunti_sulle_maree", "quantita": 1}],
+  "oggetti": [{"x": 2, "y": 4, "item_id": "quaderno_di_appunti_sulle_maree", "quantita": 1, "alto": 50}],
   "npcs": [{"x": 2, "y": 2, "npc_id": "npc_rosalba"}]
 }

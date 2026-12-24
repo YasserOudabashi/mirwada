@@ -421,6 +421,7 @@ func _crea_oggetti(layout: Dictionary, gruppo: String = "") -> void:
 		if ws != null and bool(ws.call("preso", chiave)):
 			continue
 		var pickup := preload("res://scripts/item_pickup.gd").new()
+		pickup.set("alto", float(spec.get("alto", 0.0)))
 		add_child(pickup)
 		pickup.call("setup", str(spec.get("item_id", "")), to_global(map_to_local(
 			Vector2i(int(spec.get("x", 0)), int(spec.get("y", 0))))))

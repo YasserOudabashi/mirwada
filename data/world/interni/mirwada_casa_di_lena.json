@@ -21,6 +21,6 @@
     {"id": "lavagna_giorni", "x": 2, "y": 1}
   ],
   "nemici": [],
-  "oggetti": [{"x": 2, "y": 2, "item_id": "trottola_di_legno_intagliata", "quantita": 1}],
+  "oggetti": [{"x": 4, "y": 2, "item_id": "trottola_di_legno_intagliata", "quantita": 1, "a_terra": "un giocattolo lasciato sul tappeto a meta' gioco"}],
   "npcs": [{"x": 4, "y": 3, "npc_id": "npc_lena", "momenti": ["notte_fonda"]}]
 }

@@ -481,7 +481,8 @@ func test_nemici_e_oggetti_dei_layout_stanno_nella_loro_regione() -> void:
 		var rid: String = str(c.get_meta("regione_layout"))
 		var cella: Vector2i = _cella(m, (c as Node2D).position)
 		var attesa: String = "terra_di_mezzo" if rid == "campagna" else rid
-		assert_eq(str(m.call("regione_a", cella.x, cella.y)), attesa, "%s sta nella sua regione (%s)" % [c.name, rid])
+		if c is CharacterBody2D:                          # gli oggetti stanno accanto alla loro cosa (US-8C35, test sotto)
+			assert_eq(str(m.call("regione_a", cella.x, cella.y)), attesa, "%s sta nella sua regione (%s)" % [c.name, rid])
 		var liv: String = str(c.get_meta("livello", "superficie"))
 		m.call("cambia_livello", liv)
 		assert_false(m.call("bloccata", cella.x, cella.y), "%s su una casella libera del suo livello (%s)" % [c.name, liv])
@@ -495,6 +496,52 @@ func test_nemici_e_oggetti_dei_layout_stanno_nella_loro_regione() -> void:
 		if not (gd.call("get_layout", str(reg["id"])) as Dictionary).is_empty():
 			assert_true(boss.has(str(reg["id"])) or boss_dietro.has(str(reg["id"])),
 					"%s ha il suo boss (all'aperto o dietro un varco)" % reg["id"])
+	m.free()
+
+
+## US-8C35: quello che e' posato nel mondo si vede: niente dietro un tetto, una chioma o una bancarella.
+func test_niente_e_posato_dietro_un_disegno() -> void:
+	var m: Node2D = _mondo()
+	Engine.get_main_loop().root.add_child(m)              # posa tutto: oggetti, persone, nemici, porte, forzieri
+	var viste := 0
+	for c in m.get_children():
+		if not (c is Node2D and (c.has_meta("preso_id") or c.has_meta("npc_id") or c.has_meta("interno_id") \
+				or c.has_meta("regione_layout") or str(c.name).begins_with("Chiave_"))):
+			continue
+		if str(c.get_meta("livello", "superficie")) != "superficie" or c.has_node("Boss"):
+			continue
+		viste += 1
+		assert_true(bool(m.call("in_vista", _cella(m, (c as Node2D).position))), "%s si vede (%s)" % [c.name, _cella(m, (c as Node2D).position)])
+	assert_true(viste > 150, "guardate %d cose" % viste)
+	m.free()
+
+
+## US-8C35: un oggetto a terra sta accanto alla cosa che lo spiega.
+func test_ogni_oggetto_a_terra_ha_la_sua_cosa_accanto() -> void:
+	var m: Node2D = _mondo()
+	m.call("popola")
+	var gd: Node = Engine.get_main_loop().root.get_node("GameData")
+	var specie: Dictionary = {"campagna": gd.call("get_campagna")}
+	for reg in gd.call("get_regions"):
+		specie[str(reg["id"])] = gd.call("get_layout", str(reg["id"]))
+	for c in m.get_children():
+		if not c.has_meta("preso_id"):
+			continue
+		var chiave: PackedStringArray = str(c.get_meta("preso_id")).split("@")
+		var o: Dictionary = specie[chiave[0]]["oggetti"][int(chiave[1])]
+		var posto: Vector2i = m.call("accanto", str(o.get("luogo", "")), str(o.get("accanto", "")))
+		assert_true(posto.x >= 0, "%s: '%s' c'e' a %s" % [o["item_id"], o.get("accanto", ""), o.get("luogo", "")])
+		assert_true(Vector2(posto - _cella(m, (c as Node2D).position)).length() <= 5.0, "%s le sta accanto" % o["item_id"])
+	m.free()
+
+
+## US-8C35: la partita comincia davanti alla porta di casa, in vista.
+func test_si_comincia_davanti_a_casa() -> void:
+	var m: Node2D = _mondo()
+	m.call("crea_porte")
+	var p: Vector2i = _cella(m, m.call("partenza"))
+	assert_eq(p, _cella(m, (m.get_node("Porta_base_casa") as Node2D).position) + Vector2i(0, 1), "un passo fuori dalla porta")
+	assert_true(bool(m.call("in_vista", p)), "e non dietro la statua o una bancarella")
 	m.free()
 
 

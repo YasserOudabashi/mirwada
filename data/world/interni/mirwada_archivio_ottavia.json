@@ -23,6 +23,6 @@
     {"id": "leggio_registro", "x": 2, "y": 3}
   ],
   "nemici": [],
-  "oggetti": [{"x": 5, "y": 3, "item_id": "libro_ordine_minore", "quantita": 1}],
+  "oggetti": [{"x": 4, "y": 2, "item_id": "libro_ordine_minore", "quantita": 1, "alto": 49}],
   "npcs": [{"x": 6, "y": 2, "npc_id": "npc_ottavia", "momenti": ["notte_fonda"]}]
 }

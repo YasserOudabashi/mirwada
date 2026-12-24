@@ -6,6 +6,9 @@ extends "res://scripts/characteristic_pickup.gd"
 ## NIENTE class_name: coerente col resto del progetto.
 
 var quantita: int = 1
+## US-8C35: quanto sta in alto, in unita' (sopra il mobile o appeso al muro dietro di lui; 0 = per terra, con la sua ombra).
+## Va impostato prima di setup().
+var alto: float = 0.0
 
 
 ## US-8B70: l'icona dell'oggetto (GameData.icona_oggetto, 32 px) a mezza grandezza come gli sprite a 64 px:
@@ -21,6 +24,9 @@ func _crea_marker() -> Node2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = tex
 	sprite.scale = Vector2(0.5, 0.5)
+	sprite.position.y = -alto
+	if alto > 0.0:
+		return sprite
 	var dati: Dictionary = gd.call("get_vfx", "ombra_terra")
 	var r: Variant = (dati.get("raggi", {}) as Dictionary).get("oggetto")
 	if r is Array and (r as Array).size() >= 2:
