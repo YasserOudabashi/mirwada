@@ -163,6 +163,12 @@ func _ciclo_lunare() -> int:
 
 # --- Lettura -----------------------------------------------------------
 
+## Il numero del giorno di gioco (da 0).
+func giorno() -> int:
+	var spm: float = maxf(_cfg("secondi_per_momento", 120.0), 0.001)
+	return int(_tick / (spm * maxi(int(_cfg("momenti_per_giorno", 4)), 1)))
+
+
 func momento() -> String:
 	return _momento_corrente
 

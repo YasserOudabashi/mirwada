@@ -19,7 +19,22 @@
     "finestre": {
       "probabilita": 0.55,
       "colore": "#ffc46b",
-      "raggio": 1.5
+      "raggio": 1.5,
+      "raggio_finestra": 0.8
+    },
+    "scene": {
+      "_comment": "le cose di data/world/scene.json che fanno luce: colore, raggio in caselle, dove = [x, su] in unita' dalla base",
+      "lampione": {"colore": "#ffd98a", "raggio": 2.4, "dove": [0, 44]},
+      "falo": {"colore": "#ff9a3c", "raggio": 2.6, "dove": [0, 10]},
+      "braciere": {"colore": "#ff9a3c", "raggio": 2.0, "dove": [0, 24]},
+      "bidone_acceso": {"colore": "#ff9a3c", "raggio": 1.9, "dove": [0, 22]},
+      "banco_di_ceri": {"colore": "#ffc46b", "raggio": 1.7, "dove": [0, 14]},
+      "campana_caduta": {"colore": "#ffc46b", "raggio": 1.6, "dove": [0, 6]},
+      "cripta": {"colore": "#ff9a3c", "raggio": 1.5, "dove": [0, 26]},
+      "pila_di_libri": {"colore": "#ffd98a", "raggio": 1.2, "dove": [0, 34]},
+      "porta_sola_rossa": {"colore": "#ffd98a", "raggio": 1.4, "dove": [0, 48]},
+      "porta_sola_blu": {"colore": "#b58cff", "raggio": 1.6, "dove": [-6, 20]},
+      "relitto_prua": {"colore": "#8fe3ff", "raggio": 2.0, "dove": [66, 52]}
     },
     "faro": {
       "nodo": "Soglia_faro",

@@ -11,6 +11,7 @@ una libreria jsonschema, cosi' che il comando giri ovunque senza pip install.
 Gli schema in data/schema/ restano la documentazione formale del formato.
 """
 
+import glob
 import json
 import os
 import re
@@ -1996,6 +1997,41 @@ def main():
     _tag_danno = set((load_json(os.path.join(DATA, "tags.json")) or {}).get("tags", [])) | {"fisico", "veleno"}
     _tell_noti = set((load_json(os.path.join(DATA, "audio.json")) or {}).get("telegraph", {}))
 
+    # US-1507: i nemici sparsi (data/world/nemici_sparsi.json): tipi, zone, luoghi, momenti veri; e ogni tipo si incontra da qualche parte
+    _ns_rel = "data/world/nemici_sparsi.json"
+    _ns = load_json(os.path.join(DATA, "world", "nemici_sparsi.json")) or {}
+    _tipi = {k for k in ((load_json(os.path.join(DATA, "balance.json")) or {}).get("nemici_tipi") or {}) if not k.startswith("_")}
+    _md = (load_json(_mondo_path) if os.path.isfile(_mondo_path := os.path.join(ROOT, "assets", "world", "mondo.json")) else None) or {}
+    _mom = set((load_json(os.path.join(DATA, "schema", "time.json")) or {}).get("momenti", []))
+    _regioni = set(_md.get("regioni", []))
+    _sotto = {v[2] for v in _md.get("sottosuolo", {}).get("ingressi", {}).values()}
+    _posti = set(_md.get("luoghi", {})) | set(_md.get("villaggi", {})) | set(_md.get("sottosuolo", {}).get("ingressi", {}))
+    _visti = set()
+    _gruppi = [(g, f"zona {z.get('zona')}") for k in ("zone", "sottosuolo") for z in _ns.get(k, []) for g in z.get("gruppi", [])] + [(g, f"luogo {g.get('luogo')}") for g in _ns.get("luoghi", [])]
+    for k, ok in (("zone", _regioni), ("sottosuolo", _sotto)):
+        for z in _ns.get(k, []):
+            if _md and z.get("zona") not in ok:
+                err(f"{_ns_rel}: zona '{z.get('zona')}' non e' in {k}")
+            if not 0 < z.get("probabilita", 0) <= 1:
+                err(f"{_ns_rel} [{z.get('zona')}]: probabilita deve essere in (0, 1]")
+    for g, ctx in _gruppi:
+        if ctx.startswith("luogo") and _md and g.get("luogo") not in _posti:
+            err(f"{_ns_rel}: {ctx} non e' in assets/world/mondo.json")
+        if not isinstance(g.get("sequenza"), int) or not 0 <= g["sequenza"] <= 9:
+            err(f"{_ns_rel} [{ctx}]: sequenza 0-9")
+        for m in g.get("momenti", []):
+            if m not in _mom:
+                err(f"{_ns_rel} [{ctx}]: momento '{m}' non e' in data/schema/time.json")
+        for c in g.get("chi", []) or [None]:
+            if not (isinstance(c, list) and len(c) == 3 and c[0] in _tipi and 1 <= c[1] <= c[2]):
+                err(f"{_ns_rel} [{ctx}]: chi deve essere [[tipo di balance.json, da, a], ...]: {c}")
+            else:
+                _visti.add(c[0])
+    for f in glob.glob(os.path.join(DATA, "world", "layouts", "*.json")) + glob.glob(os.path.join(DATA, "world", "interni", "*.json")) + [os.path.join(DATA, "world", "campagna.json")]:
+        _visti |= {n.get("tipo") for n in (load_json(f) or {}).get("nemici", [])}
+    _visti |= {n.get("tipo") for n in (load_json(os.path.join(DATA, "world", "boss_sparsi.json")) or {}).get("boss", [])}
+    for t in sorted(_tipi - _visti):
+        err(f"{_ns_rel}: il tipo di nemico '{t}' non si incontra da nessuna parte")
     # US-1515: i boss sparsi nel mondo (data/world/boss_sparsi.json) e quando compaiono (balance.json boss.<id>.quando)
     _tempo = load_json(os.path.join(DATA, "schema", "time.json")) or {}
     _luoghi_m = (load_json(os.path.join(ROOT, "assets", "world", "mondo.json")) or {}).get("luoghi", {})
@@ -2216,6 +2252,14 @@ def main():
     for _k in ("finestre", "faro"):
         if not _colore_ok((_luci.get(_k) or {}).get("colore")):
             err(f"{_luce_rel}: luci.{_k}.colore deve essere un colore #rrggbb")
+    _scene_note = set((load_json(os.path.join(ROOT, "assets", "world", "mondo.json")) or {}).get("sprite", {})) if os.path.isfile(os.path.join(ROOT, "assets", "world", "mondo.json")) else None
+    for _k, _v in (_luci.get("scene") or {}).items():
+        if _k.startswith("_"):
+            continue
+        if _scene_note is not None and f"scena_{_k}" not in _scene_note:
+            err(f"{_luce_rel}: luci.scene.{_k} non e' una cosa di data/world/scene.json")
+        if not _colore_ok(_v.get("colore")) or not isinstance(_v.get("raggio"), (int, float)) or len(_v.get("dove", [])) != 2:
+            err(f"{_luce_rel}: luci.scene.{_k} vuole colore, raggio e dove [x, su]")
     if not (0 <= (_luci.get("finestre") or {}).get("probabilita", -1) <= 1):
         err(f"{_luce_rel}: luci.finestre.probabilita deve essere fra 0 e 1")
     for _tema in ("luminoso", "cupo"):

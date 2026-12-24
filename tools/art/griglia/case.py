@@ -153,10 +153,22 @@ class Casa(Disegno):
     def timpano(self, cima, **k):
         return self.poli((self.x0, self.terra_y), (self.x0, self.gronda_y), (self.cx, self.gronda_y - cima), (self.x1, self.gronda_y), (self.x1, self.terra_y))
 
+    @property
+    def accese(self):
+        """Le finestre e le lanterne accese disegnate finora: [(x, y)] in pixel del disegno."""
+        return self.__dict__.setdefault("_accese", [])
+
+    def fine(self):
+        im = super().fine()
+        im.info["accese"] = list(self.accese)
+        return im
+
     # --- aperture -----------------------------------------------------------------------------------------------------
     def fin(self, x, y, w, h, luce=None, telaio=None, ante=None, arco=False, fiori=None, nome=None, croce=True):
         """Una finestra (x, y in alto a sinistra): vetro buio col riflesso o acceso, telaio, scuri, davanzale, fiori."""
         n = nome or f"fin{x}_{y}"
+        if luce:                                       # di notte fa luce davvero (mondo.json sprite "luci")
+            self.accese.append((float(x + w / 2), float(y + h / 2)))
         te = telaio or K["legno"]
         m = self.qua(x, y + (w // 2 if arco else 0), w, h - (w // 2 if arco else 0))
         c = self.qua(x - 2, y - 2 + (w // 2 if arco else 0), w + 4, h + 4 - (w // 2 if arco else 0))
@@ -211,6 +223,8 @@ class Casa(Disegno):
     # --- roba -----------------------------------------------------------------------------------------------------------
     def lanterna(self, x, y, s=1.0, catena=0, nome=None, acceso=True):
         n = nome or f"lan{x}_{y}"
+        if acceso:
+            self.accese.append((float(x), float(y)))
         if catena:
             L.riga(self.t, (x, y - 5 * s - catena), (x, y - 5 * s), 0.6, "ink", n)
         if acceso:                                     # alone a puntini

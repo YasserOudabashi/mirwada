@@ -75,9 +75,18 @@ def _disegna(v):
     else:
         from griglia.citta import edificio
         im, m = edificio(*arg), 26
+    ax, ay = im.width // 2, im.height - m
+    meta = {"ax": ax, "ay": ay, "scala": 0.5}
+    if "accese" in im.info:                                      # US-8B27: dove sono le luci, in unita' dalla base: [x, su]
+        luci = []
+        for x, y in im.info["accese"]:                           # due luci attaccate si sommano e abbagliano: una basta
+            q = (round((x - ax) / 2), round((ay - y) / 2))
+            if all((q[0] - z[0]) ** 2 + (q[1] - z[1]) ** 2 > 20 ** 2 for z in luci):
+                luci.append(q)
+        meta["luci"] = luci
     for t in ("luminoso", "cupo"):
         salva(cupo(im) if t == "cupo" else im, os.path.join(OUT, t, "oggetti", chiave + ".png"))
-    return chiave, {"ax": im.width // 2, "ay": im.height - m, "scala": 0.5}
+    return chiave, meta
 
 
 def _sedime(b, e, v):
@@ -146,7 +155,8 @@ def scene(b, luoghi, soglie):
 
     def sta(nome, x, y):
         w = SCENA[nome][1][0]
-        return 0 < y < b.shape[0] and 0 < x < b.shape[1] - w and not b[y, x:x + w].any() and not occ[y, x:x + w].any()
+        return (0 < y < b.shape[0] - 2 and 0 < x < b.shape[1] - w and not b[y, x:x + w].any() and not occ[y, x:x + w].any()
+                and not (b[y + 1:y + 3, x:x + w] == 255).any())      # ne' sul filo dell'acqua ne' dietro un tetto
 
     def metti(nome, x, y, spec=False):
         (w, _), blocca = SCENA[nome][1:]

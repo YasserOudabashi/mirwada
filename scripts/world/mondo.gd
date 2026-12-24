@@ -94,6 +94,9 @@ func _ready() -> void:
 	crea_forzieri()
 	crea_cannocchiali()
 	add_child(preload("res://scripts/world/fauna.gd").new())
+	var sparsi: Node = preload("res://scripts/world/nemici_sparsi.gd").new()   # US-1507: ogni nemico dove dice la sua storia
+	sparsi.name = "NemiciSparsi"
+	add_child(sparsi)
 	add_child(preload("res://scripts/world/base_fuori.gd").new())   # US-8B20c: l'orto fuori dalla sede della base
 	add_child(preload("res://scripts/world/luce.gd").new())
 	add_child(preload("res://scripts/world/luci_notte.gd").new())    # US-8B27: finestre e faro accesi di notte
@@ -429,17 +432,7 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 		var override: Dictionary = (spec.get("override", {}) as Dictionary).duplicate(true)
 		if drop.has(str(sequenza)):
 			override["oggetti_a_morte"] = drop[str(sequenza)]
-		var e: Node2D = preload("res://scenes/enemy.tscn").instantiate()
-		e.set("override", override)
-		e.set("tipo", str(spec.get("tipo", "")))          # US-1501
-		e.scale = Vector2.ONE * float(spec.get("scala", 1.0))
-		e.position = Vector2((c.x + 0.5) * tile, (c.y + 0.5) * tile)
-		e.set_meta("regione_layout", rid_eventi)
-		e.set_meta("livello", posto["livello"])
-		add_child(e)
-		_mostra(e, posto["livello"] == livello)
-		e.set("sequenza", sequenza)
-		e.get_node("StatsComponent").call("configure_from_balance", sequenza)
+		var e: Node2D = crea_nemico(spec, c, posto["livello"], override, rid_eventi)
 		Boss.monta(e, spec)                              # US-1505: fasi, gregari, arena e barra (balance.json boss)
 		if rid_eventi != SPARSI:                         # un boss sparso non e' di un'area da ripulire
 			e.connect("morto", _su_nemico_morto.bind(rid_eventi))
@@ -465,6 +458,22 @@ func _popola_da(rid_eventi: String, rid: String, layout: Dictionary, occupate: D
 			if bool(pickup.get("_raccolta")) and ws != null:
 				ws.call("prendi", chiave))
 		_mostra(pickup, posto_o["livello"] == livello)
+
+
+## Un nemico in una casella: spec = {tipo, sequenza, scala} di un layout, di boss_sparsi.json o di nemici_sparsi.json (US-1507).
+func crea_nemico(spec: Dictionary, c: Vector2i, liv: String, override: Dictionary, rid_eventi: String) -> Node2D:
+	var e: Node2D = preload("res://scenes/enemy.tscn").instantiate()
+	e.set("override", override)
+	e.set("tipo", str(spec.get("tipo", "")))              # US-1501
+	e.scale = Vector2.ONE * float(spec.get("scala", 1.0))
+	e.position = Vector2((c.x + 0.5) * tile, (c.y + 0.5) * tile)
+	e.set_meta("regione_layout", rid_eventi)
+	e.set_meta("livello", liv)
+	add_child(e)
+	_mostra(e, liv == livello)
+	e.set("sequenza", int(spec.get("sequenza", 9)))
+	e.get_node("StatsComponent").call("configure_from_balance", int(spec.get("sequenza", 9)))
+	return e
 
 
 ## La casella del mondo generato per (x, y) di un layout (vedi sopra), con il suo

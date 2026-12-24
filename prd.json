@@ -1890,8 +1890,8 @@
       ],
       "priority": 71,
       "fase": "15",
-      "passes": false,
-      "notes": "PRD 006_PRD/prd-fasi-15-17-gioco-completo.md."
+      "passes": true,
+      "notes": "data/world/nemici_sparsi.json + scripts/world/nemici_sparsi.gd: tutti i 42 tipi si incontrano (prima 14), a zone per regione e per tipo di sottosuolo, e gruppi fissi nei luoghi con i loro momenti; il validator vuole ogni tipo da qualche parte. Test test_nemici_sparsi.gd."
     },
     {
       "id": "US-1601",

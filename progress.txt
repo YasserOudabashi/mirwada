@@ -2021,3 +2021,10 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
   griglia/figure/_equip.py e in equip_slots.json, poi si rilancia (il validator controlla che i fogli ci siano).
 - build_forme.py (3D) non serve piu'. Dopo PNG nuovi: `godot --headless --path . --import`.
 - Suite: 1121 test, 0 falliti. Sito: gruppi "Quello che Enel ha addosso", "Compagni e forme di Enel", "La citta' rifatta".
+
+## 2026-12-23 — US-1507 e luci della notte (2026-12-24)
+- Nemici: un gruppo per blocco di mondo a seme fisso; chi muore torna dopo un giorno di gioco; niente vicino a villaggi, partenza e arene.
+- Luci: gli aloni stanno sulle finestre e sulle lanterne accese disegnate (mondo.json sprite "luci", da griglia/case.py `accese`) e
+  sulle cose di scena (luce.json luci.scene: lampioni, falo', bracieri, ceri).
+- Corretto: un proiettile che scoppiava dopo che chi l'aveva lanciato era sparito dava errore (projectile.gd _chi).
+- Foto: tests/manual/qa_case.gd accetta "notte", "cupo", "x,y" e "sotto:<ingresso>". Suite 1126, 0 falliti.

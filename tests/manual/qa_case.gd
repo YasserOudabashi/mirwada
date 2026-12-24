@@ -59,7 +59,7 @@ func _initialize() -> void:
 	var st: Node = p.get_node("StatsComponent")
 	st.call("set_base", "hp_max", 999999.0)
 	st.set("hp", 999999.0)
-	_n("TimeSystem").call("forza_momento", "mezzogiorno")
+	_n("TimeSystem").call("forza_momento", "notte_fonda" if OS.get_cmdline_user_args().has("notte") else "mezzogiorno")
 	var dati: Dictionary = mondo.get("dati")
 	var chi: Array = Array(OS.get_cmdline_user_args()).slice(1)
 	var case_npc: Dictionary = dati["case_npc"]
@@ -68,7 +68,13 @@ func _initialize() -> void:
 		if a.has_meta("interno_id") and not a.has_meta("arrivo"):
 			per_cella[Vector2i(floori(a.position.x / 32), floori(a.position.y / 32))] = a
 	for id in chi:                                       # una casella: "205,47" -> luogo_205_47.jpg
-		if str(id).contains(","):
+		if str(id).begins_with("sotto:"):                 # un ingresso del sottosuolo: "sotto:fogne_1"
+			var ing: Array = dati["sottosuolo"]["ingressi"][str(id).substr(6)]
+			mondo.call("cambia_livello", "sottosuolo")
+			await _vai(Vector2i(int(ing[0]), int(ing[1])), 60)
+			await _foto("sotto", str(id).substr(6))
+			mondo.call("cambia_livello", "superficie")
+		elif str(id).contains(","):
 			await _vai(Vector2i(int(str(id).get_slice(",", 0)), int(str(id).get_slice(",", 1))), 60)
 			await _foto("luogo", str(id).replace(",", "_"))
 	for id in chi:                                       # anche i luoghi: "piazza_mercato" -> luogo_piazza_mercato.jpg
@@ -100,5 +106,5 @@ func _initialize() -> void:
 			await _aspetta(10)
 		else:
 			print("NON ENTRA ", npc)
-		_n("TimeSystem").call("forza_momento", "mezzogiorno")
+		_n("TimeSystem").call("forza_momento", "notte_fonda" if OS.get_cmdline_user_args().has("notte") else "mezzogiorno")
 	quit(0)
