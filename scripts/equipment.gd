@@ -151,6 +151,21 @@ func equipaggiato(mount: String) -> Dictionary:
 	return _def(str(_slot[mount].get("item_id", "")))
 
 
+## US-8C08: i fogli di Enel con addosso arma e armatura montate ("veste_<arma>_<armatura>"), "" se non cambia niente. I
+## disegni sono dati: il "disegno" dell'item, il primo di equip_slots.json "disegni" per uno slot vuoto.
+func aspetto() -> String:
+	var gd: Node = get_node_or_null("/root/GameData")
+	var disegni: Dictionary = gd.call("equip_disegni") if gd != null else {}
+	var pezzi: Array = []
+	var cambiato: bool = false
+	for m in ["arma", "armatura"]:
+		var tutti: Array = disegni.get(m, [""])
+		var d: String = str(equipaggiato(m).get("disegno", tutti[0]))
+		cambiato = cambiato or d != str(tutti[0])
+		pezzi.append(d)
+	return "veste_%s_%s" % pezzi if cambiato else ""
+
+
 func slot_pieni() -> Dictionary:
 	var out: Dictionary = {}
 	for m in _slot:
@@ -188,6 +203,7 @@ func riapplica_al_giocatore() -> void:
 
 
 func pulisci() -> void:
+	var vestito: bool = not aspetto().is_empty()
 	for m in _slot.keys():
 		_rimuovi_mod(m)
 	for m in _sigilli.keys():
@@ -196,6 +212,8 @@ func pulisci() -> void:
 	_slot.clear()
 	_sigilli.clear()
 	_pending.clear()
+	if vestito:                                          # US-8C08: anche il disegno di Enel torna quello di sempre
+		equip_cambiato.emit("arma")
 
 
 # --- Salvataggio -----------------------------------------------------
@@ -240,6 +258,8 @@ func da_salvataggio(raw: Variant) -> void:
 		if not out.is_empty():
 			_sigilli[str(m)] = out
 	riapplica_al_giocatore()
+	for m in ["arma", "armatura"]:                       # US-8C08: chi carica una partita si rivede vestito
+		equip_cambiato.emit(m)
 
 
 # --- Interno ---------------------------------------------------------

@@ -2230,8 +2230,8 @@
       ],
       "priority": 2,
       "fase": "8c",
-      "passes": false,
-      "notes": "Da confermare: sul sito l'utente ha risposto «lo spadone resta sempre» (d3), in chat «si', vorrei vedere». Domanda d6 sul sito (2026-12-23): si comincia dopo la risposta."
+      "passes": true,
+      "notes": "4 armi x 4 armature (equip_slots.json disegni; item 'disegno'), 15 coppie x 16 animazioni: tools/art/build_equip.py, pezzi in griglia/figure/_equip.py. Equipment.aspetto(), player._su_forma: la forma copre l'equip. Test test_forme.gd. Da giudicare sul sito."
     },
     {
       "id": "US-8C09",
@@ -2396,8 +2396,8 @@
       ],
       "priority": 9,
       "fase": "8c",
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "Tutti i 42 nemici, gli NPC, i 3 pet, le 2 forme, alberi e rocce a griglia (US-8C23..31). Da giudicare sul sito."
     },
     {
       "id": "US-8C20",
@@ -2754,6 +2754,20 @@
       "fase": "8c",
       "passes": true,
       "notes": "321 disegni di natura per tema (griglia/natura.py, natura_mondo.py), 90 cose di scena (griglia/scena.py, scena_luoghi.py) posate da data/world/scene.json; bianco dei terreni smorzato nel mondo luminoso. 1119 test."
+    },
+    {
+      "id": "US-8C31",
+      "title": "Compagni e forme di Enel nel nuovo stile",
+      "description": "Lupo cinereo, corvo veggente, capra lunare, Enel gigante ed Enel con l'arma di luce erano ancora i disegni 3D.",
+      "acceptanceCriteria": [
+        "cinque figure con tutte le loro mosse",
+        "ognuna col suo carattere",
+        "sul sito"
+      ],
+      "priority": 3,
+      "fase": "8c",
+      "passes": true,
+      "notes": "Celle: gigante 128, gli altri 64. python tools/art/build_griglia.py --only <id>."
     }
   ]
 }

@@ -112,6 +112,8 @@ func _ready() -> void:
 	var equip: Node = get_node_or_null("/root/Equipment")
 	if equip != null:
 		equip.call("riapplica_al_giocatore")
+		equip.equip_cambiato.connect(func(_slot: String) -> void: _su_forma(str(_stats.call("forma"))))
+		_su_forma(str(_stats.call("forma")))              # US-8C08: quello che ha addosso si vede da subito
 
 	var gd: Node = get_node_or_null("/root/GameData")
 	if gd != null:
@@ -660,8 +662,14 @@ func gesto_corrente() -> String:
 	return _gesto
 
 
-## US-8B50: in una forma (data/forms.json "aspetto") Enel ha i suoi fogli; stessi tempi, stesso stato di prima.
+## US-8B50: in una forma (data/forms.json "aspetto") Enel ha i suoi fogli; stessi tempi, stesso stato di prima. Senza
+## forma ha addosso quello che ha equipaggiato (US-8C08).
 func _su_forma(aspetto: String) -> void:
+	if aspetto.is_empty():
+		var equip: Node = get_node_or_null("/root/Equipment")
+		aspetto = str(equip.call("aspetto")) if equip != null else ""
+	if aspetto == str(_anim.call("aspetto_corrente")):
+		return
 	var stato: String = str(_anim.call("stato_corrente"))
 	_anim.call("configura", CATEGORIA_ANIM, aspetto)
 	if not stato.is_empty():

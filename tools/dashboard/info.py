@@ -406,6 +406,19 @@ def schede_prova(dati, INFO, add, abil):
     for asp in g2["personaggi"] + [{"id": "mercante"}]:
         copia("npc:" + NPC_DI[asp["id"]], "prova:" + asp["id"])
         animazioni(asp["id"], "personaggio")
+    for c in g2["compagni"] + g2["vestiti"]:             # US-8C31 e US-8C08: compagni, forme, equipaggiamento
+        k, cat = "prova:" + c["id"], c["cat"]
+        if c["id"].startswith("veste_"):
+            add(k, "Quando si vede", ["Appena lo equipaggi dal libro (zaino, Indosso), in tutte le sedici mosse. Una forma (gigante, arma di luce) lo copre finche' dura."])
+            animazioni(c["id"], cat)
+            continue
+        if cat == "pet":
+            p = next(x for x in j("data", "pets", "core.json")["pets"] if x["id"] == c["id"])
+            add(k, "Dove si trova", [f"{p['selvatico']['luogo'].replace('_', ' ')}: si doma con la pastura spirituale ({p['domabilita']:.0%} di riuscita)"])
+            add(k, "Cosa fa", [f"vita {p['hp_max']}, sale di Sequenza con l'affetto (soglia {p['avanzamento']['soglia_bond']})", *[f"dal legame {q['bond']}: {q['id'].replace('_', ' ')}" for q in p["comportamenti"]]])
+        else:
+            add(k, "Quando si vede", ["Finche' dura la forma, al posto di Enel, in tutte le sue mosse."])
+        animazioni(c["id"], cat)
     for asp in g2["abitanti"] + g2["soglie"]:            # US-8C28: chi ha solo fermo e cammina
         k = "prova:" + asp["id"]
         copia("npc:" + NPC_DI.get(asp["id"], "npc_antagonista"), k)

@@ -201,6 +201,10 @@ func stato_corrente() -> String:
 	return _stato
 
 
+func aspetto_corrente() -> String:
+	return _aspetto
+
+
 func _su_frame_cambiato() -> void:
 	_processa_frame(frame)
 

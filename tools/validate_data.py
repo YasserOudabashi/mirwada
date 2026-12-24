@@ -1834,6 +1834,11 @@ def main():
     item_rarities = set(l.get("id") for l in (rarity_doc or {}).get("livelli", []))
     es_doc = load_json(os.path.join(DATA, "schema", "equip_slots.json"))
     equip_tipi = set((es_doc or {}).get("tipi", []))
+    dis = (es_doc or {}).get("disegni", {})
+    for a in dis.get("arma", []):
+        for b in dis.get("armatura", []):
+            if (a, b) != (dis["arma"][0], dis["armatura"][0]) and not os.path.isfile(os.path.join(ROOT, "assets", "placeholder", f"personaggio_veste_{a}_{b}_idle.png")):
+                err(f"data/schema/equip_slots.json: mancano i fogli di '{a}' + '{b}': python tools/art/build_equip.py")
     sig_doc = load_json(os.path.join(DATA, "schema", "sigillato_effect_types.json"))
     sigillato_tick_tipi = set((sig_doc or {}).get("tick", []))
     sigillato_tag_tipi = set((sig_doc or {}).get("tag", []))
@@ -1882,6 +1887,9 @@ def main():
                     if it.get("slot") not in equip_tipi:
                         err(f"{rel} [{iid}]: slot '{it.get('slot')}' non in equip_slots.tipi "
                             f"({sorted(equip_tipi)})")
+                    disegni = (es_doc or {}).get("disegni", {}).get(it.get("slot"))      # US-8C08: arma e armatura si vedono addosso
+                    if disegni is not None and it.get("disegno") not in disegni[1:]:
+                        err(f"{rel} [{iid}]: disegno '{it.get('disegno')}' non in equip_slots.disegni ({disegni[1:]})")
                     for k, v in (it.get("stat_modifiers") or {}).items():
                         if k not in known_item_stats:
                             err(f"{rel} [{iid}]: stat_modifiers ha una stat ignota '{k}'")

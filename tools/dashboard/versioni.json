@@ -159,6 +159,74 @@
   "dal": "2026-12-24T00:48:23Z",
   "v": "7cc54927fa1a"
  },
+ "prova:arma_luce": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "09a07406bd0d"
+ },
+ "prova:arma_luce_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "037c69d34f7e"
+ },
+ "prova:arma_luce_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "c9898fdc38b2"
+ },
+ "prova:arma_luce_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "da7c686cde1c"
+ },
+ "prova:arma_luce_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "35e188d2efbd"
+ },
+ "prova:arma_luce_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "038e4836332e"
+ },
+ "prova:arma_luce_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "51d04df3c471"
+ },
+ "prova:arma_luce_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "ce7ab17654b1"
+ },
+ "prova:arma_luce_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "717444c7b581"
+ },
+ "prova:arma_luce_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "a014407b8fde"
+ },
+ "prova:arma_luce_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "79d060d08428"
+ },
+ "prova:arma_luce_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "06c289b301f0"
+ },
+ "prova:arma_luce_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "88702dfa7f33"
+ },
+ "prova:arma_luce_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0daed6f124bc"
+ },
+ "prova:arma_luce_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "fd17385aa4e6"
+ },
+ "prova:arma_luce_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "6baa24c283d6"
+ },
+ "prova:arma_luce_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "62f2d880e871"
+ },
  "prova:arredi_case": {
   "dal": "2026-12-24T01:29:17Z",
   "v": "c7fba17e5eca"
@@ -427,9 +495,33 @@
   "dal": "2026-12-23T11:31:31Z",
   "v": "9180cf6cc6e0"
  },
+ "prova:capra_lunare": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "b49b52143695"
+ },
+ "prova:capra_lunare_attack": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "56750a94a801"
+ },
+ "prova:capra_lunare_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "df0c843e29a9"
+ },
+ "prova:capra_lunare_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "21a38631dee2"
+ },
+ "prova:capra_lunare_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "bb92a1b4ecc9"
+ },
+ "prova:capra_lunare_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "7efde4ceb1dc"
+ },
  "prova:carica": {
-  "dal": "2026-11-21T12:52:47Z",
-  "v": "eb7fbcc805b0"
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "9d9861214e84"
  },
  "prova:carica_spalla": {
   "dal": "2026-12-23T10:22:05Z",
@@ -678,6 +770,30 @@
  "prova:corvo_della_battaglia_walk": {
   "dal": "2026-12-24T00:48:23Z",
   "v": "0f9133c85904"
+ },
+ "prova:corvo_veggente": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "1d40486c7610"
+ },
+ "prova:corvo_veggente_attack": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "276476158d6f"
+ },
+ "prova:corvo_veggente_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "b326be171b62"
+ },
+ "prova:corvo_veggente_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "c57e7925263a"
+ },
+ "prova:corvo_veggente_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4685cc8907ba"
+ },
+ "prova:corvo_veggente_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "3b74895bb43d"
  },
  "prova:custode_del_sapere": {
   "dal": "2026-12-24T00:48:23Z",
@@ -1175,6 +1291,70 @@
   "dal": "2026-12-24T00:48:23Z",
   "v": "930ecbced0c8"
  },
+ "prova:gigante": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "7a050d0be22c"
+ },
+ "prova:gigante_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "643eac32fee9"
+ },
+ "prova:gigante_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "99fc7c0a1cfa"
+ },
+ "prova:gigante_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "66a7da3492ff"
+ },
+ "prova:gigante_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "beb425b95f32"
+ },
+ "prova:gigante_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e9fa5433d32c"
+ },
+ "prova:gigante_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "68f1f96c4788"
+ },
+ "prova:gigante_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "cb0a272046ba"
+ },
+ "prova:gigante_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "daa59d5488c3"
+ },
+ "prova:gigante_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "975d3bc35f21"
+ },
+ "prova:gigante_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "8e920cf10533"
+ },
+ "prova:gigante_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4f0d896cfc2e"
+ },
+ "prova:gigante_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "324152ac4e1f"
+ },
+ "prova:gigante_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "afa17e8d65c1"
+ },
+ "prova:gigante_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "9193dac55083"
+ },
+ "prova:gigante_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4840b3ec4e79"
+ },
  "prova:gigante_sul_trono": {
   "dal": "2026-12-23T23:41:02Z",
   "v": "5d772617fec9"
@@ -1242,6 +1422,10 @@
  "prova:gigante_sul_trono_walk": {
   "dal": "2026-12-23T23:41:02Z",
   "v": "02de564dd2f9"
+ },
+ "prova:gigante_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2c1ca99a8f73"
  },
  "prova:glifo_vivente": {
   "dal": "2026-12-24T00:48:23Z",
@@ -1635,6 +1819,30 @@
   "dal": "2026-11-18T00:00:00Z",
   "v": "2d3d549114d3"
  },
+ "prova:lupo_cinereo": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "341b37950436"
+ },
+ "prova:lupo_cinereo_attack": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "8c5aec56263b"
+ },
+ "prova:lupo_cinereo_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "220b01868f2a"
+ },
+ "prova:lupo_cinereo_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "bf53059da39b"
+ },
+ "prova:lupo_cinereo_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "6725b623cb34"
+ },
+ "prova:lupo_cinereo_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "69a9206e9b64"
+ },
  "prova:lupo_death": {
   "dal": "2026-11-19T14:43:08Z",
   "v": "493c68b4aa99"
@@ -1858,6 +2066,14 @@
  "prova:mucca_idle": {
   "dal": "2026-12-23T11:31:31Z",
   "v": "86d9b4e53d7c"
+ },
+ "prova:natura_cupo": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "e016eeb399a1"
+ },
+ "prova:natura_luminoso": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "e32913784b55"
  },
  "prova:occhio_nell_ombra": {
   "dal": "2026-11-23T12:02:34Z",
@@ -2367,13 +2583,33 @@
   "dal": "2026-12-24T01:29:17Z",
   "v": "464cd074dab0"
  },
+ "prova:scena_campagna": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "b6bf12f438af"
+ },
  "prova:scena_cantiere": {
   "dal": "2026-12-24T01:29:17Z",
   "v": "9d8a6c6aa476"
  },
+ "prova:scena_cimitero": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "7798573169ee"
+ },
+ "prova:scena_frontiera": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "eef3eb65348f"
+ },
+ "prova:scena_isole": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "286c42d02972"
+ },
  "prova:scena_mercato": {
   "dal": "2026-12-24T01:29:17Z",
   "v": "73b9840b9e03"
+ },
+ "prova:scena_sapere": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "bb623b82e7a6"
  },
  "prova:scheletro_catacombe": {
   "dal": "2026-12-23T11:31:31Z",
@@ -2707,6 +2943,14 @@
   "dal": "2026-11-22T00:16:30Z",
   "v": "86c54751cb50"
  },
+ "prova:trono_cupo": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "0de523b453e1"
+ },
+ "prova:trono_luminoso": {
+  "dal": "2026-12-24T01:53:49Z",
+  "v": "22c6716f04be"
+ },
  "prova:turbine": {
   "dal": "2026-12-23T10:22:05Z",
   "v": "1f6b45a22e1b"
@@ -2714,6 +2958,482 @@
  "prova:velo_illusorio": {
   "dal": "2026-11-22T00:16:30Z",
   "v": "e1a3a57544be"
+ },
+ "prova:veste_ascia_cappotto": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "a850a212e190"
+ },
+ "prova:veste_ascia_cappotto_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "185581c355e6"
+ },
+ "prova:veste_ascia_cappotto_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f782e379c149"
+ },
+ "prova:veste_ascia_cappotto_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "08c1a95ddadd"
+ },
+ "prova:veste_ascia_cappotto_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f4acd332e8c7"
+ },
+ "prova:veste_ascia_cappotto_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4a74d47f5840"
+ },
+ "prova:veste_ascia_cappotto_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "8312f242d5e2"
+ },
+ "prova:veste_ascia_cappotto_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4070e7db2637"
+ },
+ "prova:veste_ascia_cappotto_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0ba3352f36cd"
+ },
+ "prova:veste_ascia_cappotto_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f8c8b2777fcf"
+ },
+ "prova:veste_ascia_cappotto_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "cf7643c5ae6d"
+ },
+ "prova:veste_ascia_cappotto_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "7122273bfb86"
+ },
+ "prova:veste_ascia_cappotto_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "7d359c5d2b8f"
+ },
+ "prova:veste_ascia_cappotto_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "fc1341887674"
+ },
+ "prova:veste_ascia_cappotto_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "96982df71880"
+ },
+ "prova:veste_ascia_cappotto_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "d6e86a477eb4"
+ },
+ "prova:veste_ascia_cappotto_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "7072041a3872"
+ },
+ "prova:veste_ascia_espiazione": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "cf9dfc6e2279"
+ },
+ "prova:veste_ascia_espiazione_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "a9a23aeab80b"
+ },
+ "prova:veste_ascia_espiazione_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "c8bda8646d9a"
+ },
+ "prova:veste_ascia_espiazione_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0323c110b947"
+ },
+ "prova:veste_ascia_espiazione_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "6d3ed8334039"
+ },
+ "prova:veste_ascia_espiazione_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "5bf2fc7622a2"
+ },
+ "prova:veste_ascia_espiazione_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "fd991cdf1f60"
+ },
+ "prova:veste_ascia_espiazione_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f8df553f6e15"
+ },
+ "prova:veste_ascia_espiazione_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e1b1abe11ba9"
+ },
+ "prova:veste_ascia_espiazione_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "689a0446d20c"
+ },
+ "prova:veste_ascia_espiazione_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "8bc12fd6beff"
+ },
+ "prova:veste_ascia_espiazione_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "fdda759e275a"
+ },
+ "prova:veste_ascia_espiazione_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "19face6564f5"
+ },
+ "prova:veste_ascia_espiazione_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "edc775ab7140"
+ },
+ "prova:veste_ascia_espiazione_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e74d9efb490e"
+ },
+ "prova:veste_ascia_espiazione_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "69c5aaa0848f"
+ },
+ "prova:veste_ascia_espiazione_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0e7a211fe98b"
+ },
+ "prova:veste_lama_rossa_cappotto": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "b52fa5a22f17"
+ },
+ "prova:veste_lama_rossa_cappotto_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "232a8d2a9f30"
+ },
+ "prova:veste_lama_rossa_cappotto_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0c8f6a761046"
+ },
+ "prova:veste_lama_rossa_cappotto_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e772fc8bf8a4"
+ },
+ "prova:veste_lama_rossa_cappotto_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "8cca14e841ce"
+ },
+ "prova:veste_lama_rossa_cappotto_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "bba43b9acdb3"
+ },
+ "prova:veste_lama_rossa_cappotto_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f287bfd50b8d"
+ },
+ "prova:veste_lama_rossa_cappotto_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "6d1a91f65c02"
+ },
+ "prova:veste_lama_rossa_cappotto_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "92b6123342f5"
+ },
+ "prova:veste_lama_rossa_cappotto_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "41ae348ef3ea"
+ },
+ "prova:veste_lama_rossa_cappotto_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "cea66399162f"
+ },
+ "prova:veste_lama_rossa_cappotto_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "dbe20fd4da6d"
+ },
+ "prova:veste_lama_rossa_cappotto_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "9e8296947a51"
+ },
+ "prova:veste_lama_rossa_cappotto_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0a9824d62e3a"
+ },
+ "prova:veste_lama_rossa_cappotto_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "ad62690ec17d"
+ },
+ "prova:veste_lama_rossa_cappotto_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "75aefbf902e7"
+ },
+ "prova:veste_lama_rossa_cappotto_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "c473b46da5b6"
+ },
+ "prova:veste_spada_cappotto": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e6b85bb9485a"
+ },
+ "prova:veste_spada_cappotto_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "44929ffc85d8"
+ },
+ "prova:veste_spada_cappotto_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "5e01ef242971"
+ },
+ "prova:veste_spada_cappotto_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "53203ad6392c"
+ },
+ "prova:veste_spada_cappotto_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "01dd638aa309"
+ },
+ "prova:veste_spada_cappotto_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "524bfe66a25a"
+ },
+ "prova:veste_spada_cappotto_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "22ef30f89292"
+ },
+ "prova:veste_spada_cappotto_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "667bf4480972"
+ },
+ "prova:veste_spada_cappotto_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f3c1d09add86"
+ },
+ "prova:veste_spada_cappotto_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2561cd190f99"
+ },
+ "prova:veste_spada_cappotto_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "59f2e4d63a6f"
+ },
+ "prova:veste_spada_cappotto_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e6cd3a940fff"
+ },
+ "prova:veste_spada_cappotto_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f0cfd1b98e5c"
+ },
+ "prova:veste_spada_cappotto_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "8a586336eb7b"
+ },
+ "prova:veste_spada_cappotto_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "39200ed70dd5"
+ },
+ "prova:veste_spada_cappotto_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "48e8ac630d98"
+ },
+ "prova:veste_spada_cappotto_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "b2b12b08aa29"
+ },
+ "prova:veste_spadone_cuoio": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "70fc46960be4"
+ },
+ "prova:veste_spadone_cuoio_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "d4444f6ac4ae"
+ },
+ "prova:veste_spadone_cuoio_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "39aa938a7690"
+ },
+ "prova:veste_spadone_cuoio_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "40cdd671944f"
+ },
+ "prova:veste_spadone_cuoio_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "08791a82928f"
+ },
+ "prova:veste_spadone_cuoio_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "baa572b5f675"
+ },
+ "prova:veste_spadone_cuoio_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "0458077fa6a9"
+ },
+ "prova:veste_spadone_cuoio_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "afec790ac55b"
+ },
+ "prova:veste_spadone_cuoio_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "07ac688c3a5b"
+ },
+ "prova:veste_spadone_cuoio_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2fb8021bb1f4"
+ },
+ "prova:veste_spadone_cuoio_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "1cda343d87b9"
+ },
+ "prova:veste_spadone_cuoio_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "c38d28a0ed88"
+ },
+ "prova:veste_spadone_cuoio_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4d002bb9d49d"
+ },
+ "prova:veste_spadone_cuoio_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2c7d631bfd1a"
+ },
+ "prova:veste_spadone_cuoio_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "d7f006e3f03c"
+ },
+ "prova:veste_spadone_cuoio_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "ad142c80bf48"
+ },
+ "prova:veste_spadone_cuoio_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "a9c1722d0aa1"
+ },
+ "prova:veste_spadone_espiazione": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "1b3bd3b0f318"
+ },
+ "prova:veste_spadone_espiazione_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "78bf5227d39c"
+ },
+ "prova:veste_spadone_espiazione_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "3417d6ab31bc"
+ },
+ "prova:veste_spadone_espiazione_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4b95a3ad4b62"
+ },
+ "prova:veste_spadone_espiazione_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "9cec4d809e78"
+ },
+ "prova:veste_spadone_espiazione_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "9e34006bfc10"
+ },
+ "prova:veste_spadone_espiazione_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2ad98ec4f450"
+ },
+ "prova:veste_spadone_espiazione_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "190828735a2c"
+ },
+ "prova:veste_spadone_espiazione_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "4156d149baf1"
+ },
+ "prova:veste_spadone_espiazione_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "68f8a30b38c0"
+ },
+ "prova:veste_spadone_espiazione_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2a69f3768fd8"
+ },
+ "prova:veste_spadone_espiazione_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "fdda759e275a"
+ },
+ "prova:veste_spadone_espiazione_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "6f7c022b40d6"
+ },
+ "prova:veste_spadone_espiazione_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f2fa89830a30"
+ },
+ "prova:veste_spadone_espiazione_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "08321b5abf59"
+ },
+ "prova:veste_spadone_espiazione_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "d64f3a8ffc0e"
+ },
+ "prova:veste_spadone_espiazione_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "9d8d3cf8781c"
+ },
+ "prova:veste_spadone_scudo": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e378802b2819"
+ },
+ "prova:veste_spadone_scudo_attack_heavy": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "2714139d2cf7"
+ },
+ "prova:veste_spadone_scudo_attack_light": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "f681a58d9992"
+ },
+ "prova:veste_spadone_scudo_cast": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "117dcd458332"
+ },
+ "prova:veste_spadone_scudo_dash": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "91524462fe38"
+ },
+ "prova:veste_spadone_scudo_death": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "18a45b13dda8"
+ },
+ "prova:veste_spadone_scudo_drink": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "47331bfaa1a7"
+ },
+ "prova:veste_spadone_scudo_fly": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "922d9dd9187a"
+ },
+ "prova:veste_spadone_scudo_hurt": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "e064073d94c6"
+ },
+ "prova:veste_spadone_scudo_idle": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "9dbf478fdb27"
+ },
+ "prova:veste_spadone_scudo_interact": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "82c5af84acb5"
+ },
+ "prova:veste_spadone_scudo_meditate": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "6af03d9561c3"
+ },
+ "prova:veste_spadone_scudo_parry": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "b806d457342f"
+ },
+ "prova:veste_spadone_scudo_pickup": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "028a0270cf67"
+ },
+ "prova:veste_spadone_scudo_ritual": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "21e58e7474c8"
+ },
+ "prova:veste_spadone_scudo_sail": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "567a8fab2587"
+ },
+ "prova:veste_spadone_scudo_walk": {
+  "dal": "2026-12-24T01:55:34Z",
+  "v": "22abba78653e"
  },
  "prova:viandante_delle_porte": {
   "dal": "2026-12-24T00:48:23Z",

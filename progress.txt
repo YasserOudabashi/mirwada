@@ -2013,3 +2013,11 @@ Alleggerito il 2026-11-10 (era 15.088 righe). Le voci delle fasi chiuse sono in 
 - edifici_mondo.py toglie da solo la scena che chiuderebbe un passaggio e lo stampa.
 - Terreni luminosi: il bianco pieno diventa #dfe5ed (esporta_mondo.BIANCO_TERRENI).
 - Guardati nel gioco: 30 luoghi, tutte e due le modalita'. Suite 1119, 0 falliti.
+
+## US-8C31 e US-8C08: compagni, forme ed equipaggiamento visibile (2026-12-24)
+- `python tools/art/build_griglia.py --only lupo_cinereo|corvo_veggente|capra_lunare|gigante|arma_luce` (scrive anche in assets/placeholder).
+- `python tools/art/build_equip.py` (13 s): 15 coppie arma + armatura x 16 animazioni -> personaggio_veste_<arma>_<armatura>_<anim>.png.
+  Un'arma nuova che usa un disegno esistente si aggiunge solo nei dati; un disegno nuovo e' una voce in ARMI o ARMATURE di
+  griglia/figure/_equip.py e in equip_slots.json, poi si rilancia (il validator controlla che i fogli ci siano).
+- build_forme.py (3D) non serve piu'. Dopo PNG nuovi: `godot --headless --path . --import`.
+- Suite: 1121 test, 0 falliti. Sito: gruppi "Quello che Enel ha addosso", "Compagni e forme di Enel", "La citta' rifatta".

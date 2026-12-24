@@ -643,6 +643,11 @@ func equip_slots() -> Array:
 	return _array_or_empty(_equip_slots.get("slots"))
 
 
+## US-8C08: {arma: [...], armatura: [...]}: come si vede l'equip addosso a Enel (il primo e' quello di sempre).
+func equip_disegni() -> Dictionary:
+	return _dict_or_empty(_equip_slots.get("disegni"))
+
+
 func equip_slot_tipi() -> Array:
 	return _array_or_empty(_equip_slots.get("tipi"))
 

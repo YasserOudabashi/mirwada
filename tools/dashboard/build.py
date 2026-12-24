@@ -101,6 +101,8 @@ def _file_prova():
     giro = [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["personaggi"]]
     giro += [(sp, "fauna", ("idle", "fuga"), "assets/placeholder") for sp in GIRO2["animali"]]
     giro += [(asp, "nemico_base", tuple(lupo), "assets/placeholder") for asp in GIRO2["nemici"]]
+    giro += [(asp, cat, tuple(_anims(cat)), "assets/placeholder") for asp, (cat, _) in GIRO2["compagni"].items()]
+    giro += [(asp, "personaggio", tuple(pers), "assets/placeholder") for asp in GIRO2["vestiti"]]
     for asp, cat, anims, cart in giro:
         fs = [f"{cart}/{cat}_{asp}_{n}.png" for n in anims]
         out[f"prova:{asp}"] = fs
@@ -148,6 +150,17 @@ GIRO2 = {
                  "fabbro": "bram", "fabbro_b": "fenwick", "mercante_b": "greta", "scavatore": "dario", "alchimista": "orsolya",
                  "popolano_a": "popolano_a", "popolano_b": "popolano_b", "popolano_c": "popolano_c"},
     "soglie": {"soglia": "soglia", **{f"soglia_{i:02d}": f"soglia_{i:02d}" for i in range(1, 11)}},
+    # US-8C31: i compagni e le forme di Enel: aspetto -> (categoria di animations.json, titolo)
+    "compagni": {"lupo_cinereo": ("pet", "Lupo cinereo"), "corvo_veggente": ("pet", "Corvo veggente"), "capra_lunare": ("pet", "Capra lunare"),
+                 "gigante": ("personaggio", "Enel gigante"), "arma_luce": ("personaggio", "Enel con l'arma di luce")},
+    # US-8C08: coppia arma + armatura -> (titolo, descrizione)
+    "vestiti": {"veste_spada_cappotto": ("Con la spada ferrea", "Lama corta di ferro grezzo, al fianco invece che sulla schiena."),
+                "veste_lama_rossa_cappotto": ("Con la lama del pentimento", "Rossa, ricurva e seghettata: gocciola anche quando è pulita."),
+                "veste_ascia_cappotto": ("Con l'ascia da guerra", "Manico lungo e due tagli diversi: uno per la legna, uno no."),
+                "veste_spadone_cuoio": ("Con la corazza di cuoio", "Scaglie cucite, fibbie d'ottone, una cinghia di traverso e uno spallaccio solo."),
+                "veste_spadone_espiazione": ("Con la corazza dell'espiazione", "Piastre scure con le punte sulle spalle, una crepa rossa sul petto e il drappo alla cintura."),
+                "veste_spadone_scudo": ("Con lo scudo rinforzato", "Doghe di legno e bordo di ferro sul braccio sinistro: copre davvero quando si gira."),
+                "veste_ascia_espiazione": ("Ascia e corazza dell'espiazione", "Un esempio di coppia: ogni arma sta con ogni armatura, quindici in tutto.")},
     # effetto -> (abilita', frame, dove: chi_lancia | corpo | nemico)
     "abilita": {"incubo": ("darkness_incubo", 8, "nemico"), "tocco_gelido": ("death_tocco_gelido", 7, "chi_lancia"),
                 "passo_breve": ("door_passo_breve", 7, "corpo"),
@@ -221,7 +234,7 @@ def _descrizioni():
     pulisci = lambda d: " ".join((d or "").split("\n\n")[0].split())
     def senza_sigle(d):                              # tutta la docstring, senza gli id e i nomi dei file
         d = " ".join((d or "").split())
-        d = re.sub(r" \((?:nemico_base, aspetto|personaggio, aspetto|fauna, specie|aspetto) [^)]*\)", "", d)
+        d = re.sub(r" \((?:nemico_base, aspetto|personaggio, aspetto|fauna, specie|pet, specie|aspetto) [^)]*\)", "", d)
         d = re.sub(r" \([\w/]+\.py\)|,? a griglia(?=[,:])|, cella \d+| Pose sue(?= \(_mosse\.py\)|\.)|: `balance\.json boss`", "", d)
         for brutto, bello in (("che'", "ché"), ("cosi'", "così"), ("li'", "lì"), ("iu'", "iù"), ("se'", "sé"), ("la'", "là"), ("meta'", "metà"), ("giu'", "giù"), ("e'", "è")):
             d = re.sub(r"\b(\w*)" + brutto + r"(?=[ .,;:])", lambda m, b=bello: m.group(1) + b, d)
@@ -249,7 +262,7 @@ def _descrizioni():
 
 def giro2():
     """Le figure e le icone dei giri di disegni da testare per la pagina Da testare."""
-    out = {"abitanti": [], "soglie": [], "personaggi": [], "animali": [], "nemici": [], "boss": [], "oggetti": [], "descr": _descrizioni()}
+    out = {"vestiti": [], "compagni": [], "abitanti": [], "soglie": [], "personaggi": [], "animali": [], "nemici": [], "boss": [], "oggetti": [], "descr": _descrizioni()}
     for asp in GIRO2["personaggi"]:
         if figura("npc_" + asp, "personaggio", asp):
             out["personaggi"].append({"id": asp, "figura": "npc_" + asp})
@@ -259,6 +272,14 @@ def giro2():
     for a in j("data", "lore", "antagonisti.json")["antagonisti"]:
         chi[a["aspetto"]] = tr(a.get("name_i18n"), a["name"])
     chi.update(popolano_a="Il facchino", popolano_b="La lavandaia", popolano_c="Il vecchio marinaio", soglia="La Soglia")
+    for asp, (nome, d) in GIRO2["vestiti"].items():
+        if figura("forma_" + asp, "personaggio", asp):
+            out["vestiti"].append({"id": asp, "figura": "forma_" + asp, "nome": nome, "cat": "personaggio"})
+            out["descr"]["prova:" + asp] = d
+    for asp, (cat, nome) in GIRO2["compagni"].items():
+        fid = figura(("pet_" if cat == "pet" else "forma_") + asp, cat, asp)
+        if fid:
+            out["compagni"].append({"id": asp, "figura": fid, "nome": nome, "cat": cat})
     for gr in ("abitanti", "soglie"):
         for asp in GIRO2[gr]:
             if figura("npc_" + asp, "personaggio", asp):
@@ -300,7 +321,15 @@ TIPI_CITTA = {"antica": ("Centro antico", "Arenaria, terrazze rotte, archi, mosa
               "casale": ("Casali", "La stalla col cavallo affacciato, le balle di fieno."), "fienile": ("Fienili", "Il portone con le croci bianche, il fieno, la banderuola.")}
 SCENE_CITTA = {"mercato": ("Il mercato", "Dieci bancarelle, ognuna con la sua merce; in mezzo alla piazza il piedistallo della statua che si ruppe: sono rimasti i piedi.", ("bancarella_", "piedistallo", "fontana", "carretto", "lampione")),
                "cantiere": ("Il cantiere navale", "Una nave appena impostata, una quasi pronta (manca il nome), la gru a ruota con l'uomo che ci cammina dentro.", ("nave_", "gru", "catasta")),
-               "battaglia": ("Il campo di battaglia", "Carri fermati dalle frecce, cannoni nell'erba, soldati seduti contro lo scudo. I tumuli col fiore fresco li cura Greta.", ("spada_", "lance", "stendardo_", "scheletro_", "carro_", "cannone_", "tomba_", "sangue", "cratere", "armi_", "ossa_"))}
+               "battaglia": ("Il campo di battaglia", "Carri fermati dalle frecce, cannoni nell'erba, soldati seduti contro lo scudo. I tumuli col fiore fresco li cura Greta.", ("spada_", "lance", "stendardo_", "scheletro_", "carro_", "cannone_", "tomba_", "sangue", "cratere", "armi_", "ossa_")),
+               "cimitero": ("Il cimitero", "Il letto di chi si addormentò per far riposare il mondo; la fossa scavata che nessuno sa per chi è; l'angelo a cui qualcuno ha messo la sciarpa.", ("lapide_", "fossa_", "angelo", "letto_", "cripta", "inferriata")),
+               "sapere": ("Archivio e cattedrale", "Gli scaffali che escono da terra, i lettori di pietra con gli occhi consumati, la campana caduta la notte dell'eclissi.", ("lettore_", "pila_", "scaffale_", "pagine_", "sfera_", "campana_", "banco_")),
+               "frontiera": ("Rovine e Frontiera", "Porte in piedi da sole, orologi che non segnano adesso, la prima fila di un teatro, una Sedia vuota.", ("porta_sola", "orologio_", "fila_di", "sedia_", "colonna_", "arco_", "testa_", "braciere", "guardia_")),
+               "isole": ("Le isole", "Gli stivali di chi scese dalla nave a cercare la corrente, l'esploratore nel ghiaccio che indica ancora la rotta, il faro di prima del faro.", ("relitto_", "stivali_", "falo", "tenda", "bandiera_", "scavo_", "ics_", "totem", "nido", "costole_", "cristallo_", "esploratore_", "fumarola", "ossidiana", "capanna_naufrago", "faro_")),
+               "campagna": ("Porto, villaggi e campagna", "La bitta dove Uscio doveva aspettare, la tavola apparecchiata per uno di più, lo spaventapasseri coi corvi amici.", ("reti_", "casse_", "ancora_", "bitta_", "ometto_", "cartello", "panchina", "aiuola", "bidone_", "panni_", "spaventa", "covone", "pozzo", "orto_", "tavolata"))}
+NATURA = ("tree_oak_leaf_0_1p0", "tree_oak_leaf_1_1p0", "tree_oak_leaf_3_1p0", "tree_oak_leaf_dark_4_1p0", "tree_gigante_leaf_1_1p0", "tree_gigante_leaf_dark_0_1p0", "tree_pine_leaf_dark_0_1p0", "tree_pine_leaf_dark_5_1p0", "tree_cipresso_leaf_dark_1_1p0",
+          "tree_ulivo_leaf_olive_1_1p0", "tree_palm_leaf_light_0_1p0", "tree_palm_leaf_light_1_1p0", "tree_felce_leaf_1_1p0", "tree_felce_leaf_2_1p0", "tree_dead_leaf_0_1p0", "tree_dead_leaf_1_1p0", "tree_dead_leaf_5_1p0", "rock_stone_light_2", "rock_stone_light_3",
+          "ossa_0", "ossa_2", "spada_1", "stendardo_3")
 
 
 def fogli_citta():
@@ -313,6 +342,10 @@ def fogli_citta():
         out["citta_" + t] = (titolo, d, rel(fs[:: max(1, len(fs) // 9)][:9]))
     for t, (titolo, d, pre) in SCENE_CITTA.items():
         out["scena_" + t] = (titolo, d, rel(f for f in sorted(glob.glob(os.path.join(og, "scena_*.png"))) if os.path.basename(f)[6:].startswith(pre) and not f.endswith("_b.png")))
+    for t, titolo, d in (("luminoso", "Alberi e rocce", "Sei piante diverse per specie, ognuna con la sua sorpresa: un nido, il cuore inciso, il gufo, il corvo che aspetta, gli occhi nel tronco."),
+                         ("cupo", "Alberi e rocce, modalità cupa", "Non solo altri colori: chiome rade, rami spogli, licheni e funghi che fanno luce.")):
+        out["natura_" + t] = (titolo, d, [f"assets/world/{t}/oggetti/{k}.png" for k in NATURA if os.path.isfile(os.path.join(ROOT, "assets", "world", t, "oggetti", k + ".png"))])
+        out["trono_" + t] = ("Il trono del Gigante" + (", modalità cupa" if t == "cupo" else ""), "Sulla vetta, alle spalle di Ostro che ci si sedette al posto del Gigante. Dalla crepa della spalliera si vede il tramonto che non finisce.", [f"assets/world/{t}/oggetti/trono_1.png"])
     sys.path.insert(0, os.path.join(ROOT, "tools", "art"))
     from griglia.arredi import ARREDI
     out["arredi_case"] = ("Le cose dentro le case", "Un arredo che racconta chi ci abita: la culla rifatta di Mirco, la rastrelliera di Aldo col gancio vuoto, la bacheca di Doran col filo che esce dal bordo, la porta incatenata di Dario.",
@@ -326,7 +359,7 @@ def fogli():
         ims = [Image.open(os.path.join(ROOT, f)).convert("RGBA") for f in fs]
         righe, x = [[]], 0
         for im in ims:
-            if x + im.width > 1100 and righe[-1]:
+            if x + im.width > 560 and righe[-1]:
                 righe.append([])
                 x = 0
             righe[-1].append(im)
